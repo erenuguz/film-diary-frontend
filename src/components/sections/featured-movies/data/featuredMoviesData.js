@@ -1,0 +1,46 @@
+const featuredMoviesData = {
+    title: 'Keşfedilecek Filmler',
+    description: 'Bir sonraki izleme listen için yeni hikâyeler keşfet.',
+    linkLabel: 'Tümünü Gör',
+    linkHref: '/discover',
+
+    movies: [
+        {
+            id: 'interstellar',
+            title: 'Interstellar',
+            year: 2014,
+            rating: 8.7,
+            posterUrl: '/images/posters/interstellar.jpg',
+        },
+        {
+            id: 'arrival',
+            title: 'Arrival',
+            year: 2016,
+            rating: 8.1,
+            posterUrl: '/images/posters/arrival.jpg',
+        },
+        {
+            id: 'dune',
+            title: 'Dune',
+            year: 2021,
+            rating: 8.0,
+            posterUrl: '/images/posters/dune.jpg',
+        },
+        {
+            id: 'inception',
+            title: 'Inception',
+            year: 2010,
+            rating: 8.8,
+            posterUrl: '/images/posters/inception.jpg',
+        },
+        {
+            id: 'the-truman-show',
+            title: 'The Truman Show',
+            year: 1998,
+            rating: 8.2,
+            posterUrl: '/images/posters/the-truman-show.jpg',
+        },
+    ],
+};
+
+export default featuredMoviesData;

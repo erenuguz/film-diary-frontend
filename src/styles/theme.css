@@ -206,6 +206,265 @@
     --header-panel-border-color: var(--header-border-color);
     --header-panel-shadow: var(--shadow-md);
     --header-panel-max-height: 75dvh;
+
+    /* Hero */
+    --hero-background: var(--color-background);
+    --hero-max-width: var(--container-max-width);
+    --hero-min-height: 420px;
+    --hero-padding-block: var(--space-12);
+    --hero-padding-inline: var(--container-padding-inline);
+    --hero-gap: var(--space-8);
+
+    /* Hero: Content */
+    --hero-content-max-width: 560px;
+    --hero-content-gap: var(--space-5);
+
+    --hero-title-color: var(--color-text-primary);
+    --hero-title-font-family: var(--font-family-heading);
+    --hero-title-font-size: clamp(2rem, 4vw, 3.5rem);
+    --hero-title-font-weight: var(--font-weight-bold);
+    --hero-title-line-height: var(--line-height-tight);
+    --hero-title-letter-spacing: var(--letter-spacing-heading);
+
+    --hero-description-color: var(--color-text-secondary);
+    --hero-description-font-size: var(--font-size-lg);
+    --hero-description-line-height: 1.7;
+
+    /* Hero: Actions */
+    --hero-actions-gap: var(--space-3);
+    --hero-actions-margin-top: var(--space-2);
+
+    /* Hero: Visual */
+    --hero-visual-max-width: 460px;
+    --hero-visual-gap: var(--space-3);
+
+    --hero-poster-aspect-ratio: 2 / 3;
+    --hero-poster-radius: var(--radius-lg);
+
+    --hero-poster-border-color: var(--color-border);
+    --hero-poster-shadow: var(--shadow-md);
+
+    --hero-poster-background: linear-gradient(
+        160deg,
+        var(--color-surface-hover),
+        var(--color-surface)
+    );
+
+    --hero-poster-offset: var(--space-6);
+    --hero-poster-object-fit: cover;
+
+    /* Hero: Mobile */
+    --hero-mobile-min-height: auto;
+    --hero-mobile-padding-block: var(--space-8);
+    --hero-mobile-padding-inline: var(--container-padding-inline-mobile);
+    --hero-mobile-gap: var(--space-12);
+
+    --hero-mobile-description-font-size: var(--font-size-md);
+    --hero-mobile-visual-max-width: 380px;
+    --hero-mobile-poster-offset: var(--space-3);
+
+    /* SectionHeader */
+    --section-header-gap: var(--space-4);
+    --section-header-text-gap: var(--space-2);
+    --section-header-margin-bottom: var(--space-6);
+
+    --section-header-title-color: var(--color-text-primary);
+    --section-header-title-font-family: var(--font-family-heading);
+    --section-header-title-font-size: var(--font-size-2xl);
+    --section-header-title-font-weight: var(--font-weight-bold);
+    --section-header-title-line-height: var(--line-height-tight);
+    --section-header-title-letter-spacing: var(--letter-spacing-heading);
+
+    --section-header-description-color: var(--color-text-secondary);
+    --section-header-description-font-size: var(--font-size-md);
+    --section-header-description-line-height: var(--line-height-normal);
+
+    --section-header-link-color: var(--color-accent);
+    --section-header-link-hover-color: var(--color-accent-hover);
+    --section-header-link-font-size: var(--font-size-sm);
+    --section-header-link-font-weight: var(--font-weight-medium);
+    --section-header-link-padding-block: var(--space-2);
+    --section-header-link-transition-duration: var(--duration-fast);
+
+    /* FeaturedMovies */
+    --featured-movies-background: var(--color-background);
+    --featured-movies-max-width: var(--container-max-width);
+    --featured-movies-padding-block: var(--space-10);
+    --featured-movies-padding-inline: var(--container-padding-inline);
+    --featured-movies-mobile-padding-block: var(--space-8);
+    --featured-movies-mobile-padding-inline: var(
+        --container-padding-inline-mobile
+    );
+
+    /* MovieCard */
+    --movie-card-background: var(--color-surface);
+    --movie-card-border-width: var(--border-width);
+    --movie-card-border-color: var(--color-border);
+    --movie-card-hover-border-color: var(--color-border-strong);
+    --movie-card-radius: var(--radius-lg);
+    --movie-card-shadow: var(--shadow-sm);
+    --movie-card-hover-shadow: var(--shadow-md);
+    --movie-card-transition-duration: var(--duration-fast);
+
+    --movie-card-poster-ratio: 2 / 3;
+    --movie-card-poster-background: var(--color-surface-raised);
+    --movie-card-poster-fit: cover;
+
+    --movie-card-content-padding: var(--space-4);
+    --movie-card-content-gap: var(--space-2);
+
+    --movie-card-title-color: var(--color-text-primary);
+    --movie-card-title-font-size: var(--font-size-md);
+    --movie-card-title-font-weight: var(--font-weight-semibold);
+    --movie-card-title-line-height: var(--line-height-normal);
+
+    --movie-card-meta-color: var(--color-text-muted);
+    --movie-card-meta-font-size: var(--font-size-sm);
+    --movie-card-meta-gap: var(--space-2);
+
+    --movie-card-rating-color: #efc77b;
+    --movie-card-placeholder-color: var(--color-text-muted);
+
+    /* FeaturedMovies: Grid */
+    --featured-movies-grid-columns: 5;
+    --featured-movies-grid-columns-tablet: 3;
+    --featured-movies-grid-columns-mobile: 2;
+    --featured-movies-grid-gap: var(--space-5);
+    --featured-movies-grid-gap-mobile: var(--space-3);
+
+    /* Features */
+    --features-background: var(--color-surface);
+    --features-max-width: var(--container-max-width);
+    --features-padding-block: var(--space-12);
+    --features-padding-inline: var(--container-padding-inline);
+
+    --features-mobile-padding-block: var(--space-8);
+    --features-mobile-padding-inline: var(--container-padding-inline-mobile);
+
+    /* Features: Grid */
+    --features-grid-columns: 3;
+    --features-grid-columns-mobile: 1;
+    --features-grid-gap: var(--space-5);
+
+    /* Features: Card */
+    --feature-card-background: var(--color-surface-raised);
+    --feature-card-border-color: var(--color-border);
+    --feature-card-border-width: var(--border-width);
+    --feature-card-radius: var(--radius-lg);
+    --feature-card-padding: var(--space-6);
+    --feature-card-gap: var(--space-3);
+    --feature-card-shadow: var(--shadow-sm);
+
+    --feature-card-title-color: var(--color-text-primary);
+    --feature-card-title-font-size: var(--font-size-lg);
+    --feature-card-title-font-weight: var(--font-weight-semibold);
+    --feature-card-title-line-height: var(--line-height-tight);
+
+    --feature-card-description-color: var(--color-text-secondary);
+    --feature-card-description-font-size: var(--font-size-md);
+    --feature-card-description-line-height: var(--line-height-normal);
+
+    /* GroupPreview */
+    --group-preview-background: var(--color-background);
+    --group-preview-max-width: var(--container-max-width);
+    --group-preview-padding-block: var(--space-12);
+    --group-preview-padding-inline: var(--container-padding-inline);
+
+    --group-preview-mobile-padding-block: var(--space-8);
+    --group-preview-mobile-padding-inline: var(
+        --container-padding-inline-mobile
+    );
+
+    /* GroupPreview: Layout */
+    --group-preview-content-gap: var(--space-6);
+
+    /* GroupPreview: GroupCard */
+    --group-card-background: var(--color-surface);
+    --group-card-border-color: var(--color-border);
+    --group-card-radius: var(--radius-lg);
+    --group-card-padding: var(--space-6);
+    --group-card-gap: var(--space-5);
+
+    --group-card-title-color: var(--color-text-primary);
+    --group-card-title-font-size: var(--font-size-xl);
+    --group-card-title-font-weight: var(--font-weight-semibold);
+
+    --group-card-description-color: var(--color-text-secondary);
+    --group-card-description-font-size: var(--font-size-sm);
+
+    --group-card-members-gap: var(--space-3);
+    --group-card-member-padding: var(--space-3);
+    --group-card-member-background: var(--color-surface-raised);
+    --group-card-member-radius: var(--radius-md);
+    --group-card-member-name-color: var(--color-text-primary);
+    --group-card-member-name-font-weight: var(--font-weight-medium);
+    --group-card-member-genres-color: var(--color-text-muted);
+
+    --group-card-demo-color: var(--color-accent);
+    --group-card-demo-font-size: var(--font-size-xs);
+
+    /* GroupPreview: Recommendation */
+    --group-recommendation-background: var(--color-surface);
+    --group-recommendation-border-color: var(--color-border);
+    --group-recommendation-radius: var(--radius-lg);
+    --group-recommendation-padding: var(--space-6);
+    --group-recommendation-gap: var(--space-5);
+
+    --group-recommendation-label-color: var(--color-accent);
+    --group-recommendation-label-font-size: var(--font-size-xs);
+
+    --group-recommendation-title-color: var(--color-text-primary);
+    --group-recommendation-title-font-size: var(--font-size-xl);
+    --group-recommendation-title-font-weight: var(--font-weight-semibold);
+
+    --group-recommendation-text-color: var(--color-text-secondary);
+    --group-recommendation-text-font-size: var(--font-size-sm);
+
+    --group-recommendation-poster-width: 120px;
+    --group-recommendation-poster-ratio: 2 / 3;
+    --group-recommendation-poster-radius: var(--radius-md);
+    --group-recommendation-poster-fit: cover;
+    --group-recommendation-details-gap: var(--space-3);
+
+    /* Footer */
+    --footer-background: var(--color-surface);
+    --footer-border-color: var(--color-border);
+    --footer-border-width: var(--border-width);
+
+    --footer-max-width: var(--container-max-width);
+    --footer-min-height: 160px;
+    --footer-padding-block: var(--space-8);
+    --footer-padding-inline: var(--container-padding-inline);
+    --footer-gap: var(--space-6);
+
+    --footer-mobile-padding-inline: var(--container-padding-inline-mobile);
+
+    /* Footer: Brand */
+    --footer-brand-max-width: 360px;
+    --footer-brand-gap: var(--space-3);
+
+    --footer-brand-name-color: var(--color-text-primary);
+    --footer-brand-name-hover-color: var(--color-accent);
+    --footer-brand-name-font-family: var(--font-family-heading);
+    --footer-brand-name-font-size: var(--font-size-xl);
+    --footer-brand-name-font-weight: var(--font-weight-bold);
+    --footer-brand-name-letter-spacing: var(--letter-spacing-heading);
+    --footer-brand-transition-duration: var(--duration-fast);
+
+    --footer-brand-description-color: var(--color-text-secondary);
+    --footer-brand-description-font-size: var(--font-size-sm);
+    --footer-brand-description-line-height: var(--line-height-normal);
+
+    /* Footer: Navigation */
+    --footer-nav-gap: var(--space-6);
+    --footer-nav-link-padding-block: var(--space-2);
+    --footer-nav-link-color: var(--color-text-secondary);
+    --footer-nav-link-hover-color: var(--color-accent);
+    --footer-nav-link-font-size: var(--font-size-sm);
+    --footer-nav-link-font-weight: var(--font-weight-medium);
+    --footer-nav-transition-duration: var(--duration-fast);
+
+    
 }
 
 @media (prefers-reduced-motion: reduce) {

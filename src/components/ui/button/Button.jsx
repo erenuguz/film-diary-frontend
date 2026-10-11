@@ -8,6 +8,7 @@ export default function Button({
     disabled = false,
     fullWidth = false,
     className = '',
+    href,
     ...rest
 }) {
     const classes = [
@@ -19,6 +20,14 @@ export default function Button({
     ]
         .filter(Boolean)
         .join(' ');
+
+    if (href) {
+        return (
+            <a {...rest} href={href} className={classes}>
+                {children}
+            </a>
+        );
+    }
 
     return (
         <button {...rest} type={type} disabled={disabled} className={classes}>

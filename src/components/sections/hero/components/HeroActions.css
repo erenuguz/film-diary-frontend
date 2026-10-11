@@ -1,0 +1,7 @@
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--hero-actions-gap);
+    margin-top: var(--hero-actions-margin-top);
+}

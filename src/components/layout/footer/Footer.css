@@ -1,0 +1,25 @@
+.footer {
+    background: var(--footer-background);
+    border-top: var(--footer-border-width) solid var(--footer-border-color);
+}
+
+.footer__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--footer-gap);
+
+    width: 100%;
+    max-width: var(--footer-max-width);
+    min-height: var(--footer-min-height);
+    margin-inline: auto;
+    padding: var(--footer-padding-block) var(--footer-padding-inline);
+}
+
+@media (max-width: 768px) {
+    .footer__inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-inline: var(--footer-mobile-padding-inline);
+    }
+}

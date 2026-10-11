@@ -22,8 +22,8 @@ export default function Header() {
                     onClick={toggleMenu}
                     buttonRef={toggleRef}
                 />
-                {isMenuOpen && <MobilePanel onClose={closeMenu} />}
             </div>
+            {isMenuOpen && <MobilePanel onClose={closeMenu} />}
         </header>
     );
 }

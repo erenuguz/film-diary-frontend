@@ -1,4 +1,4 @@
-import Button from '../../../ui/button/Button';
+import Button from '@/components/ui/button/Button';
 
 export default function LoginButton({onClick}) {
     return (

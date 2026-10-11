@@ -1,0 +1,45 @@
+.featured-movies {
+    background: var(--featured-movies-background);
+}
+
+.featured-movies__inner {
+    width: 100%;
+    max-width: var(--featured-movies-max-width);
+    margin-inline: auto;
+    padding: var(--featured-movies-padding-block)
+        var(--featured-movies-padding-inline);
+}
+
+@media (max-width: 768px) {
+    .featured-movies__inner {
+        padding: var(--featured-movies-mobile-padding-block)
+            var(--featured-movies-mobile-padding-inline);
+    }
+}
+.featured-movies__grid {
+    display: grid;
+    grid-template-columns: repeat(
+        var(--featured-movies-grid-columns),
+        minmax(0, 1fr)
+    );
+    gap: var(--featured-movies-grid-gap);
+}
+
+@media (max-width: 1024px) {
+    .featured-movies__grid {
+        grid-template-columns: repeat(
+            var(--featured-movies-grid-columns-tablet),
+            minmax(0, 1fr)
+        );
+    }
+}
+
+@media (max-width: 600px) {
+    .featured-movies__grid {
+        grid-template-columns: repeat(
+            var(--featured-movies-grid-columns-mobile),
+            minmax(0, 1fr)
+        );
+        gap: var(--featured-movies-grid-gap-mobile);
+    }
+}
