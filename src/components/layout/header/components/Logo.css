@@ -1,0 +1,20 @@
+.header-logo {
+    flex-shrink: 0;
+
+    color: var(--header-logo-color);
+    font-family: var(--header-logo-font-family);
+    font-size: var(--header-logo-font-size);
+    font-weight: var(--header-logo-font-weight);
+    line-height: var(--header-logo-line-height);
+    letter-spacing: var(--header-logo-letter-spacing);
+    white-space: nowrap;
+
+    transition: color var(--header-logo-transition-duration)
+        var(--ease-standard);
+}
+
+@media (hover: hover) {
+    .header-logo:hover {
+        color: var(--header-logo-hover-color);
+    }
+}

@@ -1,0 +1,163 @@
+:root {
+    color-scheme: dark;
+
+    /* Genel renkler */
+    --color-background: #10141f;
+    --color-surface: #151b29;
+    --color-surface-raised: #1c2435;
+    --color-surface-hover: #263149;
+
+    --color-text-primary: #eef2fa;
+    --color-text-secondary: #b5bfd2;
+    --color-text-muted: #8c99b0;
+    --color-text-on-accent: #151024;
+
+    --color-accent: #a78bfa;
+    --color-accent-hover: #c4b5fd;
+    --color-accent-active: #9674ee;
+    --color-accent-soft: rgba(167, 139, 250, 0.12);
+
+    --color-border: #2a3449;
+    --color-border-strong: #465470;
+
+    /* Yazı tipleri */
+    --font-family-body: 'Segoe UI', Arial, sans-serif;
+    --font-family-heading: var(--font-family-body);
+
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-md: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 2rem;
+
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    --line-height-tight: 1.2;
+    --line-height-normal: 1.5;
+    --letter-spacing-heading: -0.025em;
+
+    /* Boşluklar */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+
+    /* Köşeler ve kenarlıklar */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.625rem;
+    --radius-lg: 1rem;
+    --radius-pill: 999px;
+    --border-width: 1px;
+
+    /* Gölgeler */
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.14);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.2);
+
+    /* Klavye odağı */
+    --focus-ring-width: 3px;
+    --focus-ring-offset: 3px;
+    --focus-ring-color: var(--color-accent);
+
+    /* Geçişler */
+    --duration-fast: 150ms;
+    --duration-normal: 220ms;
+    --ease-standard: ease;
+
+    /* Sayfa düzeni */
+    --container-max-width: 1200px;
+    --container-padding-inline: var(--space-8);
+    --container-padding-inline-mobile: var(--space-4);
+
+    /* Katmanlar */
+    --z-header: 100;
+    --z-dropdown: 200;
+    --z-overlay: 300;
+    --z-modal: 400;
+
+    /* Button: ortak yapı */
+    --button-font-family: var(--font-family-body);
+    --button-font-weight: var(--font-weight-semibold);
+    --button-line-height: var(--line-height-normal);
+    --button-radius: var(--radius-md);
+    --button-border-width: var(--border-width);
+    --button-shadow: none;
+    --button-gap: var(--space-2);
+    --button-transition-duration: var(--duration-fast);
+
+    /* Button: boyutlar */
+    --button-small-height: 36px;
+    --button-small-padding: var(--space-2) var(--space-3);
+    --button-small-font-size: var(--font-size-xs);
+
+    --button-medium-height: 44px;
+    --button-medium-padding: var(--space-3) var(--space-5);
+    --button-medium-font-size: var(--font-size-sm);
+
+    --button-large-height: 52px;
+    --button-large-padding: var(--space-4) var(--space-6);
+    --button-large-font-size: var(--font-size-md);
+
+    /* Button: primary */
+    --button-primary-background: var(--color-accent);
+    --button-primary-hover-background: var(--color-accent-hover);
+    --button-primary-active-background: var(--color-accent-active);
+    --button-primary-text-color: var(--color-text-on-accent);
+    --button-primary-border-color: transparent;
+
+    /* Button: secondary */
+    --button-secondary-background: var(--color-surface-raised);
+    --button-secondary-hover-background: var(--color-surface-hover);
+    --button-secondary-active-background: var(--color-surface);
+    --button-secondary-text-color: var(--color-text-primary);
+    --button-secondary-border-color: var(--color-border);
+
+    /* Button: ghost */
+    --button-ghost-background: transparent;
+    --button-ghost-hover-background: var(--color-accent-soft);
+    --button-ghost-active-background: var(--color-surface-hover);
+    --button-ghost-text-color: var(--color-text-secondary);
+    --button-ghost-hover-text-color: var(--color-accent);
+    --button-ghost-border-color: transparent;
+
+    /* Button: disabled */
+    --button-disabled-opacity: 0.5;
+
+    /* Header */
+    --header-background: var(--color-surface);
+    --header-border-color: var(--color-border);
+    --header-border-width: var(--border-width);
+    --header-shadow: none;
+
+    --header-max-width: var(--container-max-width);
+    --header-min-height: 80px;
+    --header-padding-block: var(--space-4);
+    --header-padding-inline: var(--container-padding-inline);
+    --header-gap: var(--space-6);
+    /* Header: Logo */
+    --header-logo-color: var(--color-text-primary);
+    --header-logo-hover-color: var(--color-accent);
+    --header-logo-font-family: var(--font-family-heading);
+    --header-logo-font-size: var(--font-size-2xl);
+    --header-logo-font-weight: var(--font-weight-bold);
+    --header-logo-line-height: var(--line-height-tight);
+    --header-logo-letter-spacing: var(--letter-spacing-heading);
+    --header-logo-transition-duration: var(--duration-fast);
+    
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --duration-fast: 0ms;
+        --duration-normal: 0ms;
+    }
+}

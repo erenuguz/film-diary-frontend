@@ -1,0 +1,99 @@
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--button-gap);
+
+    min-height: var(--button-height);
+    padding: var(--button-padding);
+
+    background: var(--button-background);
+    color: var(--button-text-color);
+    border: var(--button-border-width) solid var(--button-border-color);
+    border-radius: var(--button-radius);
+    box-shadow: var(--button-shadow);
+
+    font-family: var(--button-font-family);
+    font-size: var(--button-font-size);
+    font-weight: var(--button-font-weight);
+    line-height: var(--button-line-height);
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        background var(--button-transition-duration) var(--ease-standard),
+        color var(--button-transition-duration) var(--ease-standard),
+        border-color var(--button-transition-duration) var(--ease-standard);
+}
+
+/* Boyutlar */
+
+.button--small {
+    --button-height: var(--button-small-height);
+    --button-padding: var(--button-small-padding);
+    --button-font-size: var(--button-small-font-size);
+}
+
+.button--medium {
+    --button-height: var(--button-medium-height);
+    --button-padding: var(--button-medium-padding);
+    --button-font-size: var(--button-medium-font-size);
+}
+
+.button--large {
+    --button-height: var(--button-large-height);
+    --button-padding: var(--button-large-padding);
+    --button-font-size: var(--button-large-font-size);
+}
+
+/* Görünümler */
+
+.button--primary {
+    --button-background: var(--button-primary-background);
+    --button-hover-background: var(--button-primary-hover-background);
+    --button-active-background: var(--button-primary-active-background);
+    --button-text-color: var(--button-primary-text-color);
+    --button-hover-text-color: var(--button-primary-text-color);
+    --button-border-color: var(--button-primary-border-color);
+}
+
+.button--secondary {
+    --button-background: var(--button-secondary-background);
+    --button-hover-background: var(--button-secondary-hover-background);
+    --button-active-background: var(--button-secondary-active-background);
+    --button-text-color: var(--button-secondary-text-color);
+    --button-hover-text-color: var(--button-secondary-text-color);
+    --button-border-color: var(--button-secondary-border-color);
+}
+
+.button--ghost {
+    --button-background: var(--button-ghost-background);
+    --button-hover-background: var(--button-ghost-hover-background);
+    --button-active-background: var(--button-ghost-active-background);
+    --button-text-color: var(--button-ghost-text-color);
+    --button-hover-text-color: var(--button-ghost-hover-text-color);
+    --button-border-color: var(--button-ghost-border-color);
+}
+
+/* Etkileşim durumları */
+
+@media (hover: hover) {
+    .button:hover:not(:disabled) {
+        background: var(--button-hover-background);
+        color: var(--button-hover-text-color);
+    }
+}
+
+.button:active:not(:disabled) {
+    background: var(--button-active-background);
+}
+
+.button:disabled {
+    opacity: var(--button-disabled-opacity);
+    cursor: not-allowed;
+}
+
+.button--full-width {
+    width: 100%;
+}

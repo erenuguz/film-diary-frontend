@@ -1,11 +1,8 @@
+import Header from './components/layout/header/Header';
 import './App.css';
 
 function App() {
-    return (
-        <main>
-            <h1>Film Diary</h1>
-        </main>
-    );
+    return <Header />;
 }
 
 export default App;

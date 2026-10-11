@@ -1,0 +1,21 @@
+.header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+
+    background: var(--header-background);
+    border-bottom: var(--header-border-width) solid var(--header-border-color);
+    box-shadow: var(--header-shadow);
+}
+
+.header__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--header-gap);
+
+    width: 100%;
+    max-width: var(--header-max-width);
+    min-height: var(--header-min-height);
+    margin-inline: auto;
+    padding: var(--header-padding-block) var(--header-padding-inline);
+}
