@@ -1,0 +1,29 @@
+.header-nav__list {
+    display: flex;
+    align-items: center;
+    gap: var(--header-nav-gap);
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.header-nav__link {
+    display: inline-flex;
+    align-items: center;
+    padding-block: var(--header-nav-link-padding-block);
+
+    color: var(--header-nav-link-color);
+    font-size: var(--header-nav-font-size);
+    font-weight: var(--header-nav-font-weight);
+    line-height: var(--header-nav-line-height);
+    white-space: nowrap;
+
+    transition: color var(--header-nav-transition-duration) var(--ease-standard);
+}
+
+@media (hover: hover) {
+    .header-nav__link:hover {
+        color: var(--header-nav-link-hover-color);
+    }
+}
