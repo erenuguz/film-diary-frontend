@@ -1,5 +1,6 @@
 import footerData from '../data/footerData';
 import './FooterNav.css';
+import {Link} from 'react-router';
 
 export default function FooterNav() {
     return (
@@ -7,23 +8,9 @@ export default function FooterNav() {
             <ul className="footer-nav__list">
                 {footerData.links.map((link) => (
                     <li key={link.id}>
-                        <a
-                            href={link.href}
-                            className="footer-nav__link"
-                            target={link.external ? '_blank' : undefined}
-                            rel={
-                                link.external
-                                    ? 'noopener noreferrer'
-                                    : undefined
-                            }
-                            aria-label={
-                                link.external
-                                    ? `${link.label} — yeni sekmede açılır`
-                                    : undefined
-                            }
-                        >
+                        <Link to={link.href} className="footer-nav__link">
                             {link.label}
-                        </a>
+                        </Link>
                     </li>
                 ))}
             </ul>

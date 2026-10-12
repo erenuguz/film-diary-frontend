@@ -1,4 +1,3 @@
-import HeaderSearch from './HeaderSearch';
 import Nav from './Nav';
 import HeaderActions from './HeaderActions';
 import './MobilePanel.css';
@@ -16,7 +15,6 @@ export default function MobilePanel({onClose}) {
             className="header-mobile-panel"
             onClick={handleLinkClick}
         >
-            <HeaderSearch />
             <Nav />
             <HeaderActions />
         </div>

@@ -1,11 +1,12 @@
 import './MovieCard.css';
+import {Link} from 'react-router';
 
 export default function MovieCard({movie}) {
     const {id, title, year, rating, posterUrl} = movie;
 
     return (
         <article className="movie-card">
-            <a href={`/movies/${id}`} className="movie-card__link">
+            <Link to={`/movies/${id}`} className="movie-card__link">
                 <div className="movie-card__poster">
                     {posterUrl ? (
                         <img
@@ -38,7 +39,7 @@ export default function MovieCard({movie}) {
                         )}
                     </div>
                 </div>
-            </a>
+            </Link>
         </article>
     );
 }

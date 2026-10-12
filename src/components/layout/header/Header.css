@@ -19,6 +19,18 @@
     margin-inline: auto;
     padding: var(--header-padding-block) var(--header-padding-inline);
 }
+.header__mobile-actions {
+    display: none;
+}
+
+@media (max-width: 1024px) {
+    .header__mobile-actions {
+        display: flex;
+        align-items: center;
+        gap: var(--header-mobile-actions-gap);
+        margin-inline-start: auto;
+    }
+}
 
 @media (max-width: 1024px) {
     .header__inner {

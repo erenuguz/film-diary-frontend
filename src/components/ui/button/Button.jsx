@@ -1,4 +1,5 @@
 import './Button.css';
+import {Link} from 'react-router';
 
 export default function Button({
     children,
@@ -23,9 +24,9 @@ export default function Button({
 
     if (href) {
         return (
-            <a {...rest} href={href} className={classes}>
+            <Link {...rest} to={href} className={classes}>
                 {children}
-            </a>
+            </Link>
         );
     }
 

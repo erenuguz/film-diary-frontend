@@ -1,0 +1,17 @@
+.discover {
+    background: var(--discover-background);
+}
+
+.discover__inner {
+    width: 100%;
+    max-width: var(--discover-max-width);
+    margin-inline: auto;
+    padding: var(--discover-padding-block) var(--discover-padding-inline);
+}
+
+@media (max-width: 768px) {
+    .discover__inner {
+        padding: var(--discover-mobile-padding-block)
+            var(--discover-mobile-padding-inline);
+    }
+}

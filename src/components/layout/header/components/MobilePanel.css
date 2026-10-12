@@ -22,11 +22,6 @@
         box-shadow: var(--header-panel-shadow);
     }
 
-    .header-mobile-panel .header-search {
-        width: 100%;
-        margin-inline-start: 0;
-    }
-
     .header-mobile-panel .header-nav__list {
         flex-direction: column;
         align-items: flex-start;

@@ -21,6 +21,9 @@
 
     transition: color var(--header-nav-transition-duration) var(--ease-standard);
 }
+.header-nav__link--active {
+    color: var(--header-nav-link-active-color);
+}
 
 @media (hover: hover) {
     .header-nav__link:hover {

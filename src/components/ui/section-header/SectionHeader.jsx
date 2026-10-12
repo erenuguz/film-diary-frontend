@@ -1,4 +1,5 @@
 import './SectionHeader.css';
+import {Link} from 'react-router';
 
 export default function SectionHeader({
     title,
@@ -20,9 +21,9 @@ export default function SectionHeader({
             </div>
 
             {linkLabel && linkHref && (
-                <a href={linkHref} className="section-header__link">
+                <Link to={linkHref} className="section-header__link">
                     {linkLabel}
-                </a>
+                </Link>
             )}
         </header>
     );

@@ -6,10 +6,20 @@ import HeaderActions from './components/HeaderActions';
 import MobileToggle from './components/MobileToggle';
 import useHeaderMenu from './hooks/useHeaderMenu';
 import MobilePanel from './components/MobilePanel';
+import SearchToggle from './components/SearchToggle';
+import MobileSearch from './components/MobileSearch';
 
 export default function Header() {
-    const {isMenuOpen, headerRef, toggleRef, toggleMenu, closeMenu} =
-        useHeaderMenu();
+    const {
+        isMenuOpen,
+        isSearchOpen,
+        headerRef,
+        toggleRef,
+        searchToggleRef,
+        toggleSearch,
+        toggleMenu,
+        closeMenu,
+    } = useHeaderMenu();
     return (
         <header ref={headerRef} className="header">
             <div className="header__inner">
@@ -17,12 +27,21 @@ export default function Header() {
                 <Nav />
                 <HeaderSearch />
                 <HeaderActions />
-                <MobileToggle
-                    isOpen={isMenuOpen}
-                    onClick={toggleMenu}
-                    buttonRef={toggleRef}
-                />
+                <div className="header__mobile-actions">
+                    <SearchToggle
+                        isOpen={isSearchOpen}
+                        onClick={toggleSearch}
+                        buttonRef={searchToggleRef}
+                    />
+
+                    <MobileToggle
+                        isOpen={isMenuOpen}
+                        onClick={toggleMenu}
+                        buttonRef={toggleRef}
+                    />
+                </div>
             </div>
+            {isSearchOpen && <MobileSearch />}
             {isMenuOpen && <MobilePanel onClose={closeMenu} />}
         </header>
     );

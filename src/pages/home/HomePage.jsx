@@ -5,11 +5,11 @@ import GroupPreview from '@/components/sections/group-preview/GroupPreview';
 
 export default function HomePage() {
     return (
-        <main>
+        <>
             <Hero />
             <FeaturedMovies />
             <Features />
             <GroupPreview />
-        </main>
+        </>
     );
 }

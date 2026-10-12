@@ -1,0 +1,29 @@
+.header-mobile-search {
+    display: none;
+}
+
+@media (max-width: 1024px) {
+    .header-mobile-search {
+        position: absolute;
+        top: 100%;
+        inset-inline: 0;
+        display: block;
+
+        background: var(--header-mobile-search-background);
+        border-bottom: var(--header-border-width) solid
+            var(--header-mobile-search-border-color);
+        box-shadow: var(--header-mobile-search-shadow);
+    }
+
+    .header-mobile-search__inner {
+        max-width: var(--header-max-width);
+        margin-inline: auto;
+        padding: var(--header-mobile-search-padding-block)
+            var(--header-mobile-search-padding-inline);
+    }
+
+    .header-mobile-search .header-search {
+        width: 100%;
+        margin-inline-start: 0;
+    }
+}

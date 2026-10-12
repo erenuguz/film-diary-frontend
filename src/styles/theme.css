@@ -464,6 +464,27 @@
     --footer-nav-link-font-weight: var(--font-weight-medium);
     --footer-nav-transition-duration: var(--duration-fast);
 
+    /* DiscoverPage */
+    --discover-background: var(--color-background);
+    --discover-max-width: var(--container-max-width);
+    --discover-padding-block: var(--space-10);
+    --discover-padding-inline: var(--container-padding-inline);
+
+    --discover-mobile-padding-block: var(--space-8);
+    --discover-mobile-padding-inline: var(--container-padding-inline-mobile);
+
+    --header-nav-link-active-color: var(--color-accent);
+    /* Header: Mobile Actions */
+    --header-mobile-actions-gap: var(--space-2);
+    --header-search-toggle-size: var(--header-toggle-size);
+    --header-search-icon-size: 20px;
+    --header-search-icon-stroke-width: 2;
+    /* Header: Mobile Search */
+    --header-mobile-search-background: var(--header-background);
+    --header-mobile-search-padding-block: var(--space-4);
+    --header-mobile-search-padding-inline: var(--header-mobile-padding-inline);
+    --header-mobile-search-border-color: var(--header-border-color);
+    --header-mobile-search-shadow: var(--shadow-md);
     
 }
 

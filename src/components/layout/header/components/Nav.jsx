@@ -1,5 +1,6 @@
 import navData from '../data/navData';
 import './Nav.css';
+import {NavLink} from 'react-router';
 
 export default function Nav() {
     return (
@@ -7,9 +8,19 @@ export default function Nav() {
             <ul className="header-nav__list">
                 {navData.map((item) => (
                     <li key={item.id}>
-                        <a href={item.href} className="header-nav__link">
+                        <NavLink
+                            to={item.href}
+                            className={({isActive}) =>
+                                [
+                                    'header-nav__link',
+                                    isActive && 'header-nav__link--active',
+                                ]
+                                    .filter(Boolean)
+                                    .join(' ')
+                            }
+                        >
                             {item.label}
-                        </a>
+                        </NavLink>
                     </li>
                 ))}
             </ul>
