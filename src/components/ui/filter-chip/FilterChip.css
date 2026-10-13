@@ -1,0 +1,27 @@
+.filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--filter-chip-gap);
+    padding: var(--filter-chip-padding);
+
+    background: var(--filter-chip-background);
+    color: var(--filter-chip-text-color);
+    border: var(--border-width) solid var(--filter-chip-border-color);
+    border-radius: var(--filter-chip-radius);
+
+    font-size: var(--filter-chip-font-size);
+    font-weight: var(--filter-chip-font-weight);
+}
+
+.button.filter-chip__remove {
+    --button-background: transparent;
+    --button-text-color: var(--filter-chip-text-color);
+    --button-hover-text-color: var(--filter-chip-text-color);
+    --button-hover-background: var(--filter-chip-remove-hover-background);
+    --button-active-background: var(--filter-chip-remove-hover-background);
+
+    width: var(--filter-chip-remove-size);
+    min-height: var(--filter-chip-remove-size);
+    padding: 0;
+    flex-shrink: 0;
+}

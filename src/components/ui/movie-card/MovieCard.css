@@ -75,7 +75,11 @@
 .movie-card__rating {
     color: var(--movie-card-rating-color);
 }
-
+.movie-card__genres {
+    color: var(--movie-card-genres-color);
+    font-size: var(--movie-card-genres-font-size);
+    line-height: var(--movie-card-genres-line-height);
+}
 @media (hover: hover) {
     .movie-card:hover {
         border-color: var(--movie-card-hover-border-color);

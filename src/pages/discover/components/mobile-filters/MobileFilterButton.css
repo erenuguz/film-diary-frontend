@@ -1,0 +1,16 @@
+.discover-mobile-filter-button {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .discover-mobile-filter-button {
+        position: fixed;
+        bottom: var(--discover-filter-button-bottom);
+        inset-inline: var(--discover-filter-button-inset);
+        z-index: var(--discover-filter-button-z-index);
+
+        display: block;
+        border-radius: var(--button-radius);
+        box-shadow: var(--discover-filter-button-shadow);
+    }
+}

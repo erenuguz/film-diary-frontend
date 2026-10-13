@@ -1,0 +1,13 @@
+.discover-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--discover-sidebar-gap);
+
+    min-width: 0;
+    padding: var(--discover-sidebar-padding);
+
+    background: var(--discover-sidebar-background);
+    border: var(--discover-sidebar-border-width) solid
+        var(--discover-sidebar-border-color);
+    border-radius: var(--discover-sidebar-radius);
+}

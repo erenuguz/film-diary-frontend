@@ -1,0 +1,19 @@
+.discover-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--discover-summary-gap);
+}
+
+.discover-summary__title {
+    color: var(--discover-summary-title-color);
+    font-size: var(--discover-summary-title-font-size);
+    font-weight: var(--discover-summary-title-font-weight);
+    line-height: var(--discover-summary-title-line-height);
+}
+
+.discover-summary__count {
+    color: var(--discover-summary-count-color);
+    font-size: var(--discover-summary-count-font-size);
+}

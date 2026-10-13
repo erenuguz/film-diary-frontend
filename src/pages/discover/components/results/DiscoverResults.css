@@ -1,0 +1,7 @@
+.discover-results {
+    display: flex;
+    flex-direction: column;
+    gap: var(--discover-results-gap);
+
+    min-width: 0;
+}

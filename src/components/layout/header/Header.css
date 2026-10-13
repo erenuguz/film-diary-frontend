@@ -4,7 +4,7 @@
     z-index: var(--z-header);
 
     background: var(--header-background);
-    border-bottom: var(--header-border-width) solid var(--header-border-color);
+
     box-shadow: var(--header-shadow);
 }
 

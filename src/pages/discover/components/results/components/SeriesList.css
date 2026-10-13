@@ -1,0 +1,5 @@
+.discover-series-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--discover-series-list-gap);
+}

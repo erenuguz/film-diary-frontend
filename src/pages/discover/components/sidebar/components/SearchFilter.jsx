@@ -1,0 +1,22 @@
+import {useId} from 'react';
+import Input from '@/components/ui/input/Input';
+import './SearchFilter.css';
+
+export default function SearchFilter() {
+    const inputId = useId();
+
+    return (
+        <div className="discover-search">
+            <label htmlFor={inputId} className="discover-search__label">
+                İçerik Ara
+            </label>
+
+            <Input
+                id={inputId}
+                type="search"
+                name="discover-search"
+                placeholder="Film veya dizi adı..."
+            />
+        </div>
+    );
+}

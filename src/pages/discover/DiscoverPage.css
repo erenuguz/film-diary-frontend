@@ -8,10 +8,24 @@
     margin-inline: auto;
     padding: var(--discover-padding-block) var(--discover-padding-inline);
 }
+.discover__layout {
+    display: grid;
+    grid-template-columns: var(--discover-sidebar-width) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--discover-layout-gap);
+}
 
 @media (max-width: 768px) {
+    .discover__layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
     .discover__inner {
         padding: var(--discover-mobile-padding-block)
             var(--discover-mobile-padding-inline);
+        padding-bottom: var(--discover-mobile-bottom-space);
+    }
+    .discover__layout > .discover-sidebar {
+        display: none;
     }
 }

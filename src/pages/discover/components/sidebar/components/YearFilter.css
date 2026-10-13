@@ -1,0 +1,33 @@
+.discover-year {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.discover-year__title {
+    margin-bottom: var(--discover-year-gap);
+    padding: 0;
+
+    color: var(--discover-year-title-color);
+    font-size: var(--discover-year-title-font-size);
+    font-weight: var(--discover-year-title-font-weight);
+}
+
+.discover-year__fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--discover-year-fields-gap);
+}
+
+.discover-year__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--discover-year-label-gap);
+    min-width: 0;
+}
+
+.discover-year__label {
+    color: var(--discover-year-label-color);
+    font-size: var(--discover-year-label-font-size);
+}

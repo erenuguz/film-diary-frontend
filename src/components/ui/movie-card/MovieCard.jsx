@@ -2,8 +2,7 @@ import './MovieCard.css';
 import {Link} from 'react-router';
 
 export default function MovieCard({movie}) {
-    const {id, title, year, rating, posterUrl} = movie;
-
+    const {id, title, year, rating, posterUrl, genres = []} = movie;
     return (
         <article className="movie-card">
             <Link to={`/movies/${id}`} className="movie-card__link">
@@ -38,6 +37,11 @@ export default function MovieCard({movie}) {
                             </span>
                         )}
                     </div>
+                    {genres.length > 0 && (
+                        <p className="movie-card__genres">
+                            {genres.join(' · ')}
+                        </p>
+                    )}
                 </div>
             </Link>
         </article>
