@@ -23,7 +23,6 @@
     .discover__inner {
         padding: var(--discover-mobile-padding-block)
             var(--discover-mobile-padding-inline);
-        padding-bottom: var(--discover-mobile-bottom-space);
     }
     .discover__layout > .discover-sidebar {
         display: none;

@@ -11,3 +11,21 @@
         var(--discover-sidebar-border-color);
     border-radius: var(--discover-sidebar-radius);
 }
+
+@media (min-width: 769px) {
+    .discover__layout > .discover-sidebar {
+        position: sticky;
+        top: var(--discover-sidebar-sticky-top);
+        max-height: calc(
+            100dvh - var(--discover-sidebar-sticky-top) -
+            var(--discover-sidebar-bottom-gap)
+        );
+        overflow-y: auto;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .discover__layout {
+        --discover-sidebar-sticky-top: var(--discover-sidebar-sticky-top-tablet);
+    }
+}

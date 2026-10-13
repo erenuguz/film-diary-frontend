@@ -19,6 +19,7 @@ export default function DiscoverPage() {
         <section className="discover" aria-labelledby="discover-title">
             <div className="discover__inner">
                 <SectionHeader
+                    as="h1"
                     titleId="discover-title"
                     title="Keşfet"
                     description="Bir sonraki film veya dizini bul."

@@ -1,0 +1,18 @@
+.status-page {
+    width: 100%;
+    max-width: var(--status-page-max-width);
+    margin-inline: auto;
+    padding: var(--status-page-padding-block) var(--status-page-padding-inline);
+}
+
+.status-page__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--status-page-actions-gap);
+}
+
+@media (max-width: 768px) {
+    .status-page {
+        padding-inline: var(--status-page-mobile-padding-inline);
+    }
+}

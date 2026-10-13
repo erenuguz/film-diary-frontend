@@ -24,15 +24,9 @@
     aspect-ratio: var(--movie-card-poster-ratio);
     background: var(--movie-card-poster-background);
 
-    border-top-left-radius: inherit;
-    border-top-right-radius: inherit;
-    overflow: hidden;
-}
-
-/* Afiş alanı, kartın köşe değerini kullanır. */
-.movie-card__poster {
     border-top-left-radius: var(--movie-card-radius);
     border-top-right-radius: var(--movie-card-radius);
+    overflow: hidden;
 }
 
 .movie-card__image {

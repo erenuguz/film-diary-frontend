@@ -5,7 +5,9 @@
 @media (max-width: 768px) {
     .discover-mobile-filter-button {
         position: fixed;
-        bottom: var(--discover-filter-button-bottom);
+        bottom: calc(
+            var(--discover-filter-button-bottom) + env(safe-area-inset-bottom, 0px)
+        );
         inset-inline: var(--discover-filter-button-inset);
         z-index: var(--discover-filter-button-z-index);
 

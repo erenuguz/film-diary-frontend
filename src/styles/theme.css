@@ -12,7 +12,7 @@
     --color-text-primary: #fbfbfd; /* Göz yormayan, çok hafif kırık beyaz */
     --color-text-secondary: #a1a1aa; /* Okunabilirliği yüksek şık gri */
     --color-text-muted: #71717a;
-    --color-text-on-accent: #ffffff; /* Buton içi metinler için tam beyaz */
+    --color-text-on-accent: #09090b; /* Turkuaz zemin üzerinde okunabilir koyu metin */
 
     --color-accent: #06b6d4;
     --color-accent-hover: #22d3ee;
@@ -382,7 +382,7 @@
     --movie-card-meta-gap: var(--space-3);
 
     --movie-card-rating-color: #fbbf24; /* Daha canlı, tatlı bir sarı/altın rengi (IMDb tarzı) */
-    --movie-card-placeholder-color: var(--color-surface-raised);
+    --movie-card-placeholder-color: var(--color-text-secondary);
 
     /* ==========================================
        13. BİLEŞEN: FEATURES
@@ -541,6 +541,23 @@
     --discover-sidebar-radius: var(--radius-lg);
     --discover-sidebar-padding: var(--space-5);
     --discover-sidebar-gap: var(--space-6);
+    --discover-sidebar-sticky-top: calc(
+        var(--header-min-height) + var(--space-4)
+    );
+    --discover-sidebar-sticky-top-tablet: calc(
+        max(
+            var(--header-mobile-min-height),
+            var(--header-toggle-size) + var(--header-padding-block) * 2
+        ) + var(--space-4)
+    );
+    --discover-sidebar-bottom-gap: var(--space-4);
+
+    /* Geçici sayfa mesajları */
+    --status-page-max-width: var(--container-max-width);
+    --status-page-padding-block: var(--space-12);
+    --status-page-padding-inline: var(--container-padding-inline);
+    --status-page-mobile-padding-inline: var(--container-padding-inline-mobile);
+    --status-page-actions-gap: var(--space-3);
 
     /* Discover: Results */
     --discover-results-gap: var(--space-5);
