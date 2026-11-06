@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Film Diary API Denemesi</title>
+    </head>
+    <body>
+        <h1>Film getir</h1>
+
+        <form id="movie-form">
+            <label for="movie-id">Film kimliği</label>
+            <input id="movie-id" type="number" value="2 required />
+            <button type="submit">İstek gönder</button>
+        </form>
+
+        <pre id="result"></pre>
+
+        <script>
+            const form = document.querySelector('#movie-form');
+            const movieId = document.querySelector('#movie-id');
+            const result = document.querySelector('#result');
+
+            form.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                result.textContent = 'İstek gönderiliyor…';
+
+                try {
+                    const response = await fetch(
+                        `/api/movies/${movieId.value}`
+                    );
+                    const body = await response.text();
+
+                    result.textContent = `HTTP ${response.status}\n${body}`;
+                } catch (error) {
+                    result.textContent = `İstek tamamlanamadı: ${error.message}`;
+                }
+            });
+        </script>
+    </body>
+</html>
