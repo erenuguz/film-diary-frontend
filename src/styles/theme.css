@@ -541,16 +541,6 @@
     --discover-sidebar-radius: var(--radius-lg);
     --discover-sidebar-padding: var(--space-5);
     --discover-sidebar-gap: var(--space-6);
-    --discover-sidebar-sticky-top: calc(
-        var(--header-min-height) + var(--space-4)
-    );
-    --discover-sidebar-sticky-top-tablet: calc(
-        max(
-            var(--header-mobile-min-height),
-            var(--header-toggle-size) + var(--header-padding-block) * 2
-        ) + var(--space-4)
-    );
-    --discover-sidebar-bottom-gap: var(--space-4);
 
     /* Geçici sayfa mesajları */
     --status-page-max-width: var(--container-max-width);
@@ -765,7 +755,6 @@
     --empty-state-description-color: var(--color-text-secondary);
     --empty-state-description-font-size: var(--font-size-sm);
     --empty-state-description-max-width: 360px;
-
 }
 
 @media (prefers-reduced-motion: reduce) {
