@@ -1,16 +1,10 @@
-.button.header-toggle {
-    display: none;
-
-    width: var(--header-toggle-size);
-    min-height: var(--header-toggle-size);
-    padding: var(--header-toggle-padding);
-    flex-shrink: 0;
-
-    font-size: var(--header-toggle-font-size);
-}
-
-@media (max-width: 1024px) {
+@layer components {
     .button.header-toggle {
-        display: inline-flex;
+        display: none;
+        width: var(--header-toggle-size);
+        min-height: var(--header-toggle-size);
+        padding: var(--header-toggle-padding);
+        flex-shrink: 0;
+        font-size: var(--header-toggle-font-size);
     }
 }

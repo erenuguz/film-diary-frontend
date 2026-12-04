@@ -1,12 +1,13 @@
-.discover-mobile-filters {
-    display: flex;
-    flex-direction: column;
-    gap: var(--discover-mobile-filters-gap);
-}
-
-.discover-mobile-filters > .discover-sidebar {
-    padding: 0;
-    background: transparent;
-    border: 0;
-    border-radius: 0;
+@layer components {
+    .discover-mobile-filters {
+        display: flex;
+        flex-direction: column;
+        gap: var(--discover-mobile-filters-gap);
+    }
+    .discover-mobile-filters > .discover-sidebar {
+        padding: var(--discover-mobile-sidebar-padding);
+        background: var(--discover-mobile-sidebar-background);
+        border: var(--discover-mobile-sidebar-border);
+        border-radius: var(--discover-mobile-sidebar-radius);
+    }
 }

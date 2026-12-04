@@ -1,41 +1,37 @@
-.modal {
-    width: calc(100% - var(--modal-padding) * 2);
-    max-width: var(--modal-max-width);
-    max-height: var(--modal-max-height);
-    margin: auto;
-    padding: var(--modal-padding);
-    overflow-y: auto;
-
-    background: var(--modal-background);
-    color: var(--modal-text-color);
-    border: var(--border-width) solid var(--modal-border-color);
-    border-radius: var(--modal-radius);
-    box-shadow: var(--modal-shadow);
-}
-
-.modal::backdrop {
-    background: var(--modal-backdrop-background);
-}
-
-.modal__header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--modal-gap);
-    margin-bottom: var(--modal-gap);
-}
-
-.modal__title {
-    font-size: var(--modal-title-font-size);
-    font-weight: var(--modal-title-font-weight);
-}
-
-.modal--sheet {
-    width: 100%;
-    max-width: var(--modal-sheet-max-width);
-    margin: auto auto 0;
-
-    border-bottom: 0;
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
+@layer components {
+    .modal {
+        width: calc(100% - var(--modal-padding) * 2);
+        max-width: var(--modal-max-width);
+        max-height: var(--modal-max-height);
+        margin: auto;
+        padding: var(--modal-padding);
+        overflow-y: auto;
+        background: var(--modal-background);
+        color: var(--modal-text-color);
+        border: var(--border-width) solid var(--modal-border-color);
+        border-radius: var(--modal-radius);
+        box-shadow: var(--modal-shadow);
+    }
+    .modal::backdrop {
+        background: var(--modal-backdrop-background);
+    }
+    .modal__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--modal-gap);
+        margin-bottom: var(--modal-gap);
+    }
+    .modal__title {
+        font-size: var(--modal-title-font-size);
+        font-weight: var(--modal-title-font-weight);
+    }
+    .modal--sheet {
+        width: 100%;
+        max-width: var(--modal-sheet-max-width);
+        margin: auto auto 0;
+        border-bottom: 0;
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+    }
 }

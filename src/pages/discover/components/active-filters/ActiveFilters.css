@@ -1,12 +1,13 @@
-.discover-active-filters {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--discover-active-filters-gap);
-    margin-bottom: var(--discover-active-filters-margin-bottom);
-}
-
-.discover-active-filters__label {
-    color: var(--discover-active-filters-label-color);
-    font-size: var(--discover-active-filters-label-font-size);
+@layer components {
+    .discover-active-filters {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--discover-active-filters-gap);
+        margin-bottom: var(--discover-active-filters-margin-bottom);
+    }
+    .discover-active-filters__label {
+        color: var(--discover-active-filters-label-color);
+        font-size: var(--discover-active-filters-label-font-size);
+    }
 }

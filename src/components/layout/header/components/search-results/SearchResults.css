@@ -1,48 +1,43 @@
-.header-search__dropdown {
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 0;
-    right: 0;
-    z-index: 100;
-
-    max-height: 360px;
-    overflow-y: auto;
-
-    background: #181818;
-    color: #fff;
-    border: 1px solid #333;
-    border-radius: 8px;
-}
-
-.header-search__dropdown > p {
-    margin: 0;
-    padding: 12px;
-}
-
-.header-search-results {
-    margin: 0;
-    padding: 8px;
-    list-style: none;
-}
-
-.header-search__dropdown {
-    scrollbar-width: thin;
-    scrollbar-color: #555 transparent;
-}
-
-.header-search__dropdown::-webkit-scrollbar {
-    width: 6px;
-}
-
-.header-search__dropdown::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.header-search__dropdown::-webkit-scrollbar-thumb {
-    background: #555;
-    border-radius: 999px;
-}
-
-.header-search__dropdown::-webkit-scrollbar-thumb:hover {
-    background: #777;
+@layer components {
+    .header-search__dropdown {
+        position: absolute;
+        top: calc(100% + var(--search-results-offset));
+        left: 0;
+        right: 0;
+        z-index: var(--search-results-z-index);
+        max-height: var(--search-results-max-height);
+        overflow-y: auto;
+        background: var(--search-results-background);
+        color: var(--search-results-text-color);
+        border: var(--search-results-border-width) solid
+            var(--search-results-border-color);
+        border-radius: var(--search-results-radius);
+        box-shadow: var(--search-results-shadow);
+        font-size: var(--search-results-font-size);
+        scrollbar-width: var(--search-results-scrollbar-style);
+        scrollbar-color: var(--search-results-scrollbar-thumb)
+            var(--search-results-scrollbar-track);
+    }
+    .header-search__dropdown > p {
+        margin: 0;
+        padding: var(--search-results-message-padding);
+    }
+    .header-search-results {
+        margin: 0;
+        padding: var(--search-results-list-padding);
+        list-style: none;
+    }
+    .header-search__dropdown::-webkit-scrollbar {
+        width: var(--search-results-scrollbar-width);
+    }
+    .header-search__dropdown::-webkit-scrollbar-track {
+        background: var(--search-results-scrollbar-track);
+    }
+    .header-search__dropdown::-webkit-scrollbar-thumb {
+        background: var(--search-results-scrollbar-thumb);
+        border-radius: var(--search-results-scrollbar-radius);
+    }
+    .header-search__dropdown::-webkit-scrollbar-thumb:hover {
+        background: var(--search-results-scrollbar-thumb-hover);
+    }
 }

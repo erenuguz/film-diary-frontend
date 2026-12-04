@@ -1,4 +1,5 @@
 import {useEffect, useRef, useState} from 'react';
+import {isThemeLayoutMobile} from '@/styles/theme';
 
 export default function useHeaderMenu() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -54,19 +55,17 @@ export default function useHeaderMenu() {
     }, [isMenuOpen, isSearchOpen]);
 
     useEffect(() => {
-        const desktopQuery = window.matchMedia('(min-width: 1025px)');
-
-        const handleDesktopChange = (event) => {
-            if (event.matches) {
+        const handleDesktopChange = () => {
+            if (!isThemeLayoutMobile('--header-is-mobile')) {
                 setIsMenuOpen(false);
                 setIsSearchOpen(false);
             }
         };
 
-        desktopQuery.addEventListener('change', handleDesktopChange);
+        window.addEventListener('resize', handleDesktopChange);
 
         return () => {
-            desktopQuery.removeEventListener('change', handleDesktopChange);
+            window.removeEventListener('resize', handleDesktopChange);
         };
     }, []);
 

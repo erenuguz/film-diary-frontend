@@ -1,48 +1,42 @@
-.radio-group {
-    min-width: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-}
-
-.radio-group__label {
-    margin-bottom: var(--radio-group-gap);
-    padding: 0;
-
-    color: var(--radio-group-label-color);
-    font-size: var(--radio-group-label-font-size);
-    font-weight: var(--radio-group-label-font-weight);
-}
-
-.radio-group__options {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--radio-group-options-gap);
-}
-
-.radio-group__option {
-    display: flex;
-    align-items: center;
-    flex: 1 1 auto;
-    gap: var(--radio-option-gap);
-    padding: var(--radio-option-padding);
-
-    background: var(--radio-option-background);
-    color: var(--radio-option-text-color);
-    border: var(--border-width) solid var(--radio-option-border-color);
-    border-radius: var(--radio-option-radius);
-    font-size: var(--radio-option-font-size);
-
-    cursor: pointer;
-}
-
-.radio-group__option input {
-    margin: 0;
-    accent-color: var(--radio-option-accent-color);
-}
-
-.radio-group__option:has(input:checked) {
-    background: var(--radio-option-selected-background);
-    color: var(--radio-option-selected-text-color);
-    border-color: var(--radio-option-selected-border-color);
+@layer components {
+    .radio-group {
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+    .radio-group__label {
+        margin-bottom: var(--radio-group-gap);
+        padding: 0;
+        color: var(--radio-group-label-color);
+        font-size: var(--radio-group-label-font-size);
+        font-weight: var(--radio-group-label-font-weight);
+    }
+    .radio-group__options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--radio-group-options-gap);
+    }
+    .radio-group__option {
+        display: flex;
+        align-items: center;
+        flex: 1 1 auto;
+        gap: var(--radio-option-gap);
+        padding: var(--radio-option-padding);
+        background: var(--radio-option-background);
+        color: var(--radio-option-text-color);
+        border: var(--border-width) solid var(--radio-option-border-color);
+        border-radius: var(--radio-option-radius);
+        font-size: var(--radio-option-font-size);
+        cursor: pointer;
+    }
+    .radio-group__option input {
+        margin: 0;
+        accent-color: var(--radio-option-accent-color);
+    }
+    .radio-group__option:has(input:checked) {
+        background: var(--radio-option-selected-background);
+        color: var(--radio-option-selected-text-color);
+        border-color: var(--radio-option-selected-border-color);
+    }
 }

@@ -1,18 +1,10 @@
-.discover-movie-grid {
-    display: grid;
-    grid-template-columns: repeat(
-        var(--discover-movie-grid-columns),
-        minmax(0, 1fr)
-    );
-    gap: var(--discover-movie-grid-gap);
-}
-
-@media (max-width: 1024px) {
+@layer components {
     .discover-movie-grid {
+        display: grid;
         grid-template-columns: repeat(
-            var(--discover-movie-grid-columns-mobile),
+            var(--discover-movie-grid-columns),
             minmax(0, 1fr)
         );
-        gap: var(--discover-movie-grid-gap-mobile);
+        gap: var(--discover-movie-grid-gap);
     }
 }

@@ -1,12 +1,13 @@
-.button.header-search-toggle {
-    width: var(--header-search-toggle-size);
-    min-height: var(--header-search-toggle-size);
-    padding: var(--header-toggle-padding);
-    flex-shrink: 0;
-}
-
-.header-search-toggle svg {
-    width: var(--header-search-icon-size);
-    height: var(--header-search-icon-size);
-    stroke-width: var(--header-search-icon-stroke-width);
+@layer components {
+    .button.header-search-toggle {
+        width: var(--header-search-toggle-size);
+        min-height: var(--header-search-toggle-size);
+        padding: var(--header-toggle-padding);
+        flex-shrink: 0;
+    }
+    .header-search-toggle svg {
+        width: var(--header-search-icon-size);
+        height: var(--header-search-icon-size);
+        stroke-width: var(--header-search-icon-stroke-width);
+    }
 }

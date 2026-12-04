@@ -1,39 +1,34 @@
-.input {
-    width: 100%;
-    min-width: 0;
-    min-height: var(--input-min-height);
-    padding: var(--input-padding);
-
-    background: var(--input-background);
-    color: var(--input-text-color);
-    border: var(--input-border-width) solid var(--input-border-color);
-    border-radius: var(--input-radius);
-
-    font-family: var(--input-font-family);
-    font-size: var(--input-font-size);
-    font-weight: var(--input-font-weight);
-    line-height: var(--input-line-height);
-
-    transition: border-color var(--input-transition-duration)
-        var(--ease-standard);
-}
-
-.input::placeholder {
-    color: var(--input-placeholder-color);
-    opacity: 1;
-}
-
-@media (hover: hover) {
-    .input:hover:not(:disabled) {
-        border-color: var(--input-hover-border-color);
+@layer components {
+    .input {
+        width: 100%;
+        min-width: 0;
+        min-height: var(--input-min-height);
+        padding: var(--input-padding);
+        background: var(--input-background);
+        color: var(--input-text-color);
+        border: var(--input-border-width) solid var(--input-border-color);
+        border-radius: var(--input-radius);
+        font-family: var(--input-font-family);
+        font-size: var(--input-font-size);
+        font-weight: var(--input-font-weight);
+        line-height: var(--input-line-height);
+        transition: border-color var(--input-transition-duration)
+            var(--ease-standard);
     }
-}
-
-.input:focus {
-    border-color: var(--input-focus-border-color);
-}
-
-.input:disabled {
-    opacity: var(--input-disabled-opacity);
-    cursor: not-allowed;
+    .input::placeholder {
+        color: var(--input-placeholder-color);
+        opacity: var(--input-placeholder-opacity);
+    }
+    @media (hover: hover) {
+        .input:hover:not(:disabled) {
+            border-color: var(--input-hover-border-color);
+        }
+    }
+    .input:focus {
+        border-color: var(--input-focus-border-color);
+    }
+    .input:disabled {
+        opacity: var(--input-disabled-opacity);
+        cursor: not-allowed;
+    }
 }

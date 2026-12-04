@@ -1,765 +1,1060 @@
-:root {
-    color-scheme: dark;
+/* Tasarım merkezi. Genel değerler → bileşen değişkenleri → bileşen CSS dosyaları. Ekran eşikleri dosyanın sonundaki responsive katmanındadır. */
 
-    /* ==========================================
+@layer theme, base, components, responsive;
+
+@layer theme {
+    :root {
+        color-scheme: dark;
+
+        /* ==========================================
        1. GENEL RENKLER & TEMA (Premium Dark / OLED Style)
        ========================================== */
-    --color-background: #09090b; /* Çok derin nötr siyah */
-    --color-surface: #121214; /* Hafif yükseltilmiş zemin */
-    --color-surface-raised: #1c1c1f; /* Kartlar ve inputlar için */
-    --color-surface-hover: #27272a; /* Hover durumları için daha belirgin gri */
+        --color-background: #09090b; /* Çok derin nötr siyah */
+        --color-surface: #121214; /* Hafif yükseltilmiş zemin */
+        --color-surface-raised: #1c1c1f; /* Kartlar ve inputlar için */
+        --color-surface-hover: #27272a; /* Hover durumları için daha belirgin gri */
 
-    --color-text-primary: #fbfbfd; /* Göz yormayan, çok hafif kırık beyaz */
-    --color-text-secondary: #a1a1aa; /* Okunabilirliği yüksek şık gri */
-    --color-text-muted: #71717a;
-    --color-text-on-accent: #09090b; /* Turkuaz zemin üzerinde okunabilir koyu metin */
+        --color-text-primary: #fbfbfd; /* Göz yormayan, çok hafif kırık beyaz */
+        --color-text-secondary: #a1a1aa; /* Okunabilirliği yüksek şık gri */
+        --color-text-muted: #71717a;
+        --color-text-on-accent: #09090b; /* Turkuaz zemin üzerinde okunabilir koyu metin */
 
-    --color-accent: #06b6d4;
-    --color-accent-hover: #22d3ee;
-    --color-accent-active: #0891b2;
-    --color-accent-soft: rgba(6, 182, 212, 0.15);
+        --color-accent: #06b6d4;
+        --color-accent-hover: #22d3ee;
+        --color-accent-active: #0891b2;
+        --color-accent-soft: rgba(6, 182, 212, 0.15);
 
-    --color-border: #27272a; /* Zarif, ince kenarlık */
-    --color-border-strong: #3f3f46;
+        --color-border: #27272a; /* Zarif, ince kenarlık */
+        --color-border-strong: #3f3f46;
 
-    /* ==========================================
+        /* ==========================================
        2. TİPOGRAFİ (YAZI TİPLERİ VE BOYUTLARI)
        ========================================== */
-    /* Daha modern ve temiz sans-serif yığını (Apple, Windows ve Linux yerel modern fontları) */
-    --font-family-body:
-        'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
-        Roboto, sans-serif;
-    --font-family-heading: var(--font-family-body);
+        /* Daha modern ve temiz sans-serif yığını (Apple, Windows ve Linux yerel modern fontları) */
+        --font-family-body:
+            'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+            Roboto, sans-serif;
+        --font-family-heading: var(--font-family-body);
 
-    --font-size-xs: 0.75rem;
-    --font-size-sm: 0.875rem;
-    --font-size-md: 1rem;
-    --font-size-lg: 1.125rem;
-    --font-size-xl: 1.25rem;
-    --font-size-2xl: 1.5rem;
-    --font-size-3xl: 2rem;
+        --font-size-xs: 0.75rem;
+        --font-size-sm: 0.875rem;
+        --font-size-md: 1rem;
+        --font-size-lg: 1.125rem;
+        --font-size-xl: 1.25rem;
+        --font-size-2xl: 1.5rem;
+        --font-size-3xl: 2rem;
 
-    --font-weight-regular: 400;
-    --font-weight-medium: 500;
-    --font-weight-semibold: 600;
-    --font-weight-bold: 700;
+        --font-weight-regular: 400;
+        --font-weight-medium: 500;
+        --font-weight-semibold: 600;
+        --font-weight-bold: 700;
 
-    --line-height-tight: 1.2;
-    --line-height-normal: 1.6; /* Okunabilirliği artırmak için 1.5'ten 1.6'ya çekildi */
-    --letter-spacing-heading: -0.03em; /* Başlıkları daha derli toplu gösterir */
+        --line-height-tight: 1.2;
+        --line-height-normal: 1.6; /* Okunabilirliği artırmak için 1.5'ten 1.6'ya çekildi */
+        --letter-spacing-heading: -0.03em; /* Başlıkları daha derli toplu gösterir */
 
-    /* ==========================================
+        /* ==========================================
        3. BOŞLUKLAR (SPACING)
        ========================================== */
-    --space-1: 0.25rem;
-    --space-2: 0.5rem;
-    --space-3: 0.75rem;
-    --space-4: 1rem;
-    --space-5: 1.25rem;
-    --space-6: 1.5rem;
-    --space-8: 2rem;
-    --space-10: 2.5rem;
-    --space-12: 3rem;
+        --space-1: 0.25rem;
+        --space-2: 0.5rem;
+        --space-3: 0.75rem;
+        --space-4: 1rem;
+        --space-5: 1.25rem;
+        --space-6: 1.5rem;
+        --space-8: 2rem;
+        --space-10: 2.5rem;
+        --space-12: 3rem;
 
-    /* ==========================================
+        /* ==========================================
        4. KÖŞELER, KENARLIKLAR VE GÖLGELER
        ========================================== */
-    --radius-sm: 0.375rem;
-    --radius-md: 0.75rem; /* Biraz daha yumuşak köşeler (0.625 -> 0.75) */
-    --radius-lg: 1.25rem; /* Kartlar için daha modern oval görünüm */
-    --radius-pill: 999px;
-    --border-width: 1px;
+        --radius-sm: 0.375rem;
+        --radius-md: 0.75rem; /* Biraz daha yumuşak köşeler (0.625 -> 0.75) */
+        --radius-lg: 1.25rem; /* Kartlar için daha modern oval görünüm */
+        --radius-pill: 999px;
+        --border-width: 1px;
 
-    /* Koyu temada gölgelerin görünmesi için siyahın opaklığı artırıldı */
-    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
-    --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.5);
+        /* Koyu temada gölgelerin görünmesi için siyahın opaklığı artırıldı */
+        --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
+        --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.5);
 
-    /* ==========================================
+        /* ==========================================
        5. ETKİLEŞİM, ODAK VE GEÇİŞLER
        ========================================== */
-    --focus-ring-width: 2px; /* 3px kaba durabilir, 2px daha zarif */
-    --focus-ring-offset: 2px;
-    --focus-ring-color: var(--color-accent);
+        --focus-ring-width: 2px; /* 3px kaba durabilir, 2px daha zarif */
+        --focus-ring-offset: 2px;
+        --focus-ring-color: var(--color-accent);
 
-    --duration-fast: 150ms;
-    --duration-normal: 250ms; /* Geçişler bir tık daha pürüzsüz */
-    --ease-standard: cubic-bezier(
-        0.4,
-        0,
-        0.2,
-        1
-    ); /* Daha doğal bir animasyon eğrisi */
+        --duration-fast: 150ms;
+        --duration-normal: 250ms; /* Geçişler bir tık daha pürüzsüz */
+        --ease-standard: cubic-bezier(
+            0.4,
+            0,
+            0.2,
+            1
+        ); /* Daha doğal bir animasyon eğrisi */
 
-    /* ==========================================
+        /* ==========================================
        6. SAYFA DÜZENİ VE KATMANLAR (Z-INDEX)
        ========================================== */
-    --container-max-width: 1200px;
-    --container-padding-inline: var(--space-8);
-    --container-padding-inline-mobile: var(--space-4);
+        --container-max-width: 1200px;
+        --container-padding-inline: var(--space-8);
+        --container-padding-inline-mobile: var(--space-4);
 
-    --z-header: 100;
-    --z-dropdown: 200;
-    --z-overlay: 300;
-    --z-modal: 400;
+        --z-header: 100;
+        --z-dropdown: 200;
+        --z-overlay: 300;
+        --z-modal: 400;
 
-    /* ==========================================
+        /* ==========================================
        7. BİLEŞEN: BUTTON (ORTAK VE VARYANTLAR)
        ========================================== */
-    --button-font-family: var(--font-family-body);
-    --button-font-weight: var(
-        --font-weight-medium
-    ); /* Semibold yerine medium daha zarif durur */
-    --button-line-height: var(--line-height-normal);
-    --button-radius: var(--radius-md);
-    --button-border-width: var(--border-width);
-    --button-shadow: var(
-        --shadow-sm
-    ); /* Butonlara hafif bir derinlik eklendi */
-    --button-gap: var(--space-2);
-    --button-transition-duration: var(--duration-fast);
+        --button-font-family: var(--font-family-body);
+        --button-font-weight: var(
+            --font-weight-medium
+        ); /* Semibold yerine medium daha zarif durur */
+        --button-line-height: var(--line-height-normal);
+        --button-radius: var(--radius-md);
+        --button-border-width: var(--border-width);
+        --button-shadow: var(
+            --shadow-sm
+        ); /* Butonlara hafif bir derinlik eklendi */
+        --button-gap: var(--space-2);
+        --button-transition-duration: var(--duration-fast);
 
-    --button-small-height: 36px;
-    --button-small-padding: var(--space-2) var(--space-4);
-    --button-small-font-size: var(--font-size-xs);
+        --button-small-height: 36px;
+        --button-small-padding: var(--space-2) var(--space-4);
+        --button-small-font-size: var(--font-size-xs);
 
-    --button-medium-height: 44px;
-    --button-medium-padding: var(--space-3) var(--space-6);
-    --button-medium-font-size: var(--font-size-sm);
+        --button-medium-height: 44px;
+        --button-medium-padding: var(--space-3) var(--space-6);
+        --button-medium-font-size: var(--font-size-sm);
 
-    --button-large-height: 52px;
-    --button-large-padding: var(--space-4) var(--space-8);
-    --button-large-font-size: var(--font-size-md);
+        --button-large-height: 52px;
+        --button-large-padding: var(--space-4) var(--space-8);
+        --button-large-font-size: var(--font-size-md);
 
-    /* Primary */
-    --button-primary-background: var(--color-accent);
-    --button-primary-hover-background: var(--color-accent-hover);
-    --button-primary-active-background: var(--color-accent-active);
-    --button-primary-text-color: var(--color-text-on-accent);
-    --button-primary-border-color: transparent;
+        /* Primary */
+        --button-primary-background: var(--color-accent);
+        --button-primary-hover-background: var(--color-accent-hover);
+        --button-primary-active-background: var(--color-accent-active);
+        --button-primary-text-color: var(--color-text-on-accent);
+        --button-primary-border-color: transparent;
 
-    /* Secondary */
-    --button-secondary-background: var(--color-surface-raised);
-    --button-secondary-hover-background: var(--color-surface-hover);
-    --button-secondary-active-background: var(--color-surface);
-    --button-secondary-text-color: var(--color-text-primary);
-    --button-secondary-border-color: var(--color-border);
+        /* Secondary */
+        --button-secondary-background: var(--color-surface-raised);
+        --button-secondary-hover-background: var(--color-surface-hover);
+        --button-secondary-active-background: var(--color-surface);
+        --button-secondary-text-color: var(--color-text-primary);
+        --button-secondary-border-color: var(--color-border);
 
-    /* Ghost */
-    --button-ghost-background: transparent;
-    --button-ghost-hover-background: var(--color-accent-soft);
-    --button-ghost-active-background: var(--color-surface-hover);
-    --button-ghost-text-color: var(--color-text-secondary);
-    --button-ghost-hover-text-color: var(--color-accent);
-    --button-ghost-border-color: transparent;
+        /* Ghost */
+        --button-ghost-background: transparent;
+        --button-ghost-hover-background: var(--color-accent-soft);
+        --button-ghost-active-background: var(--color-surface-hover);
+        --button-ghost-text-color: var(--color-text-secondary);
+        --button-ghost-hover-text-color: var(--color-accent);
+        --button-ghost-border-color: transparent;
 
-    /* Disabled */
-    --button-disabled-opacity: 0.4;
+        /* Disabled */
+        --button-disabled-opacity: 0.4;
 
-    /* ==========================================
+        /* ==========================================
        8. BİLEŞEN: INPUT
        ========================================== */
-    --input-background: var(
-        --color-surface
-    ); /* Raised yerine normal surface daha iyi bütünleşir */
-    --input-text-color: var(--color-text-primary);
-    --input-placeholder-color: var(--color-text-muted);
+        --input-background: var(
+            --color-surface
+        ); /* Raised yerine normal surface daha iyi bütünleşir */
+        --input-text-color: var(--color-text-primary);
+        --input-placeholder-color: var(--color-text-muted);
 
-    --input-border-width: var(--border-width);
-    --input-border-color: var(--color-border);
-    --input-hover-border-color: var(--color-border-strong);
-    --input-focus-border-color: var(--color-accent);
+        --input-border-width: var(--border-width);
+        --input-border-color: var(--color-border);
+        --input-hover-border-color: var(--color-border-strong);
+        --input-focus-border-color: var(--color-accent);
 
-    --input-min-height: 44px;
-    --input-padding: var(--space-3) var(--space-4);
-    --input-radius: var(--radius-md);
+        --input-min-height: 44px;
+        --input-padding: var(--space-3) var(--space-4);
+        --input-radius: var(--radius-md);
 
-    --input-font-family: var(--font-family-body);
-    --input-font-size: var(--font-size-sm);
-    --input-font-weight: var(--font-weight-regular);
-    --input-line-height: var(--line-height-normal);
+        --input-font-family: var(--font-family-body);
+        --input-font-size: var(--font-size-sm);
+        --input-font-weight: var(--font-weight-regular);
+        --input-line-height: var(--line-height-normal);
 
-    --input-disabled-opacity: 0.5;
-    --input-transition-duration: var(--duration-fast);
+        --input-disabled-opacity: 0.5;
+        --input-transition-duration: var(--duration-fast);
 
-    /* ==========================================
+        /* ==========================================
        9. BİLEŞEN: HEADER (DESKTOP, MOBİL & SEARCH)
        ========================================== */
-    /* Header arka planı hafif saydam yapılarak modern "cam" (glassmorphism) etkisi için zemin hazırlandı */
-    --header-background: rgba(9, 9, 11, 0.85);
-    --header-border-color: var(--color-border);
-    --header-border-width: var(--border-width);
-    --header-shadow: var(--shadow-sm);
+        /* Header arka planı hafif saydam yapılarak modern "cam" (glassmorphism) etkisi için zemin hazırlandı */
+        --header-background: rgba(9, 9, 11, 0.85);
+        --header-border-color: var(--color-border);
+        --header-border-width: var(--border-width);
+        --header-shadow: var(--shadow-sm);
 
-    --header-max-width: var(--container-max-width);
-    --header-min-height: 80px;
-    --header-padding-block: var(--space-4);
-    --header-padding-inline: var(--container-padding-inline);
-    --header-gap: var(--space-6);
+        --header-max-width: var(--container-max-width);
+        --header-min-height: 80px;
+        --header-padding-block: var(--space-4);
+        --header-padding-inline: var(--container-padding-inline);
+        --header-gap: var(--space-6);
 
-    /* Header: Logo */
-    --header-logo-color: var(--color-text-primary);
-    --header-logo-hover-color: var(--color-accent);
-    --header-logo-font-family: var(--font-family-heading);
-    --header-logo-font-size: var(--font-size-2xl);
-    --header-logo-font-weight: var(--font-weight-bold);
-    --header-logo-line-height: var(--line-height-tight);
-    --header-logo-letter-spacing: var(--letter-spacing-heading);
-    --header-logo-transition-duration: var(--duration-fast);
+        /* Header: Logo */
+        --header-logo-color: var(--color-text-primary);
+        --header-logo-hover-color: var(--color-accent);
+        --header-logo-font-family: var(--font-family-heading);
+        --header-logo-font-size: var(--font-size-2xl);
+        --header-logo-font-weight: var(--font-weight-bold);
+        --header-logo-line-height: var(--line-height-tight);
+        --header-logo-letter-spacing: var(--letter-spacing-heading);
+        --header-logo-transition-duration: var(--duration-fast);
 
-    /* Header: Nav */
-    --header-nav-gap: var(--space-6);
-    --header-nav-link-padding-block: var(--space-2);
-    --header-nav-link-color: var(--color-text-secondary);
-    --header-nav-link-hover-color: var(
-        --color-text-primary
-    ); /* Sadece renk açılarak zarif bir hover sağlandı */
-    --header-nav-link-active-color: var(--color-accent);
-    --header-nav-font-size: var(--font-size-sm);
-    --header-nav-font-weight: var(--font-weight-medium);
-    --header-nav-line-height: var(--line-height-normal);
-    --header-nav-transition-duration: var(--duration-fast);
+        /* Header: Nav */
+        --header-nav-gap: var(--space-6);
+        --header-nav-link-padding-block: var(--space-2);
+        --header-nav-link-color: var(--color-text-secondary);
+        --header-nav-link-hover-color: var(
+            --color-text-primary
+        ); /* Sadece renk açılarak zarif bir hover sağlandı */
+        --header-nav-link-active-color: var(--color-accent);
+        --header-nav-font-size: var(--font-size-sm);
+        --header-nav-font-weight: var(--font-weight-medium);
+        --header-nav-line-height: var(--line-height-normal);
+        --header-nav-transition-duration: var(--duration-fast);
 
-    /* Header: Search & Actions */
-    --header-search-width: 280px; /* Arama çubuğu biraz daha genişletildi */
-    --header-actions-gap: var(--space-4);
-    --header-mobile-actions-gap: var(--space-2);
-    --header-search-toggle-size: var(--header-toggle-size);
-    --header-search-icon-size: 20px;
-    --header-search-icon-stroke-width: 2;
+        /* Header: Search & Actions */
+        --header-search-width: 280px; /* Arama çubuğu biraz daha genişletildi */
+        --header-actions-gap: var(--space-4);
+        --header-mobile-actions-gap: var(--space-2);
+        --header-search-toggle-size: var(--header-toggle-size);
+        --header-search-icon-size: 20px;
+        --header-search-icon-stroke-width: 2;
 
-    /* Header: Mobile & Panel */
-    --header-mobile-min-height: 68px;
-    --header-mobile-padding-inline: var(--container-padding-inline-mobile);
-    --header-toggle-size: 44px;
-    --header-toggle-padding: 0;
-    --header-toggle-font-size: var(--font-size-xl);
+        /* Header: Mobile & Panel */
+        --header-mobile-min-height: 68px;
+        --header-mobile-padding-inline: var(--container-padding-inline-mobile);
+        --header-toggle-size: 44px;
+        --header-toggle-padding: 0;
+        --header-toggle-font-size: var(--font-size-xl);
 
-    --header-panel-background: #121214;
-    --header-panel-padding: var(--space-6) var(--header-mobile-padding-inline);
-    --header-panel-gap: var(--space-6);
-    --header-panel-nav-gap: var(--space-3);
-    --header-panel-border-color: var(--header-border-color);
-    --header-panel-shadow: var(--shadow-md);
-    --header-panel-max-height: 75dvh;
+        --header-panel-background: #121214;
+        --header-panel-padding: var(--space-6)
+            var(--header-mobile-padding-inline);
+        --header-panel-gap: var(--space-6);
+        --header-panel-nav-gap: var(--space-3);
+        --header-panel-border-color: var(--header-border-color);
+        --header-panel-shadow: var(--shadow-md);
+        --header-panel-max-height: 75dvh;
 
-    --header-mobile-search-background: #121214;
-    --header-mobile-search-padding-block: var(--space-4);
-    --header-mobile-search-padding-inline: var(--header-mobile-padding-inline);
-    --header-mobile-search-border-color: var(--header-border-color);
-    --header-mobile-search-shadow: var(--shadow-md);
+        --header-mobile-search-background: #121214;
+        --header-mobile-search-padding-block: var(--space-4);
+        --header-mobile-search-padding-inline: var(
+            --header-mobile-padding-inline
+        );
+        --header-mobile-search-border-color: var(--header-border-color);
+        --header-mobile-search-shadow: var(--shadow-md);
 
-    /* ==========================================
+        /* ==========================================
        10. BİLEŞEN: HERO BÖLÜMÜ
        ========================================== */
-    --hero-background: var(--color-background);
-    --hero-max-width: var(--container-max-width);
-    --hero-min-height: 480px; /* Daha görkemli bir hero alanı için yükseltildi */
-    --hero-padding-block: var(--space-12);
-    --hero-padding-inline: var(--container-padding-inline);
-    --hero-gap: var(--space-10);
+        --hero-background: var(--color-background);
+        --hero-max-width: var(--container-max-width);
+        --hero-min-height: 480px; /* Daha görkemli bir hero alanı için yükseltildi */
+        --hero-padding-block: var(--space-12);
+        --hero-padding-inline: var(--container-padding-inline);
+        --hero-gap: var(--space-10);
 
-    /* Hero: Content */
-    --hero-content-max-width: 560px;
-    --hero-content-gap: var(--space-6);
+        /* Hero: Content */
+        --hero-content-max-width: 560px;
+        --hero-content-gap: var(--space-6);
 
-    --hero-title-color: var(--color-text-primary);
-    --hero-title-font-family: var(--font-family-heading);
-    --hero-title-font-size: clamp(
-        2.5rem,
-        5vw,
-        4rem
-    ); /* Başlık daha vurucu hale getirildi */
-    --hero-title-font-weight: var(--font-weight-bold);
-    --hero-title-line-height: 1.1;
-    --hero-title-letter-spacing: -0.04em;
+        --hero-title-color: var(--color-text-primary);
+        --hero-title-font-family: var(--font-family-heading);
+        --hero-title-font-size: clamp(
+            2.5rem,
+            5vw,
+            4rem
+        ); /* Başlık daha vurucu hale getirildi */
+        --hero-title-font-weight: var(--font-weight-bold);
+        --hero-title-line-height: 1.1;
+        --hero-title-letter-spacing: -0.04em;
 
-    --hero-description-color: var(--color-text-secondary);
-    --hero-description-font-size: var(--font-size-lg);
-    --hero-description-line-height: 1.7;
+        --hero-description-color: var(--color-text-secondary);
+        --hero-description-font-size: var(--font-size-lg);
+        --hero-description-line-height: 1.7;
 
-    /* Hero: Actions */
-    --hero-actions-gap: var(--space-4);
-    --hero-actions-margin-top: var(--space-4);
+        /* Hero: Actions */
+        --hero-actions-gap: var(--space-4);
+        --hero-actions-margin-top: var(--space-4);
 
-    /* Hero: Visual & Poster */
-    --hero-visual-max-width: 460px;
-    --hero-visual-gap: var(--space-3);
+        /* Hero: Visual & Poster */
+        --hero-visual-max-width: 460px;
+        --hero-visual-gap: var(--space-3);
 
-    --hero-poster-aspect-ratio: 2 / 3;
-    --hero-poster-radius: var(--radius-lg);
-    --hero-poster-border-color: var(--color-border);
-    --hero-poster-shadow: var(--shadow-md);
+        --hero-poster-aspect-ratio: 2 / 3;
+        --hero-poster-radius: var(--radius-lg);
+        --hero-poster-border-color: var(--color-border);
+        --hero-poster-shadow: var(--shadow-md);
 
-    /* Postere sinematik bir degrade eklendi */
-    --hero-poster-background: linear-gradient(
-        135deg,
-        var(--color-surface-raised) 0%,
-        var(--color-background) 100%
-    );
-    --hero-poster-offset: var(--space-6);
-    --hero-poster-object-fit: cover;
+        /* Postere sinematik bir degrade eklendi */
+        --hero-poster-background: linear-gradient(
+            135deg,
+            var(--color-surface-raised) 0%,
+            var(--color-background) 100%
+        );
+        --hero-poster-offset: var(--space-6);
+        --hero-poster-object-fit: cover;
 
-    /* Hero: Mobile */
-    --hero-mobile-min-height: auto;
-    --hero-mobile-padding-block: var(--space-10);
-    --hero-mobile-padding-inline: var(--container-padding-inline-mobile);
-    --hero-mobile-gap: var(--space-12);
+        /* Hero: Mobile */
+        --hero-mobile-min-height: auto;
+        --hero-mobile-padding-block: var(--space-10);
+        --hero-mobile-padding-inline: var(--container-padding-inline-mobile);
+        --hero-mobile-gap: var(--space-12);
 
-    --hero-mobile-description-font-size: var(--font-size-md);
-    --hero-mobile-visual-max-width: 380px;
-    --hero-mobile-poster-offset: var(--space-3);
+        --hero-mobile-description-font-size: var(--font-size-md);
+        --hero-mobile-visual-max-width: 380px;
+        --hero-mobile-poster-offset: var(--space-3);
 
-    /* ==========================================
+        /* ==========================================
        11. BİLEŞEN: SECTION HEADER
        ========================================== */
-    --section-header-gap: var(--space-4);
-    --section-header-text-gap: var(--space-2);
-    --section-header-margin-bottom: var(--space-8);
+        --section-header-gap: var(--space-4);
+        --section-header-text-gap: var(--space-2);
+        --section-header-margin-bottom: var(--space-8);
 
-    --section-header-title-color: var(--color-text-primary);
-    --section-header-title-font-family: var(--font-family-heading);
-    --section-header-title-font-size: var(--font-size-2xl);
-    --section-header-title-font-weight: var(--font-weight-bold);
-    --section-header-title-line-height: var(--line-height-tight);
-    --section-header-title-letter-spacing: var(--letter-spacing-heading);
+        --section-header-title-color: var(--color-text-primary);
+        --section-header-title-font-family: var(--font-family-heading);
+        --section-header-title-font-size: var(--font-size-2xl);
+        --section-header-title-font-weight: var(--font-weight-bold);
+        --section-header-title-line-height: var(--line-height-tight);
+        --section-header-title-letter-spacing: var(--letter-spacing-heading);
 
-    --section-header-description-color: var(--color-text-secondary);
-    --section-header-description-font-size: var(--font-size-md);
-    --section-header-description-line-height: var(--line-height-normal);
+        --section-header-description-color: var(--color-text-secondary);
+        --section-header-description-font-size: var(--font-size-md);
+        --section-header-description-line-height: var(--line-height-normal);
 
-    --section-header-link-color: var(--color-accent);
-    --section-header-link-hover-color: var(--color-accent-hover);
-    --section-header-link-font-size: var(--font-size-sm);
-    --section-header-link-font-weight: var(--font-weight-semibold);
-    --section-header-link-padding-block: var(--space-2);
-    --section-header-link-transition-duration: var(--duration-fast);
+        --section-header-link-color: var(--color-accent);
+        --section-header-link-hover-color: var(--color-accent-hover);
+        --section-header-link-font-size: var(--font-size-sm);
+        --section-header-link-font-weight: var(--font-weight-semibold);
+        --section-header-link-padding-block: var(--space-2);
+        --section-header-link-transition-duration: var(--duration-fast);
 
-    /* ==========================================
+        /* ==========================================
        12. BİLEŞEN: FEATURED MOVIES & MOVIE CARD
        ========================================== */
-    --featured-movies-background: var(--color-background);
-    --featured-movies-max-width: var(--container-max-width);
-    --featured-movies-padding-block: var(--space-12);
-    --featured-movies-padding-inline: var(--container-padding-inline);
-    --featured-movies-mobile-padding-block: var(--space-8);
-    --featured-movies-mobile-padding-inline: var(
-        --container-padding-inline-mobile
-    );
+        --featured-movies-background: var(--color-background);
+        --featured-movies-max-width: var(--container-max-width);
+        --featured-movies-padding-block: var(--space-12);
+        --featured-movies-padding-inline: var(--container-padding-inline);
+        --featured-movies-mobile-padding-block: var(--space-8);
+        --featured-movies-mobile-padding-inline: var(
+            --container-padding-inline-mobile
+        );
 
-    /* Grid */
-    --featured-movies-grid-columns: 5;
-    --featured-movies-grid-columns-tablet: 3;
-    --featured-movies-grid-columns-mobile: 2;
-    --featured-movies-grid-gap: var(--space-6);
-    --featured-movies-grid-gap-mobile: var(--space-4);
+        /* Grid */
+        --featured-movies-grid-columns: 5;
+        --featured-movies-grid-columns-tablet: 3;
+        --featured-movies-grid-columns-mobile: 2;
+        --featured-movies-grid-gap: var(--space-6);
+        --featured-movies-grid-gap-mobile: var(--space-4);
 
-    /* MovieCard */
-    --movie-card-background: var(--color-surface);
-    --movie-card-border-width: var(--border-width);
-    --movie-card-border-color: transparent; /* Transparan kenarlık daha temiz durur */
-    --movie-card-hover-border-color: var(--color-border);
-    --movie-card-radius: var(--radius-lg);
-    --movie-card-shadow: none; /* Temiz görünüm için normalde gölgesiz */
-    --movie-card-hover-shadow: var(
-        --shadow-md
-    ); /* Sadece üzerine gelindiğinde gölge eklendi */
-    --movie-card-transition-duration: var(--duration-normal);
+        /* MovieCard */
+        --movie-card-background: var(--color-surface);
+        --movie-card-border-width: var(--border-width);
+        --movie-card-border-color: transparent; /* Transparan kenarlık daha temiz durur */
+        --movie-card-hover-border-color: var(--color-border);
+        --movie-card-radius: var(--radius-lg);
+        --movie-card-shadow: none; /* Temiz görünüm için normalde gölgesiz */
+        --movie-card-hover-shadow: var(
+            --shadow-md
+        ); /* Sadece üzerine gelindiğinde gölge eklendi */
+        --movie-card-transition-duration: var(--duration-normal);
 
-    --movie-card-poster-ratio: 2 / 3;
-    --movie-card-poster-background: var(--color-surface-raised);
-    --movie-card-poster-fit: cover;
+        --movie-card-poster-ratio: 2 / 3;
+        --movie-card-poster-background: var(--color-surface-raised);
+        --movie-card-poster-fit: cover;
 
-    --movie-card-content-padding: var(--space-4) 0; /* İçeriğin yanlardan sıfırlanması modern bir afiş tarzı verir */
-    --movie-card-content-gap: var(--space-1);
+        --movie-card-content-padding: var(--space-4) 0; /* İçeriğin yanlardan sıfırlanması modern bir afiş tarzı verir */
+        --movie-card-content-gap: var(--space-1);
 
-    --movie-card-title-color: var(--color-text-primary);
-    --movie-card-title-font-size: var(--font-size-md);
-    --movie-card-title-font-weight: var(--font-weight-semibold);
-    --movie-card-title-line-height: var(--line-height-tight);
+        --movie-card-title-color: var(--color-text-primary);
+        --movie-card-title-font-size: var(--font-size-md);
+        --movie-card-title-font-weight: var(--font-weight-semibold);
+        --movie-card-title-line-height: var(--line-height-tight);
 
-    --movie-card-meta-color: var(--color-text-muted);
-    --movie-card-meta-font-size: var(--font-size-sm);
-    --movie-card-meta-gap: var(--space-3);
+        --movie-card-meta-color: var(--color-text-muted);
+        --movie-card-meta-font-size: var(--font-size-sm);
+        --movie-card-meta-gap: var(--space-3);
 
-    --movie-card-rating-color: #fbbf24; /* Daha canlı, tatlı bir sarı/altın rengi (IMDb tarzı) */
-    --movie-card-placeholder-color: var(--color-text-secondary);
+        --movie-card-rating-color: #fbbf24; /* Daha canlı, tatlı bir sarı/altın rengi (IMDb tarzı) */
+        --movie-card-placeholder-color: var(--color-text-secondary);
 
-    /* ==========================================
+        /* ==========================================
        13. BİLEŞEN: FEATURES
        ========================================== */
-    --features-background: var(
-        --color-background
-    ); /* Surface yerine background rengi seçildi ki kartlar öne çıksın */
-    --features-max-width: var(--container-max-width);
-    --features-padding-block: var(--space-12);
-    --features-padding-inline: var(--container-padding-inline);
-    --features-mobile-padding-block: var(--space-8);
-    --features-mobile-padding-inline: var(--container-padding-inline-mobile);
+        --features-background: var(
+            --color-background
+        ); /* Surface yerine background rengi seçildi ki kartlar öne çıksın */
+        --features-max-width: var(--container-max-width);
+        --features-padding-block: var(--space-12);
+        --features-padding-inline: var(--container-padding-inline);
+        --features-mobile-padding-block: var(--space-8);
+        --features-mobile-padding-inline: var(
+            --container-padding-inline-mobile
+        );
 
-    --features-grid-columns: 3;
-    --features-grid-columns-mobile: 1;
-    --features-grid-gap: var(--space-6);
+        --features-grid-columns: 3;
+        --features-grid-columns-mobile: 1;
+        --features-grid-gap: var(--space-6);
 
-    /* Feature Card */
-    --feature-card-background: var(--color-surface);
-    --feature-card-border-color: var(--color-border);
-    --feature-card-border-width: var(--border-width);
-    --feature-card-radius: var(--radius-lg);
-    --feature-card-padding: var(--space-8);
-    --feature-card-gap: var(--space-4);
-    --feature-card-shadow: none;
+        /* Feature Card */
+        --feature-card-background: var(--color-surface);
+        --feature-card-border-color: var(--color-border);
+        --feature-card-border-width: var(--border-width);
+        --feature-card-radius: var(--radius-lg);
+        --feature-card-padding: var(--space-8);
+        --feature-card-gap: var(--space-4);
+        --feature-card-shadow: none;
 
-    --feature-card-title-color: var(--color-text-primary);
-    --feature-card-title-font-size: var(--font-size-xl);
-    --feature-card-title-font-weight: var(--font-weight-semibold);
-    --feature-card-title-line-height: var(--line-height-tight);
+        --feature-card-title-color: var(--color-text-primary);
+        --feature-card-title-font-size: var(--font-size-xl);
+        --feature-card-title-font-weight: var(--font-weight-semibold);
+        --feature-card-title-line-height: var(--line-height-tight);
 
-    --feature-card-description-color: var(--color-text-secondary);
-    --feature-card-description-font-size: var(--font-size-md);
-    --feature-card-description-line-height: var(--line-height-normal);
+        --feature-card-description-color: var(--color-text-secondary);
+        --feature-card-description-font-size: var(--font-size-md);
+        --feature-card-description-line-height: var(--line-height-normal);
 
-    /* ==========================================
+        /* ==========================================
        14. BİLEŞEN: GROUP PREVIEW & RECOMMENDATION
        ========================================== */
-    --group-preview-background: var(--color-background);
-    --group-preview-max-width: var(--container-max-width);
-    --group-preview-padding-block: var(--space-12);
-    --group-preview-padding-inline: var(--container-padding-inline);
-    --group-preview-mobile-padding-block: var(--space-8);
-    --group-preview-mobile-padding-inline: var(
-        --container-padding-inline-mobile
-    );
-    --group-preview-content-gap: var(--space-8);
+        --group-preview-background: var(--color-background);
+        --group-preview-max-width: var(--container-max-width);
+        --group-preview-padding-block: var(--space-12);
+        --group-preview-padding-inline: var(--container-padding-inline);
+        --group-preview-mobile-padding-block: var(--space-8);
+        --group-preview-mobile-padding-inline: var(
+            --container-padding-inline-mobile
+        );
+        --group-preview-content-gap: var(--space-8);
 
-    /* Group Card */
-    --group-card-background: var(--color-surface);
-    --group-card-border-color: var(--color-border);
-    --group-card-radius: var(--radius-lg);
-    --group-card-padding: var(--space-8);
-    --group-card-gap: var(--space-6);
+        /* Group Card */
+        --group-card-background: var(--color-surface);
+        --group-card-border-color: var(--color-border);
+        --group-card-radius: var(--radius-lg);
+        --group-card-padding: var(--space-8);
+        --group-card-gap: var(--space-6);
 
-    --group-card-title-color: var(--color-text-primary);
-    --group-card-title-font-size: var(--font-size-2xl);
-    --group-card-title-font-weight: var(--font-weight-bold);
+        --group-card-title-color: var(--color-text-primary);
+        --group-card-title-font-size: var(--font-size-2xl);
+        --group-card-title-font-weight: var(--font-weight-bold);
 
-    --group-card-description-color: var(--color-text-secondary);
-    --group-card-description-font-size: var(--font-size-md);
+        --group-card-description-color: var(--color-text-secondary);
+        --group-card-description-font-size: var(--font-size-md);
 
-    --group-card-members-gap: var(--space-4);
-    --group-card-member-padding: var(--space-4);
-    --group-card-member-background: var(--color-surface-raised);
-    --group-card-member-radius: var(--radius-md);
-    --group-card-member-name-color: var(--color-text-primary);
-    --group-card-member-name-font-weight: var(--font-weight-semibold);
-    --group-card-member-genres-color: var(--color-text-muted);
+        --group-card-members-gap: var(--space-4);
+        --group-card-member-padding: var(--space-4);
+        --group-card-member-background: var(--color-surface-raised);
+        --group-card-member-radius: var(--radius-md);
+        --group-card-member-name-color: var(--color-text-primary);
+        --group-card-member-name-font-weight: var(--font-weight-semibold);
+        --group-card-member-genres-color: var(--color-text-muted);
 
-    --group-card-demo-color: var(--color-accent);
-    --group-card-demo-font-size: var(
-        --font-size-sm
-    ); /* xs'ten sm'e büyütüldü */
+        --group-card-demo-color: var(--color-accent);
+        --group-card-demo-font-size: var(
+            --font-size-sm
+        ); /* xs'ten sm'e büyütüldü */
 
-    /* Group Recommendation */
-    --group-recommendation-background: var(--color-surface);
-    --group-recommendation-border-color: var(--color-border);
-    --group-recommendation-radius: var(--radius-lg);
-    --group-recommendation-padding: var(--space-8);
-    --group-recommendation-gap: var(--space-6);
+        /* Group Recommendation */
+        --group-recommendation-background: var(--color-surface);
+        --group-recommendation-border-color: var(--color-border);
+        --group-recommendation-radius: var(--radius-lg);
+        --group-recommendation-padding: var(--space-8);
+        --group-recommendation-gap: var(--space-6);
 
-    --group-recommendation-label-color: var(--color-accent);
-    --group-recommendation-label-font-size: var(--font-size-sm);
+        --group-recommendation-label-color: var(--color-accent);
+        --group-recommendation-label-font-size: var(--font-size-sm);
 
-    --group-recommendation-title-color: var(--color-text-primary);
-    --group-recommendation-title-font-size: var(--font-size-2xl);
-    --group-recommendation-title-font-weight: var(--font-weight-bold);
+        --group-recommendation-title-color: var(--color-text-primary);
+        --group-recommendation-title-font-size: var(--font-size-2xl);
+        --group-recommendation-title-font-weight: var(--font-weight-bold);
 
-    --group-recommendation-text-color: var(--color-text-secondary);
-    --group-recommendation-text-font-size: var(--font-size-md);
+        --group-recommendation-text-color: var(--color-text-secondary);
+        --group-recommendation-text-font-size: var(--font-size-md);
 
-    --group-recommendation-poster-width: 140px; /* Poster biraz daha büyütüldü */
-    --group-recommendation-poster-ratio: 2 / 3;
-    --group-recommendation-poster-radius: var(--radius-md);
-    --group-recommendation-poster-fit: cover;
-    --group-recommendation-details-gap: var(--space-4);
+        --group-recommendation-poster-width: 140px; /* Poster biraz daha büyütüldü */
+        --group-recommendation-poster-ratio: 2 / 3;
+        --group-recommendation-poster-radius: var(--radius-md);
+        --group-recommendation-poster-fit: cover;
+        --group-recommendation-details-gap: var(--space-4);
 
-    /* ==========================================
+        /* ==========================================
        15. BİLEŞEN: FOOTER
        ========================================== */
-    --footer-background: #050505; /* Arka plandan bile koyu, keskin bir alt bilgi alanı */
-    --footer-border-color: var(--color-border);
-    --footer-border-width: var(--border-width);
+        --footer-background: #050505; /* Arka plandan bile koyu, keskin bir alt bilgi alanı */
+        --footer-border-color: var(--color-border);
+        --footer-border-width: var(--border-width);
 
-    --footer-max-width: var(--container-max-width);
-    --footer-min-height: 200px;
-    --footer-padding-block: var(--space-12);
-    --footer-padding-inline: var(--container-padding-inline);
-    --footer-gap: var(--space-8);
-    --footer-mobile-padding-inline: var(--container-padding-inline-mobile);
+        --footer-max-width: var(--container-max-width);
+        --footer-min-height: 200px;
+        --footer-padding-block: var(--space-12);
+        --footer-padding-inline: var(--container-padding-inline);
+        --footer-gap: var(--space-8);
+        --footer-mobile-padding-inline: var(--container-padding-inline-mobile);
 
-    /* Footer: Brand */
-    --footer-brand-max-width: 360px;
-    --footer-brand-gap: var(--space-4);
+        /* Footer: Brand */
+        --footer-brand-max-width: 360px;
+        --footer-brand-gap: var(--space-4);
 
-    --footer-brand-name-color: var(--color-text-primary);
-    --footer-brand-name-hover-color: var(--color-accent);
-    --footer-brand-name-font-family: var(--font-family-heading);
-    --footer-brand-name-font-size: var(--font-size-2xl);
-    --footer-brand-name-font-weight: var(--font-weight-bold);
-    --footer-brand-name-letter-spacing: var(--letter-spacing-heading);
-    --footer-brand-transition-duration: var(--duration-fast);
+        --footer-brand-name-color: var(--color-text-primary);
+        --footer-brand-name-hover-color: var(--color-accent);
+        --footer-brand-name-font-family: var(--font-family-heading);
+        --footer-brand-name-font-size: var(--font-size-2xl);
+        --footer-brand-name-font-weight: var(--font-weight-bold);
+        --footer-brand-name-letter-spacing: var(--letter-spacing-heading);
+        --footer-brand-transition-duration: var(--duration-fast);
 
-    --footer-brand-description-color: var(--color-text-muted);
-    --footer-brand-description-font-size: var(--font-size-sm);
-    --footer-brand-description-line-height: var(--line-height-normal);
+        --footer-brand-description-color: var(--color-text-muted);
+        --footer-brand-description-font-size: var(--font-size-sm);
+        --footer-brand-description-line-height: var(--line-height-normal);
 
-    /* Footer: Navigation */
-    --footer-nav-gap: var(--space-6);
-    --footer-nav-link-padding-block: var(--space-2);
-    --footer-nav-link-color: var(--color-text-secondary);
-    --footer-nav-link-hover-color: var(--color-text-primary);
-    --footer-nav-link-font-size: var(--font-size-sm);
-    --footer-nav-link-font-weight: var(--font-weight-medium);
-    --footer-nav-transition-duration: var(--duration-fast);
+        /* Footer: Navigation */
+        --footer-nav-gap: var(--space-6);
+        --footer-nav-link-padding-block: var(--space-2);
+        --footer-nav-link-color: var(--color-text-secondary);
+        --footer-nav-link-hover-color: var(--color-text-primary);
+        --footer-nav-link-font-size: var(--font-size-sm);
+        --footer-nav-link-font-weight: var(--font-weight-medium);
+        --footer-nav-transition-duration: var(--duration-fast);
 
-    /* ==========================================
+        /* ==========================================
        16. BİLEŞEN: DISCOVER PAGE
        ========================================== */
-    --discover-background: var(--color-background);
-    --discover-max-width: var(--container-max-width);
-    --discover-padding-block: var(--space-12);
-    --discover-padding-inline: var(--container-padding-inline);
-    --discover-mobile-padding-block: var(--space-8);
-    --discover-mobile-padding-inline: var(--container-padding-inline-mobile);
+        --discover-background: var(--color-background);
+        --discover-max-width: var(--container-max-width);
+        --discover-padding-block: var(--space-12);
+        --discover-padding-inline: var(--container-padding-inline);
+        --discover-mobile-padding-block: var(--space-8);
+        --discover-mobile-padding-inline: var(
+            --container-padding-inline-mobile
+        );
 
-    /* Discover: Layout */
-    --discover-layout-gap: var(--space-6);
-    --discover-sidebar-width: 280px;
+        /* Discover: Layout */
+        --discover-layout-gap: var(--space-6);
+        --discover-sidebar-width: 280px;
 
-    /* Discover: Sidebar */
-    --discover-sidebar-background: var(--color-surface);
-    --discover-sidebar-border-color: var(--color-border);
-    --discover-sidebar-border-width: var(--border-width);
-    --discover-sidebar-radius: var(--radius-lg);
-    --discover-sidebar-padding: var(--space-5);
-    --discover-sidebar-gap: var(--space-6);
+        /* Discover: Sidebar */
+        --discover-sidebar-background: var(--color-surface);
+        --discover-sidebar-border-color: var(--color-border);
+        --discover-sidebar-border-width: var(--border-width);
+        --discover-sidebar-radius: var(--radius-lg);
+        --discover-sidebar-padding: var(--space-5);
+        --discover-sidebar-gap: var(--space-6);
 
-    /* Geçici sayfa mesajları */
-    --status-page-max-width: var(--container-max-width);
-    --status-page-padding-block: var(--space-12);
-    --status-page-padding-inline: var(--container-padding-inline);
-    --status-page-mobile-padding-inline: var(--container-padding-inline-mobile);
-    --status-page-actions-gap: var(--space-3);
+        /* Geçici sayfa mesajları */
+        --status-page-max-width: var(--container-max-width);
+        --status-page-padding-block: var(--space-12);
+        --status-page-padding-inline: var(--container-padding-inline);
+        --status-page-mobile-padding-inline: var(
+            --container-padding-inline-mobile
+        );
+        --status-page-actions-gap: var(--space-3);
 
-    /* Discover: Results */
-    --discover-results-gap: var(--space-5);
+        /* Discover: Results */
+        --discover-results-gap: var(--space-5);
 
-    /* Discover: SearchFilter */
-    --discover-search-gap: var(--space-2);
-    --discover-search-label-color: var(--color-text-secondary);
-    --discover-search-label-font-size: var(--font-size-sm);
-    --discover-search-label-font-weight: var(--font-weight-medium);
+        /* Discover: SearchFilter */
+        --discover-search-gap: var(--space-2);
+        --discover-search-label-color: var(--color-text-secondary);
+        --discover-search-label-font-size: var(--font-size-sm);
+        --discover-search-label-font-weight: var(--font-weight-medium);
 
-    /* RadioGroup */
-    --radio-group-gap: var(--space-3);
-    --radio-group-options-gap: var(--space-2);
+        /* RadioGroup */
+        --radio-group-gap: var(--space-3);
+        --radio-group-options-gap: var(--space-2);
 
-    --radio-group-label-color: var(--color-text-secondary);
-    --radio-group-label-font-size: var(--font-size-sm);
-    --radio-group-label-font-weight: var(--font-weight-medium);
+        --radio-group-label-color: var(--color-text-secondary);
+        --radio-group-label-font-size: var(--font-size-sm);
+        --radio-group-label-font-weight: var(--font-weight-medium);
 
-    --radio-option-background: var(--color-surface-raised);
-    --radio-option-selected-background: var(--color-accent-soft);
-    --radio-option-border-color: var(--color-border);
-    --radio-option-selected-border-color: var(--color-accent);
-    --radio-option-text-color: var(--color-text-secondary);
-    --radio-option-selected-text-color: var(--color-text-primary);
+        --radio-option-background: var(--color-surface-raised);
+        --radio-option-selected-background: var(--color-accent-soft);
+        --radio-option-border-color: var(--color-border);
+        --radio-option-selected-border-color: var(--color-accent);
+        --radio-option-text-color: var(--color-text-secondary);
+        --radio-option-selected-text-color: var(--color-text-primary);
 
-    --radio-option-padding: var(--space-3);
-    --radio-option-gap: var(--space-2);
-    --radio-option-radius: var(--radius-md);
-    --radio-option-font-size: var(--font-size-sm);
-    --radio-option-accent-color: var(--color-accent);
+        --radio-option-padding: var(--space-3);
+        --radio-option-gap: var(--space-2);
+        --radio-option-radius: var(--radius-md);
+        --radio-option-font-size: var(--font-size-sm);
+        --radio-option-accent-color: var(--color-accent);
 
-    /* Select */
-    --select-gap: var(--space-2);
-    --select-label-color: var(--color-text-secondary);
-    --select-label-font-size: var(--font-size-sm);
-    --select-label-font-weight: var(--font-weight-medium);
+        /* Select */
+        --select-gap: var(--space-2);
+        --select-label-color: var(--color-text-secondary);
+        --select-label-font-size: var(--font-size-sm);
+        --select-label-font-weight: var(--font-weight-medium);
 
-    --select-background: var(--input-background);
-    --select-text-color: var(--input-text-color);
-    --select-border-color: var(--input-border-color);
-    --select-hover-border-color: var(--input-hover-border-color);
-    --select-focus-border-color: var(--input-focus-border-color);
-    --select-border-width: var(--input-border-width);
-    --select-radius: var(--input-radius);
+        --select-background: var(--input-background);
+        --select-text-color: var(--input-text-color);
+        --select-border-color: var(--input-border-color);
+        --select-hover-border-color: var(--input-hover-border-color);
+        --select-focus-border-color: var(--input-focus-border-color);
+        --select-border-width: var(--input-border-width);
+        --select-radius: var(--input-radius);
 
-    --select-min-height: var(--input-min-height);
-    --select-padding: var(--input-padding);
-    --select-font-family: var(--input-font-family);
-    --select-font-size: var(--input-font-size);
-    --select-disabled-opacity: var(--input-disabled-opacity);
-    --select-transition-duration: var(--input-transition-duration);
-    /* Discover: YearFilter */
-    --discover-year-gap: var(--space-3);
-    --discover-year-fields-gap: var(--space-2);
+        --select-min-height: var(--input-min-height);
+        --select-padding: var(--input-padding);
+        --select-font-family: var(--input-font-family);
+        --select-font-size: var(--input-font-size);
+        --select-disabled-opacity: var(--input-disabled-opacity);
+        --select-transition-duration: var(--input-transition-duration);
+        /* Discover: YearFilter */
+        --discover-year-gap: var(--space-3);
+        --discover-year-fields-gap: var(--space-2);
 
-    --discover-year-title-color: var(--color-text-secondary);
-    --discover-year-title-font-size: var(--font-size-sm);
-    --discover-year-title-font-weight: var(--font-weight-medium);
+        --discover-year-title-color: var(--color-text-secondary);
+        --discover-year-title-font-size: var(--font-size-sm);
+        --discover-year-title-font-weight: var(--font-weight-medium);
 
-    --discover-year-label-color: var(--color-text-muted);
-    --discover-year-label-font-size: var(--font-size-xs);
-    --discover-year-label-gap: var(--space-2);
+        --discover-year-label-color: var(--color-text-muted);
+        --discover-year-label-font-size: var(--font-size-xs);
+        --discover-year-label-gap: var(--space-2);
 
-    /* CheckboxGroup */
-    --checkbox-group-label-color: var(--color-text-secondary);
-    --checkbox-group-label-font-size: var(--font-size-sm);
-    --checkbox-group-label-font-weight: var(--font-weight-medium);
-    --checkbox-group-label-gap: var(--space-3);
-    --checkbox-group-options-gap: var(--space-2);
+        /* CheckboxGroup */
+        --checkbox-group-label-color: var(--color-text-secondary);
+        --checkbox-group-label-font-size: var(--font-size-sm);
+        --checkbox-group-label-font-weight: var(--font-weight-medium);
+        --checkbox-group-label-gap: var(--space-3);
+        --checkbox-group-options-gap: var(--space-2);
 
-    --checkbox-option-background: var(--color-surface-raised);
-    --checkbox-option-selected-background: var(--color-accent-soft);
-    --checkbox-option-border-color: var(--color-border);
-    --checkbox-option-selected-border-color: var(--color-accent);
-    --checkbox-option-text-color: var(--color-text-secondary);
-    --checkbox-option-selected-text-color: var(--color-text-primary);
+        --checkbox-option-background: var(--color-surface-raised);
+        --checkbox-option-selected-background: var(--color-accent-soft);
+        --checkbox-option-border-color: var(--color-border);
+        --checkbox-option-selected-border-color: var(--color-accent);
+        --checkbox-option-text-color: var(--color-text-secondary);
+        --checkbox-option-selected-text-color: var(--color-text-primary);
 
-    --checkbox-option-padding: var(--space-2) var(--space-3);
-    --checkbox-option-gap: var(--space-2);
-    --checkbox-option-radius: var(--radius-pill);
-    --checkbox-option-font-size: var(--font-size-sm);
-    --checkbox-option-accent-color: var(--color-accent);
+        --checkbox-option-padding: var(--space-2) var(--space-3);
+        --checkbox-option-gap: var(--space-2);
+        --checkbox-option-radius: var(--radius-pill);
+        --checkbox-option-font-size: var(--font-size-sm);
+        --checkbox-option-accent-color: var(--color-accent);
 
-    /* Discover: ResultsSummary */
-    --discover-summary-gap: var(--space-3);
+        /* Discover: ResultsSummary */
+        --discover-summary-gap: var(--space-3);
 
-    --discover-summary-title-color: var(--color-text-primary);
-    --discover-summary-title-font-size: var(--font-size-xl);
-    --discover-summary-title-font-weight: var(--font-weight-semibold);
-    --discover-summary-title-line-height: var(--line-height-tight);
+        --discover-summary-title-color: var(--color-text-primary);
+        --discover-summary-title-font-size: var(--font-size-xl);
+        --discover-summary-title-font-weight: var(--font-weight-semibold);
+        --discover-summary-title-line-height: var(--line-height-tight);
 
-    --discover-summary-count-color: var(--color-text-muted);
-    --discover-summary-count-font-size: var(--font-size-sm);
+        --discover-summary-count-color: var(--color-text-muted);
+        --discover-summary-count-font-size: var(--font-size-sm);
 
-    /* MovieCard: Genres */
-    --movie-card-genres-color: var(--color-text-secondary);
-    --movie-card-genres-font-size: var(--font-size-xs);
-    --movie-card-genres-line-height: var(--line-height-normal);
+        /* MovieCard: Genres */
+        --movie-card-genres-color: var(--color-text-secondary);
+        --movie-card-genres-font-size: var(--font-size-xs);
+        --movie-card-genres-line-height: var(--line-height-normal);
 
-    /* Discover: MovieGrid */
-    --discover-movie-grid-columns: 3;
-    --discover-movie-grid-columns-mobile: 2;
-    --discover-movie-grid-gap: var(--space-5);
-    --discover-movie-grid-gap-mobile: var(--space-3);
+        /* Discover: MovieGrid */
+        --discover-movie-grid-columns: 3;
+        --discover-movie-grid-columns-mobile: 2;
+        --discover-movie-grid-gap: var(--space-5);
+        --discover-movie-grid-gap-mobile: var(--space-3);
 
-    /* SeriesCard */
-    --series-card-background: var(--color-surface);
-    --series-card-border-color: var(--color-border);
-    --series-card-hover-border-color: var(--color-border-strong);
-    --series-card-radius: var(--radius-lg);
-    --series-card-padding: var(--space-5);
-    --series-card-gap: var(--space-5);
-    --series-card-shadow: var(--shadow-sm);
-    --series-card-transition-duration: var(--duration-fast);
+        /* SeriesCard */
+        --series-card-background: var(--color-surface);
+        --series-card-border-color: var(--color-border);
+        --series-card-hover-border-color: var(--color-border-strong);
+        --series-card-radius: var(--radius-lg);
+        --series-card-padding: var(--space-5);
+        --series-card-gap: var(--space-5);
+        --series-card-shadow: var(--shadow-sm);
+        --series-card-transition-duration: var(--duration-fast);
 
-    --series-card-poster-width: 140px;
-    --series-card-poster-ratio: 2 / 3;
-    --series-card-poster-radius: var(--radius-md);
-    --series-card-poster-background: var(--color-surface-raised);
-    --series-card-poster-fit: cover;
+        --series-card-poster-width: 140px;
+        --series-card-poster-ratio: 2 / 3;
+        --series-card-poster-radius: var(--radius-md);
+        --series-card-poster-background: var(--color-surface-raised);
+        --series-card-poster-fit: cover;
 
-    --series-card-content-gap: var(--space-3);
-    --series-card-title-color: var(--color-text-primary);
-    --series-card-title-font-size: var(--font-size-xl);
-    --series-card-title-font-weight: var(--font-weight-semibold);
-    --series-card-title-line-height: var(--line-height-tight);
+        --series-card-content-gap: var(--space-3);
+        --series-card-title-color: var(--color-text-primary);
+        --series-card-title-font-size: var(--font-size-xl);
+        --series-card-title-font-weight: var(--font-weight-semibold);
+        --series-card-title-line-height: var(--line-height-tight);
 
-    --series-card-meta-color: var(--color-text-muted);
-    --series-card-meta-font-size: var(--font-size-sm);
-    --series-card-meta-gap: var(--space-3);
-    --series-card-rating-color: var(--movie-card-rating-color);
+        --series-card-meta-color: var(--color-text-muted);
+        --series-card-meta-font-size: var(--font-size-sm);
+        --series-card-meta-gap: var(--space-3);
+        --series-card-rating-color: var(--movie-card-rating-color);
 
-    --series-card-description-color: var(--color-text-secondary);
-    --series-card-description-font-size: var(--font-size-sm);
-    --series-card-description-line-height: var(--line-height-normal);
+        --series-card-description-color: var(--color-text-secondary);
+        --series-card-description-font-size: var(--font-size-sm);
+        --series-card-description-line-height: var(--line-height-normal);
 
-    --series-card-mobile-poster-width: 90px;
-    --series-card-mobile-padding: var(--space-3);
-    --series-card-mobile-gap: var(--space-3);
-    --series-card-mobile-title-font-size: var(--font-size-lg);
-    /* Discover: SeriesList */
-    --discover-series-list-gap: var(--space-5);
-    /* FilterChip */
-    --filter-chip-background: var(--color-accent-soft);
-    --filter-chip-text-color: var(--color-accent);
-    --filter-chip-border-color: var(--color-border);
-    --filter-chip-radius: var(--radius-pill);
-    --filter-chip-padding: var(--space-2) var(--space-3);
-    --filter-chip-gap: var(--space-2);
-    --filter-chip-font-size: var(--font-size-sm);
-    --filter-chip-font-weight: var(--font-weight-medium);
-    --filter-chip-remove-size: 28px;
-    --filter-chip-remove-hover-background: var(--color-surface-hover);
+        --series-card-mobile-poster-width: 90px;
+        --series-card-mobile-padding: var(--space-3);
+        --series-card-mobile-gap: var(--space-3);
+        --series-card-mobile-title-font-size: var(--font-size-lg);
+        /* Discover: SeriesList */
+        --discover-series-list-gap: var(--space-5);
+        /* FilterChip */
+        --filter-chip-background: var(--color-accent-soft);
+        --filter-chip-text-color: var(--color-accent);
+        --filter-chip-border-color: var(--color-border);
+        --filter-chip-radius: var(--radius-pill);
+        --filter-chip-padding: var(--space-2) var(--space-3);
+        --filter-chip-gap: var(--space-2);
+        --filter-chip-font-size: var(--font-size-sm);
+        --filter-chip-font-weight: var(--font-weight-medium);
+        --filter-chip-remove-size: 28px;
+        --filter-chip-remove-hover-background: var(--color-surface-hover);
 
-    /* Discover: ActiveFilters */
-    --discover-active-filters-gap: var(--space-3);
-    --discover-active-filters-margin-bottom: var(--space-6);
-    --discover-active-filters-label-color: var(--color-text-muted);
-    --discover-active-filters-label-font-size: var(--font-size-sm);
-    /* Discover: LoadMore */
-    --discover-load-more-margin-top: var(--space-4);
-    /* Discover: Mobile Filter Button */
-    --discover-filter-button-bottom: var(--space-4);
-    --discover-filter-button-inset: var(--container-padding-inline-mobile);
-    --discover-filter-button-shadow: var(--shadow-md);
-    --discover-filter-button-z-index: 90;
+        /* Discover: ActiveFilters */
+        --discover-active-filters-gap: var(--space-3);
+        --discover-active-filters-margin-bottom: var(--space-6);
+        --discover-active-filters-label-color: var(--color-text-muted);
+        --discover-active-filters-label-font-size: var(--font-size-sm);
+        /* Discover: LoadMore */
+        --discover-load-more-margin-top: var(--space-4);
+        /* Discover: Mobile Filter Button */
+        --discover-filter-button-bottom: var(--space-4);
+        --discover-filter-button-inset: var(--container-padding-inline-mobile);
+        --discover-filter-button-shadow: var(--shadow-md);
+        --discover-filter-button-z-index: 90;
 
-    --discover-mobile-bottom-space: calc(
-        var(--button-medium-height) + var(--space-4) * 3
-    );
-    /* Modal */
-    --modal-background: var(--color-surface);
-    --modal-text-color: var(--color-text-primary);
-    --modal-border-color: var(--color-border);
-    --modal-radius: var(--radius-lg);
-    --modal-padding: var(--space-5);
-    --modal-gap: var(--space-5);
-    --modal-max-width: 560px;
-    --modal-max-height: 85dvh;
-    --modal-backdrop-background: rgba(0, 0, 0, 0.65);
-    --modal-shadow: var(--shadow-md);
+        --discover-mobile-bottom-space: calc(
+            var(--button-medium-height) + var(--space-4) * 3
+        );
+        /* Modal */
+        --modal-background: var(--color-surface);
+        --modal-text-color: var(--color-text-primary);
+        --modal-border-color: var(--color-border);
+        --modal-radius: var(--radius-lg);
+        --modal-padding: var(--space-5);
+        --modal-gap: var(--space-5);
+        --modal-max-width: 560px;
+        --modal-max-height: 85dvh;
+        --modal-backdrop-background: rgba(0, 0, 0, 0.65);
+        --modal-shadow: var(--shadow-md);
 
-    --modal-title-font-size: var(--font-size-xl);
-    --modal-title-font-weight: var(--font-weight-semibold);
+        --modal-title-font-size: var(--font-size-xl);
+        --modal-title-font-weight: var(--font-weight-semibold);
 
-    /* Modal: Bottom Sheet */
-    --modal-sheet-max-width: 768px;
-    /* Discover: Mobile Filters */
-    --discover-mobile-filters-gap: var(--space-5);
-    /* EmptyState */
-    --empty-state-background: var(--color-surface);
-    --empty-state-border-color: var(--color-border);
-    --empty-state-radius: var(--radius-lg);
-    --empty-state-padding: var(--space-8);
-    --empty-state-gap: var(--space-4);
+        /* Modal: Bottom Sheet */
+        --modal-sheet-max-width: 768px;
+        /* Discover: Mobile Filters */
+        --discover-mobile-filters-gap: var(--space-5);
+        /* EmptyState */
+        --empty-state-background: var(--color-surface);
+        --empty-state-border-color: var(--color-border);
+        --empty-state-radius: var(--radius-lg);
+        --empty-state-padding: var(--space-8);
+        --empty-state-gap: var(--space-4);
 
-    --empty-state-icon-size: 48px;
-    --empty-state-icon-color: var(--color-text-muted);
-    --empty-state-icon-stroke-width: 1.5;
+        --empty-state-icon-size: 48px;
+        --empty-state-icon-color: var(--color-text-muted);
+        --empty-state-icon-stroke-width: 1.5;
 
-    --empty-state-title-color: var(--color-text-primary);
-    --empty-state-title-font-size: var(--font-size-xl);
-    --empty-state-title-font-weight: var(--font-weight-semibold);
+        --empty-state-title-color: var(--color-text-primary);
+        --empty-state-title-font-size: var(--font-size-xl);
+        --empty-state-title-font-weight: var(--font-weight-semibold);
 
-    --empty-state-description-color: var(--color-text-secondary);
-    --empty-state-description-font-size: var(--font-size-sm);
-    --empty-state-description-max-width: 360px;
+        --empty-state-description-color: var(--color-text-secondary);
+        --empty-state-description-font-size: var(--font-size-sm);
+        --empty-state-description-max-width: 360px;
+        /* ==========================================
+       17. BİLEŞEN: ARAMA SONUÇ KUTUSU
+       ========================================== */
+        --search-results-offset: var(--space-2);
+        --search-results-z-index: var(--z-dropdown);
+        --search-results-max-height: 360px;
+        --search-results-background: var(--color-surface-raised);
+        --search-results-text-color: var(--color-text-primary);
+        --search-results-border-width: var(--border-width);
+        --search-results-border-color: var(--color-border-strong);
+        --search-results-radius: var(--radius-md);
+        --search-results-shadow: none;
+        --search-results-font-size: var(--font-size-md);
+        --search-results-message-padding: var(--space-3);
+        --search-results-list-padding: var(--space-2);
+        --search-results-scrollbar-style: thin;
+        --search-results-scrollbar-width: 6px;
+        --search-results-scrollbar-track: transparent;
+        --search-results-scrollbar-thumb: var(--color-border-strong);
+        --search-results-scrollbar-thumb-hover: var(--color-text-muted);
+        --search-results-scrollbar-radius: var(--radius-pill);
+
+        /* Arama sonucu: Tek satır / kart */
+        --search-result-item-gap: var(--space-3);
+        --search-result-item-padding: 10px var(--space-3);
+        --search-result-item-background: transparent;
+        --search-result-item-radius: var(--radius-sm);
+        --search-result-item-poster-width: 40px;
+        --search-result-item-poster-height: 60px;
+        --search-result-item-poster-fit: cover;
+        --search-result-item-poster-radius: var(--radius-sm);
+        --search-result-item-title-color: var(--color-text-primary);
+        --search-result-item-title-font-size: var(--font-size-md);
+        --search-result-item-title-font-weight: var(--font-weight-regular);
+        --search-result-item-title-line-height: var(--line-height-normal);
+
+        /* ==========================================
+       18. SAYFA: İÇERİK AYRINTILARI
+       ========================================== */
+        --content-page-background: var(--color-background);
+        --content-page-text-color: var(--color-text-primary);
+        --content-page-max-width: var(--container-max-width);
+        --content-page-padding-block: var(--space-12);
+        --content-page-padding-inline: var(--space-6);
+        --content-page-header-gap: var(--space-3);
+        --content-page-title-color: var(--color-text-primary);
+        --content-page-title-font-size: clamp(28px, 4vw, 44px);
+        --content-page-title-font-weight: var(--font-weight-bold);
+        --content-page-title-line-height: var(--line-height-tight);
+        --content-page-title-letter-spacing: var(--letter-spacing-heading);
+        --content-page-type-color: var(--color-text-secondary);
+        --content-page-type-font-size: var(--font-size-sm);
+
+        /* ==========================================
+       19. TAMAMLAYICI BİLEŞEN AYARLARI
+       ========================================== */
+        --hero-visual-columns: 3;
+        --group-preview-grid-columns: 2;
+        --group-card-heading-gap: var(--space-2);
+        --group-card-member-gap: var(--space-1);
+        --group-recommendation-info-basis: 140px;
+        --discover-year-fields-columns: 2;
+        --input-placeholder-opacity: 1;
+        --filter-chip-remove-background: transparent;
+        --filter-chip-remove-padding: 0;
+        --discover-mobile-sidebar-padding: 0;
+        --discover-mobile-sidebar-background: transparent;
+        --discover-mobile-sidebar-border: 0;
+        --discover-mobile-sidebar-radius: 0;
+
+        /* JS reads these flags; their overrides share the media queries below. */
+        --header-is-mobile: 0;
+        --discover-is-mobile: 0;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     :root {
         --duration-fast: 0ms;
         --duration-normal: 0ms;
+    }
+}
+
+@layer responsive {
+    /* RESPONSIVE DESIGN — edit screen thresholds here. Components retain their base structure in their own CSS files. */
+    @media (max-width: 1024px) {
+        :root {
+            --header-is-mobile: 1;
+        }
+        /* components/layout/header/Header.css */
+        .header__mobile-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--header-mobile-actions-gap);
+            margin-inline-start: auto;
+        }
+        /* components/layout/header/Header.css */
+        .header__inner {
+            min-height: var(--header-mobile-min-height);
+            padding-inline: var(--header-mobile-padding-inline);
+        }
+        .header__inner > .header-nav,
+        .header__inner > .header-search,
+        .header__inner > .header-actions {
+            display: none;
+        }
+        /* components/layout/header/components/MobilePanel.css */
+        .header-mobile-panel {
+            position: absolute;
+            top: 100%;
+            inset-inline: 0;
+            display: flex;
+            flex-direction: column;
+            gap: var(--header-panel-gap);
+            max-height: var(--header-panel-max-height);
+            overflow-y: auto;
+            padding: var(--header-panel-padding);
+            background: var(--header-panel-background);
+            border-bottom: var(--header-border-width) solid
+                var(--header-panel-border-color);
+            box-shadow: var(--header-panel-shadow);
+        }
+        .header-mobile-panel .header-nav__list {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: var(--header-panel-nav-gap);
+        }
+        .header-mobile-panel .header-actions {
+            flex-wrap: wrap;
+        }
+        /* components/layout/header/components/MobileSearch.css */
+        .header-mobile-search {
+            position: absolute;
+            top: 100%;
+            inset-inline: 0;
+            display: block;
+            background: var(--header-mobile-search-background);
+            border-bottom: var(--header-border-width) solid
+                var(--header-mobile-search-border-color);
+            box-shadow: var(--header-mobile-search-shadow);
+        }
+        .header-mobile-search__inner {
+            max-width: var(--header-max-width);
+            margin-inline: auto;
+            padding: var(--header-mobile-search-padding-block)
+                var(--header-mobile-search-padding-inline);
+        }
+        .header-mobile-search .header-search {
+            width: 100%;
+            margin-inline-start: 0;
+        }
+        /* components/layout/header/components/MobileToggle.css */
+        .button.header-toggle {
+            display: inline-flex;
+        }
+        /* components/sections/featured-movies/FeaturedMovies.css */
+        .featured-movies__grid {
+            grid-template-columns: repeat(
+                var(--featured-movies-grid-columns-tablet),
+                minmax(0, 1fr)
+            );
+        }
+        /* pages/discover/components/results/components/MovieGrid.css */
+        .discover-movie-grid {
+            grid-template-columns: repeat(
+                var(--discover-movie-grid-columns-mobile),
+                minmax(0, 1fr)
+            );
+            gap: var(--discover-movie-grid-gap-mobile);
+        }
+    }
+    @media (max-width: 768px) {
+        :root {
+            --discover-is-mobile: 1;
+        }
+        /* App.css */
+        .app--discover {
+            padding-bottom: calc(
+                var(--discover-mobile-bottom-space) +
+                    env(safe-area-inset-bottom, 0px)
+            );
+        }
+        /* components/layout/footer/Footer.css */
+        .footer__inner {
+            flex-direction: column;
+            align-items: flex-start;
+            padding-inline: var(--footer-mobile-padding-inline);
+        }
+        /* components/sections/featured-movies/FeaturedMovies.css */
+        .featured-movies__inner {
+            padding: var(--featured-movies-mobile-padding-block)
+                var(--featured-movies-mobile-padding-inline);
+        }
+        /* components/sections/features/Features.css */
+        .features__grid {
+            grid-template-columns: repeat(
+                var(--features-grid-columns-mobile),
+                minmax(0, 1fr)
+            );
+        }
+        /* components/sections/features/Features.css */
+        .features__inner {
+            padding: var(--features-mobile-padding-block)
+                var(--features-mobile-padding-inline);
+        }
+        /* components/sections/group-preview/GroupPreview.css */
+        .group-preview__content {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        /* components/sections/group-preview/GroupPreview.css */
+        .group-preview__inner {
+            padding: var(--group-preview-mobile-padding-block)
+                var(--group-preview-mobile-padding-inline);
+        }
+        /* components/sections/hero/Hero.css */
+        .hero__inner {
+            flex-direction: column;
+            align-items: flex-start;
+            min-height: var(--hero-mobile-min-height);
+            padding: var(--hero-mobile-padding-block)
+                var(--hero-mobile-padding-inline);
+            gap: var(--hero-mobile-gap);
+        }
+        /* components/sections/hero/components/HeroContent.css */
+        .hero-content {
+            max-width: 100%;
+        }
+        .hero-content__description {
+            font-size: var(--hero-mobile-description-font-size);
+        }
+        /* components/sections/hero/components/HeroVisual.css */
+        .hero-visual {
+            max-width: var(--hero-mobile-visual-max-width);
+            margin-inline: auto;
+        }
+        .hero-visual__poster:nth-child(2) {
+            transform: translateY(calc(-1 * var(--hero-mobile-poster-offset)));
+        }
+        /* pages/discover/DiscoverPage.css */
+        .discover__layout {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .discover__inner {
+            padding: var(--discover-mobile-padding-block)
+                var(--discover-mobile-padding-inline);
+        }
+        .discover__layout > .discover-sidebar {
+            display: none;
+        }
+        /* pages/discover/components/mobile-filters/MobileFilterButton.css */
+        .discover-mobile-filter-button {
+            position: fixed;
+            bottom: calc(
+                var(--discover-filter-button-bottom) +
+                    env(safe-area-inset-bottom, 0px)
+            );
+            inset-inline: var(--discover-filter-button-inset);
+            z-index: var(--discover-filter-button-z-index);
+            display: block;
+            border-radius: var(--button-radius);
+            box-shadow: var(--discover-filter-button-shadow);
+        }
+        /* pages/status/StatusPage.css */
+        .status-page {
+            padding-inline: var(--status-page-mobile-padding-inline);
+        }
+    }
+    @media (max-width: 600px) {
+        /* components/sections/featured-movies/FeaturedMovies.css */
+        .featured-movies__grid {
+            grid-template-columns: repeat(
+                var(--featured-movies-grid-columns-mobile),
+                minmax(0, 1fr)
+            );
+            gap: var(--featured-movies-grid-gap-mobile);
+        }
+        /* components/ui/series-card/SeriesCard.css */
+        .series-card__link {
+            gap: var(--series-card-mobile-gap);
+            padding: var(--series-card-mobile-padding);
+        }
+        .series-card__poster {
+            width: var(--series-card-mobile-poster-width);
+        }
+        .series-card__title {
+            font-size: var(--series-card-mobile-title-font-size);
+        }
     }
 }

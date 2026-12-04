@@ -1,7 +1,1 @@
-@media (max-width: 768px) {
-    .app--discover {
-        padding-bottom: calc(
-            var(--discover-mobile-bottom-space) + env(safe-area-inset-bottom, 0px)
-        );
-    }
-}
+/* Responsive styles are managed in src/styles/theme.css. */

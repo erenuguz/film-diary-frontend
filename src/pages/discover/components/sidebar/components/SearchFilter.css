@@ -1,11 +1,12 @@
-.discover-search {
-    display: flex;
-    flex-direction: column;
-    gap: var(--discover-search-gap);
-}
-
-.discover-search__label {
-    color: var(--discover-search-label-color);
-    font-size: var(--discover-search-label-font-size);
-    font-weight: var(--discover-search-label-font-weight);
+@layer components {
+    .discover-search {
+        display: flex;
+        flex-direction: column;
+        gap: var(--discover-search-gap);
+    }
+    .discover-search__label {
+        color: var(--discover-search-label-color);
+        font-size: var(--discover-search-label-font-size);
+        font-weight: var(--discover-search-label-font-weight);
+    }
 }

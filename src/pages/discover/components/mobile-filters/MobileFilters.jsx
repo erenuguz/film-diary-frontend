@@ -1,4 +1,5 @@
 import {useEffect} from 'react';
+import {isThemeLayoutMobile} from '@/styles/theme';
 import Modal from '@/components/ui/modal/Modal';
 import Button from '@/components/ui/button/Button';
 import DiscoverSidebar from '../sidebar/DiscoverSidebar';
@@ -13,18 +14,16 @@ export default function MobileFilters({
     useEffect(() => {
         if (!isOpen) return;
 
-        const desktopQuery = window.matchMedia('(min-width: 769px)');
-
-        const handleDesktopChange = (event) => {
-            if (event.matches) onClose();
+        const handleDesktopChange = () => {
+            if (!isThemeLayoutMobile('--discover-is-mobile')) onClose();
         };
 
-        if (desktopQuery.matches) onClose();
+        handleDesktopChange();
 
-        desktopQuery.addEventListener('change', handleDesktopChange);
+        window.addEventListener('resize', handleDesktopChange);
 
         return () => {
-            desktopQuery.removeEventListener('change', handleDesktopChange);
+            window.removeEventListener('resize', handleDesktopChange);
         };
     }, [isOpen, onClose]);
 

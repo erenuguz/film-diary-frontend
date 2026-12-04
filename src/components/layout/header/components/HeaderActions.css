@@ -1,10 +1,11 @@
-.header-actions {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-    gap: var(--header-actions-gap);
-}
-
-.header-actions .button {
-    white-space: nowrap;
+@layer components {
+    .header-actions {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        gap: var(--header-actions-gap);
+    }
+    .header-actions .button {
+        white-space: nowrap;
+    }
 }
