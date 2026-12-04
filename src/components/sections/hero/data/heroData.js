@@ -1,3 +1,6 @@
+import {getPopularMovies} from '@/features/catalog/api/catalogApi';
+import {toMovie} from '@/features/catalog/mappers/movieMapper';
+
 const heroData = {
     title: 'İzlediklerini hatırla. Birlikte ne izleyeceğinizi keşfet.',
     description:
@@ -14,23 +17,14 @@ const heroData = {
         },
     },
 
-    posters: [
-        {
-            id: 'interstellar',
-            title: 'Interstellar',
-            posterUrl: '/images/posters/interstellar.jpg',
-        },
-        {
-            id: 'arrival',
-            title: 'Arrival',
-            posterUrl: '/images/posters/arrival.jpg',
-        },
-        {
-            id: 'dune',
-            title: 'Dune',
-            posterUrl: '/images/posters/dune.jpg',
-        },
-    ],
+    loadPosters: async () => {
+        const data = await getPopularMovies(1);
+
+        return data.items
+            .map(toMovie)
+            .filter((movie) => movie.posterUrl)
+            .slice(0, 3);
+    },
 };
 
 export default heroData;

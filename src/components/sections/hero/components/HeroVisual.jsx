@@ -1,10 +1,9 @@
-import heroData from '../data/heroData';
 import './HeroVisual.css';
 
-export default function HeroVisual() {
+export default function HeroVisual({posters}) {
     return (
         <div className="hero-visual" aria-hidden="true">
-            {heroData.posters.map((poster) => (
+            {posters.map((poster) => (
                 <div className="hero-visual__poster" key={poster.id}>
                     <img
                         src={poster.posterUrl}

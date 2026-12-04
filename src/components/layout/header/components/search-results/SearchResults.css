@@ -1,0 +1,48 @@
+.header-search__dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 100;
+
+    max-height: 360px;
+    overflow-y: auto;
+
+    background: #181818;
+    color: #fff;
+    border: 1px solid #333;
+    border-radius: 8px;
+}
+
+.header-search__dropdown > p {
+    margin: 0;
+    padding: 12px;
+}
+
+.header-search-results {
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+}
+
+.header-search__dropdown {
+    scrollbar-width: thin;
+    scrollbar-color: #555 transparent;
+}
+
+.header-search__dropdown::-webkit-scrollbar {
+    width: 6px;
+}
+
+.header-search__dropdown::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.header-search__dropdown::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 999px;
+}
+
+.header-search__dropdown::-webkit-scrollbar-thumb:hover {
+    background: #777;
+}
