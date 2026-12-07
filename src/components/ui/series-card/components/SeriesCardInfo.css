@@ -1,0 +1,48 @@
+@layer components {
+    .series-card-info {
+        display: grid;
+        gap: var(--series-card-content-gap);
+        padding: var(--series-card-content-padding);
+    }
+
+    .series-card-info__title {
+        min-width: 0;
+        color: var(--series-card-title-color);
+        font-size: var(--series-card-title-font-size);
+        font-weight: var(--series-card-title-font-weight);
+        line-height: var(--series-card-title-line-height);
+        letter-spacing: var(--series-card-title-letter-spacing);
+    }
+
+    .series-card-info__title a {
+        display: block;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        transition: color var(--duration-fast) var(--ease-standard);
+    }
+
+    .series-card-info__title a:hover {
+        color: var(--series-card-title-hover-color);
+    }
+
+    .series-card-info__meta {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: var(--series-card-meta-gap);
+        color: var(--series-card-meta-color);
+        font-size: var(--series-card-meta-font-size);
+    }
+
+    .series-card-info__details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--series-card-details-gap);
+        min-width: 0;
+    }
+
+    .series-card-info__details > span {
+        white-space: nowrap;
+    }
+}

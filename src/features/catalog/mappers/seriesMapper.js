@@ -9,5 +9,9 @@ export function toSeries(series) {
         numberOfSeasons: series.numberOfSeasons,
         numberOfEpisodes: series.numberOfEpisodes,
         genres: series.genres ?? [],
+        lastAirDate: series.lastAirDate,
+        status: series.status,
+        rating: series.tmdbRating ?? 0,
+        voteCount: series.tmdbVoteCount ?? 0,
     };
 }

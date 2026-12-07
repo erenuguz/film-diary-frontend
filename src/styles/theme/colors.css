@@ -2,79 +2,115 @@
     :root,
     :root[data-theme='light'] {
         color-scheme: light;
+
+        /* Zeminler */
         --color-background: #f5f4f0;
         --color-surface: #fafaf7;
-        --color-surface-raised: #f0f1e9;
+        --color-surface-raised: #efefe8;
         --color-surface-hover: #e9edde;
+
+        /* Metinler */
         --color-text-primary: #282d27;
         --color-text-secondary: #66715c;
         --color-text-muted: #929985;
         --color-text-on-accent: #ffffff;
+
+        /* Vurgu */
         --color-accent: #45624b;
         --color-accent-hover: #354e3c;
         --color-accent-active: #283d2c;
         --color-accent-soft: #e6ebdd;
+
+        /* Kenarlıklar */
         --color-border: #dedfd5;
         --color-border-strong: #d4d8ca;
         --color-divider: #e1e2d9;
-        --color-header-surface: rgba(250, 250, 247, 0.94);
-        --color-footer-surface: #edeee5;
-        --color-backdrop: rgba(25, 32, 23, 0.35);
-        --color-rating: #718363;
+
+        /* Sayfa yüzeyleri */
+        --color-header-surface: rgba(245, 244, 240, 0.94);
+        --color-footer-surface: #efefe8;
+        --color-backdrop: rgba(28, 31, 26, 0.35);
+
+        /* Bileşenler */
+        --color-rating: #f5c518;
         --color-card-title-hover: #607454;
         --color-search-focus: #829473;
         --color-pagination-text: #506346;
         --color-error: #9b3328;
         --color-disabled-text: #b0b4a7;
+
+        /* Keşfet */
         --color-discover-tab-inactive: #969c8e;
         --color-discover-tab-hover: #59684e;
         --color-discover-tab-hover-line: #c7cebc;
         --color-discover-count: #59684f;
         --color-discover-year: #929587;
         --color-discover-group-title: #8a9180;
+
+        /* Afiş üzerindeki kontroller */
         --color-on-image: #ffffff;
         --color-image-control: rgba(0, 0, 0, 0.25);
         --color-image-control-border: rgba(255, 255, 255, 0.25);
-        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+        /* Gölgeler */
+        --shadow-sm: 0 1px 2px rgba(40, 45, 39, 0.05);
         --shadow-md: 0 12px 32px rgba(40, 45, 39, 0.12);
     }
 
     :root[data-theme='dark'] {
         color-scheme: dark;
-        --color-background: #101610;
-        --color-surface: #182119;
-        --color-surface-raised: #202c21;
-        --color-surface-hover: #29382a;
-        --color-text-primary: #e8ece2;
-        --color-text-secondary: #bac5b1;
-        --color-text-muted: #99a58d;
-        --color-text-on-accent: #152016;
-        --color-accent: #a6bc93;
-        --color-accent-hover: #c2d1b2;
-        --color-accent-active: #8ea879;
-        --color-accent-soft: #2d3b29;
-        --color-border: #344132;
-        --color-border-strong: #4b5a43;
-        --color-divider: #2d392b;
-        --color-header-surface: rgba(16, 22, 16, 0.94);
-        --color-footer-surface: #0b110b;
-        --color-backdrop: rgba(0, 0, 0, 0.7);
-        --color-rating: #b0c68f;
-        --color-card-title-hover: #bfd0ac;
-        --color-search-focus: #a6bc93;
-        --color-pagination-text: #c2d1b2;
-        --color-error: #f5a294;
-        --color-disabled-text: #74806b;
-        --color-discover-tab-inactive: #929e87;
-        --color-discover-tab-hover: #c2d1b2;
-        --color-discover-tab-hover-line: #667c58;
-        --color-discover-count: #c2d1b2;
-        --color-discover-year: #a2af96;
-        --color-discover-group-title: #9cac8d;
+
+        /* Zeminler */
+        --color-background: #191b18;
+        --color-surface: #21241f;
+        --color-surface-raised: #292d26;
+        --color-surface-hover: #32392d;
+
+        /* Metinler */
+        --color-text-primary: #eeeee7;
+        --color-text-secondary: #bcc2b3;
+        --color-text-muted: #989f8e;
+        --color-text-on-accent: #1c271a;
+
+        /* Vurgu */
+        --color-accent: #b0c39c;
+        --color-accent-hover: #c3d3b2;
+        --color-accent-active: #9caf88;
+        --color-accent-soft: #303b29;
+
+        /* Kenarlıklar */
+        --color-border: #383d33;
+        --color-border-strong: #4b5343;
+        --color-divider: #32372d;
+
+        /* Sayfa yüzeyleri */
+        --color-header-surface: rgba(25, 27, 24, 0.94);
+        --color-footer-surface: #161814;
+        --color-backdrop: rgba(0, 0, 0, 0.65);
+
+        /* Bileşenler */
+        --color-rating: #f5c518;
+        --color-card-title-hover: #c3d3b2;
+        --color-search-focus: #94a780;
+        --color-pagination-text: #bccdab;
+        --color-error: #efa99c;
+        --color-disabled-text: #737b69;
+
+        /* Keşfet */
+        --color-discover-tab-inactive: #969f8a;
+        --color-discover-tab-hover: #c3d3b2;
+        --color-discover-tab-hover-line: #637654;
+        --color-discover-count: #bccdab;
+        --color-discover-year: #989f8e;
+        --color-discover-group-title: #a0aa94;
+
+        /* Afiş üzerindeki kontroller */
         --color-on-image: #ffffff;
-        --color-image-control: rgba(0, 0, 0, 0.25);
-        --color-image-control-border: rgba(255, 255, 255, 0.25);
-        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
-        --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.4);
+        --color-image-control: rgba(0, 0, 0, 0.35);
+        --color-image-control-border: rgba(255, 255, 255, 0.2);
+
+        /* Gölgeler */
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+        --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 }

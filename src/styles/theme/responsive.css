@@ -201,6 +201,7 @@
             --duration-normal: 0ms;
             --duration-slow: 0ms;
             --movie-card-poster-hover-scale: 1;
+            --series-card-poster-hover-scale: 1;
         }
     }
 }
