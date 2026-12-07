@@ -1,0 +1,22 @@
+@layer components {
+    .discover-sort {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        font-size: var(--discover-results-toolbar-font-size);
+    }
+    .discover-sort label {
+        color: var(--color-text-muted);
+    }
+    .discover-sort select {
+        max-width: 100%;
+        border: 0;
+        padding: 0;
+        background: transparent;
+        color: var(--color-discover-tab-hover);
+        font-size: inherit;
+        font-weight: var(--font-weight-medium);
+        cursor: not-allowed;
+        opacity: 1;
+    }
+}

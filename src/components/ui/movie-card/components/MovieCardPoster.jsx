@@ -1,5 +1,4 @@
 import {Link} from 'react-router';
-import MovieCardRating from './MovieCardRating';
 import MovieCardMenu from './MovieCardMenu';
 import './MovieCardPoster.css';
 
@@ -20,8 +19,6 @@ export default function MovieCardPoster({movie}) {
                     />
                 )}
             </Link>
-
-            <MovieCardRating rating={movie.rating} />
             <MovieCardMenu />
         </div>
     );

@@ -1,0 +1,6 @@
+@layer components {
+    .discover-genre-options {
+        display: grid;
+        gap: var(--discover-filter-options-gap);
+    }
+}

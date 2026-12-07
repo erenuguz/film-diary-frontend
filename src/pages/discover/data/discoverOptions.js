@@ -3,26 +3,23 @@ export const categoryOptions = [
     {value: 'series', label: 'Diziler'},
 ];
 export const sortOptions = [
-    {value: 'recent', label: 'Son Eklenenler'},
-    {value: 'rating', label: 'Puana Göre'},
-    {value: 'year', label: 'Yıla Göre'},
+    {value: 'popular', label: 'Popüler olanlar'},
+    {value: 'rating', label: 'En yüksek puan'},
+    {value: 'newest', label: 'En yeni çıkanlar'},
+    {value: 'votes', label: 'En çok değerlendirilen'},
 ];
 export const ratingOptions = [
-    {value: 'all', label: 'Tüm Puanlar'},
-    {value: '6', label: '6 ve üzeri'},
-    {value: '7', label: '7 ve üzeri'},
-    {value: '8', label: '8 ve üzeri'},
-    {value: '9', label: '9 ve üzeri'},
+    {value: 'all', label: 'Tümü'},
+    {value: '3', label: '3+'},
+    {value: '4', label: '4+'},
 ];
 export const genreOptions = [
-    {value: 'science-fiction', label: 'Bilim Kurgu'},
     {value: 'drama', label: 'Dram'},
+    {value: 'science-fiction', label: 'Bilim kurgu'},
     {value: 'comedy', label: 'Komedi'},
     {value: 'thriller', label: 'Gerilim'},
-    {value: 'action', label: 'Aksiyon'},
+    {value: 'romance', label: 'Romantik'},
     {value: 'animation', label: 'Animasyon'},
-    {value: 'mystery', label: 'Gizem'},
-    {value: 'adventure', label: 'Macera'},
 ];
 export const countryOptions = [
     {value: 'TR', label: 'Türkiye'},

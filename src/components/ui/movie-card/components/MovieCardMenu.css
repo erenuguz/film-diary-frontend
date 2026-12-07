@@ -12,16 +12,31 @@
         width: var(--movie-card-menu-toggle-size);
         height: var(--movie-card-menu-toggle-size);
         padding: 0;
-        border: 0;
+        border: var(--movie-card-menu-toggle-border-width) solid
+            var(--movie-card-menu-toggle-border-color);
         border-radius: var(--movie-card-menu-toggle-radius);
         background: var(--movie-card-menu-toggle-background);
         color: var(--movie-card-menu-toggle-color);
-        font-size: var(--movie-card-menu-toggle-font-size);
+        backdrop-filter: blur(var(--movie-card-menu-toggle-blur));
         line-height: 1;
-        text-shadow: var(--movie-card-menu-toggle-text-shadow);
+        transition: background var(--duration-fast) var(--ease-standard);
         cursor: pointer;
     }
 
+    .movie-card-menu__toggle svg {
+        width: var(--movie-card-menu-icon-size);
+        height: var(--movie-card-menu-icon-size);
+        stroke-width: var(--movie-card-menu-icon-stroke-width);
+        stroke-linecap: round;
+    }
+    .movie-card-menu__toggle:hover,
+    .movie-card-menu__toggle[aria-expanded='true'] {
+        background: var(--movie-card-menu-toggle-hover-background);
+        color: var(--color-text-on-accent);
+    }
+    .movie-card-menu:has(.movie-card-menu__panel) {
+        z-index: var(--z-dropdown);
+    }
     .movie-card-menu__panel {
         position: absolute;
         top: calc(100% + var(--movie-card-menu-offset));

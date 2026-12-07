@@ -1,9 +1,19 @@
 import './ResultsSummary.css';
 
-export default function ResultsSummary({title}) {
+export default function ResultsSummary({count, contentLabel, loading, error}) {
     return (
-        <div className="discover-summary">
-            <h2 className="discover-summary__title">{title}</h2>
-        </div>
+        <p className="discover-summary" aria-live="polite">
+            {loading ? (
+                'İçerikler yükleniyor...'
+            ) : error ? (
+                'İçerikler yüklenemedi.'
+            ) : (
+                <>
+                    Keşfetmen için{' '}
+                    <strong>{count.toLocaleString('tr-TR')}</strong>{' '}
+                    {contentLabel}
+                </>
+            )}
+        </p>
     );
 }

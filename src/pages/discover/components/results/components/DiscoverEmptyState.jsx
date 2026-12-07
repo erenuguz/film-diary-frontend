@@ -1,11 +1,11 @@
 import Button from '@/components/ui/button/Button';
 import EmptyState from '@/components/ui/empty-state/EmptyState';
 
-export default function DiscoverEmptyState() {
+export default function DiscoverEmptyState({onClear, canClear}) {
     return (
         <EmptyState
             title="Sonuç bulunamadı"
-            description="Seçtiğin kriterlere uygun içerik bulunamadı. Farklı filtreler deneyebilir veya filtreleri temizleyebilirsin."
+            description="Farklı bir adla arayabilir veya aramayı temizleyebilirsin."
             icon={
                 <svg
                     viewBox="0 0 24 24"
@@ -20,7 +20,9 @@ export default function DiscoverEmptyState() {
                 </svg>
             }
         >
-            <Button>Filtreleri Temizle</Button>
+            <Button onClick={onClear} disabled={!canClear}>
+                Aramayı temizle
+            </Button>
         </EmptyState>
     );
 }

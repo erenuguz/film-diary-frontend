@@ -3,13 +3,36 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        justify-content: center;
+        justify-content: space-between;
         gap: var(--discover-pagination-gap);
         margin-top: var(--discover-pagination-margin-top);
+        padding-top: var(--discover-pagination-padding-top);
+        border-top: var(--border-width) solid var(--color-divider);
+        font-size: var(--discover-pagination-font-size);
     }
-
     .discover-pagination__info {
-        color: var(--discover-pagination-info-color);
-        font-size: var(--discover-pagination-info-font-size);
+        color: var(--discover-pagination-text-color);
+    }
+    .discover-pagination__actions {
+        display: flex;
+        gap: var(--discover-pagination-gap);
+    }
+    .discover-pagination button {
+        padding: var(--discover-pagination-button-padding);
+        border: var(--border-width) solid var(--color-border-strong);
+        border-radius: var(--discover-pagination-button-radius);
+        background: transparent;
+        color: var(--discover-pagination-button-color);
+        font-size: inherit;
+        cursor: pointer;
+        transition: background var(--duration-fast) var(--ease-standard);
+    }
+    .discover-pagination button:hover:not(:disabled) {
+        background: var(--discover-pagination-button-hover-background);
+    }
+    .discover-pagination button:disabled {
+        color: var(--discover-pagination-disabled-color);
+        border-color: var(--color-divider);
+        cursor: default;
     }
 }

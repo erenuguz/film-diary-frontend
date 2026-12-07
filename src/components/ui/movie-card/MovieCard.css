@@ -2,26 +2,9 @@
     .movie-card {
         min-width: 0;
         background: var(--movie-card-background);
-        border: var(--movie-card-border-width) solid
-            var(--movie-card-border-color);
-        border-radius: var(--movie-card-radius);
-        box-shadow: var(--movie-card-shadow);
-
-        transition:
-            border-color var(--movie-card-transition-duration)
-                var(--ease-standard),
-            box-shadow var(--movie-card-transition-duration)
-                var(--ease-standard);
     }
-
-    @media (hover: hover) {
-        .movie-card:hover {
-            border-color: var(--movie-card-hover-border-color);
-            box-shadow: var(--movie-card-hover-shadow);
-        }
-    }
-
-    .movie-card:focus-within {
-        border-color: var(--movie-card-hover-border-color);
+    .movie-card:hover .movie-card-poster__image,
+    .movie-card:focus-within .movie-card-poster__image {
+        transform: scale(var(--movie-card-poster-hover-scale));
     }
 }

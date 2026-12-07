@@ -1,0 +1,39 @@
+@layer components {
+    .discover-search-field {
+        display: flex;
+        align-items: center;
+        flex: 1 1 auto;
+        gap: var(--discover-search-gap);
+        width: var(--discover-search-max-width);
+        max-width: var(--discover-search-max-width);
+        min-width: 0;
+        padding: var(--discover-search-padding);
+        background: var(--discover-search-background);
+        border: var(--border-width) solid var(--discover-search-border-color);
+        border-radius: var(--discover-search-radius);
+        transition: border-color var(--duration-fast) var(--ease-standard);
+    }
+    .discover-search-field:focus-within {
+        border-color: var(--discover-search-focus-border-color);
+    }
+    .discover-search-field svg {
+        flex-shrink: 0;
+        width: var(--discover-search-icon-size);
+        height: var(--discover-search-icon-size);
+        color: var(--color-text-muted);
+        stroke-width: var(--discover-search-icon-stroke-width);
+    }
+    .discover-search-field input {
+        width: 100%;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--color-text-primary);
+        font-size: var(--discover-search-font-size);
+    }
+    .discover-search-field input::placeholder {
+        color: var(--color-text-muted);
+        opacity: 1;
+    }
+}

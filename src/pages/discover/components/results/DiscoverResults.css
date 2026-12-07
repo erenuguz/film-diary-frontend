@@ -1,8 +1,21 @@
 @layer components {
     .discover-results {
-        display: flex;
-        flex-direction: column;
-        gap: var(--discover-results-gap);
         min-width: 0;
+    }
+    .discover-results__toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--discover-results-toolbar-gap);
+        margin-bottom: var(--discover-results-toolbar-margin-bottom);
+    }
+    .discover-results__status {
+        padding: var(--discover-status-padding);
+        font-size: var(--discover-status-font-size);
+        color: var(--color-text-muted);
+    }
+    .discover-results__status--error {
+        color: var(--color-error);
     }
 }

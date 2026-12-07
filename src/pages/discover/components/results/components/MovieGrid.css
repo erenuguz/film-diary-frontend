@@ -5,6 +5,7 @@
             var(--discover-movie-grid-columns),
             minmax(0, 1fr)
         );
-        gap: var(--discover-movie-grid-gap);
+        column-gap: var(--discover-movie-grid-column-gap);
+        row-gap: var(--discover-movie-grid-row-gap);
     }
 }

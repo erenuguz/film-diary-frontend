@@ -1,31 +1,21 @@
 @layer components {
     .movie-card-rating {
-        position: absolute;
-        left: var(--movie-card-rating-inset);
-        bottom: var(--movie-card-rating-inset);
-
         display: inline-flex;
         align-items: center;
+        flex-shrink: 0;
         gap: var(--movie-card-rating-gap);
-        pointer-events: none;
-
         color: var(--movie-card-rating-color);
         font-family: var(--movie-card-rating-font-family);
         font-size: var(--movie-card-rating-font-size);
         font-weight: var(--movie-card-rating-font-weight);
         line-height: var(--movie-card-rating-line-height);
         letter-spacing: var(--movie-card-rating-letter-spacing);
-        text-shadow: var(--movie-card-rating-text-shadow);
     }
-
     .movie-card-rating__star {
-        color: inherit;
         font-size: var(--movie-card-rating-star-size);
         line-height: 1;
     }
-
     .movie-card-rating__value {
-        color: inherit;
         font-variant-numeric: tabular-nums;
     }
 }

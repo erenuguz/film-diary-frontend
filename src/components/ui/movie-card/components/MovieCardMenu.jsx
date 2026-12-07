@@ -45,7 +45,14 @@ export default function MovieCardMenu() {
                 aria-controls={isOpen ? menuId : undefined}
                 onClick={() => setIsOpen((current) => !current)}
             >
-                <span aria-hidden="true">⋮</span>
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    aria-hidden="true"
+                >
+                    <path d="M12 5v14M5 12h14" />
+                </svg>
             </button>
 
             {isOpen && (

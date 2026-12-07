@@ -1,16 +1,19 @@
 @layer components {
     .discover {
         background: var(--discover-background);
+        color: var(--color-text-primary);
+        font-family: var(--font-family-body);
     }
     .discover__inner {
         width: 100%;
         max-width: var(--discover-max-width);
         margin-inline: auto;
-        padding: var(--discover-padding-block) var(--discover-padding-inline);
+        padding: var(--discover-padding-block-start)
+            var(--discover-padding-inline) var(--discover-padding-block-end);
     }
     .discover__layout {
         display: grid;
-        grid-template-columns: var(--discover-sidebar-width) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr);
         align-items: start;
         gap: var(--discover-layout-gap);
     }

@@ -1,0 +1,26 @@
+@layer components {
+    .discover-rating-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--discover-filter-field-gap);
+    }
+    .discover-rating-option {
+        position: relative;
+    }
+    .discover-rating-option input {
+        position: absolute;
+        opacity: 0;
+    }
+    .discover-rating-option span {
+        display: block;
+        padding: var(--discover-filter-input-padding);
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--discover-filter-radius);
+        color: var(--discover-filter-option-color);
+        font-size: var(--discover-filter-option-font-size);
+    }
+    .discover-rating-option input:checked + span {
+        background: var(--discover-filter-rating-selected-background);
+        border-color: var(--color-accent);
+    }
+}

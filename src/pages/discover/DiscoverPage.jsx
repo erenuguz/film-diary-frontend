@@ -1,52 +1,35 @@
-import SectionHeader from '@/components/ui/section-header/SectionHeader';
-import './DiscoverPage.css';
+import {useState} from 'react';
+import DiscoverHeading from './components/heading/DiscoverHeading';
+import DiscoverTabs from './components/tabs/DiscoverTabs';
 import DiscoverSidebar from './components/sidebar/DiscoverSidebar';
 import DiscoverResults from './components/results/DiscoverResults';
-import {useState} from 'react';
-import MobileFilterButton from './components/mobile-filters/MobileFilterButton';
-import MobileFilters from './components/mobile-filters/MobileFilters';
+import './DiscoverPage.css';
 
 export default function DiscoverPage() {
     const [category, setCategory] = useState('movie');
-    const [isFiltersOpen, setIsFiltersOpen] = useState(false);
     const [query, setQuery] = useState('');
 
-    const closeFilters = () => {
-        setIsFiltersOpen(false);
-    };
     return (
         <section className="discover" aria-labelledby="discover-title">
             <div className="discover__inner">
-                <SectionHeader
-                    as="h1"
-                    titleId="discover-title"
-                    title="Keşfet"
-                    description="Bir sonraki film veya dizini bul."
+                <DiscoverHeading query={query} onQueryChange={setQuery} />
+                <DiscoverTabs
+                    category={category}
+                    onCategoryChange={setCategory}
                 />
-
                 <div className="discover__layout">
                     <DiscoverSidebar
-                        category={category}
-                        onCategoryChange={setCategory}
-                        query={query}
-                        onQueryChange={setQuery}
+                        onClear={() => setQuery('')}
+                        canClear={Boolean(query)}
                     />
                     <DiscoverResults
                         key={JSON.stringify([category, query.trim()])}
                         category={category}
                         query={query}
-                    />{' '}
+                        onClear={() => setQuery('')}
+                    />
                 </div>
             </div>
-            <MobileFilterButton onClick={() => setIsFiltersOpen(true)} />
-            <MobileFilters
-                isOpen={isFiltersOpen}
-                onClose={closeFilters}
-                category={category}
-                onCategoryChange={setCategory}
-                query={query}
-                onQueryChange={setQuery}
-            />
         </section>
     );
 }

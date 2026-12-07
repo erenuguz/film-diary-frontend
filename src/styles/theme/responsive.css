@@ -1,0 +1,204 @@
+@layer responsive {
+    @media (max-width: 1024px) {
+        :root {
+            --header-is-mobile: 1;
+        }
+        .header__mobile-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--header-mobile-actions-gap);
+            margin-inline-start: auto;
+        }
+        .header__inner {
+            min-height: var(--header-mobile-min-height);
+            padding-inline: var(--header-mobile-padding-inline);
+        }
+        .header__inner > .header-nav,
+        .header__inner > .header-search,
+        .header__inner > .header-actions {
+            display: none;
+        }
+        .header-mobile-panel {
+            position: absolute;
+            top: 100%;
+            inset-inline: 0;
+            display: flex;
+            flex-direction: column;
+            gap: var(--header-panel-gap);
+            max-height: var(--header-panel-max-height);
+            overflow-y: auto;
+            padding: var(--header-panel-padding);
+            background: var(--header-panel-background);
+            border-bottom: var(--header-border-width) solid
+                var(--header-panel-border-color);
+            box-shadow: var(--header-panel-shadow);
+        }
+        .header-mobile-panel .header-nav__list {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: var(--header-panel-nav-gap);
+        }
+        .header-mobile-panel .header-actions {
+            flex-wrap: wrap;
+        }
+        .header-mobile-search {
+            position: absolute;
+            top: 100%;
+            inset-inline: 0;
+            display: block;
+            background: var(--header-mobile-search-background);
+            border-bottom: var(--header-border-width) solid
+                var(--header-mobile-search-border-color);
+            box-shadow: var(--header-mobile-search-shadow);
+        }
+        .header-mobile-search__inner {
+            max-width: var(--header-max-width);
+            margin-inline: auto;
+            padding: var(--header-mobile-search-padding-block)
+                var(--header-mobile-search-padding-inline);
+        }
+        .header-mobile-search .header-search {
+            width: 100%;
+            margin-inline-start: 0;
+        }
+        .button.header-toggle {
+            display: inline-flex;
+        }
+        .featured-movies__grid {
+            grid-template-columns: repeat(
+                var(--featured-movies-grid-columns-tablet),
+                minmax(0, 1fr)
+            );
+        }
+    }
+    @media (max-width: 768px) {
+        :root {
+            --discover-is-mobile: 1;
+
+            --content-summary-columns: minmax(0, 1fr);
+            --content-summary-gap: var(--space-6);
+            --content-poster-width: 180px;
+            --content-poster-margin-inline: auto;
+            --content-page-padding-inline: var(
+                --container-padding-inline-mobile
+            );
+        }
+        .footer__inner {
+            flex-direction: column;
+            align-items: flex-start;
+            padding-inline: var(--footer-mobile-padding-inline);
+        }
+        .featured-movies__inner {
+            padding: var(--featured-movies-mobile-padding-block)
+                var(--featured-movies-mobile-padding-inline);
+        }
+        .features__grid {
+            grid-template-columns: repeat(
+                var(--features-grid-columns-mobile),
+                minmax(0, 1fr)
+            );
+        }
+        .features__inner {
+            padding: var(--features-mobile-padding-block)
+                var(--features-mobile-padding-inline);
+        }
+        .group-preview__content {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .group-preview__inner {
+            padding: var(--group-preview-mobile-padding-block)
+                var(--group-preview-mobile-padding-inline);
+        }
+        .hero__inner {
+            flex-direction: column;
+            align-items: flex-start;
+            min-height: var(--hero-mobile-min-height);
+            padding: var(--hero-mobile-padding-block)
+                var(--hero-mobile-padding-inline);
+            gap: var(--hero-mobile-gap);
+        }
+        .hero-content {
+            max-width: 100%;
+        }
+        .hero-content__description {
+            font-size: var(--hero-mobile-description-font-size);
+        }
+        .hero-visual {
+            max-width: var(--hero-mobile-visual-max-width);
+            margin-inline: auto;
+        }
+        .hero-visual__poster:nth-child(2) {
+            transform: translateY(calc(-1 * var(--hero-mobile-poster-offset)));
+        }
+        .status-page {
+            padding-inline: var(--status-page-mobile-padding-inline);
+        }
+    }
+    @media (max-width: 600px) {
+        .featured-movies__grid {
+            grid-template-columns: repeat(
+                var(--featured-movies-grid-columns-mobile),
+                minmax(0, 1fr)
+            );
+            gap: var(--featured-movies-grid-gap-mobile);
+        }
+        .series-card__link {
+            gap: var(--series-card-mobile-gap);
+            padding: var(--series-card-mobile-padding);
+        }
+        .series-card__poster {
+            width: var(--series-card-mobile-poster-width);
+        }
+        .series-card__title {
+            font-size: var(--series-card-mobile-title-font-size);
+        }
+    }
+    @media (min-width: 640px) {
+        .discover {
+            --discover-padding-inline: 32px;
+            --discover-title-font-size: 48px;
+        }
+        .discover-heading {
+            flex-direction: row;
+            align-items: center;
+        }
+        .discover-heading__tools {
+            width: auto;
+        }
+    }
+    @media (min-width: 768px) {
+        .discover {
+            --discover-layout-gap: 32px;
+            --discover-movie-grid-columns: 3;
+        }
+        .discover__layout {
+            grid-template-columns: var(--discover-sidebar-width) minmax(0, 1fr);
+        }
+        .discover-sidebar {
+            position: sticky;
+            top: var(--discover-sidebar-sticky-top);
+        }
+    }
+    @media (min-width: 1024px) {
+        .discover {
+            --discover-padding-inline: 40px;
+            --discover-sidebar-width: 190px;
+            --discover-layout-gap: 48px;
+            --discover-movie-grid-columns: 4;
+        }
+    }
+    @media (min-width: 1280px) {
+        .discover {
+            --discover-padding-block-start: 48px;
+            --discover-movie-grid-columns: 5;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        :root {
+            --duration-fast: 0ms;
+            --duration-normal: 0ms;
+            --duration-slow: 0ms;
+            --movie-card-poster-hover-scale: 1;
+        }
+    }
+}

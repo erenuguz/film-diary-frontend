@@ -1,0 +1,28 @@
+@layer components {
+    .discover-filters-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-2);
+    }
+    .discover-filters-header h2 {
+        font-size: var(--discover-filter-header-font-size);
+        font-weight: var(--font-weight-semibold);
+    }
+    .discover-filters-header button {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--color-text-muted);
+        font-size: var(--discover-filter-clear-font-size);
+        cursor: pointer;
+        transition: color var(--duration-fast) var(--ease-standard);
+    }
+    .discover-filters-header button:hover:not(:disabled) {
+        color: var(--color-accent);
+    }
+    .discover-filters-header button:disabled {
+        color: var(--color-disabled-text);
+        cursor: default;
+    }
+}

@@ -1,0 +1,43 @@
+@layer components {
+    .discover-filter-group {
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+    .discover-filter-group + .discover-filter-group {
+        padding-top: var(--discover-filter-group-padding);
+        border-top: var(--border-width) solid var(--color-divider);
+    }
+    .discover-filter-group__title {
+        float: left;
+        width: 100%;
+        padding: 0;
+        margin-bottom: var(--discover-filter-options-gap);
+        color: var(--discover-filter-title-color);
+        font-size: var(--discover-filter-title-font-size);
+        font-weight: var(--font-weight-semibold);
+        letter-spacing: var(--discover-filter-title-letter-spacing);
+        text-transform: uppercase;
+    }
+    .discover-filter-group__body {
+        clear: both;
+    }
+    .discover-filter-option {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--discover-filter-field-gap);
+        color: var(--discover-filter-option-color);
+        font-size: var(--discover-filter-option-font-size);
+    }
+    .discover-filter-option input {
+        flex-shrink: 0;
+        width: var(--discover-filter-control-size);
+        height: var(--discover-filter-control-size);
+        margin: 0;
+        accent-color: var(--color-accent);
+    }
+    .discover-filter-group:disabled input {
+        cursor: not-allowed;
+    }
+}

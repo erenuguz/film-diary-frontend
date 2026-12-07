@@ -4,18 +4,30 @@
         gap: var(--movie-card-content-gap);
         padding: var(--movie-card-content-padding);
     }
-
     .movie-card-info__title {
+        min-width: 0;
         color: var(--movie-card-title-color);
         font-size: var(--movie-card-title-font-size);
         font-weight: var(--movie-card-title-font-weight);
         line-height: var(--movie-card-title-line-height);
-        overflow-wrap: anywhere;
+        letter-spacing: var(--movie-card-title-letter-spacing);
     }
-
-    .movie-card-info__genres {
-        color: var(--movie-card-genres-color);
-        font-size: var(--movie-card-genres-font-size);
-        line-height: var(--movie-card-genres-line-height);
+    .movie-card-info__title a {
+        display: block;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        transition: color var(--duration-fast) var(--ease-standard);
+    }
+    .movie-card-info__title a:hover {
+        color: var(--movie-card-title-hover-color);
+    }
+    .movie-card-info__meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--movie-card-meta-gap);
+        color: var(--movie-card-meta-color);
+        font-size: var(--movie-card-meta-font-size);
     }
 }
