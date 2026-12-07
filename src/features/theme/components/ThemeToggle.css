@@ -1,0 +1,31 @@
+@layer components {
+    .theme-toggle {
+        display: inline-grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: var(--theme-toggle-size);
+        height: var(--theme-toggle-size);
+        padding: 0;
+        border: var(--border-width) solid var(--theme-toggle-border-color);
+        border-radius: var(--theme-toggle-radius);
+        background: var(--theme-toggle-background);
+        color: var(--theme-toggle-color);
+        cursor: pointer;
+        transition:
+            color var(--duration-fast) var(--ease-standard),
+            background var(--duration-fast) var(--ease-standard);
+    }
+
+    .theme-toggle:hover {
+        background: var(--theme-toggle-hover-background);
+        color: var(--theme-toggle-hover-color);
+    }
+
+    .theme-toggle svg {
+        width: var(--theme-toggle-icon-size);
+        height: var(--theme-toggle-icon-size);
+        stroke-width: var(--theme-toggle-icon-stroke-width);
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+}

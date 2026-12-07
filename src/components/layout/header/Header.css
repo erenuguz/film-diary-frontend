@@ -19,4 +19,8 @@
     .header__mobile-actions {
         display: none;
     }
+    .header__theme-toggle {
+        display: flex;
+        align-items: center;
+    }
 }

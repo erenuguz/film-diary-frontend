@@ -12,9 +12,11 @@
         .header__inner {
             min-height: var(--header-mobile-min-height);
             padding-inline: var(--header-mobile-padding-inline);
+            gap: var(--header-mobile-gap);
         }
         .header__inner > .header-nav,
         .header__inner > .header-search,
+        .header__inner > .header__theme-toggle,
         .header__inner > .header-actions {
             display: none;
         }

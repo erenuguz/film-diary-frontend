@@ -8,6 +8,7 @@ import useHeaderMenu from './hooks/useHeaderMenu';
 import MobilePanel from './components/MobilePanel';
 import SearchToggle from './components/SearchToggle';
 import MobileSearch from './components/MobileSearch';
+import ThemeToggle from '@/features/theme/components/ThemeToggle';
 
 export default function Header() {
     const {
@@ -26,8 +27,12 @@ export default function Header() {
                 <Logo />
                 <Nav />
                 <HeaderSearch />
+                <div className="header__theme-toggle">
+                    <ThemeToggle />
+                </div>
                 <HeaderActions />
                 <div className="header__mobile-actions">
+                    <ThemeToggle />
                     <SearchToggle
                         isOpen={isSearchOpen}
                         onClick={toggleSearch}
