@@ -144,16 +144,6 @@
             );
             gap: var(--featured-movies-grid-gap-mobile);
         }
-        .series-card__link {
-            gap: var(--series-card-mobile-gap);
-            padding: var(--series-card-mobile-padding);
-        }
-        .series-card__poster {
-            width: var(--series-card-mobile-poster-width);
-        }
-        .series-card__title {
-            font-size: var(--series-card-mobile-title-font-size);
-        }
     }
     @media (min-width: 640px) {
         .discover {
@@ -172,6 +162,7 @@
         .discover {
             --discover-layout-gap: 32px;
             --discover-movie-grid-columns: 3;
+            --discover-series-grid-columns: 3;
         }
         .discover__layout {
             grid-template-columns: var(--discover-sidebar-width) minmax(0, 1fr);
@@ -187,12 +178,14 @@
             --discover-sidebar-width: 190px;
             --discover-layout-gap: 48px;
             --discover-movie-grid-columns: 4;
+            --discover-series-grid-columns: 4;
         }
     }
     @media (min-width: 1280px) {
         .discover {
             --discover-padding-block-start: 48px;
             --discover-movie-grid-columns: 5;
+            --discover-series-grid-columns: 5;
         }
     }
     @media (prefers-reduced-motion: reduce) {
