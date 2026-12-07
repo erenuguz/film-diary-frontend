@@ -1,0 +1,12 @@
+@layer components {
+    .content-poster {
+        display: block;
+        width: 100%;
+        max-width: var(--content-poster-width);
+        aspect-ratio: var(--content-poster-ratio);
+        margin-inline: var(--content-poster-margin-inline);
+        object-fit: var(--content-poster-fit);
+        border-radius: var(--content-poster-radius);
+        box-shadow: var(--content-poster-shadow);
+    }
+}

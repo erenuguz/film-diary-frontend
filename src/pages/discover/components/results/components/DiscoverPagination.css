@@ -1,0 +1,15 @@
+@layer components {
+    .discover-pagination {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: var(--discover-pagination-gap);
+        margin-top: var(--discover-pagination-margin-top);
+    }
+
+    .discover-pagination__info {
+        color: var(--discover-pagination-info-color);
+        font-size: var(--discover-pagination-info-font-size);
+    }
+}

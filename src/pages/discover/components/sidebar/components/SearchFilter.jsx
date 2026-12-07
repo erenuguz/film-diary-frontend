@@ -2,7 +2,7 @@ import {useId} from 'react';
 import Input from '@/components/ui/input/Input';
 import './SearchFilter.css';
 
-export default function SearchFilter() {
+export default function SearchFilter({value, onChange}) {
     const inputId = useId();
 
     return (
@@ -15,7 +15,9 @@ export default function SearchFilter() {
                 id={inputId}
                 type="search"
                 name="discover-search"
-                placeholder="Film veya dizi adı..."
+                placeholder="İçerik adı..."
+                value={value}
+                onChange={(event) => onChange(event.target.value)}
             />
         </div>
     );

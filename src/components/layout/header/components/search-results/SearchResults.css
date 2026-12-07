@@ -22,11 +22,6 @@
         margin: 0;
         padding: var(--search-results-message-padding);
     }
-    .header-search-results {
-        margin: 0;
-        padding: var(--search-results-list-padding);
-        list-style: none;
-    }
     .header-search__dropdown::-webkit-scrollbar {
         width: var(--search-results-scrollbar-width);
     }

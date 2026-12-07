@@ -1,0 +1,13 @@
+export function toSeries(series) {
+    return {
+        id: series.tmdbId,
+        title: series.title,
+        overview: series.overview,
+        posterUrl: series.posterUrl,
+        originalTitle: series.originalTitle,
+        firstAirDate: series.firstAirDate,
+        numberOfSeasons: series.numberOfSeasons,
+        numberOfEpisodes: series.numberOfEpisodes,
+        genres: series.genres ?? [],
+    };
+}

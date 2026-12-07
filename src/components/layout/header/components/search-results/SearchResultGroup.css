@@ -1,0 +1,24 @@
+@layer components {
+    .search-result-group {
+        padding: var(--search-result-group-padding);
+    }
+
+    .search-result-group + .search-result-group {
+        border-top: var(--search-result-group-border-width) solid
+            var(--search-result-group-border-color);
+    }
+
+    .search-result-group__title {
+        margin: 0;
+        padding: var(--search-result-group-title-padding);
+        color: var(--search-result-group-title-color);
+        font-size: var(--search-result-group-title-font-size);
+        font-weight: var(--search-result-group-title-font-weight);
+    }
+
+    .search-result-group__list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+}

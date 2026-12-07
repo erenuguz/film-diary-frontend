@@ -7,13 +7,18 @@ import RatingFilter from './components/RatingFilter';
 import GenreFilter from './components/GenreFilter';
 import CountryFilter from './components/CountryFilter';
 
-export default function DiscoverSidebar({category, onCategoryChange}) {
+export default function DiscoverSidebar({
+    category,
+    onCategoryChange,
+    query,
+    onQueryChange,
+}) {
     return (
         <aside
             className="discover-sidebar"
             aria-label="İçerik arama ve filtreleme"
         >
-            <SearchFilter />
+            <SearchFilter value={query} onChange={onQueryChange} />
             <CategoryFilter value={category} onChange={onCategoryChange} />
             <SortFilter />
             <YearFilter />

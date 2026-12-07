@@ -2,11 +2,11 @@ import {useEffect, useRef, useState} from 'react';
 import Input from '@/components/ui/input/Input';
 import SearchResults from './search-results/SearchResults';
 import './HeaderSearch.css';
-import {useMovieSearch} from '@/features/catalog/hooks/useMovieSearch';
+import {useCatalogSearch} from '@/features/catalog/hooks/useCatalogSearch';
 
 export default function HeaderSearch({autoFocus = false}) {
     const [query, setQuery] = useState('');
-    const {movies, loading, error} = useMovieSearch(query);
+    const {movies, series, loading, error} = useCatalogSearch(query);
     const [isOpen, setIsOpen] = useState(false);
     const searchRef = useRef(null);
 
@@ -46,8 +46,10 @@ export default function HeaderSearch({autoFocus = false}) {
             {isOpen && query.trim() && (
                 <SearchResults
                     movies={movies}
+                    series={series}
                     loading={loading}
                     error={error}
+                    onSelect={() => setIsOpen(false)}
                 />
             )}
         </div>

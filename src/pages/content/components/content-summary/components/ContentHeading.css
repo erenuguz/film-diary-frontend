@@ -1,0 +1,26 @@
+@layer components {
+    .content-heading {
+        display: grid;
+        gap: var(--content-heading-gap);
+    }
+
+    .content-heading__type {
+        color: var(--content-heading-type-color);
+        font-size: var(--content-heading-type-font-size);
+        font-weight: var(--content-heading-type-font-weight);
+    }
+
+    .content-heading__title {
+        color: var(--content-heading-title-color);
+        font-size: var(--content-heading-title-font-size);
+        font-weight: var(--content-heading-title-font-weight);
+        line-height: var(--content-heading-title-line-height);
+        letter-spacing: var(--content-heading-title-letter-spacing);
+        overflow-wrap: anywhere;
+    }
+
+    .content-heading__original-title {
+        color: var(--content-heading-original-color);
+        font-size: var(--content-heading-original-font-size);
+    }
+}

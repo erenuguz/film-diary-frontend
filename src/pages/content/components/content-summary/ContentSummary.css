@@ -1,0 +1,14 @@
+@layer components {
+    .content-summary {
+        display: grid;
+        grid-template-columns: var(--content-summary-columns);
+        align-items: start;
+        gap: var(--content-summary-gap);
+    }
+
+    .content-summary__details {
+        display: grid;
+        gap: var(--content-summary-details-gap);
+        min-width: 0;
+    }
+}

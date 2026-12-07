@@ -3,14 +3,13 @@ import './DiscoverPage.css';
 import DiscoverSidebar from './components/sidebar/DiscoverSidebar';
 import DiscoverResults from './components/results/DiscoverResults';
 import {useState} from 'react';
-import ActiveFilters from './components/active-filters/ActiveFilters';
-import discoverMockData from './data/discoverMockData';
 import MobileFilterButton from './components/mobile-filters/MobileFilterButton';
 import MobileFilters from './components/mobile-filters/MobileFilters';
 
 export default function DiscoverPage() {
     const [category, setCategory] = useState('movie');
     const [isFiltersOpen, setIsFiltersOpen] = useState(false);
+    const [query, setQuery] = useState('');
 
     const closeFilters = () => {
         setIsFiltersOpen(false);
@@ -24,15 +23,19 @@ export default function DiscoverPage() {
                     title="Keşfet"
                     description="Bir sonraki film veya dizini bul."
                 />
-                <ActiveFilters filters={discoverMockData.activeFilters} />
 
                 <div className="discover__layout">
                     <DiscoverSidebar
                         category={category}
                         onCategoryChange={setCategory}
+                        query={query}
+                        onQueryChange={setQuery}
                     />
-
-                    <DiscoverResults category={category} />
+                    <DiscoverResults
+                        key={JSON.stringify([category, query.trim()])}
+                        category={category}
+                        query={query}
+                    />{' '}
                 </div>
             </div>
             <MobileFilterButton onClick={() => setIsFiltersOpen(true)} />
@@ -41,6 +44,8 @@ export default function DiscoverPage() {
                 onClose={closeFilters}
                 category={category}
                 onCategoryChange={setCategory}
+                query={query}
+                onQueryChange={setQuery}
             />
         </section>
     );

@@ -6,71 +6,21 @@
             var(--movie-card-border-color);
         border-radius: var(--movie-card-radius);
         box-shadow: var(--movie-card-shadow);
+
         transition:
             border-color var(--movie-card-transition-duration)
                 var(--ease-standard),
             box-shadow var(--movie-card-transition-duration)
                 var(--ease-standard);
     }
-    .movie-card__link {
-        display: block;
-        height: 100%;
-        border-radius: inherit;
-    }
-    .movie-card__poster {
-        display: grid;
-        place-items: center;
-        aspect-ratio: var(--movie-card-poster-ratio);
-        background: var(--movie-card-poster-background);
-        border-top-left-radius: var(--movie-card-radius);
-        border-top-right-radius: var(--movie-card-radius);
-        overflow: hidden;
-    }
-    .movie-card__image {
-        width: 100%;
-        height: 100%;
-        object-fit: var(--movie-card-poster-fit);
-    }
-    .movie-card__placeholder {
-        color: var(--movie-card-placeholder-color);
-        font-size: var(--movie-card-meta-font-size);
-    }
-    .movie-card__content {
-        display: flex;
-        flex-direction: column;
-        gap: var(--movie-card-content-gap);
-        padding: var(--movie-card-content-padding);
-    }
-    .movie-card__title {
-        color: var(--movie-card-title-color);
-        font-size: var(--movie-card-title-font-size);
-        font-weight: var(--movie-card-title-font-weight);
-        line-height: var(--movie-card-title-line-height);
-        overflow-wrap: anywhere;
-    }
-    .movie-card__meta {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--movie-card-meta-gap);
-        color: var(--movie-card-meta-color);
-        font-size: var(--movie-card-meta-font-size);
-    }
-    .movie-card__rating {
-        color: var(--movie-card-rating-color);
-    }
-    .movie-card__genres {
-        color: var(--movie-card-genres-color);
-        font-size: var(--movie-card-genres-font-size);
-        line-height: var(--movie-card-genres-line-height);
-    }
+
     @media (hover: hover) {
         .movie-card:hover {
             border-color: var(--movie-card-hover-border-color);
             box-shadow: var(--movie-card-hover-shadow);
         }
     }
+
     .movie-card:focus-within {
         border-color: var(--movie-card-hover-border-color);
     }

@@ -5,25 +5,10 @@
         background: var(--content-page-background);
         color: var(--content-page-text-color);
     }
+
     .content-page__inner {
         width: 100%;
         max-width: var(--content-page-max-width);
         margin-inline: auto;
-    }
-    .content-page__header {
-        display: grid;
-        gap: var(--content-page-header-gap);
-    }
-    .content-page__header h1 {
-        margin: 0;
-        color: var(--content-page-title-color);
-        font-size: var(--content-page-title-font-size);
-        font-weight: var(--content-page-title-font-weight);
-        line-height: var(--content-page-title-line-height);
-        letter-spacing: var(--content-page-title-letter-spacing);
-    }
-    .content-page__type {
-        color: var(--content-page-type-color);
-        font-size: var(--content-page-type-font-size);
     }
 }

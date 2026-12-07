@@ -1,0 +1,20 @@
+@layer components {
+    .content-metadata {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--content-metadata-gap);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .content-metadata__item {
+        padding: var(--content-metadata-item-padding);
+        background: var(--content-metadata-item-background);
+        color: var(--content-metadata-item-color);
+        border: var(--content-metadata-item-border-width) solid
+            var(--content-metadata-item-border-color);
+        border-radius: var(--content-metadata-item-radius);
+        font-size: var(--content-metadata-item-font-size);
+    }
+}

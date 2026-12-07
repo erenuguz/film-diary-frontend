@@ -10,6 +10,8 @@ export default function MobileFilters({
     onClose,
     category,
     onCategoryChange,
+    query,
+    onQueryChange,
 }) {
     useEffect(() => {
         if (!isOpen) return;
@@ -38,6 +40,8 @@ export default function MobileFilters({
                 <DiscoverSidebar
                     category={category}
                     onCategoryChange={onCategoryChange}
+                    query={query}
+                    onQueryChange={onQueryChange}
                 />
 
                 <Button fullWidth onClick={onClose}>

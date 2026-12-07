@@ -1,8 +1,13 @@
+import {Link} from 'react-router';
 import './SearchResultItem.css';
 
-export default function SearchResultItem({item}) {
+export default function SearchResultItem({item, contentType, onSelect}) {
     return (
-        <div className="search-result-item">
+        <Link
+            to={`/${contentType === 'series' ? 'series' : 'movies'}/${item.id}`}
+            className="search-result-item"
+            onClick={onSelect}
+        >
             {item.posterUrl && (
                 <img
                     className="search-result-item__poster"
@@ -14,6 +19,6 @@ export default function SearchResultItem({item}) {
             <div className="search-result-item__content">
                 <span className="search-result-item__title">{item.title}</span>
             </div>
-        </div>
+        </Link>
     );
 }

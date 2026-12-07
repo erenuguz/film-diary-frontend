@@ -4,45 +4,48 @@
 
 @layer theme {
     :root {
-        color-scheme: dark;
+        color-scheme: light;
 
         /* ==========================================
-       1. GENEL RENKLER & TEMA (Premium Dark / OLED Style)
+1. GENEL RENKLER & TEMA (Editorial Warm Light / Olive)
        ========================================== */
-        --color-background: #09090b; /* Çok derin nötr siyah */
-        --color-surface: #121214; /* Hafif yükseltilmiş zemin */
-        --color-surface-raised: #1c1c1f; /* Kartlar ve inputlar için */
-        --color-surface-hover: #27272a; /* Hover durumları için daha belirgin gri */
+        --color-background: #f5f4f0; /* Sayfa zemini */
+        --color-surface: #fafaf7; /* Arama ve giriş alanı zemini */
+        --color-surface-raised: #e6ebdd; /* Seçili puan / etkileşim zemini */
+        --color-surface-hover: #e9edde; /* Düğme hover zemini */
 
-        --color-text-primary: #fbfbfd; /* Göz yormayan, çok hafif kırık beyaz */
-        --color-text-secondary: #a1a1aa; /* Okunabilirliği yüksek şık gri */
-        --color-text-muted: #71717a;
-        --color-text-on-accent: #09090b; /* Turkuaz zemin üzerinde okunabilir koyu metin */
+        --color-text-primary: #282d27; /* Ana metin */
+        --color-text-secondary: #66715c; /* İkincil metin */
+        --color-text-muted: #929985; /* Soluk metin */
+        --color-text-on-accent: #fafaf7; /* Koyu yeşil vurgu üzeri açık metin */
 
-        --color-accent: #06b6d4;
-        --color-accent-hover: #22d3ee;
-        --color-accent-active: #0891b2;
-        --color-accent-soft: rgba(6, 182, 212, 0.15);
+        --color-accent: #354e3c; /* Koyu yeşil vurgu */
+        --color-accent-hover: #506346; /* Hover koyu yeşil */
+        --color-accent-active: #45624b; /* Aktif çizgi ve checkbox */
+        --color-accent-soft: #e6ebdd; /* Seçili durum yumuşak dolgu */
 
-        --color-border: #27272a; /* Zarif, ince kenarlık */
-        --color-border-strong: #3f3f46;
+        --color-border: #dedfd5; /* Genel kenarlık */
+        --color-border-strong: #c7cebc; /* Vurgulu / hover kenarlık */
+        --color-divider: #e1e2d9; /* Grup ve sayfalama ayırıcıları */
 
         /* ==========================================
-       2. TİPOGRAFİ (YAZI TİPLERİ VE BOYUTLARI)
+2. TİPOGRAFİ (YAZI TİPLERİ VE BOYUTLARI)
        ========================================== */
-        /* Daha modern ve temiz sans-serif yığını (Apple, Windows ve Linux yerel modern fontları) */
         --font-family-body:
-            'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
-            Roboto, sans-serif;
-        --font-family-heading: var(--font-family-body);
+            ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+            'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        --font-family-heading:
+            ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
 
-        --font-size-xs: 0.75rem;
-        --font-size-sm: 0.875rem;
-        --font-size-md: 1rem;
-        --font-size-lg: 1.125rem;
-        --font-size-xl: 1.25rem;
-        --font-size-2xl: 1.5rem;
-        --font-size-3xl: 2rem;
+        --font-size-2xs: 0.625rem; /* 10px */
+        --font-size-xs: 0.6875rem; /* 11px */
+        --font-size-sm: 0.75rem; /* 12px */
+        --font-size-md: 0.8125rem; /* 13px */
+        --font-size-lg: 1rem; /* 16px */
+        --font-size-xl: 1.25rem; /* 20px */
+        --font-size-2xl: 1.5rem; /* 24px */
+        --font-size-3xl: 2.25rem; /* 36px */
+        --font-size-4xl: 3rem; /* 48px */
 
         --font-weight-regular: 400;
         --font-weight-medium: 500;
@@ -50,57 +53,56 @@
         --font-weight-bold: 700;
 
         --line-height-tight: 1.2;
-        --line-height-normal: 1.6; /* Okunabilirliği artırmak için 1.5'ten 1.6'ya çekildi */
-        --letter-spacing-heading: -0.03em; /* Başlıkları daha derli toplu gösterir */
+        --line-height-normal: 1.6;
+        --letter-spacing-heading: -0.04em;
 
         /* ==========================================
-       3. BOŞLUKLAR (SPACING)
+3. BOŞLUKLAR (SPACING)
        ========================================== */
-        --space-1: 0.25rem;
-        --space-2: 0.5rem;
-        --space-3: 0.75rem;
-        --space-4: 1rem;
-        --space-5: 1.25rem;
-        --space-6: 1.5rem;
-        --space-8: 2rem;
-        --space-10: 2.5rem;
-        --space-12: 3rem;
+        --space-1: 0.25rem; /* 4px */
+        --space-2: 0.5rem; /* 8px */
+        --space-3: 0.75rem; /* 12px */
+        --space-4: 1rem; /* 16px */
+        --space-5: 1.25rem; /* 20px */
+        --space-6: 1.5rem; /* 24px */
+        --space-7: 1.75rem; /* 28px */
+        --space-8: 2rem; /* 32px */
+        --space-9: 2.25rem; /* 36px */
+        --space-10: 2.5rem; /* 40px */
+        --space-12: 3rem; /* 48px */
+        --space-16: 4rem; /* 64px */
 
         /* ==========================================
-       4. KÖŞELER, KENARLIKLAR VE GÖLGELER
+4. KÖŞELER, KENARLIKLAR VE GÖLGELER
        ========================================== */
-        --radius-sm: 0.375rem;
-        --radius-md: 0.75rem; /* Biraz daha yumuşak köşeler (0.625 -> 0.75) */
-        --radius-lg: 1.25rem; /* Kartlar için daha modern oval görünüm */
+        --radius-sm: 0.375rem; /* 6px */
+        --radius-md: 0.5rem; /* 8px */
+        --radius-lg: 0.75rem; /* 12px */
         --radius-pill: 999px;
         --border-width: 1px;
 
-        /* Koyu temada gölgelerin görünmesi için siyahın opaklığı artırıldı */
-        --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
-        --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.5);
+        --shadow-sm: 0 1px 2px 0 rgba(40, 45, 39, 0.05);
+        --shadow-md: 0 8px 24px rgba(40, 45, 39, 0.08);
 
         /* ==========================================
-       5. ETKİLEŞİM, ODAK VE GEÇİŞLER
+5. ETKİLEŞİM, ODAK VE GEÇİŞLER
        ========================================== */
-        --focus-ring-width: 2px; /* 3px kaba durabilir, 2px daha zarif */
+        --focus-ring-width: 2px;
         --focus-ring-offset: 2px;
-        --focus-ring-color: var(--color-accent);
+        --focus-ring-color: #829473;
 
         --duration-fast: 150ms;
-        --duration-normal: 250ms; /* Geçişler bir tık daha pürüzsüz */
-        --ease-standard: cubic-bezier(
-            0.4,
-            0,
-            0.2,
-            1
-        ); /* Daha doğal bir animasyon eğrisi */
+        --duration-normal: 250ms;
+        --duration-poster-zoom: 500ms;
+        --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
 
         /* ==========================================
-       6. SAYFA DÜZENİ VE KATMANLAR (Z-INDEX)
+6. SAYFA DÜZENİ VE KATMANLAR (Z-INDEX)
        ========================================== */
-        --container-max-width: 1200px;
-        --container-padding-inline: var(--space-8);
-        --container-padding-inline-mobile: var(--space-4);
+        --container-max-width: 1440px;
+        --container-padding-inline: var(--space-10); /* 40px Masaüstü */
+        --container-padding-inline-tablet: var(--space-8); /* 32px Tablet */
+        --container-padding-inline-mobile: var(--space-5); /* 20px Mobil */
 
         --z-header: 100;
         --z-dropdown: 200;
@@ -108,31 +110,27 @@
         --z-modal: 400;
 
         /* ==========================================
-       7. BİLEŞEN: BUTTON (ORTAK VE VARYANTLAR)
+7. BİLEŞEN: BUTTON (ORTAK VE VARYANTLAR)
        ========================================== */
         --button-font-family: var(--font-family-body);
-        --button-font-weight: var(
-            --font-weight-medium
-        ); /* Semibold yerine medium daha zarif durur */
+        --button-font-weight: var(--font-weight-medium);
         --button-line-height: var(--line-height-normal);
         --button-radius: var(--radius-md);
         --button-border-width: var(--border-width);
-        --button-shadow: var(
-            --shadow-sm
-        ); /* Butonlara hafif bir derinlik eklendi */
+        --button-shadow: none;
         --button-gap: var(--space-2);
         --button-transition-duration: var(--duration-fast);
 
-        --button-small-height: 36px;
-        --button-small-padding: var(--space-2) var(--space-4);
+        --button-small-height: 32px;
+        --button-small-padding: var(--space-2) var(--space-3);
         --button-small-font-size: var(--font-size-xs);
 
-        --button-medium-height: 44px;
-        --button-medium-padding: var(--space-3) var(--space-6);
+        --button-medium-height: 40px;
+        --button-medium-padding: var(--space-3) var(--space-5);
         --button-medium-font-size: var(--font-size-sm);
 
-        --button-large-height: 52px;
-        --button-large-padding: var(--space-4) var(--space-8);
+        --button-large-height: 48px;
+        --button-large-padding: var(--space-4) var(--space-6);
         --button-large-font-size: var(--font-size-md);
 
         /* Primary */
@@ -143,39 +141,39 @@
         --button-primary-border-color: transparent;
 
         /* Secondary */
-        --button-secondary-background: var(--color-surface-raised);
+        --button-secondary-background: transparent;
         --button-secondary-hover-background: var(--color-surface-hover);
-        --button-secondary-active-background: var(--color-surface);
-        --button-secondary-text-color: var(--color-text-primary);
-        --button-secondary-border-color: var(--color-border);
+        --button-secondary-active-background: var(--color-accent-soft);
+        --button-secondary-text-color: var(--color-accent-hover);
+        --button-secondary-border-color: #d4d8ca;
 
         /* Ghost */
         --button-ghost-background: transparent;
-        --button-ghost-hover-background: var(--color-accent-soft);
-        --button-ghost-active-background: var(--color-surface-hover);
-        --button-ghost-text-color: var(--color-text-secondary);
-        --button-ghost-hover-text-color: var(--color-accent);
+        --button-ghost-hover-background: var(--color-surface-hover);
+        --button-ghost-active-background: var(--color-accent-soft);
+        --button-ghost-text-color: var(--color-text-muted);
+        --button-ghost-hover-text-color: var(--color-text-primary);
         --button-ghost-border-color: transparent;
 
         /* Disabled */
-        --button-disabled-opacity: 0.4;
+        --button-disabled-opacity: 1;
+        --button-disabled-border-color: #e1e2d9;
+        --button-disabled-text-color: #b0b4a7;
 
         /* ==========================================
-       8. BİLEŞEN: INPUT
+8. BİLEŞEN: INPUT
        ========================================== */
-        --input-background: var(
-            --color-surface
-        ); /* Raised yerine normal surface daha iyi bütünleşir */
+        --input-background: var(--color-surface);
         --input-text-color: var(--color-text-primary);
         --input-placeholder-color: var(--color-text-muted);
 
         --input-border-width: var(--border-width);
         --input-border-color: var(--color-border);
         --input-hover-border-color: var(--color-border-strong);
-        --input-focus-border-color: var(--color-accent);
+        --input-focus-border-color: #829473;
 
-        --input-min-height: 44px;
-        --input-padding: var(--space-3) var(--space-4);
+        --input-min-height: 40px;
+        --input-padding: var(--space-3) 14px;
         --input-radius: var(--radius-md);
 
         --input-font-family: var(--font-family-body);
@@ -187,16 +185,15 @@
         --input-transition-duration: var(--duration-fast);
 
         /* ==========================================
-       9. BİLEŞEN: HEADER (DESKTOP, MOBİL & SEARCH)
+9. BİLEŞEN: HEADER (DESKTOP, MOBİL & SEARCH)
        ========================================== */
-        /* Header arka planı hafif saydam yapılarak modern "cam" (glassmorphism) etkisi için zemin hazırlandı */
-        --header-background: rgba(9, 9, 11, 0.85);
+        --header-background: rgba(245, 244, 240, 0.9);
         --header-border-color: var(--color-border);
         --header-border-width: var(--border-width);
-        --header-shadow: var(--shadow-sm);
+        --header-shadow: none;
 
         --header-max-width: var(--container-max-width);
-        --header-min-height: 80px;
+        --header-min-height: 76px;
         --header-padding-block: var(--space-4);
         --header-padding-inline: var(--container-padding-inline);
         --header-gap: var(--space-6);
@@ -206,7 +203,7 @@
         --header-logo-hover-color: var(--color-accent);
         --header-logo-font-family: var(--font-family-heading);
         --header-logo-font-size: var(--font-size-2xl);
-        --header-logo-font-weight: var(--font-weight-bold);
+        --header-logo-font-weight: var(--font-weight-regular);
         --header-logo-line-height: var(--line-height-tight);
         --header-logo-letter-spacing: var(--letter-spacing-heading);
         --header-logo-transition-duration: var(--duration-fast);
@@ -215,9 +212,7 @@
         --header-nav-gap: var(--space-6);
         --header-nav-link-padding-block: var(--space-2);
         --header-nav-link-color: var(--color-text-secondary);
-        --header-nav-link-hover-color: var(
-            --color-text-primary
-        ); /* Sadece renk açılarak zarif bir hover sağlandı */
+        --header-nav-link-hover-color: var(--color-text-primary);
         --header-nav-link-active-color: var(--color-accent);
         --header-nav-font-size: var(--font-size-sm);
         --header-nav-font-weight: var(--font-weight-medium);
@@ -225,21 +220,21 @@
         --header-nav-transition-duration: var(--duration-fast);
 
         /* Header: Search & Actions */
-        --header-search-width: 280px; /* Arama çubuğu biraz daha genişletildi */
+        --header-search-width: 300px;
         --header-actions-gap: var(--space-4);
         --header-mobile-actions-gap: var(--space-2);
         --header-search-toggle-size: var(--header-toggle-size);
-        --header-search-icon-size: 20px;
-        --header-search-icon-stroke-width: 2;
+        --header-search-icon-size: 16px;
+        --header-search-icon-stroke-width: 1.75;
 
         /* Header: Mobile & Panel */
-        --header-mobile-min-height: 68px;
+        --header-mobile-min-height: 64px;
         --header-mobile-padding-inline: var(--container-padding-inline-mobile);
-        --header-toggle-size: 44px;
+        --header-toggle-size: 40px;
         --header-toggle-padding: 0;
         --header-toggle-font-size: var(--font-size-xl);
 
-        --header-panel-background: #121214;
+        --header-panel-background: var(--color-background);
         --header-panel-padding: var(--space-6)
             var(--header-mobile-padding-inline);
         --header-panel-gap: var(--space-6);
@@ -248,7 +243,7 @@
         --header-panel-shadow: var(--shadow-md);
         --header-panel-max-height: 75dvh;
 
-        --header-mobile-search-background: #121214;
+        --header-mobile-search-background: var(--color-background);
         --header-mobile-search-padding-block: var(--space-4);
         --header-mobile-search-padding-inline: var(
             --header-mobile-padding-inline
@@ -257,11 +252,11 @@
         --header-mobile-search-shadow: var(--shadow-md);
 
         /* ==========================================
-       10. BİLEŞEN: HERO BÖLÜMÜ
+10. BİLEŞEN: HERO BÖLÜMÜ
        ========================================== */
         --hero-background: var(--color-background);
         --hero-max-width: var(--container-max-width);
-        --hero-min-height: 480px; /* Daha görkemli bir hero alanı için yükseltildi */
+        --hero-min-height: 460px;
         --hero-padding-block: var(--space-12);
         --hero-padding-inline: var(--container-padding-inline);
         --hero-gap: var(--space-10);
@@ -272,14 +267,10 @@
 
         --hero-title-color: var(--color-text-primary);
         --hero-title-font-family: var(--font-family-heading);
-        --hero-title-font-size: clamp(
-            2.5rem,
-            5vw,
-            4rem
-        ); /* Başlık daha vurucu hale getirildi */
-        --hero-title-font-weight: var(--font-weight-bold);
+        --hero-title-font-size: clamp(2.25rem, 5vw, 3rem);
+        --hero-title-font-weight: var(--font-weight-regular);
         --hero-title-line-height: 1.1;
-        --hero-title-letter-spacing: -0.04em;
+        --hero-title-letter-spacing: var(--letter-spacing-heading);
 
         --hero-description-color: var(--color-text-secondary);
         --hero-description-font-size: var(--font-size-lg);
@@ -296,43 +287,37 @@
         --hero-poster-aspect-ratio: 2 / 3;
         --hero-poster-radius: var(--radius-lg);
         --hero-poster-border-color: var(--color-border);
-        --hero-poster-shadow: var(--shadow-md);
-
-        /* Postere sinematik bir degrade eklendi */
-        --hero-poster-background: linear-gradient(
-            135deg,
-            var(--color-surface-raised) 0%,
-            var(--color-background) 100%
-        );
+        --hero-poster-shadow: var(--shadow-sm);
+        --hero-poster-background: #e2e1d9;
         --hero-poster-offset: var(--space-6);
         --hero-poster-object-fit: cover;
 
         /* Hero: Mobile */
         --hero-mobile-min-height: auto;
-        --hero-mobile-padding-block: var(--space-10);
+        --hero-mobile-padding-block: var(--space-9);
         --hero-mobile-padding-inline: var(--container-padding-inline-mobile);
-        --hero-mobile-gap: var(--space-12);
+        --hero-mobile-gap: var(--space-10);
 
         --hero-mobile-description-font-size: var(--font-size-md);
         --hero-mobile-visual-max-width: 380px;
         --hero-mobile-poster-offset: var(--space-3);
 
         /* ==========================================
-       11. BİLEŞEN: SECTION HEADER
+11. BİLEŞEN: SECTION HEADER
        ========================================== */
         --section-header-gap: var(--space-4);
         --section-header-text-gap: var(--space-2);
-        --section-header-margin-bottom: var(--space-8);
+        --section-header-margin-bottom: var(--space-7);
 
         --section-header-title-color: var(--color-text-primary);
         --section-header-title-font-family: var(--font-family-heading);
-        --section-header-title-font-size: var(--font-size-2xl);
-        --section-header-title-font-weight: var(--font-weight-bold);
+        --section-header-title-font-size: var(--font-size-4xl); /* 48px */
+        --section-header-title-font-weight: var(--font-weight-regular);
         --section-header-title-line-height: var(--line-height-tight);
         --section-header-title-letter-spacing: var(--letter-spacing-heading);
 
         --section-header-description-color: var(--color-text-secondary);
-        --section-header-description-font-size: var(--font-size-md);
+        --section-header-description-font-size: var(--font-size-sm);
         --section-header-description-line-height: var(--line-height-normal);
 
         --section-header-link-color: var(--color-accent);
@@ -343,7 +328,7 @@
         --section-header-link-transition-duration: var(--duration-fast);
 
         /* ==========================================
-       12. BİLEŞEN: FEATURED MOVIES & MOVIE CARD
+12. BİLEŞEN: FEATURED MOVIES & MOVIE CARD
        ========================================== */
         --featured-movies-background: var(--color-background);
         --featured-movies-max-width: var(--container-max-width);
@@ -358,46 +343,46 @@
         --featured-movies-grid-columns: 5;
         --featured-movies-grid-columns-tablet: 3;
         --featured-movies-grid-columns-mobile: 2;
-        --featured-movies-grid-gap: var(--space-6);
+        --featured-movies-grid-gap: var(--space-4);
         --featured-movies-grid-gap-mobile: var(--space-4);
 
-        /* MovieCard */
-        --movie-card-background: var(--color-surface);
-        --movie-card-border-width: var(--border-width);
-        --movie-card-border-color: transparent; /* Transparan kenarlık daha temiz durur */
-        --movie-card-hover-border-color: var(--color-border);
-        --movie-card-radius: var(--radius-lg);
-        --movie-card-shadow: none; /* Temiz görünüm için normalde gölgesiz */
-        --movie-card-hover-shadow: var(
-            --shadow-md
-        ); /* Sadece üzerine gelindiğinde gölge eklendi */
-        --movie-card-transition-duration: var(--duration-normal);
+        /* MovieCard (Çerçevesiz ve arka plansız sade editoryal yapı) */
+        --movie-card-background: transparent;
+        --movie-card-border-width: 0px;
+        --movie-card-border-color: transparent;
+        --movie-card-hover-border-color: transparent;
+        --movie-card-radius: var(--radius-lg); /* 12px afiş köşesi */
+        --movie-card-shadow: none;
+        --movie-card-hover-shadow: none;
+        --movie-card-transition-duration: var(--duration-fast);
 
         --movie-card-poster-ratio: 2 / 3;
-        --movie-card-poster-background: var(--color-surface-raised);
+        --movie-card-poster-background: #e2e1d9; /* Yüklenmeden önceki zemin */
+        --movie-card-poster-shadow: var(--shadow-sm);
         --movie-card-poster-fit: cover;
+        --movie-card-poster-hover-scale: 1.025;
+        --movie-card-poster-zoom-duration: var(--duration-poster-zoom);
 
-        --movie-card-content-padding: var(--space-4) 0; /* İçeriğin yanlardan sıfırlanması modern bir afiş tarzı verir */
-        --movie-card-content-gap: var(--space-1);
+        --movie-card-content-padding: var(--space-3) 0 0 0; /* Afişten 12px aşağıda */
+        --movie-card-content-gap: var(--space-1); /* Alt bilgi satırı 4px aşağıda */
 
         --movie-card-title-color: var(--color-text-primary);
-        --movie-card-title-font-size: var(--font-size-md);
-        --movie-card-title-font-weight: var(--font-weight-semibold);
-        --movie-card-title-line-height: var(--line-height-tight);
+        --movie-card-title-hover-color: #607454;
+        --movie-card-title-font-size: var(--font-size-md); /* 13px */
+        --movie-card-title-font-weight: var(--font-weight-semibold); /* 600 */
+        --movie-card-title-line-height: 20px;
+        --movie-card-title-letter-spacing: -0.02em;
 
-        --movie-card-meta-color: var(--color-text-muted);
-        --movie-card-meta-font-size: var(--font-size-sm);
-        --movie-card-meta-gap: var(--space-3);
+        --movie-card-meta-color: #929587; /* Yıl rengi */
+        --movie-card-meta-font-size: var(--font-size-xs); /* 11px */
+        --movie-card-meta-gap: var(--space-2);
 
-        --movie-card-rating-color: #fbbf24; /* Daha canlı, tatlı bir sarı/altın rengi (IMDb tarzı) */
         --movie-card-placeholder-color: var(--color-text-secondary);
 
         /* ==========================================
-       13. BİLEŞEN: FEATURES
+13. BİLEŞEN: FEATURES
        ========================================== */
-        --features-background: var(
-            --color-background
-        ); /* Surface yerine background rengi seçildi ki kartlar öne çıksın */
+        --features-background: var(--color-background);
         --features-max-width: var(--container-max-width);
         --features-padding-block: var(--space-12);
         --features-padding-inline: var(--container-padding-inline);
@@ -425,11 +410,11 @@
         --feature-card-title-line-height: var(--line-height-tight);
 
         --feature-card-description-color: var(--color-text-secondary);
-        --feature-card-description-font-size: var(--font-size-md);
+        --feature-card-description-font-size: var(--font-size-sm);
         --feature-card-description-line-height: var(--line-height-normal);
 
         /* ==========================================
-       14. BİLEŞEN: GROUP PREVIEW & RECOMMENDATION
+14. BİLEŞEN: GROUP PREVIEW & RECOMMENDATION
        ========================================== */
         --group-preview-background: var(--color-background);
         --group-preview-max-width: var(--container-max-width);
@@ -450,23 +435,21 @@
 
         --group-card-title-color: var(--color-text-primary);
         --group-card-title-font-size: var(--font-size-2xl);
-        --group-card-title-font-weight: var(--font-weight-bold);
+        --group-card-title-font-weight: var(--font-weight-semibold);
 
         --group-card-description-color: var(--color-text-secondary);
-        --group-card-description-font-size: var(--font-size-md);
+        --group-card-description-font-size: var(--font-size-sm);
 
         --group-card-members-gap: var(--space-4);
         --group-card-member-padding: var(--space-4);
-        --group-card-member-background: var(--color-surface-raised);
+        --group-card-member-background: var(--color-background);
         --group-card-member-radius: var(--radius-md);
         --group-card-member-name-color: var(--color-text-primary);
         --group-card-member-name-font-weight: var(--font-weight-semibold);
         --group-card-member-genres-color: var(--color-text-muted);
 
         --group-card-demo-color: var(--color-accent);
-        --group-card-demo-font-size: var(
-            --font-size-sm
-        ); /* xs'ten sm'e büyütüldü */
+        --group-card-demo-font-size: var(--font-size-sm);
 
         /* Group Recommendation */
         --group-recommendation-background: var(--color-surface);
@@ -480,26 +463,26 @@
 
         --group-recommendation-title-color: var(--color-text-primary);
         --group-recommendation-title-font-size: var(--font-size-2xl);
-        --group-recommendation-title-font-weight: var(--font-weight-bold);
+        --group-recommendation-title-font-weight: var(--font-weight-semibold);
 
         --group-recommendation-text-color: var(--color-text-secondary);
-        --group-recommendation-text-font-size: var(--font-size-md);
+        --group-recommendation-text-font-size: var(--font-size-sm);
 
-        --group-recommendation-poster-width: 140px; /* Poster biraz daha büyütüldü */
+        --group-recommendation-poster-width: 140px;
         --group-recommendation-poster-ratio: 2 / 3;
         --group-recommendation-poster-radius: var(--radius-md);
         --group-recommendation-poster-fit: cover;
         --group-recommendation-details-gap: var(--space-4);
 
         /* ==========================================
-       15. BİLEŞEN: FOOTER
+15. BİLEŞEN: FOOTER
        ========================================== */
-        --footer-background: #050505; /* Arka plandan bile koyu, keskin bir alt bilgi alanı */
+        --footer-background: var(--color-background);
         --footer-border-color: var(--color-border);
         --footer-border-width: var(--border-width);
 
         --footer-max-width: var(--container-max-width);
-        --footer-min-height: 200px;
+        --footer-min-height: 180px;
         --footer-padding-block: var(--space-12);
         --footer-padding-inline: var(--container-padding-inline);
         --footer-gap: var(--space-8);
@@ -513,7 +496,7 @@
         --footer-brand-name-hover-color: var(--color-accent);
         --footer-brand-name-font-family: var(--font-family-heading);
         --footer-brand-name-font-size: var(--font-size-2xl);
-        --footer-brand-name-font-weight: var(--font-weight-bold);
+        --footer-brand-name-font-weight: var(--font-weight-regular);
         --footer-brand-name-letter-spacing: var(--letter-spacing-heading);
         --footer-brand-transition-duration: var(--duration-fast);
 
@@ -531,28 +514,81 @@
         --footer-nav-transition-duration: var(--duration-fast);
 
         /* ==========================================
-       16. BİLEŞEN: DISCOVER PAGE
+16. BİLEŞEN: DISCOVER PAGE (KEŞFET SAYFASI)
        ========================================== */
         --discover-background: var(--color-background);
-        --discover-max-width: var(--container-max-width);
-        --discover-padding-block: var(--space-12);
-        --discover-padding-inline: var(--container-padding-inline);
-        --discover-mobile-padding-block: var(--space-8);
+        --discover-max-width: var(--container-max-width); /* 1440px */
+        --discover-padding-top: var(--space-12); /* 48px geniş ekran */
+        --discover-padding-bottom: var(--space-16); /* 64px alt boşluk */
+        --discover-padding-block: var(--discover-padding-top)
+            var(--discover-padding-bottom);
+        --discover-padding-inline: var(--container-padding-inline); /* 40px */
+
+        --discover-tablet-padding-top: var(--space-9); /* 36px */
+        --discover-tablet-padding-inline: var(
+            --container-padding-inline-tablet
+        ); /* 32px */
+
+        --discover-mobile-padding-top: var(--space-9); /* 36px */
+        --discover-mobile-padding-bottom: var(--space-16); /* 64px */
+        --discover-mobile-padding-block: var(--discover-mobile-padding-top)
+            var(--discover-mobile-padding-bottom);
         --discover-mobile-padding-inline: var(
             --container-padding-inline-mobile
-        );
+        ); /* 20px */
 
-        /* Discover: Layout */
-        --discover-layout-gap: var(--space-6);
-        --discover-sidebar-width: 280px;
+        /* Discover: Üst Başlık & Arama */
+        --discover-title-font-family: var(--font-family-heading);
+        --discover-title-font-size: var(--font-size-4xl); /* 48px */
+        --discover-title-mobile-font-size: var(--font-size-3xl); /* 36px */
+        --discover-title-font-weight: var(--font-weight-regular); /* 400 */
+        --discover-title-letter-spacing: -0.04em;
+        --discover-title-color: var(--color-text-primary); /* #282D27 */
 
-        /* Discover: Sidebar */
-        --discover-sidebar-background: var(--color-surface);
-        --discover-sidebar-border-color: var(--color-border);
-        --discover-sidebar-border-width: var(--border-width);
-        --discover-sidebar-radius: var(--radius-lg);
-        --discover-sidebar-padding: var(--space-5);
-        --discover-sidebar-gap: var(--space-6);
+        /* Discover: İçerik Türü Sekmeleri (Filmler / Diziler) */
+        --discover-tabs-margin-top: var(--space-7); /* 28px */
+        --discover-tabs-margin-bottom: var(--space-8); /* 32px sonuçlarla ara */
+        --discover-tabs-gap: var(--space-7); /* 28px */
+        --discover-tabs-padding-bottom: var(--space-3); /* 12px */
+        --discover-tabs-border-color: var(--color-border); /* #DEDFD5 */
+        --discover-tab-font-size: var(--font-size-sm); /* 12px */
+        --discover-tab-active-weight: var(--font-weight-semibold); /* 600 */
+        --discover-tab-active-color: var(--color-accent); /* #354E3C */
+        --discover-tab-active-underline-width: 2px;
+        --discover-tab-active-underline-color: var(
+            --color-accent-active
+        ); /* #45624B */
+        --discover-tab-inactive-weight: var(--font-weight-regular); /* 400 */
+        --discover-tab-inactive-color: #969c8e;
+        --discover-tab-hover-color: #59684e;
+        --discover-tab-hover-underline-color: #c7cebc;
+        --discover-tab-transition-duration: var(--duration-fast);
+
+        /* Discover: Layout & Sticky Sidebar */
+        --discover-layout-gap: var(--space-12); /* 48px Masaüstü */
+        --discover-layout-gap-tablet: var(--space-8); /* 32px Tablet */
+        --discover-sidebar-width: 190px; /* 1024px+ */
+        --discover-sidebar-width-tablet: 170px; /* 768–1023px */
+        --discover-sidebar-sticky-top: var(--space-8); /* 32px */
+
+        /* Discover: Sidebar (Ayrı kutu arka planı ve gölgesi yok) */
+        --discover-sidebar-background: transparent;
+        --discover-sidebar-border-color: transparent;
+        --discover-sidebar-border-width: 0px;
+        --discover-sidebar-radius: 0;
+        --discover-sidebar-padding: 0;
+        --discover-sidebar-gap: var(--space-5);
+        --discover-sidebar-divider-color: var(--color-divider); /* #E1E2D9 */
+
+        --discover-filter-header-font-size: var(--font-size-sm); /* 12px */
+        --discover-filter-header-font-weight: var(--font-weight-semibold);
+        --discover-filter-clear-font-size: var(--font-size-2xs); /* 10px */
+        --discover-filter-clear-color: var(--color-text-muted); /* #929985 */
+
+        --discover-filter-group-title-font-size: var(--font-size-2xs); /* 10px */
+        --discover-filter-group-title-font-weight: var(--font-weight-semibold);
+        --discover-filter-group-title-letter-spacing: 0.12em;
+        --discover-filter-group-title-color: #8a9180;
 
         /* Geçici sayfa mesajları */
         --status-page-max-width: var(--container-max-width);
@@ -563,109 +599,123 @@
         );
         --status-page-actions-gap: var(--space-3);
 
-        /* Discover: Results */
-        --discover-results-gap: var(--space-5);
+        /* Discover: Results & Sıralama Satırı */
+        --discover-results-gap: var(--space-6); /* Kartlarla 24px boşluk */
 
         /* Discover: SearchFilter */
+        --discover-search-max-width: 300px;
         --discover-search-gap: var(--space-2);
         --discover-search-label-color: var(--color-text-secondary);
         --discover-search-label-font-size: var(--font-size-sm);
         --discover-search-label-font-weight: var(--font-weight-medium);
 
-        /* RadioGroup */
-        --radio-group-gap: var(--space-3);
+        /* RadioGroup (En düşük puan: Tümü / 3+ / 4+) */
+        --radio-group-gap: var(--space-2);
         --radio-group-options-gap: var(--space-2);
 
-        --radio-group-label-color: var(--color-text-secondary);
-        --radio-group-label-font-size: var(--font-size-sm);
-        --radio-group-label-font-weight: var(--font-weight-medium);
+        --radio-group-label-color: #8a9180;
+        --radio-group-label-font-size: var(--font-size-2xs);
+        --radio-group-label-font-weight: var(--font-weight-semibold);
 
-        --radio-option-background: var(--color-surface-raised);
-        --radio-option-selected-background: var(--color-accent-soft);
+        --radio-option-background: var(--color-surface);
+        --radio-option-selected-background: var(
+            --color-accent-soft
+        ); /* #E6EBDD */
         --radio-option-border-color: var(--color-border);
-        --radio-option-selected-border-color: var(--color-accent);
+        --radio-option-selected-border-color: var(--color-accent-active);
         --radio-option-text-color: var(--color-text-secondary);
-        --radio-option-selected-text-color: var(--color-text-primary);
+        --radio-option-selected-text-color: var(--color-accent);
 
-        --radio-option-padding: var(--space-3);
+        --radio-option-padding: var(--space-2) var(--space-3);
         --radio-option-gap: var(--space-2);
         --radio-option-radius: var(--radius-md);
         --radio-option-font-size: var(--font-size-sm);
-        --radio-option-accent-color: var(--color-accent);
+        --radio-option-accent-color: var(--color-accent-active);
 
-        /* Select */
+        /* Select (Sıralama) */
         --select-gap: var(--space-2);
-        --select-label-color: var(--color-text-secondary);
-        --select-label-font-size: var(--font-size-sm);
-        --select-label-font-weight: var(--font-weight-medium);
+        --select-label-color: var(--color-text-muted);
+        --select-label-font-size: var(--font-size-xs); /* 11px */
+        --select-label-font-weight: var(--font-weight-regular);
 
-        --select-background: var(--input-background);
-        --select-text-color: var(--input-text-color);
-        --select-border-color: var(--input-border-color);
-        --select-hover-border-color: var(--input-hover-border-color);
-        --select-focus-border-color: var(--input-focus-border-color);
-        --select-border-width: var(--input-border-width);
-        --select-radius: var(--input-radius);
+        --select-background: transparent;
+        --select-text-color: #59684e;
+        --select-border-color: transparent;
+        --select-hover-border-color: var(--color-border);
+        --select-focus-border-color: #829473;
+        --select-border-width: var(--border-width);
+        --select-radius: var(--radius-md);
 
-        --select-min-height: var(--input-min-height);
-        --select-padding: var(--input-padding);
-        --select-font-family: var(--input-font-family);
-        --select-font-size: var(--input-font-size);
+        --select-min-height: 32px;
+        --select-padding: var(--space-1) var(--space-2);
+        --select-font-family: var(--font-family-body);
+        --select-font-size: var(--font-size-xs); /* 11px */
+        --select-font-weight: var(--font-weight-medium); /* 500 */
         --select-disabled-opacity: var(--input-disabled-opacity);
-        --select-transition-duration: var(--input-transition-duration);
+        --select-transition-duration: var(--duration-fast);
+
         /* Discover: YearFilter */
-        --discover-year-gap: var(--space-3);
+        --discover-year-gap: var(--space-2);
         --discover-year-fields-gap: var(--space-2);
 
-        --discover-year-title-color: var(--color-text-secondary);
-        --discover-year-title-font-size: var(--font-size-sm);
-        --discover-year-title-font-weight: var(--font-weight-medium);
+        --discover-year-title-color: #8a9180;
+        --discover-year-title-font-size: var(--font-size-2xs);
+        --discover-year-title-font-weight: var(--font-weight-semibold);
 
         --discover-year-label-color: var(--color-text-muted);
         --discover-year-label-font-size: var(--font-size-xs);
         --discover-year-label-gap: var(--space-2);
 
-        /* CheckboxGroup */
-        --checkbox-group-label-color: var(--color-text-secondary);
-        --checkbox-group-label-font-size: var(--font-size-sm);
-        --checkbox-group-label-font-weight: var(--font-weight-medium);
+        /* CheckboxGroup (Türler 14x14px & İzlediklerimi gizle) */
+        --checkbox-size: 14px;
+        --checkbox-group-label-color: #8a9180;
+        --checkbox-group-label-font-size: var(--font-size-2xs);
+        --checkbox-group-label-font-weight: var(--font-weight-semibold);
         --checkbox-group-label-gap: var(--space-3);
         --checkbox-group-options-gap: var(--space-2);
 
-        --checkbox-option-background: var(--color-surface-raised);
-        --checkbox-option-selected-background: var(--color-accent-soft);
-        --checkbox-option-border-color: var(--color-border);
-        --checkbox-option-selected-border-color: var(--color-accent);
-        --checkbox-option-text-color: var(--color-text-secondary);
+        --checkbox-option-background: transparent;
+        --checkbox-option-selected-background: transparent;
+        --checkbox-option-border-color: transparent;
+        --checkbox-option-selected-border-color: transparent;
+        --checkbox-option-text-color: var(--color-text-secondary); /* #66715C */
         --checkbox-option-selected-text-color: var(--color-text-primary);
 
-        --checkbox-option-padding: var(--space-2) var(--space-3);
+        --checkbox-option-padding: var(--space-1) 0;
         --checkbox-option-gap: var(--space-2);
-        --checkbox-option-radius: var(--radius-pill);
-        --checkbox-option-font-size: var(--font-size-sm);
-        --checkbox-option-accent-color: var(--color-accent);
+        --checkbox-option-radius: var(--radius-sm);
+        --checkbox-option-font-size: var(--font-size-sm); /* 12px */
+        --checkbox-option-accent-color: var(--color-accent-active); /* #45624B */
 
         /* Discover: ResultsSummary */
         --discover-summary-gap: var(--space-3);
+        --discover-summary-margin-bottom: var(--space-6); /* 24px */
 
-        --discover-summary-title-color: var(--color-text-primary);
-        --discover-summary-title-font-size: var(--font-size-xl);
-        --discover-summary-title-font-weight: var(--font-weight-semibold);
-        --discover-summary-title-line-height: var(--line-height-tight);
+        --discover-summary-title-color: var(--color-text-muted); /* #929985 */
+        --discover-summary-title-font-size: var(--font-size-xs); /* 11px */
+        --discover-summary-title-font-weight: var(--font-weight-regular);
+        --discover-summary-title-line-height: var(--line-height-normal);
+        --discover-summary-highlight-color: #59684f; /* Vurgulanan sayı */
 
         --discover-summary-count-color: var(--color-text-muted);
-        --discover-summary-count-font-size: var(--font-size-sm);
+        --discover-summary-count-font-size: var(--font-size-xs);
 
-        /* MovieCard: Genres */
+        /* MovieCard: Genres (Kartlarda gizli/kullanılmıyor ama token uyumu korundu) */
         --movie-card-genres-color: var(--color-text-secondary);
         --movie-card-genres-font-size: var(--font-size-xs);
         --movie-card-genres-line-height: var(--line-height-normal);
 
         /* Discover: MovieGrid */
-        --discover-movie-grid-columns: 3;
-        --discover-movie-grid-columns-mobile: 2;
-        --discover-movie-grid-gap: var(--space-5);
-        --discover-movie-grid-gap-mobile: var(--space-3);
+        --discover-movie-grid-columns: 5; /* 1280px+ */
+        --discover-movie-grid-columns-desktop: 4; /* 1024-1279px */
+        --discover-movie-grid-columns-tablet: 3; /* 768-1023px */
+        --discover-movie-grid-columns-mobile: 2; /* 768px altı */
+        --discover-movie-grid-column-gap: var(--space-4); /* 16px yatay */
+        --discover-movie-grid-row-gap: var(--space-7); /* 28px satır arası */
+        --discover-movie-grid-gap: var(--discover-movie-grid-row-gap)
+            var(--discover-movie-grid-column-gap);
+        --discover-movie-grid-gap-mobile: var(--discover-movie-grid-row-gap)
+            var(--discover-movie-grid-column-gap);
 
         /* SeriesCard */
         --series-card-background: var(--color-surface);
@@ -679,8 +729,8 @@
 
         --series-card-poster-width: 140px;
         --series-card-poster-ratio: 2 / 3;
-        --series-card-poster-radius: var(--radius-md);
-        --series-card-poster-background: var(--color-surface-raised);
+        --series-card-poster-radius: var(--radius-lg);
+        --series-card-poster-background: #e2e1d9;
         --series-card-poster-fit: cover;
 
         --series-card-content-gap: var(--space-3);
@@ -689,8 +739,8 @@
         --series-card-title-font-weight: var(--font-weight-semibold);
         --series-card-title-line-height: var(--line-height-tight);
 
-        --series-card-meta-color: var(--color-text-muted);
-        --series-card-meta-font-size: var(--font-size-sm);
+        --series-card-meta-color: #929587;
+        --series-card-meta-font-size: var(--font-size-xs);
         --series-card-meta-gap: var(--space-3);
         --series-card-rating-color: var(--movie-card-rating-color);
 
@@ -702,8 +752,10 @@
         --series-card-mobile-padding: var(--space-3);
         --series-card-mobile-gap: var(--space-3);
         --series-card-mobile-title-font-size: var(--font-size-lg);
+
         /* Discover: SeriesList */
         --discover-series-list-gap: var(--space-5);
+
         /* FilterChip */
         --filter-chip-background: var(--color-accent-soft);
         --filter-chip-text-color: var(--color-accent);
@@ -711,27 +763,27 @@
         --filter-chip-radius: var(--radius-pill);
         --filter-chip-padding: var(--space-2) var(--space-3);
         --filter-chip-gap: var(--space-2);
-        --filter-chip-font-size: var(--font-size-sm);
+        --filter-chip-font-size: var(--font-size-xs);
         --filter-chip-font-weight: var(--font-weight-medium);
-        --filter-chip-remove-size: 28px;
+        --filter-chip-remove-size: 24px;
         --filter-chip-remove-hover-background: var(--color-surface-hover);
 
         /* Discover: ActiveFilters */
         --discover-active-filters-gap: var(--space-3);
         --discover-active-filters-margin-bottom: var(--space-6);
         --discover-active-filters-label-color: var(--color-text-muted);
-        --discover-active-filters-label-font-size: var(--font-size-sm);
+        --discover-active-filters-label-font-size: var(--font-size-xs);
+
         /* Discover: LoadMore */
         --discover-load-more-margin-top: var(--space-4);
-        /* Discover: Mobile Filter Button */
+
+        /* Discover: Mobile Filter Button (Filtreler 768px altında açık ve görünür) */
         --discover-filter-button-bottom: var(--space-4);
         --discover-filter-button-inset: var(--container-padding-inline-mobile);
         --discover-filter-button-shadow: var(--shadow-md);
         --discover-filter-button-z-index: 90;
+        --discover-mobile-bottom-space: 0px;
 
-        --discover-mobile-bottom-space: calc(
-            var(--button-medium-height) + var(--space-4) * 3
-        );
         /* Modal */
         --modal-background: var(--color-surface);
         --modal-text-color: var(--color-text-primary);
@@ -741,7 +793,7 @@
         --modal-gap: var(--space-5);
         --modal-max-width: 560px;
         --modal-max-height: 85dvh;
-        --modal-backdrop-background: rgba(0, 0, 0, 0.65);
+        --modal-backdrop-background: rgba(40, 45, 39, 0.45);
         --modal-shadow: var(--shadow-md);
 
         --modal-title-font-size: var(--font-size-xl);
@@ -751,6 +803,7 @@
         --modal-sheet-max-width: 768px;
         /* Discover: Mobile Filters */
         --discover-mobile-filters-gap: var(--space-5);
+
         /* EmptyState */
         --empty-state-background: var(--color-surface);
         --empty-state-border-color: var(--color-border);
@@ -769,21 +822,21 @@
         --empty-state-description-color: var(--color-text-secondary);
         --empty-state-description-font-size: var(--font-size-sm);
         --empty-state-description-max-width: 360px;
+
         /* ==========================================
-       17. BİLEŞEN: ARAMA SONUÇ KUTUSU
+17. BİLEŞEN: ARAMA SONUÇ KUTUSU
        ========================================== */
         --search-results-offset: var(--space-2);
         --search-results-z-index: var(--z-dropdown);
         --search-results-max-height: 360px;
-        --search-results-background: var(--color-surface-raised);
+        --search-results-background: var(--color-surface);
         --search-results-text-color: var(--color-text-primary);
         --search-results-border-width: var(--border-width);
-        --search-results-border-color: var(--color-border-strong);
+        --search-results-border-color: var(--color-border);
         --search-results-radius: var(--radius-md);
-        --search-results-shadow: none;
-        --search-results-font-size: var(--font-size-md);
+        --search-results-shadow: var(--shadow-md);
+        --search-results-font-size: var(--font-size-sm);
         --search-results-message-padding: var(--space-3);
-        --search-results-list-padding: var(--space-2);
         --search-results-scrollbar-style: thin;
         --search-results-scrollbar-width: 6px;
         --search-results-scrollbar-track: transparent;
@@ -806,7 +859,7 @@
         --search-result-item-title-line-height: var(--line-height-normal);
 
         /* ==========================================
-       18. SAYFA: İÇERİK AYRINTILARI
+18. SAYFA: İÇERİK AYRINTILARI
        ========================================== */
         --content-page-background: var(--color-background);
         --content-page-text-color: var(--color-text-primary);
@@ -816,14 +869,14 @@
         --content-page-header-gap: var(--space-3);
         --content-page-title-color: var(--color-text-primary);
         --content-page-title-font-size: clamp(28px, 4vw, 44px);
-        --content-page-title-font-weight: var(--font-weight-bold);
+        --content-page-title-font-weight: var(--font-weight-regular);
         --content-page-title-line-height: var(--line-height-tight);
         --content-page-title-letter-spacing: var(--letter-spacing-heading);
         --content-page-type-color: var(--color-text-secondary);
         --content-page-type-font-size: var(--font-size-sm);
 
         /* ==========================================
-       19. TAMAMLAYICI BİLEŞEN AYARLARI
+19. TAMAMLAYICI BİLEŞEN AYARLARI
        ========================================== */
         --hero-visual-columns: 3;
         --group-preview-grid-columns: 2;
@@ -842,6 +895,132 @@
         /* JS reads these flags; their overrides share the media queries below. */
         --header-is-mobile: 0;
         --discover-is-mobile: 0;
+
+        /* İçerik: Üst bilgi bölümü */
+        --content-summary-columns: var(--content-poster-width) minmax(0, 1fr);
+        --content-summary-gap: var(--space-10);
+        --content-summary-details-gap: var(--space-6);
+
+        /* İçerik: Afiş */
+        --content-poster-width: 280px;
+        --content-poster-ratio: 2 / 3;
+        --content-poster-fit: cover;
+        --content-poster-radius: var(--radius-lg);
+        --content-poster-shadow: var(--shadow-sm);
+        --content-poster-margin-inline: 0;
+
+        /* İçerik: Başlık */
+        --content-heading-gap: var(--space-2);
+        --content-heading-type-color: var(--color-accent);
+        --content-heading-type-font-size: var(--font-size-sm);
+        --content-heading-type-font-weight: var(--font-weight-semibold);
+
+        --content-heading-title-color: var(--content-page-title-color);
+        --content-heading-title-font-size: var(--content-page-title-font-size);
+        --content-heading-title-font-weight: var(
+            --content-page-title-font-weight
+        );
+        --content-heading-title-line-height: var(
+            --content-page-title-line-height
+        );
+        --content-heading-title-letter-spacing: var(
+            --content-page-title-letter-spacing
+        );
+
+        --content-heading-original-color: var(--color-text-muted);
+        --content-heading-original-font-size: var(--font-size-lg);
+
+        /* İçerik: Kısa bilgiler */
+        --content-metadata-gap: var(--space-2);
+        --content-metadata-item-padding: var(--space-1) var(--space-3);
+        --content-metadata-item-background: var(--color-surface);
+        --content-metadata-item-color: var(--color-text-secondary);
+        --content-metadata-item-border-width: var(--border-width);
+        --content-metadata-item-border-color: var(--color-border);
+        --content-metadata-item-radius: var(--radius-pill);
+        --content-metadata-item-font-size: var(--font-size-sm);
+
+        /* İçerik: Açıklama */
+        --content-overview-gap: var(--space-3);
+        --content-overview-max-width: 680px;
+        --content-overview-title-color: var(--color-text-primary);
+        --content-overview-title-font-size: var(--font-size-xl);
+        --content-overview-title-font-weight: var(--font-weight-semibold);
+        --content-overview-text-color: var(--color-text-secondary);
+        --content-overview-text-font-size: var(--font-size-md);
+        --content-overview-text-line-height: var(--line-height-normal);
+
+        /* Arama sonuç grubu */
+        --search-result-group-padding: var(--space-2);
+        --search-result-group-border-width: var(--border-width);
+        --search-result-group-border-color: var(--color-border);
+
+        --search-result-group-title-padding: var(--space-2) var(--space-3);
+        --search-result-group-title-color: var(--color-text-muted);
+        --search-result-group-title-font-size: var(--font-size-xs);
+        --search-result-group-title-font-weight: var(--font-weight-semibold);
+
+        /* Keşfet: Sayfalama (Bölüm 8) */
+        --discover-pagination-margin-top: var(--space-10); /* 40px */
+        --discover-pagination-border-color: var(--color-divider); /* #E1E2D9 */
+        --discover-pagination-padding-top: var(--space-5); /* 20px */
+        --discover-pagination-gap: var(--space-2);
+        --discover-pagination-info-color: var(--color-text-muted);
+        --discover-pagination-info-font-size: var(--font-size-xs); /* 11px */
+        --discover-pagination-button-radius: var(--radius-md); /* 8px */
+        --discover-pagination-button-padding: var(--space-2) var(--space-3); /* 8px 12px */
+        --discover-pagination-button-font-size: var(--font-size-xs); /* 11px */
+        --discover-pagination-button-border-color: #d4d8ca;
+        --discover-pagination-button-text-color: #506346;
+        --discover-pagination-button-hover-background: #e9edde;
+        --discover-pagination-button-disabled-border-color: #e1e2d9;
+        --discover-pagination-button-disabled-text-color: #b0b4a7;
+
+        /* Film kartı: Alt bilgi satırındaki yıldız ve puan (Bölüm 7) */
+        --movie-card-rating-color: #282d27;
+        --movie-card-rating-star-color: #718363;
+        --movie-card-rating-inset: auto;
+        --movie-card-rating-gap: var(--space-1);
+
+        --movie-card-rating-font-family: var(--font-family-body);
+        --movie-card-rating-font-size: var(--font-size-xs); /* 11px */
+        --movie-card-rating-font-weight: var(--font-weight-medium); /* 500 */
+        --movie-card-rating-line-height: 1;
+        --movie-card-rating-letter-spacing: 0;
+        --movie-card-rating-font-variant-numeric: tabular-nums;
+        --movie-card-rating-star-size: 12px;
+        --movie-card-rating-text-shadow: none;
+
+        /* Film kartı: Sağ üst 32x32 işlem düğmesi (Bölüm 7) */
+        --movie-card-menu-inset: 10px;
+        --movie-card-menu-z-index: var(--z-dropdown);
+        --movie-card-menu-toggle-size: 32px;
+        --movie-card-menu-toggle-radius: var(--radius-pill);
+        --movie-card-menu-toggle-background: rgba(0, 0, 0, 0.25);
+        --movie-card-menu-toggle-hover-background: var(--color-accent); /* #354E3C */
+        --movie-card-menu-toggle-border-width: 1px;
+        --movie-card-menu-toggle-border-color: rgba(255, 255, 255, 0.25);
+        --movie-card-menu-toggle-backdrop-filter: blur(12px);
+        --movie-card-menu-toggle-color: #ffffff;
+        --movie-card-menu-toggle-icon-size: 16px;
+        --movie-card-menu-toggle-icon-stroke-width: 1.7;
+        --movie-card-menu-toggle-font-size: 16px;
+        --movie-card-menu-toggle-text-shadow: none;
+
+        --movie-card-menu-offset: var(--space-1);
+        --movie-card-menu-width: 200px;
+        --movie-card-menu-padding: var(--space-1);
+        --movie-card-menu-background: var(--color-surface);
+        --movie-card-menu-border-width: var(--border-width);
+        --movie-card-menu-border-color: var(--color-border);
+        --movie-card-menu-radius: var(--radius-md);
+        --movie-card-menu-shadow: var(--shadow-md);
+
+        --movie-card-menu-item-padding: var(--space-3);
+        --movie-card-menu-item-radius: var(--radius-sm);
+        --movie-card-menu-item-color: var(--color-text-primary);
+        --movie-card-menu-item-font-size: var(--font-size-sm);
+        --movie-card-menu-item-hover-background: var(--color-surface-hover);
     }
 }
 
@@ -849,12 +1028,26 @@
     :root {
         --duration-fast: 0ms;
         --duration-normal: 0ms;
+        --duration-poster-zoom: 0ms;
+        --movie-card-poster-hover-scale: 1;
     }
 }
 
 @layer responsive {
     /* RESPONSIVE DESIGN — edit screen thresholds here. Components retain their base structure in their own CSS files. */
-    @media (max-width: 1024px) {
+
+    /* 1024px – 1279px: Küçük Masaüstü (Kart sayısı: 4, Sidebar: 190px) */
+    @media (max-width: 1279px) {
+        .discover-movie-grid {
+            grid-template-columns: repeat(
+                var(--discover-movie-grid-columns-desktop),
+                minmax(0, 1fr)
+            );
+        }
+    }
+
+    /* 768px – 1023px: Tablet (Kart sayısı: 3, Sidebar: 170px, Boşluk: 32px) */
+    @media (max-width: 1023px) {
         :root {
             --header-is-mobile: 1;
         }
@@ -931,25 +1124,43 @@
                 minmax(0, 1fr)
             );
         }
+        /* pages/discover/DiscoverPage.css */
+        .discover__inner {
+            padding-top: var(--discover-tablet-padding-top);
+            padding-inline: var(--discover-tablet-padding-inline);
+        }
+        .discover__layout {
+            grid-template-columns: var(--discover-sidebar-width-tablet) minmax(
+                    0,
+                    1fr
+                );
+            gap: var(--discover-layout-gap-tablet);
+        }
         /* pages/discover/components/results/components/MovieGrid.css */
         .discover-movie-grid {
             grid-template-columns: repeat(
-                var(--discover-movie-grid-columns-mobile),
+                var(--discover-movie-grid-columns-tablet),
                 minmax(0, 1fr)
             );
-            gap: var(--discover-movie-grid-gap-mobile);
         }
     }
-    @media (max-width: 768px) {
+
+    /* 768px Altı: Mobil (Kart sayısı: 2, Filtreler kartların üstünde açık ve görünür) */
+    @media (max-width: 767px) {
         :root {
             --discover-is-mobile: 1;
+
+            --content-summary-columns: minmax(0, 1fr);
+            --content-summary-gap: var(--space-6);
+            --content-poster-width: 180px;
+            --content-poster-margin-inline: auto;
+            --content-page-padding-inline: var(
+                --container-padding-inline-mobile
+            );
         }
         /* App.css */
         .app--discover {
-            padding-bottom: calc(
-                var(--discover-mobile-bottom-space) +
-                    env(safe-area-inset-bottom, 0px)
-            );
+            padding-bottom: 0;
         }
         /* components/layout/footer/Footer.css */
         .footer__inner {
@@ -1010,33 +1221,41 @@
         /* pages/discover/DiscoverPage.css */
         .discover__layout {
             grid-template-columns: minmax(0, 1fr);
+            gap: var(--space-6);
         }
         .discover__inner {
             padding: var(--discover-mobile-padding-block)
                 var(--discover-mobile-padding-inline);
         }
         .discover__layout > .discover-sidebar {
-            display: none;
+            display: flex;
+            position: static;
+            width: 100%;
+        }
+        /* pages/discover/components/results/components/MovieGrid.css */
+        .discover-movie-grid {
+            grid-template-columns: repeat(
+                var(--discover-movie-grid-columns-mobile),
+                minmax(0, 1fr)
+            );
+            gap: var(--discover-movie-grid-gap-mobile);
         }
         /* pages/discover/components/mobile-filters/MobileFilterButton.css */
         .discover-mobile-filter-button {
-            position: fixed;
-            bottom: calc(
-                var(--discover-filter-button-bottom) +
-                    env(safe-area-inset-bottom, 0px)
-            );
-            inset-inline: var(--discover-filter-button-inset);
-            z-index: var(--discover-filter-button-z-index);
-            display: block;
-            border-radius: var(--button-radius);
-            box-shadow: var(--discover-filter-button-shadow);
+            display: none;
         }
         /* pages/status/StatusPage.css */
         .status-page {
             padding-inline: var(--status-page-mobile-padding-inline);
         }
     }
-    @media (max-width: 600px) {
+
+    /* 640px Altı: Keşfet başlığı 36px (640px+ 48px) */
+    @media (max-width: 639px) {
+        :root {
+            --discover-title-font-size: var(--discover-title-mobile-font-size);
+            --section-header-title-font-size: var(--font-size-3xl);
+        }
         /* components/sections/featured-movies/FeaturedMovies.css */
         .featured-movies__grid {
             grid-template-columns: repeat(
