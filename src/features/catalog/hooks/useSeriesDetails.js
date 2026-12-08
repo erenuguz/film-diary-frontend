@@ -10,13 +10,13 @@ export function useSeriesDetails(tmdbId) {
     });
 
     useEffect(() => {
-        let isActive = true;
+        const controller = new AbortController();
 
         async function loadSeries() {
             try {
-                const response = await getSeriesDetails(tmdbId);
+                const response = await getSeriesDetails(tmdbId, {signal: controller.signal});
 
-                if (isActive) {
+                if (!controller.signal.aborted) {
                     setState({
                         tmdbId,
                         series: toSeries(response),
@@ -24,7 +24,7 @@ export function useSeriesDetails(tmdbId) {
                     });
                 }
             } catch (error) {
-                if (isActive) {
+                if (!controller.signal.aborted) {
                     setState({
                         tmdbId,
                         series: null,
@@ -37,7 +37,7 @@ export function useSeriesDetails(tmdbId) {
         loadSeries();
 
         return () => {
-            isActive = false;
+            controller.abort();
         };
     }, [tmdbId]);
 

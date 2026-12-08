@@ -1,12 +1,12 @@
 import {useEffect, useRef, useState} from 'react';
 import Input from '@/components/ui/input/Input';
+import {useCatalogSearch} from '@/features/catalog/hooks/useCatalogSearch';
 import SearchResults from './search-results/SearchResults';
 import './HeaderSearch.css';
-import {useCatalogSearch} from '@/features/catalog/hooks/useCatalogSearch';
 
 export default function HeaderSearch({autoFocus = false}) {
     const [query, setQuery] = useState('');
-    const {movies, series, loading, error} = useCatalogSearch(query);
+    const {movies, series, warnings, loading, error} = useCatalogSearch(query);
     const [isOpen, setIsOpen] = useState(false);
     const searchRef = useRef(null);
 
@@ -33,8 +33,8 @@ export default function HeaderSearch({autoFocus = false}) {
                 type="search"
                 name="search"
                 autoFocus={autoFocus}
-                placeholder="Film ara..."
-                aria-label="Film ara"
+                placeholder="Film veya dizi ara..."
+                aria-label="Film veya dizi ara"
                 value={query}
                 onChange={(event) => {
                     setQuery(event.target.value);
@@ -49,6 +49,7 @@ export default function HeaderSearch({autoFocus = false}) {
                     series={series}
                     loading={loading}
                     error={error}
+                    warnings={warnings}
                     onSelect={() => setIsOpen(false)}
                 />
             )}

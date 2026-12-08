@@ -1,36 +1,26 @@
-import {useState} from 'react';
-import {useDiscoverContents} from '../../hooks/useDiscoverContents';
 import discoverData from '../../data/discoverData';
-import ResultsSummary from './components/ResultsSummary';
-import DiscoverSort from './components/DiscoverSort';
-import SeriesList from './components/SeriesList';
-import MovieGrid from './components/MovieGrid';
-import DiscoverPagination from './components/DiscoverPagination';
+import {useDiscoverContents} from '../../hooks/useDiscoverContents';
 import DiscoverEmptyState from './components/DiscoverEmptyState';
+import DiscoverPagination from './components/DiscoverPagination';
+import DiscoverSort from './components/DiscoverSort';
+import MovieGrid from './components/MovieGrid';
+import ResultsSummary from './components/ResultsSummary';
+import SeriesList from './components/SeriesList';
 import './DiscoverResults.css';
 
 export default function DiscoverResults({
-    category,
-    query,
-    genreIds,
+    filters,
+    validationError,
+    canClear,
     onClear,
-    yearFrom,
-    yearTo,
-    sort,
     onSortChange,
+    onPageChange,
 }) {
-    const [page, setPage] = useState(1);
     const {items, totalPages, totalResults, loading, error} =
-        useDiscoverContents(
-            category,
-            page,
-            query,
-            genreIds,
-            yearFrom,
-            yearTo,
-            sort
-        );
-    const source = discoverData[category];
+        useDiscoverContents(filters, {enabled: !validationError});
+    const source = discoverData[filters.category];
+    const hasError = validationError || error;
+
     return (
         <div className="discover-results" aria-busy={loading}>
             <div className="discover-results__toolbar">
@@ -38,14 +28,19 @@ export default function DiscoverResults({
                     count={totalResults}
                     contentLabel={source.contentLabel}
                     loading={loading}
-                    error={error}
+                    error={hasError}
                 />
                 <DiscoverSort
-                    value={sort}
+                    value={filters.sort}
                     onChange={onSortChange}
-                    disabled={Boolean(query.trim())}
+                    disabled={Boolean(filters.query.trim())}
                 />
             </div>
+            {validationError && (
+                <p className="discover-results__status" role="status">
+                    Sonuçları görmek için filtre aralığını düzelt.
+                </p>
+            )}
             {loading && (
                 <p className="discover-results__status" role="status">
                     İçerikler yükleniyor...
@@ -56,32 +51,24 @@ export default function DiscoverResults({
                     className="discover-results__status discover-results__status--error"
                     role="alert"
                 >
-                    İçerikler getirilemedi. Lütfen tekrar dene.
+                    İçerikler getirilemedi. {error}
                 </p>
             )}
-            {!loading &&
-                !error &&
-                (items.length === 0 ? (
-                    <DiscoverEmptyState
-                        onClear={onClear}
-                        canClear={
-                            Boolean(query.trim()) ||
-                            genreIds.length > 0 ||
-                            yearFrom !== '' ||
-                            yearTo !== ''
-                        }
-                    />
-                ) : category === 'movie' ? (
+            {!loading && !hasError && (
+                items.length === 0 ? (
+                    <DiscoverEmptyState onClear={onClear} canClear={canClear} />
+                ) : filters.category === 'movie' ? (
                     <MovieGrid movies={items} />
                 ) : (
                     <SeriesList series={items} />
-                ))}
-            {!error && (page > 1 || totalPages > 1) && (
+                )
+            )}
+            {!hasError && (filters.page > 1 || totalPages > 1) && (
                 <DiscoverPagination
-                    page={page}
+                    page={filters.page}
                     totalPages={totalPages}
                     loading={loading}
-                    onPageChange={setPage}
+                    onPageChange={onPageChange}
                 />
             )}
         </div>

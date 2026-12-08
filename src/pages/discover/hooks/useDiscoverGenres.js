@@ -9,13 +9,13 @@ export function useDiscoverGenres(category) {
     });
 
     useEffect(() => {
-        let isActive = true;
+        const controller = new AbortController();
 
         async function loadGenres() {
             try {
-                const genres = await discoverData[category].loadGenres();
+                const genres = await discoverData[category].loadGenres({signal: controller.signal});
 
-                if (isActive) {
+                if (!controller.signal.aborted) {
                     setState({
                         category,
                         genres,
@@ -23,7 +23,7 @@ export function useDiscoverGenres(category) {
                     });
                 }
             } catch (error) {
-                if (isActive) {
+                if (!controller.signal.aborted) {
                     setState({
                         category,
                         genres: [],
@@ -36,7 +36,7 @@ export function useDiscoverGenres(category) {
         loadGenres();
 
         return () => {
-            isActive = false;
+            controller.abort();
         };
     }, [category]);
 

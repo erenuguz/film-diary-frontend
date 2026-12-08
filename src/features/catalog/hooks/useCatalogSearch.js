@@ -8,48 +8,44 @@ export function useCatalogSearch(query) {
         query: '',
         movies: [],
         series: [],
+        warnings: [],
         error: null,
     });
-
     const searchTerm = query.trim();
 
     useEffect(() => {
-        if (!searchTerm) {
-            return;
-        }
+        if (!searchTerm) return;
 
-        let isActive = true;
-
+        const controller = new AbortController();
         const timer = setTimeout(async () => {
-            try {
-                const [movieResponse, seriesResponse] = await Promise.all([
-                    searchMovies(searchTerm),
-                    searchSeries(searchTerm),
-                ]);
+            const options = {signal: controller.signal};
+            const [movies, series] = await Promise.allSettled([
+                searchMovies(searchTerm, 1, options).then((data) => data.items.map(toMovie)),
+                searchSeries(searchTerm, 1, options).then((data) => data.items.map(toSeries)),
+            ]);
 
-                if (isActive) {
-                    setState({
-                        query: searchTerm,
-                        movies: movieResponse.items.map(toMovie),
-                        series: seriesResponse.items.map(toSeries),
-                        error: null,
-                    });
-                }
-            } catch (error) {
-                if (isActive) {
-                    setState({
-                        query: searchTerm,
-                        movies: [],
-                        series: [],
-                        error: error.message,
-                    });
-                }
-            }
+            if (controller.signal.aborted) return;
+
+            const moviesFailed = movies.status === 'rejected';
+            const seriesFailed = series.status === 'rejected';
+            const allFailed = moviesFailed && seriesFailed;
+            const warnings = [];
+
+            if (!allFailed && moviesFailed) warnings.push('Film sonuçları şu anda alınamıyor.');
+            if (!allFailed && seriesFailed) warnings.push('Dizi sonuçları şu anda alınamıyor.');
+
+            setState({
+                query: searchTerm,
+                movies: moviesFailed ? [] : movies.value,
+                series: seriesFailed ? [] : series.value,
+                warnings,
+                error: allFailed ? 'Arama şu anda yapılamıyor.' : null,
+            });
         }, 300);
 
         return () => {
             clearTimeout(timer);
-            isActive = false;
+            controller.abort();
         };
     }, [searchTerm]);
 
@@ -59,7 +55,8 @@ export function useCatalogSearch(query) {
     return {
         movies: hasCurrentResult ? state.movies : [],
         series: hasCurrentResult ? state.series : [],
-        loading,
+        warnings: hasCurrentResult ? state.warnings : [],
         error: hasCurrentResult ? state.error : null,
+        loading,
     };
 }

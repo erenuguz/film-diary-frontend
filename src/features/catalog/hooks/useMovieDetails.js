@@ -10,13 +10,13 @@ export function useMovieDetails(tmdbId) {
     });
 
     useEffect(() => {
-        let isActive = true;
+        const controller = new AbortController();
 
         async function loadMovie() {
             try {
-                const response = await getMovieDetails(tmdbId);
+                const response = await getMovieDetails(tmdbId, {signal: controller.signal});
 
-                if (isActive) {
+                if (!controller.signal.aborted) {
                     setState({
                         tmdbId,
                         movie: toMovie(response),
@@ -24,7 +24,7 @@ export function useMovieDetails(tmdbId) {
                     });
                 }
             } catch (error) {
-                if (isActive) {
+                if (!controller.signal.aborted) {
                     setState({
                         tmdbId,
                         movie: null,
@@ -37,7 +37,7 @@ export function useMovieDetails(tmdbId) {
         loadMovie();
 
         return () => {
-            isActive = false;
+            controller.abort();
         };
     }, [tmdbId]);
 

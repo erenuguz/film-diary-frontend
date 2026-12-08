@@ -1,16 +1,37 @@
-# React + Vite
+# Film Diary Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React, JavaScript ve Vite ile geliştirilen Film Diary arayüzü.
 
-Currently, two official plugins are available:
+## Yerel çalıştırma
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Node.js ve npm gereklidir. İlk kurulumda:
 
-## React Compiler
+```sh
+npm ci
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Spring Boot backend'ini `http://localhost:8080` adresinde başlat. Vite, `/api` isteklerini geliştirme sırasında bu adrese yönlendirir. TMDB erişim bilgileri backend'de tutulur; frontend'e eklenmez.
 
-## Expanding the ESLint configuration
+```sh
+npm run lint
+npm run build
+npm run preview
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+`preview` yalnızca üretim derlemesini yerel olarak gösterir. Canlı ortamda `/api` yollarını backend'e yönlendiren bir sunucu veya reverse proxy ve React sayfaları için `index.html` fallback'i gerekir. Geliştirme proxy'si üretim yönlendirmesi yerine geçmez.
+
+## Dosyaların görevleri
+
+- `src/api`: ortak HTTP iletişimi ve hata yanıtlarının okunması.
+- `src/features/catalog`: katalog istekleri, yanıt dönüşümleri ve veri hook'ları.
+- `src/features/theme`: tema seçimi ve tercihin saklanması.
+- `src/pages`: sayfalar ve sayfaya özgü bileşenler.
+- `src/components`: ortak arayüz, yerleşim ve ana sayfa bölümleri.
+- `src/styles/theme`: merkezi tasarım değerleri ve responsive kurallar.
+
+Film ve dizi kartları ayrı bileşenlerdir. Keşfet'te tür, yıl, puan aralığı ve sıralama aynı liste isteğine gönderilir. Filtre veya sıralama değişikliği sayfayı ilk sayfaya döndürür. Yazıyla arama ayrı uçları kullanır ve keşif filtrelerini temizler.
+
+Ana sayfanın afişleri ve film kartları tek bir popüler film isteğini paylaşır. Grup önerisi bölümü henüz örnek içeriktir. Kimlik doğrulama, favoriler ve izleme listesi işlemleri henüz uygulanmamıştır.
+
+Tema düzenlemeleri için [tema rehberine](docs/THEME.md) bak.

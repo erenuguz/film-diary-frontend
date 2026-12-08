@@ -1,6 +1,3 @@
-import {getPopularMovies} from '@/features/catalog/api/catalogApi';
-import {toMovie} from '@/features/catalog/mappers/movieMapper';
-
 const heroData = {
     title: 'İzlediklerini hatırla. Birlikte ne izleyeceğinizi keşfet.',
     description:
@@ -17,14 +14,7 @@ const heroData = {
         },
     },
 
-    loadPosters: async () => {
-        const data = await getPopularMovies(1);
-
-        return data.items
-            .map(toMovie)
-            .filter((movie) => movie.posterUrl)
-            .slice(0, 3);
-    },
+    posterCount: 3,
 };
 
 export default heroData;

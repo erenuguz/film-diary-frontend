@@ -6,6 +6,7 @@ export default function SearchResults({
     series,
     loading,
     error,
+    warnings = [],
     onSelect,
 }) {
     const hasResults = movies.length > 0 || series.length > 0;
@@ -18,7 +19,11 @@ export default function SearchResults({
                 <p role="alert">Arama yapılamadı. Tekrar deneyebilirsin.</p>
             )}
 
-            {!loading && !error && !hasResults && (
+            {!loading && !error && warnings.map((warning) => (
+                <p key={warning} role="status">{warning}</p>
+            ))}
+
+            {!loading && !error && !hasResults && warnings.length === 0 && (
                 <p role="status">Sonuç bulunamadı.</p>
             )}
 

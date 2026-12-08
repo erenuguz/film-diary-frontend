@@ -7,17 +7,19 @@ export default function ActiveFilters({
     onClear,
     yearLabel,
     onYearRemove,
+    ratingLabel,
+    onRatingRemove,
 }) {
-    if (filters.length === 0 && !yearLabel) return null;
+    if (filters.length === 0 && !yearLabel && !ratingLabel) return null;
 
     return (
         <div
             className="discover-active-filters"
             role="group"
-            aria-label="Seçili türler"
+            aria-label="Seçili filtreler"
         >
             <span className="discover-active-filters__label">
-                Seçili türler
+                Seçili filtreler
             </span>
 
             {filters.map((filter) => (
@@ -30,6 +32,10 @@ export default function ActiveFilters({
 
             {yearLabel && (
                 <FilterChip label={yearLabel} onRemove={onYearRemove} />
+            )}
+
+            {ratingLabel && (
+                <FilterChip label={ratingLabel} onRemove={onRatingRemove} />
             )}
 
             <button

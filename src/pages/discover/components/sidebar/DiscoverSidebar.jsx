@@ -1,8 +1,8 @@
 import FiltersHeader from './components/FiltersHeader';
 import GenreFilter from './components/GenreFilter';
-import YearFilter from './components/YearFilter';
-import RatingFilter from './components/RatingFilter';
 import HideWatchedFilter from './components/HideWatchedFilter';
+import RatingFilter from './components/RatingFilter';
+import YearFilter from './components/YearFilter';
 import './DiscoverSidebar.css';
 
 export default function DiscoverSidebar({
@@ -15,6 +15,10 @@ export default function DiscoverSidebar({
     yearTo,
     onYearChange,
     yearError,
+    minRating,
+    maxRating,
+    onRatingChange,
+    ratingError,
 }) {
     return (
         <aside className="discover-sidebar" aria-label="İçerik filtreleri">
@@ -31,7 +35,12 @@ export default function DiscoverSidebar({
                 onYearChange={onYearChange}
                 error={yearError}
             />
-            <RatingFilter />
+            <RatingFilter
+                minRating={minRating}
+                maxRating={maxRating}
+                onRatingChange={onRatingChange}
+                error={ratingError}
+            />
             <HideWatchedFilter />
         </aside>
     );

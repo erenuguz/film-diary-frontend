@@ -10,13 +10,13 @@ export function usePopularMovies() {
     });
 
     useEffect(() => {
-        let isActive = true;
+        const controller = new AbortController();
 
         async function loadMovies() {
             try {
-                const data = await getPopularMovies(1);
+                const data = await getPopularMovies(1, {signal: controller.signal});
 
-                if (isActive) {
+                if (!controller.signal.aborted) {
                     setState({
                         movies: data.items.map(toMovie),
                         loading: false,
@@ -24,7 +24,7 @@ export function usePopularMovies() {
                     });
                 }
             } catch (error) {
-                if (isActive) {
+                if (!controller.signal.aborted) {
                     setState({
                         movies: [],
                         loading: false,
@@ -37,7 +37,7 @@ export function usePopularMovies() {
         loadMovies();
 
         return () => {
-            isActive = false;
+            controller.abort();
         };
     }, []);
 

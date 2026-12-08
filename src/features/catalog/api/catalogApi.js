@@ -1,111 +1,46 @@
 import {getJson} from '@/api/httpClient';
+import {buildDiscoverQuery} from './buildDiscoverQuery';
 
-export function getMovieDetails(tmdbId) {
-    return getJson(`/api/catalog/tmdb/movies/${tmdbId}`);
+export function getMovieDetails(tmdbId, options) {
+    return getJson(`/api/catalog/tmdb/movies/${tmdbId}`, options);
 }
 
-export function getPopularMovies(page = 1) {
-    return getJson(`/api/catalog/tmdb/movies/popular?page=${page}`);
-}
-export function searchMovies(query, page = 1) {
-    const params = new URLSearchParams({
-        query,
-        page: String(page),
-    });
-
-    return getJson(`/api/catalog/tmdb/movies/search?${params}`);
-}
-export function getSeriesDetails(tmdbId) {
-    return getJson(`/api/catalog/tmdb/series/${tmdbId}`);
-}
-export function searchSeries(query, page = 1) {
-    const params = new URLSearchParams({
-        query,
-        page: String(page),
-    });
-
-    return getJson(`/api/catalog/tmdb/series/search?${params}`);
-}
-export function getPopularSeries(page = 1) {
-    return getJson(`/api/catalog/tmdb/series/popular?page=${page}`);
-}
-export function getMovieGenres() {
-    return getJson('/api/catalog/tmdb/movies/genres');
+export function getPopularMovies(page = 1, options) {
+    return getJson(`/api/catalog/tmdb/movies/popular?page=${page}`, options);
 }
 
-export function getSeriesGenres() {
-    return getJson('/api/catalog/tmdb/series/genres');
-}
-export function discoverMovies(
-    page = 1,
-    genreIds = [],
-    yearFrom = '',
-    yearTo = '',
-    sort = 'popular',
-    minRating = '',
-    maxRating = ''
-) {
-    const params = new URLSearchParams({
-        page: String(page),
-        sort,
-    });
-
-    if (genreIds.length > 0) {
-        params.set('genreIds', genreIds.join(','));
-    }
-
-    if (yearFrom !== '') {
-        params.set('yearFrom', String(yearFrom));
-    }
-
-    if (yearTo !== '') {
-        params.set('yearTo', String(yearTo));
-    }
-
-    if (minRating !== '') {
-        params.set('minRating', String(Number(minRating)));
-    }
-
-    if (maxRating !== '') {
-        params.set('maxRating', String(Number(maxRating)));
-    }
-
-    return getJson(`/api/catalog/tmdb/movies/discover?${params}`);
+export function searchMovies(query, page = 1, options) {
+    const params = new URLSearchParams({query, page: String(page)});
+    return getJson(`/api/catalog/tmdb/movies/search?${params}`, options);
 }
 
-export function discoverSeries(
-    page = 1,
-    genreIds = [],
-    yearFrom = '',
-    yearTo = '',
-    sort = 'popular',
-    minRating = '',
-    maxRating = ''
-) {
-    const params = new URLSearchParams({
-        page: String(page),
-        sort,
-    });
+export function getMovieGenres(options) {
+    return getJson('/api/catalog/tmdb/movies/genres', options);
+}
 
-    if (genreIds.length > 0) {
-        params.set('genreIds', genreIds.join(','));
-    }
+export function discoverMovies(filters = {}, options) {
+    const params = buildDiscoverQuery(filters);
+    return getJson(`/api/catalog/tmdb/movies/discover?${params}`, options);
+}
 
-    if (yearFrom !== '') {
-        params.set('yearFrom', String(yearFrom));
-    }
+export function getSeriesDetails(tmdbId, options) {
+    return getJson(`/api/catalog/tmdb/series/${tmdbId}`, options);
+}
 
-    if (yearTo !== '') {
-        params.set('yearTo', String(yearTo));
-    }
+export function getPopularSeries(page = 1, options) {
+    return getJson(`/api/catalog/tmdb/series/popular?page=${page}`, options);
+}
 
-    if (minRating !== '') {
-        params.set('minRating', String(Number(minRating)));
-    }
+export function searchSeries(query, page = 1, options) {
+    const params = new URLSearchParams({query, page: String(page)});
+    return getJson(`/api/catalog/tmdb/series/search?${params}`, options);
+}
 
-    if (maxRating !== '') {
-        params.set('maxRating', String(Number(maxRating)));
-    }
+export function getSeriesGenres(options) {
+    return getJson('/api/catalog/tmdb/series/genres', options);
+}
 
-    return getJson(`/api/catalog/tmdb/series/discover?${params}`);
+export function discoverSeries(filters = {}, options) {
+    const params = buildDiscoverQuery(filters);
+    return getJson(`/api/catalog/tmdb/series/discover?${params}`, options);
 }

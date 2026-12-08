@@ -5,7 +5,7 @@ export default function DiscoverEmptyState({onClear, canClear}) {
     return (
         <EmptyState
             title="Sonuç bulunamadı"
-            description="Farklı bir adla arayabilir veya aramayı temizleyebilirsin."
+            description="Aramanı veya filtrelerini değiştirerek tekrar deneyebilirsin."
             icon={
                 <svg
                     viewBox="0 0 24 24"
@@ -21,7 +21,7 @@ export default function DiscoverEmptyState({onClear, canClear}) {
             }
         >
             <Button onClick={onClear} disabled={!canClear}>
-                Aramayı temizle
+                Arama ve filtreleri temizle
             </Button>
         </EmptyState>
     );

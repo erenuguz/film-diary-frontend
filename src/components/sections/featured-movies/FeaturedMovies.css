@@ -17,4 +17,9 @@
         );
         gap: var(--featured-movies-grid-gap);
     }
+
+    .featured-movies__status {
+        color: var(--featured-movies-status-color);
+        font-size: var(--featured-movies-status-font-size);
+    }
 }

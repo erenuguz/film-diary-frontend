@@ -1,7 +1,0 @@
-@layer components {
-    .discover-load-more {
-        display: flex;
-        justify-content: center;
-        margin-top: var(--discover-load-more-margin-top);
-    }
-}

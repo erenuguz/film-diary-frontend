@@ -75,8 +75,6 @@
     }
     @media (max-width: 768px) {
         :root {
-            --discover-is-mobile: 1;
-
             --content-summary-columns: minmax(0, 1fr);
             --content-summary-gap: var(--space-6);
             --content-poster-width: 180px;

@@ -8,21 +8,3 @@ export const sortOptions = [
     {value: 'newest', label: 'En yeni çıkanlar'},
     {value: 'votes', label: 'En çok değerlendirilen'},
 ];
-export const genreOptions = [
-    {value: 'drama', label: 'Dram'},
-    {value: 'science-fiction', label: 'Bilim kurgu'},
-    {value: 'comedy', label: 'Komedi'},
-    {value: 'thriller', label: 'Gerilim'},
-    {value: 'romance', label: 'Romantik'},
-    {value: 'animation', label: 'Animasyon'},
-];
-export const countryOptions = [
-    {value: 'TR', label: 'Türkiye'},
-    {value: 'US', label: 'ABD'},
-    {value: 'GB', label: 'Birleşik Krallık'},
-    {value: 'FR', label: 'Fransa'},
-    {value: 'DE', label: 'Almanya'},
-    {value: 'KR', label: 'Güney Kore'},
-    {value: 'JP', label: 'Japonya'},
-    {value: 'IN', label: 'Hindistan'},
-];

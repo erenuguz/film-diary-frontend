@@ -31,4 +31,10 @@
         height: 100%;
         object-fit: var(--hero-poster-object-fit);
     }
+
+    .hero-visual__status {
+        grid-column: 1 / -1;
+        color: var(--hero-status-color);
+        font-size: var(--hero-status-font-size);
+    }
 }

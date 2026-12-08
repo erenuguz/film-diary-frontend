@@ -1,34 +1,48 @@
 # Tema ve bileşen stilleri
 
-Tasarımın merkezi `src/styles/theme.css` dosyasıdır. Renk, yazı, boyut, boşluk, kenarlık, gölge, katman sırası ve ekran eşikleri burada yönetilir.
+`src/styles/theme.css` giriş dosyasıdır. Tasarım değerlerini aşağıdaki dosyalardan yükler:
 
-## Bir tasarımı değiştirmek
+| Dosya | Görevi |
+|---|---|
+| `theme/tokens.css` | Yazı, boşluk, köşe, süre ve katman gibi ortak değerler |
+| `theme/colors.css` | Açık ve koyu temanın renk paletleri |
+| `theme/components.css` | Bileşenlere ait boyutlar ve ortak değerlere bağlantılar |
+| `theme/responsive.css` | Ekran eşikleri ve hareket azaltma tercihi |
 
-- Genel bir değişiklik için `--color-*`, `--font-*`, `--space-*`, `--radius-*` gibi ortak değerleri düzenle.
-- Tek bileşeni değiştirmek için o bileşenin değişkenlerini düzenle. Örneğin `--search-results-background` kutuyu, `--search-result-item-poster-width` satırdaki afişi yönetir.
-- Bileşen CSS dosyaları bu değişkenleri kullanır ve HTML elemanlarının temel yerleşimini tanımlar. JSX dosyaları içeriği ve davranışı yönetir.
+Yollar `src/styles` klasörüne göredir. Her bileşenin CSS dosyası kendi yerleşimini ve tema değişkenlerini nasıl kullandığını tanımlar.
 
-Örneğin tema dosyasındaki `--search-results-background: var(--color-surface-raised)` genel yüzey rengine bağlıdır. Buraya farklı bir renk yazarsan yalnızca arama kutusu değişir.
+## Tasarımı değiştirmek
+
+Genel renk değişikliği için `colors.css` içindeki ilgili paleti değiştir. Tek bileşenin tasarımı için `components.css` içindeki bileşen değişkenlerini düzenle. Aynı değişkeni aynı kapsamda birden fazla kez tanımlama.
+
+Film ve dizi kartları ayrı dosyalara ve ayrı değişkenlere sahiptir. İkisi de ortak renk paletini kullanabilir; dizi kartının değişkenlerini film kartının değişkenlerine bağlama.
+
+`display: flex`, `min-width: 0`, `width: 100%` ve liste sıfırlamaları gibi yapısal kurallar için ayrı değişken gerekmez. Renk, yazı boyutu, boşluk, köşe, gölge ve ayarlanabilir ölçüler tema dosyalarında tutulur. JSX içinde tasarım değerleri yazma.
 
 ## Yeni bileşen eklemek
 
-1. Bileşenin JSX ve CSS dosyalarını kendi klasöründe oluştur.
-2. Tasarım değerlerini tema dosyasındaki ilgili bileşen bölümüne ekle. Önce mevcut genel değişkenlerden yararlan.
-3. CSS kurallarını `@layer components` içine yaz ve değerleri `var(--bilesen-ozelligi)` ile kullan.
-4. Ekran boyutuna bağlı değişiklik gerekiyorsa tema dosyasının sonundaki uygun `@media` grubuna ekle.
+1. JSX ve CSS dosyalarını ilgili bileşen klasöründe oluştur.
+2. Gerekli tasarım değişkenlerini `components.css` içinde tek bir yerde tanımla. Uygunsa mevcut ortak token ve renkleri kullan.
+3. Bileşen CSS'ini `@layer components` içine yaz.
+4. Ekrana bağlı kuralları `responsive.css` içindeki uygun medya sorgusuna ekle.
+5. Kullanımı kaldırılan bileşenlere ait değişkenleri de kontrol et.
 
-`display: flex`, `min-width: 0`, `width: 100%`, liste sıfırlamaları gibi yapısal kuralların her biri için değişken oluşturmak gerekmez. Tasarımı değiştirmek için ayarlanması gereken değerler tema dosyasında bulunmalıdır. Yeni bir açıklama veya buton eklemek gibi içerik değişiklikleri ise JSX'te yapılır.
+CSS katman sırası `theme`, `base`, `components`, `responsive` şeklindedir. Katmanların dışına bileşen kuralları yazma; normal katmansız kurallar bunlardan daha önceliklidir.
 
-## Ekran boyutları ve CSS önceliği
+## Ekran boyutları
 
-Ekran eşikleri tema dosyasının `responsive` bölümünde birer kez tanımlıdır. Şu an 1024px, 768px ve 600px kullanılır. Daha geniş eşik önce, daha dar eşik sonra uygulanır.
+Header, 1024px ve altında mobil düzene geçer. Keşfet kartları 768px altında iki, 768px ve üzerinde üç, 1024px ve üzerinde dört, 1280px ve üzerinde beş sütundur. Keşfet filtreleri 768px altında kartların üstünde görünür.
 
-CSS değişkenleri doğrudan `@media` koşulunda kullanılamaz. Bu nedenle ekran koşulları da tema dosyasında toplanmıştır. `theme`, `base`, `components`, `responsive` katmanları, tema dosyası önce yüklense bile mobil kuralların bileşen kurallarından sonra uygulanmasını sağlar. `base` genel sıfırlamaları, `components` bileşenlerin temel yapısını taşır. Katmanların dışına bileşen kuralı yazma; dışarıdaki normal kurallar bu katmanlardan daha önceliklidir.
+Diğer bölümlerde 600px ve 768px dar ekran kuralları; Keşfet başlığında 640px düzen değişikliği bulunur. CSS değişkenleri doğrudan medya sorgusu koşulunda kullanılamadığı için eşiklerin kendileri `responsive.css` içinde yönetilir.
 
-Header ve mobil filtrelerin JavaScript davranışı, aynı medya gruplarında değişen `--header-is-mobile` ve `--discover-is-mobile` bayraklarını `src/styles/theme.js` üzerinden okur. Böylece eşik değiştirirken JavaScript dosyalarında ayrıca piksel değeri aramak gerekmez. Bu bayrakları ilgili medya grubundan ayırma.
+Header'ın JavaScript davranışı, medya sorgusunun değiştirdiği `--header-is-mobile` değerini `src/styles/theme.js` üzerinden okur. Header eşiğini değiştirirken bu bağlantıyı koru.
 
-`prefers-reduced-motion` tercihi tema dosyasında geçiş sürelerini azaltır. Hover gibi ekran genişliğine bağlı olmayan etkileşim kuralları kendi bileşen CSS dosyasında kalır.
+`prefers-reduced-motion` durumunda geçiş süreleri azaltılır ve kart afişlerinin büyümesi kapatılır.
+
+## Tema seçimi
+
+Header'daki simge açık/koyu tema arasında geçiş yapar. Tercih `film-diary-theme` anahtarıyla saklanır. `public/theme-init.js`, ilk yüklemede React çalışmadan önce tercihi uygular; React tarafını `src/features/theme` yönetir.
 
 ## Kontrol
 
-Değişiklikten sonra `npm run lint` ve `npm run build` çalıştır. Görünümü masaüstünde ve mobilde kontrol et. Arama kutusunun renk, yükseklik ve afiş boyutunu tema dosyasından değiştirerek bağlantıyı doğrulayabilirsin.
+`npm run lint` ve `npm run build` çalıştır. Her iki temada mobil ve masaüstünü kontrol et. Tema değişkeninde yapılan bir değişikliğin ilgili bileşene yansıdığını, klavye odağını ve hareket azaltma tercihini dene.

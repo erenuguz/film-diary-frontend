@@ -1,17 +1,7 @@
 import {useEffect, useState} from 'react';
 import discoverData from '../data/discoverData';
 
-export function useDiscoverContents(
-    category,
-    page,
-    query = '',
-    genreIds = [],
-    yearFrom = '',
-    yearTo = '',
-    sort = 'popular',
-    minRating = '',
-    maxRating = ''
-) {
+export function useDiscoverContents(filters, {enabled = true} = {}) {
     const [state, setState] = useState({
         requestKey: null,
         items: [],
@@ -19,100 +9,61 @@ export function useDiscoverContents(
         totalResults: 0,
         error: null,
     });
-
-    const searchTerm = query.trim();
-    const genreKey = genreIds.join(',');
-
-    const requestKey = JSON.stringify([
-        category,
-        page,
-        searchTerm,
-        genreKey,
-        yearFrom,
-        yearTo,
-        sort,
-        minRating,
-        maxRating,
-    ]);
+    const requestKey = JSON.stringify({...filters, query: filters.query.trim()});
 
     useEffect(() => {
-        let isActive = true;
+        if (!enabled) return;
 
-        const timer = setTimeout(
-            async () => {
-                try {
-                    const source = discoverData[category];
+        const controller = new AbortController();
+        const params = JSON.parse(requestKey);
+        const {category, query, page, yearFrom, yearTo, minRating, maxRating} = params;
+        const source = discoverData[category];
+        const hasTypedFilter = Boolean(query) || [yearFrom, yearTo, minRating, maxRating]
+            .some((value) => value !== '');
 
-                    const selectedGenreIds = genreKey
-                        ? genreKey.split(',').map(Number)
-                        : [];
+        const timer = setTimeout(async () => {
+            try {
+                const options = {signal: controller.signal};
+                const response = query
+                    ? await source.searchPage(query, page, options)
+                    : await source.loadPage(params, options);
 
-                    const response = searchTerm
-                        ? await source.searchPage(searchTerm, page)
-                        : await source.loadPage(
-                              page,
-                              selectedGenreIds,
-                              yearFrom,
-                              yearTo,
-                              sort,
-                              minRating,
-                              maxRating
-                          );
-
-                    if (isActive) {
-                        setState({
-                            requestKey,
-                            items: response.items.map(source.mapItem),
-                            totalPages: Math.min(response.totalPages, 500),
-                            totalResults: response.totalResults,
-                            error: null,
-                        });
-                    }
-                } catch (error) {
-                    if (isActive) {
-                        setState({
-                            requestKey,
-                            items: [],
-                            totalPages: 0,
-                            totalResults: 0,
-                            error: error.message,
-                        });
-                    }
+                if (!controller.signal.aborted) {
+                    setState({
+                        requestKey,
+                        items: response.items.map(source.mapItem),
+                        totalPages: Math.min(response.totalPages, 500),
+                        totalResults: response.totalResults,
+                        error: null,
+                    });
                 }
-            },
-            searchTerm ||
-                yearFrom !== '' ||
-                yearTo !== '' ||
-                minRating !== '' ||
-                maxRating !== ''
-                ? 400
-                : 0
-        );
+            } catch (error) {
+                if (!controller.signal.aborted) {
+                    setState({
+                        requestKey,
+                        items: [],
+                        totalPages: 0,
+                        totalResults: 0,
+                        error: error.message,
+                    });
+                }
+            }
+        }, hasTypedFilter ? 400 : 0);
 
         return () => {
             clearTimeout(timer);
-            isActive = false;
+            controller.abort();
         };
-    }, [
-        category,
-        page,
-        searchTerm,
-        genreKey,
-        yearFrom,
-        yearTo,
-        sort,
-        requestKey,
-        minRating,
-        maxRating,
-    ]);
+    }, [requestKey, enabled]);
 
-    const loading = state.requestKey !== requestKey;
+    const loading = enabled && state.requestKey !== requestKey;
+    const hasCurrentResult = enabled && !loading;
 
     return {
-        items: loading ? [] : state.items,
-        totalPages: loading ? 0 : state.totalPages,
-        totalResults: loading ? 0 : state.totalResults,
-        error: loading ? null : state.error,
+        items: hasCurrentResult ? state.items : [],
+        totalPages: hasCurrentResult ? state.totalPages : 0,
+        totalResults: hasCurrentResult ? state.totalResults : 0,
+        error: hasCurrentResult ? state.error : null,
         loading,
     };
 }
