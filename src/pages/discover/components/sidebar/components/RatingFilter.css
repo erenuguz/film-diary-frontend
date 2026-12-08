@@ -1,26 +1,49 @@
 @layer components {
-    .discover-rating-options {
-        display: flex;
-        flex-wrap: wrap;
+    .discover-rating__fields {
+        display: grid;
+        grid-template-columns: repeat(
+            var(--discover-rating-field-columns),
+            minmax(0, 1fr)
+        );
         gap: var(--discover-filter-field-gap);
     }
-    .discover-rating-option {
-        position: relative;
+
+    .discover-rating__field {
+        display: grid;
+        gap: var(--discover-rating-label-gap);
+        color: var(--color-text-muted);
+        font-size: var(--discover-rating-label-font-size);
     }
-    .discover-rating-option input {
-        position: absolute;
-        opacity: 0;
-    }
-    .discover-rating-option span {
-        display: block;
+
+    .discover-rating__field input {
+        width: 100%;
+        min-width: 0;
         padding: var(--discover-filter-input-padding);
         border: var(--border-width) solid var(--color-border);
         border-radius: var(--discover-filter-radius);
-        color: var(--discover-filter-option-color);
+        background: var(--color-surface);
+        color: var(--color-text-secondary);
+        font: inherit;
         font-size: var(--discover-filter-option-font-size);
+        font-variant-numeric: tabular-nums;
     }
-    .discover-rating-option input:checked + span {
-        background: var(--discover-filter-rating-selected-background);
-        border-color: var(--color-accent);
+
+    .discover-rating__field input::placeholder {
+        color: var(--color-text-muted);
+    }
+
+    .discover-rating__field input:focus-visible {
+        outline: var(--discover-filter-focus-outline);
+        outline-offset: var(--discover-filter-focus-offset);
+    }
+
+    .discover-rating__field input[aria-invalid='true'] {
+        border-color: var(--color-error);
+    }
+
+    .discover-rating__error {
+        margin: var(--discover-rating-error-margin);
+        color: var(--color-error);
+        font-size: var(--discover-rating-error-font-size);
     }
 }

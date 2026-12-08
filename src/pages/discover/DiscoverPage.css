@@ -17,4 +17,9 @@
         align-items: start;
         gap: var(--discover-layout-gap);
     }
+    .discover__header {
+        padding-bottom: var(--discover-header-padding-bottom);
+        margin-bottom: var(--discover-header-margin-bottom);
+        border-bottom: var(--border-width) solid var(--color-border);
+    }
 }

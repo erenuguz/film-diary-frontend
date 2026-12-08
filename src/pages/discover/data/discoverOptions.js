@@ -8,11 +8,6 @@ export const sortOptions = [
     {value: 'newest', label: 'En yeni çıkanlar'},
     {value: 'votes', label: 'En çok değerlendirilen'},
 ];
-export const ratingOptions = [
-    {value: 'all', label: 'Tümü'},
-    {value: '3', label: '3+'},
-    {value: '4', label: '4+'},
-];
 export const genreOptions = [
     {value: 'drama', label: 'Dram'},
     {value: 'science-fiction', label: 'Bilim kurgu'},

@@ -290,6 +290,11 @@
         --footer-nav-link-font-size: var(--font-size-sm);
         --footer-nav-link-font-weight: var(--font-weight-medium);
         --footer-nav-transition-duration: var(--duration-fast);
+        --discover-rating-field-columns: 2;
+        --discover-rating-label-gap: 6px;
+        --discover-rating-label-font-size: 10px;
+        --discover-rating-error-margin: 8px 0 0;
+        --discover-rating-error-font-size: 11px;
         --discover-background: var(--color-background);
         --discover-max-width: 1440px;
         --discover-padding-block: var(--space-12);
@@ -677,6 +682,13 @@
         --discover-tabs-active-line: var(--color-accent);
         --discover-tabs-hover-color: var(--color-discover-tab-hover);
         --discover-tabs-hover-line: var(--color-discover-tab-hover-line);
+        --discover-genres-toggle-margin-top: 12px;
+        --discover-genres-toggle-padding: 4px 0;
+        --discover-genres-toggle-font-size: 11px;
+        --discover-genres-toggle-color: var(--color-text-secondary);
+        --discover-genres-toggle-hover-color: var(--color-accent);
+        --discover-filter-focus-outline: 2px solid var(--color-accent);
+        --discover-filter-focus-offset: 3px;
         --discover-filter-header-font-size: 12px;
         --discover-filter-clear-font-size: 10px;
         --discover-filter-note-font-size: 11px;
@@ -692,6 +704,17 @@
         --discover-filter-group-padding: 20px;
         --discover-filter-option-color: var(--color-text-secondary);
         --discover-filter-rating-selected-background: var(--color-accent-soft);
+        --discover-active-filters-gap: 8px;
+        --discover-active-filters-label-color: var(--color-text-muted);
+        --discover-active-filters-label-font-size: 10px;
+
+        --discover-active-filter-chip-padding: 5px 10px;
+        --discover-active-filter-chip-border: 1px solid var(--color-border);
+        --discover-active-filter-chip-radius: 999px;
+        --discover-active-filter-chip-background: var(--color-accent-soft);
+        --discover-active-filter-chip-color: var(--color-text-secondary);
+        --discover-active-filter-chip-font-size: 11px;
+        --discover-active-filter-chip-line-height: 16px;
         --discover-results-toolbar-gap: 12px;
         --discover-results-toolbar-margin-bottom: 24px;
         --discover-results-toolbar-font-size: 11px;
@@ -719,6 +742,28 @@
         --theme-toggle-color: var(--color-text-secondary);
         --theme-toggle-border-color: var(--color-border);
         --theme-toggle-hover-background: var(--color-surface-hover);
+        --discover-heading-direction: column;
+        --discover-heading-alignment: stretch;
+        --discover-heading-main-gap: 24px;
+        --discover-heading-search-flex: 0 1 auto;
+
+        --discover-header-padding-bottom: 18px;
+        --discover-header-margin-bottom: 32px;
+
+        --discover-tabs-gap: 18px;
+        --discover-tabs-padding-bottom: 6px;
+
+        --discover-active-filters-gap: 8px;
+        --discover-active-filters-margin-top: 18px;
+        --discover-active-filters-label-color: var(--color-text-muted);
+        --discover-active-filters-label-font-size: 10px;
+        --discover-active-filters-clear-padding: 4px 6px;
+
+        --discover-selected-chip-gap: 4px;
+        --discover-selected-chip-padding: 3px 7px;
+        --discover-selected-chip-radius: 999px;
+        --discover-selected-chip-font-size: 11px;
+        --discover-selected-chip-remove-size: 18px;
         --theme-toggle-hover-color: var(--color-accent);
     }
 }

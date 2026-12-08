@@ -29,3 +29,83 @@ export function searchSeries(query, page = 1) {
 export function getPopularSeries(page = 1) {
     return getJson(`/api/catalog/tmdb/series/popular?page=${page}`);
 }
+export function getMovieGenres() {
+    return getJson('/api/catalog/tmdb/movies/genres');
+}
+
+export function getSeriesGenres() {
+    return getJson('/api/catalog/tmdb/series/genres');
+}
+export function discoverMovies(
+    page = 1,
+    genreIds = [],
+    yearFrom = '',
+    yearTo = '',
+    sort = 'popular',
+    minRating = '',
+    maxRating = ''
+) {
+    const params = new URLSearchParams({
+        page: String(page),
+        sort,
+    });
+
+    if (genreIds.length > 0) {
+        params.set('genreIds', genreIds.join(','));
+    }
+
+    if (yearFrom !== '') {
+        params.set('yearFrom', String(yearFrom));
+    }
+
+    if (yearTo !== '') {
+        params.set('yearTo', String(yearTo));
+    }
+
+    if (minRating !== '') {
+        params.set('minRating', String(Number(minRating)));
+    }
+
+    if (maxRating !== '') {
+        params.set('maxRating', String(Number(maxRating)));
+    }
+
+    return getJson(`/api/catalog/tmdb/movies/discover?${params}`);
+}
+
+export function discoverSeries(
+    page = 1,
+    genreIds = [],
+    yearFrom = '',
+    yearTo = '',
+    sort = 'popular',
+    minRating = '',
+    maxRating = ''
+) {
+    const params = new URLSearchParams({
+        page: String(page),
+        sort,
+    });
+
+    if (genreIds.length > 0) {
+        params.set('genreIds', genreIds.join(','));
+    }
+
+    if (yearFrom !== '') {
+        params.set('yearFrom', String(yearFrom));
+    }
+
+    if (yearTo !== '') {
+        params.set('yearTo', String(yearTo));
+    }
+
+    if (minRating !== '') {
+        params.set('minRating', String(Number(minRating)));
+    }
+
+    if (maxRating !== '') {
+        params.set('maxRating', String(Number(maxRating)));
+    }
+
+    return getJson(`/api/catalog/tmdb/series/discover?${params}`);
+}

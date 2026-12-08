@@ -1,23 +1,44 @@
-import Button from '@/components/ui/button/Button';
 import FilterChip from '@/components/ui/filter-chip/FilterChip';
 import './ActiveFilters.css';
 
-export default function ActiveFilters({filters}) {
-    if (filters.length === 0) return null;
+export default function ActiveFilters({
+    filters,
+    onRemove,
+    onClear,
+    yearLabel,
+    onYearRemove,
+}) {
+    if (filters.length === 0 && !yearLabel) return null;
 
     return (
-        <div className="discover-active-filters">
+        <div
+            className="discover-active-filters"
+            role="group"
+            aria-label="Seçili türler"
+        >
             <span className="discover-active-filters__label">
-                Aktif filtreler
+                Seçili türler
             </span>
 
             {filters.map((filter) => (
-                <FilterChip key={filter.id} label={filter.label} />
+                <FilterChip
+                    key={filter.id}
+                    label={filter.name}
+                    onRemove={() => onRemove(filter.id)}
+                />
             ))}
 
-            <Button variant="ghost" size="small">
-                Filtreleri Temizle
-            </Button>
+            {yearLabel && (
+                <FilterChip label={yearLabel} onRemove={onYearRemove} />
+            )}
+
+            <button
+                type="button"
+                className="discover-active-filters__clear"
+                onClick={onClear}
+            >
+                Temizle
+            </button>
         </div>
     );
 }

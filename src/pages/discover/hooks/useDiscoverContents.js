@@ -1,7 +1,17 @@
 import {useEffect, useState} from 'react';
 import discoverData from '../data/discoverData';
 
-export function useDiscoverContents(category, page, query = '') {
+export function useDiscoverContents(
+    category,
+    page,
+    query = '',
+    genreIds = [],
+    yearFrom = '',
+    yearTo = '',
+    sort = 'popular',
+    minRating = '',
+    maxRating = ''
+) {
     const [state, setState] = useState({
         requestKey: null,
         items: [],
@@ -11,7 +21,19 @@ export function useDiscoverContents(category, page, query = '') {
     });
 
     const searchTerm = query.trim();
-    const requestKey = JSON.stringify([category, page, searchTerm]);
+    const genreKey = genreIds.join(',');
+
+    const requestKey = JSON.stringify([
+        category,
+        page,
+        searchTerm,
+        genreKey,
+        yearFrom,
+        yearTo,
+        sort,
+        minRating,
+        maxRating,
+    ]);
 
     useEffect(() => {
         let isActive = true;
@@ -21,9 +43,21 @@ export function useDiscoverContents(category, page, query = '') {
                 try {
                     const source = discoverData[category];
 
+                    const selectedGenreIds = genreKey
+                        ? genreKey.split(',').map(Number)
+                        : [];
+
                     const response = searchTerm
                         ? await source.searchPage(searchTerm, page)
-                        : await source.loadPage(page);
+                        : await source.loadPage(
+                              page,
+                              selectedGenreIds,
+                              yearFrom,
+                              yearTo,
+                              sort,
+                              minRating,
+                              maxRating
+                          );
 
                     if (isActive) {
                         setState({
@@ -46,14 +80,31 @@ export function useDiscoverContents(category, page, query = '') {
                     }
                 }
             },
-            searchTerm ? 300 : 0,
+            searchTerm ||
+                yearFrom !== '' ||
+                yearTo !== '' ||
+                minRating !== '' ||
+                maxRating !== ''
+                ? 400
+                : 0
         );
 
         return () => {
             clearTimeout(timer);
             isActive = false;
         };
-    }, [category, page, searchTerm, requestKey]);
+    }, [
+        category,
+        page,
+        searchTerm,
+        genreKey,
+        yearFrom,
+        yearTo,
+        sort,
+        requestKey,
+        minRating,
+        maxRating,
+    ]);
 
     const loading = state.requestKey !== requestKey;
 

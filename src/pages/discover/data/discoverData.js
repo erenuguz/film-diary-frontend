@@ -1,8 +1,10 @@
 import {
-    getPopularMovies,
-    getPopularSeries,
     searchMovies,
     searchSeries,
+    getMovieGenres,
+    getSeriesGenres,
+    discoverMovies,
+    discoverSeries,
 } from '@/features/catalog/api/catalogApi';
 
 import {toMovie} from '@/features/catalog/mappers/movieMapper';
@@ -12,16 +14,18 @@ const discoverData = {
     movie: {
         title: 'Filmler',
         contentLabel: 'film',
-        loadPage: getPopularMovies,
+        loadPage: discoverMovies,
         searchPage: searchMovies,
         mapItem: toMovie,
+        loadGenres: getMovieGenres,
     },
     series: {
         title: 'Diziler',
         contentLabel: 'dizi',
-        loadPage: getPopularSeries,
+        loadPage: discoverSeries,
         searchPage: searchSeries,
         mapItem: toSeries,
+        loadGenres: getSeriesGenres,
     },
 };
 

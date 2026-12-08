@@ -20,4 +20,13 @@
     .discover-year__fields input::placeholder {
         color: var(--color-text-muted);
     }
+    .discover-year__error {
+        margin: var(--discover-year-error-margin);
+        color: var(--color-error);
+        font-size: var(--discover-year-error-font-size);
+    }
+
+    .discover-year__fields input[aria-invalid='true'] {
+        border-color: var(--color-error);
+    }
 }

@@ -5,13 +5,32 @@ import RatingFilter from './components/RatingFilter';
 import HideWatchedFilter from './components/HideWatchedFilter';
 import './DiscoverSidebar.css';
 
-export default function DiscoverSidebar({onClear, canClear}) {
+export default function DiscoverSidebar({
+    onClear,
+    canClear,
+    category,
+    selectedGenreIds,
+    onGenreToggle,
+    yearFrom,
+    yearTo,
+    onYearChange,
+    yearError,
+}) {
     return (
         <aside className="discover-sidebar" aria-label="İçerik filtreleri">
             <FiltersHeader onClear={onClear} canClear={canClear} />
-            <p className="discover-sidebar__note">Ek filtreler yakında.</p>
-            <GenreFilter />
-            <YearFilter />
+            <GenreFilter
+                key={category}
+                category={category}
+                selectedGenreIds={selectedGenreIds}
+                onGenreToggle={onGenreToggle}
+            />
+            <YearFilter
+                yearFrom={yearFrom}
+                yearTo={yearTo}
+                onYearChange={onYearChange}
+                error={yearError}
+            />
             <RatingFilter />
             <HideWatchedFilter />
         </aside>

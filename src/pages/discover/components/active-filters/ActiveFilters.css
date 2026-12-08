@@ -1,13 +1,43 @@
 @layer components {
     .discover-active-filters {
+        --filter-chip-gap: var(--discover-selected-chip-gap);
+        --filter-chip-padding: var(--discover-selected-chip-padding);
+        --filter-chip-background: var(--color-accent-soft);
+        --filter-chip-text-color: var(--color-text-secondary);
+        --filter-chip-border-color: var(--color-border);
+        --filter-chip-radius: var(--discover-selected-chip-radius);
+        --filter-chip-font-size: var(--discover-selected-chip-font-size);
+        --filter-chip-font-weight: var(--font-weight-medium);
+        --filter-chip-remove-size: var(--discover-selected-chip-remove-size);
+
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         gap: var(--discover-active-filters-gap);
-        margin-bottom: var(--discover-active-filters-margin-bottom);
+        margin-top: var(--discover-active-filters-margin-top);
     }
+
     .discover-active-filters__label {
         color: var(--discover-active-filters-label-color);
         font-size: var(--discover-active-filters-label-font-size);
+    }
+
+    .discover-active-filters__clear {
+        padding: var(--discover-active-filters-clear-padding);
+        border: 0;
+        background: transparent;
+        color: var(--color-text-muted);
+        font: inherit;
+        font-size: var(--discover-active-filters-label-font-size);
+        cursor: pointer;
+    }
+
+    .discover-active-filters__clear:hover {
+        color: var(--color-accent);
+    }
+
+    .discover-active-filters__clear:focus-visible {
+        outline: var(--discover-filter-focus-outline);
+        outline-offset: var(--discover-filter-focus-offset);
     }
 }

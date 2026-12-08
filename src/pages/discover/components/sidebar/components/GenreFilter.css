@@ -3,4 +3,25 @@
         display: grid;
         gap: var(--discover-filter-options-gap);
     }
+
+    .discover-genres-toggle {
+        display: inline-flex;
+        margin-top: var(--discover-genres-toggle-margin-top);
+        padding: var(--discover-genres-toggle-padding);
+        border: 0;
+        background: transparent;
+        color: var(--discover-genres-toggle-color);
+        font: inherit;
+        font-size: var(--discover-genres-toggle-font-size);
+        cursor: pointer;
+    }
+
+    .discover-genres-toggle:hover {
+        color: var(--discover-genres-toggle-hover-color);
+    }
+
+    .discover-genres-toggle:focus-visible {
+        outline: var(--discover-filter-focus-outline);
+        outline-offset: var(--discover-filter-focus-offset);
+    }
 }

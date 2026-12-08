@@ -9,10 +9,27 @@ import DiscoverPagination from './components/DiscoverPagination';
 import DiscoverEmptyState from './components/DiscoverEmptyState';
 import './DiscoverResults.css';
 
-export default function DiscoverResults({category, query, onClear}) {
+export default function DiscoverResults({
+    category,
+    query,
+    genreIds,
+    onClear,
+    yearFrom,
+    yearTo,
+    sort,
+    onSortChange,
+}) {
     const [page, setPage] = useState(1);
     const {items, totalPages, totalResults, loading, error} =
-        useDiscoverContents(category, page, query);
+        useDiscoverContents(
+            category,
+            page,
+            query,
+            genreIds,
+            yearFrom,
+            yearTo,
+            sort
+        );
     const source = discoverData[category];
     return (
         <div className="discover-results" aria-busy={loading}>
@@ -23,7 +40,11 @@ export default function DiscoverResults({category, query, onClear}) {
                     loading={loading}
                     error={error}
                 />
-                <DiscoverSort />
+                <DiscoverSort
+                    value={sort}
+                    onChange={onSortChange}
+                    disabled={Boolean(query.trim())}
+                />
             </div>
             {loading && (
                 <p className="discover-results__status" role="status">
@@ -43,7 +64,12 @@ export default function DiscoverResults({category, query, onClear}) {
                 (items.length === 0 ? (
                     <DiscoverEmptyState
                         onClear={onClear}
-                        canClear={Boolean(query)}
+                        canClear={
+                            Boolean(query.trim()) ||
+                            genreIds.length > 0 ||
+                            yearFrom !== '' ||
+                            yearTo !== ''
+                        }
                     />
                 ) : category === 'movie' ? (
                     <MovieGrid movies={items} />
