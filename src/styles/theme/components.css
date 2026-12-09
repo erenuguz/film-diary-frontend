@@ -110,27 +110,67 @@
         --discover-selected-chip-font-size: 11px;
         --discover-selected-chip-remove-size: 18px;
 
+        --hero-background: var(--color-hero-background);
+        --hero-overlay-z-index: 1;
+        --hero-content-z-index: 2;
+
+        --hero-max-width: 1440px;
+        --hero-min-height: clamp(560px, 75svh, 720px);
+        --hero-padding-top: 64px;
+        --hero-padding-bottom: 96px;
+        --hero-padding-inline: 20px;
+        --hero-gap: 24px;
+
+        --hero-eyebrow-margin-bottom: 24px;
+        --hero-eyebrow-color: var(--color-hero-eyebrow);
+        --hero-eyebrow-font-size: 10px;
+        --hero-eyebrow-font-weight: 500;
+        --hero-eyebrow-letter-spacing: 0.22em;
+
+        --hero-title-color: var(--color-hero-title);
+        --hero-description-color: var(--color-hero-description);
+        --hero-status-color: var(--color-hero-description);
+
+        --hero-overlay-shade: var(--color-hero-shade);
+        --hero-overlay-direction: var(--color-hero-direction);
+        --hero-overlay-mobile: var(--color-hero-mobile);
+        --hero-overlay-mobile-opacity: 1;
+
+        --hero-overlay-bottom: linear-gradient(
+            to top,
+            var(--color-background) 0%,
+            var(--color-hero-bottom-middle) 50%,
+            transparent 100%
+        );
+
+        --hero-secondary-border-color: var(--color-hero-secondary-border);
+        --hero-secondary-hover-background: var(--color-hero-secondary-hover);
+        --hero-background-z-index: 0;
+        --hero-image-fit: cover;
+        --hero-image-position: 65% center;
         --hero-status-color: var(--color-text-muted);
         --hero-status-font-size: var(--font-size-sm);
         --hero-background: var(--color-background);
         --hero-max-width: var(--container-max-width);
-        --hero-min-height: 480px;
+        --hero-min-height: 580px;
         --hero-padding-block: var(--space-12);
         --hero-padding-inline: var(--container-padding-inline);
         --hero-gap: var(--space-10);
-        --hero-content-max-width: 560px;
+        --hero-content-max-width: 650px;
         --hero-content-gap: var(--space-6);
-        --hero-title-color: var(--color-text-primary);
-        --hero-title-font-family: var(--font-family-heading);
-        --hero-title-font-size: clamp(2.5rem, 5vw, 4rem);
-        --hero-title-font-weight: var(--font-weight-bold);
-        --hero-title-line-height: 1.1;
-        --hero-title-letter-spacing: -0.04em;
-        --hero-description-color: var(--color-text-secondary);
-        --hero-description-font-size: var(--font-size-lg);
-        --hero-description-line-height: 1.7;
-        --hero-actions-gap: var(--space-4);
-        --hero-actions-margin-top: var(--space-4);
+        --hero-title-color: var(--color-hero-title);
+        --hero-title-font-family: var(--font-family-serif);
+        --hero-title-font-size: 46px;
+        --hero-title-font-weight: 400;
+        --hero-title-line-height: 1.06;
+        --hero-title-letter-spacing: -0.045em;
+        --hero-description-color: var(--color-hero-description);
+        --hero-description-max-width: 380px;
+        --hero-description-margin-top: 24px;
+        --hero-description-font-size: 14px;
+        --hero-description-line-height: 1.85;
+        --hero-actions-gap: 12px;
+        --hero-actions-margin-top: 32px;
         --hero-visual-max-width: 460px;
         --hero-visual-gap: var(--space-3);
         --hero-poster-aspect-ratio: 2 / 3;

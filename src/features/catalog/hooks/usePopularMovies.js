@@ -14,7 +14,9 @@ export function usePopularMovies() {
 
         async function loadMovies() {
             try {
-                const data = await getPopularMovies(1, {signal: controller.signal});
+                const data = await getPopularMovies(1, {
+                    signal: controller.signal,
+                });
 
                 if (!controller.signal.aborted) {
                     setState({

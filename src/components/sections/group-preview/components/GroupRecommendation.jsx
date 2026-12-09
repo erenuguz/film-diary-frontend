@@ -6,13 +6,6 @@ export default function GroupRecommendation({recommendation}) {
             <span className="group-recommendation__label">Örnek öneri</span>
 
             <div className="group-recommendation__details">
-                <img
-                    src={recommendation.posterUrl}
-                    alt=""
-                    loading="lazy"
-                    className="group-recommendation__poster"
-                />
-
                 <div className="group-recommendation__info">
                     <h3 className="group-recommendation__title">
                         {recommendation.title}

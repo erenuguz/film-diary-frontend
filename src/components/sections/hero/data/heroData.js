@@ -1,20 +1,23 @@
 const heroData = {
-    title: 'İzlediklerini hatırla. Birlikte ne izleyeceğinizi keşfet.',
+    movieId: 157336,
+
+    eyebrow: 'Filmler, diziler ve senin hikâyen',
+
+    titleLines: ['Bir sonraki', 'favorini bul.'],
+
     description:
-        'Film ve dizi günlüğünü oluştur, izlemek istediklerini kaydet ve arkadaş grubunla ortak zevklerinize uygun önerileri keşfet.',
+        'Yeni filmler ve diziler keşfet. İzlediklerini kaydet, kendi listelerini oluştur.',
 
     actions: {
         discover: {
-            label: 'Filmleri Keşfet',
+            label: 'Keşfet',
             href: '/discover',
         },
         register: {
-            label: 'Hesap Oluştur',
+            label: 'Kayıt Ol',
             href: '/register',
         },
     },
-
-    posterCount: 3,
 };
 
 export default heroData;

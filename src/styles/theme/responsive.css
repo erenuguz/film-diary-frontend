@@ -109,27 +109,6 @@
             padding: var(--group-preview-mobile-padding-block)
                 var(--group-preview-mobile-padding-inline);
         }
-        .hero__inner {
-            flex-direction: column;
-            align-items: flex-start;
-            min-height: var(--hero-mobile-min-height);
-            padding: var(--hero-mobile-padding-block)
-                var(--hero-mobile-padding-inline);
-            gap: var(--hero-mobile-gap);
-        }
-        .hero-content {
-            max-width: 100%;
-        }
-        .hero-content__description {
-            font-size: var(--hero-mobile-description-font-size);
-        }
-        .hero-visual {
-            max-width: var(--hero-mobile-visual-max-width);
-            margin-inline: auto;
-        }
-        .hero-visual__poster:nth-child(2) {
-            transform: translateY(calc(-1 * var(--hero-mobile-poster-offset)));
-        }
         .status-page {
             padding-inline: var(--status-page-mobile-padding-inline);
         }
@@ -153,6 +132,12 @@
             --discover-heading-alignment: center;
             --discover-heading-search-flex: 0 1 var(--discover-search-max-width);
         }
+        .hero {
+            --hero-min-height: 640px;
+            --hero-padding-inline: 32px;
+            --hero-image-position: center;
+            --hero-overlay-mobile-opacity: 0;
+        }
     }
     @media (min-width: 768px) {
         .discover {
@@ -175,6 +160,10 @@
             --discover-layout-gap: 48px;
             --discover-movie-grid-columns: 4;
             --discover-series-grid-columns: 4;
+        }
+        .hero {
+            --hero-min-height: 680px;
+            --hero-padding-inline: 40px;
         }
     }
     @media (min-width: 1280px) {

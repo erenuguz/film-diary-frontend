@@ -9,7 +9,7 @@ export default function HomePage() {
 
     return (
         <>
-            <Hero movies={movies} loading={loading} error={error} />
+            <Hero />
             <FeaturedMovies movies={movies} loading={loading} error={error} />
             <Features />
             <GroupPreview />

@@ -1,15 +1,20 @@
+import HeroActions from './HeroActions';
 import heroData from '../data/heroData';
 import './HeroContent.css';
-import HeroActions from './HeroActions';
 
 export default function HeroContent() {
     return (
         <div className="hero-content">
+            <p className="hero-content__eyebrow">{heroData.eyebrow}</p>
+
             <h1 id="hero-title" className="hero-content__title">
-                {heroData.title}
+                {heroData.titleLines.map((line) => (
+                    <span key={line}>{line} </span>
+                ))}
             </h1>
 
             <p className="hero-content__description">{heroData.description}</p>
+
             <HeroActions />
         </div>
     );

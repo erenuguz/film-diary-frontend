@@ -1,0 +1,15 @@
+@layer components {
+    .hero-background {
+        position: absolute;
+        inset: 0;
+        z-index: var(--hero-background-z-index);
+        pointer-events: none;
+    }
+
+    .hero-background__image {
+        width: 100%;
+        height: 100%;
+        object-fit: var(--hero-image-fit);
+        object-position: var(--hero-image-position);
+    }
+}

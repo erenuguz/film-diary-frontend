@@ -1,12 +1,19 @@
 @layer components {
     .hero-content {
-        display: flex;
-        flex-direction: column;
-        gap: var(--hero-content-gap);
         width: 100%;
         max-width: var(--hero-content-max-width);
         min-width: 0;
     }
+
+    .hero-content__eyebrow {
+        margin-bottom: var(--hero-eyebrow-margin-bottom);
+        color: var(--hero-eyebrow-color);
+        font-size: var(--hero-eyebrow-font-size);
+        font-weight: var(--hero-eyebrow-font-weight);
+        letter-spacing: var(--hero-eyebrow-letter-spacing);
+        text-transform: uppercase;
+    }
+
     .hero-content__title {
         color: var(--hero-title-color);
         font-family: var(--hero-title-font-family);
@@ -15,7 +22,14 @@
         line-height: var(--hero-title-line-height);
         letter-spacing: var(--hero-title-letter-spacing);
     }
+
+    .hero-content__title > span {
+        display: block;
+    }
+
     .hero-content__description {
+        max-width: var(--hero-description-max-width);
+        margin-top: var(--hero-description-margin-top);
         color: var(--hero-description-color);
         font-size: var(--hero-description-font-size);
         line-height: var(--hero-description-line-height);

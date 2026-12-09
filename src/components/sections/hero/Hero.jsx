@@ -1,18 +1,33 @@
+import {useMovieDetails} from '@/features/catalog/hooks/useMovieDetails';
+import HeroBackground from './components/HeroBackground';
 import HeroContent from './components/HeroContent';
-import HeroVisual from './components/HeroVisual';
+import HeroOverlays from './components/HeroOverlays';
 import heroData from './data/heroData';
 import './Hero.css';
 
-export default function Hero({movies, loading, error}) {
-    const posters = movies
-        .filter((movie) => movie.posterUrl)
-        .slice(0, heroData.posterCount);
+export default function Hero() {
+    const {movie, loading, error} = useMovieDetails(heroData.movieId);
+
+    const message = loading
+        ? 'Arka plan görseli yükleniyor...'
+        : error || !movie?.backdropUrl
+          ? 'Arka plan görseli şu anda gösterilemiyor.'
+          : '';
 
     return (
         <section className="hero" aria-labelledby="hero-title">
+            {movie?.backdropUrl && <HeroBackground url={movie.backdropUrl} />}
+
+            <HeroOverlays />
+
             <div className="hero__inner">
                 <HeroContent />
-                <HeroVisual posters={posters} loading={loading} error={error} />
+
+                {message && (
+                    <p className="hero__status" role="status">
+                        {message}
+                    </p>
+                )}
             </div>
         </section>
     );

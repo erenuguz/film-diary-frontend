@@ -16,7 +16,6 @@ const groupPreviewData = {
         title: 'Arrival',
         year: 2016,
         genres: 'Bilim kurgu · Dram · Gizem',
-        posterUrl: '/images/posters/arrival.jpg',
         description:
             'Bilim kurgu, dram ve gizemi buluşturan bir film; grubun farklı ilgi alanlarını bir araya getiren örnek bir seçim.',
     },

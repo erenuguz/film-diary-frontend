@@ -1,5 +1,23 @@
 @layer theme {
     :root,
+    :root {
+        --color-hero-background: #191b18;
+        --color-hero-title: #eeeee7;
+        --color-hero-description: #ced3c7;
+        --color-hero-eyebrow: #c0cfb0;
+        --color-hero-shade: rgba(16, 21, 15, 0.3);
+
+        --color-hero-direction: linear-gradient(
+            to right,
+            rgba(25, 27, 24, 0.95) 0%,
+            rgba(25, 27, 24, 0.65) 50%,
+            rgba(25, 27, 24, 0.1) 100%
+        );
+
+        --color-hero-mobile: rgba(25, 27, 24, 0.25);
+        --color-hero-secondary-border: rgba(255, 255, 255, 0.38);
+        --color-hero-secondary-hover: rgba(255, 255, 255, 0.14);
+    }
     :root[data-theme='light'] {
         color-scheme: light;
 
@@ -8,7 +26,7 @@
         --color-surface: #fafaf7;
         --color-surface-raised: #efefe8;
         --color-surface-hover: #e9edde;
-
+        --color-hero-bottom-middle: rgba(245, 244, 240, 0.1);
         /* Metinler */
         --color-text-primary: #282d27;
         --color-text-secondary: #66715c;
@@ -65,7 +83,7 @@
         --color-surface: #21241f;
         --color-surface-raised: #292d26;
         --color-surface-hover: #32392d;
-
+        --color-hero-bottom-middle: rgba(25, 27, 24, 0.1);
         /* Metinler */
         --color-text-primary: #eeeee7;
         --color-text-secondary: #bcc2b3;
