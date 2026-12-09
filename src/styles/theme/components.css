@@ -111,87 +111,71 @@
         --discover-selected-chip-remove-size: 18px;
 
         --hero-background: var(--color-hero-background);
+        --hero-background-z-index: 0;
         --hero-overlay-z-index: 1;
         --hero-content-z-index: 2;
 
         --hero-max-width: 1440px;
-        --hero-min-height: clamp(560px, 75svh, 720px);
+        --hero-min-height: 580px;
         --hero-padding-top: 64px;
         --hero-padding-bottom: 96px;
         --hero-padding-inline: 20px;
         --hero-gap: 24px;
 
+        --hero-content-max-width: 650px;
+        --hero-content-gap: 24px;
+
+        --hero-image-fit: cover;
+        --hero-image-position: 65% center;
+
         --hero-eyebrow-margin-bottom: 24px;
         --hero-eyebrow-color: var(--color-hero-eyebrow);
         --hero-eyebrow-font-size: 10px;
-        --hero-eyebrow-font-weight: 500;
+        --hero-eyebrow-font-weight: var(--font-weight-medium);
         --hero-eyebrow-letter-spacing: 0.22em;
 
         --hero-title-color: var(--color-hero-title);
-        --hero-description-color: var(--color-hero-description);
-        --hero-status-color: var(--color-hero-description);
-
-        --hero-overlay-shade: var(--color-hero-shade);
-        --hero-overlay-direction: var(--color-hero-direction);
-        --hero-overlay-mobile: var(--color-hero-mobile);
-        --hero-overlay-mobile-opacity: 1;
-
-        --hero-overlay-bottom: linear-gradient(
-            to top,
-            var(--color-background) 0%,
-            var(--color-hero-bottom-middle) 50%,
-            transparent 100%
-        );
-
-        --hero-secondary-border-color: var(--color-hero-secondary-border);
-        --hero-secondary-hover-background: var(--color-hero-secondary-hover);
-        --hero-background-z-index: 0;
-        --hero-image-fit: cover;
-        --hero-image-position: 65% center;
-        --hero-status-color: var(--color-text-muted);
-        --hero-status-font-size: var(--font-size-sm);
-        --hero-background: var(--color-background);
-        --hero-max-width: var(--container-max-width);
-        --hero-min-height: 580px;
-        --hero-padding-block: var(--space-12);
-        --hero-padding-inline: var(--container-padding-inline);
-        --hero-gap: var(--space-10);
-        --hero-content-max-width: 650px;
-        --hero-content-gap: var(--space-6);
-        --hero-title-color: var(--color-hero-title);
         --hero-title-font-family: var(--font-family-serif);
         --hero-title-font-size: 46px;
-        --hero-title-font-weight: 400;
+        --hero-title-font-weight: var(--font-weight-regular);
         --hero-title-line-height: 1.06;
         --hero-title-letter-spacing: -0.045em;
+
         --hero-description-color: var(--color-hero-description);
         --hero-description-max-width: 380px;
         --hero-description-margin-top: 24px;
         --hero-description-font-size: 14px;
         --hero-description-line-height: 1.85;
-        --hero-actions-gap: 12px;
+
         --hero-actions-margin-top: 32px;
-        --hero-visual-max-width: 460px;
-        --hero-visual-gap: var(--space-3);
-        --hero-poster-aspect-ratio: 2 / 3;
-        --hero-poster-radius: var(--radius-lg);
-        --hero-poster-border-color: var(--color-border);
-        --hero-poster-shadow: var(--shadow-md);
-        --hero-poster-background: linear-gradient(
-            135deg,
-            var(--color-surface-raised) 0%,
-            var(--color-background) 100%
+        --hero-actions-gap: 12px;
+
+        --hero-overlay-shade: var(--color-hero-shade);
+        --hero-overlay-direction: var(--color-hero-direction);
+        --hero-overlay-mobile: var(--color-hero-mobile);
+        --hero-overlay-mobile-opacity: 1;
+        --hero-overlay-bottom: linear-gradient(
+            to top,
+            var(--color-background) 0%,
+            transparent 12%
+        ), linear-gradient(
+            to top,
+            var(--color-hero-bottom-dark) 0%,
+            var(--color-hero-bottom-soft) 50%,
+            transparent 100%
         );
-        --hero-poster-offset: var(--space-6);
-        --hero-poster-object-fit: cover;
-        --hero-mobile-min-height: auto;
-        --hero-mobile-padding-block: var(--space-10);
-        --hero-mobile-padding-inline: var(--container-padding-inline-mobile);
-        --hero-mobile-gap: var(--space-12);
-        --hero-mobile-description-font-size: var(--font-size-md);
-        --hero-mobile-visual-max-width: 380px;
-        --hero-mobile-poster-offset: var(--space-3);
-        --hero-visual-columns: 3;
+
+        --hero-status-color: var(--color-hero-description);
+        --hero-status-font-size: var(--font-size-xs);
+
+        --hero-secondary-background: var(--color-hero-secondary-background);
+        --hero-secondary-border-color: var(--color-hero-secondary-border);
+        --hero-secondary-hover-background: var(--color-hero-secondary-hover);
+
+        --hero-button-height: 48px;
+        --hero-button-padding: 12px 24px;
+        --hero-button-font-size: 13px;
+        --hero-button-radius: 8px;
 
         --featured-movies-status-color: var(--color-text-muted);
         --featured-movies-status-font-size: var(--font-size-sm);
@@ -696,6 +680,9 @@
         --content-page-padding-inline: var(--space-6);
         --content-page-title-color: var(--color-text-primary);
         --content-page-title-font-size: clamp(28px, 4vw, 44px);
+        --content-page-title-font-weight: var(--font-weight-bold);
+        --content-page-title-line-height: var(--line-height-tight);
+        --content-page-title-letter-spacing: var(--letter-spacing-heading);
         --content-summary-columns: var(--content-poster-width) minmax(0, 1fr);
         --content-summary-gap: var(--space-10);
         --content-summary-details-gap: var(--space-6);
@@ -748,5 +735,21 @@
         --theme-toggle-border-color: var(--color-border);
         --theme-toggle-hover-background: var(--color-surface-hover);
         --theme-toggle-hover-color: var(--color-accent);
+    }
+    .hero {
+        --button-medium-height: var(--hero-button-height);
+        --button-medium-padding: var(--hero-button-padding);
+        --button-medium-font-size: var(--hero-button-font-size);
+        --button-radius: var(--hero-button-radius);
+        --button-shadow: none;
+        --button-primary-background: var(--color-hero-primary-background);
+        --button-primary-hover-background: var(--color-hero-primary-hover);
+        --button-primary-active-background: var(--color-hero-primary-hover);
+        --button-primary-text-color: var(--color-hero-primary-text);
+        --button-secondary-background: var(--hero-secondary-background);
+        --button-secondary-hover-background: var(--hero-secondary-hover-background);
+        --button-secondary-active-background: var(--hero-secondary-hover-background);
+        --button-secondary-text-color: var(--hero-title-color);
+        --button-secondary-border-color: var(--hero-secondary-border-color);
     }
 }
