@@ -1,5 +1,9 @@
 @layer components {
     .header-logo {
+        --brand-mark-size: var(--header-logo-mark-size);
+        display: inline-flex;
+        align-items: center;
+        gap: var(--header-logo-mark-gap);
         flex-shrink: 0;
         color: var(--header-logo-color);
         font-family: var(--header-logo-font-family);

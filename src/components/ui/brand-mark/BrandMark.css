@@ -1,0 +1,12 @@
+@layer components {
+    .brand-mark {
+        flex-shrink: 0;
+        width: var(--brand-mark-size);
+        height: var(--brand-mark-size);
+        color: var(--brand-mark-color);
+        stroke-width: var(--brand-mark-stroke-width);
+    }
+    .brand-mark__leaf {
+        fill-opacity: var(--brand-mark-fill-opacity);
+    }
+}

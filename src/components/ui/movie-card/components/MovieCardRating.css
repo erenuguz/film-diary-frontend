@@ -16,6 +16,7 @@
         line-height: 1;
     }
     .movie-card-rating__value {
+        color: var(--movie-card-rating-value-color);
         font-variant-numeric: tabular-nums;
     }
 }

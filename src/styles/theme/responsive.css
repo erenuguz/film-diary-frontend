@@ -66,11 +66,10 @@
         .button.header-toggle {
             display: inline-flex;
         }
-        .featured-movies__grid {
-            grid-template-columns: repeat(
-                var(--featured-movies-grid-columns-tablet),
-                minmax(0, 1fr)
-            );
+        .footer {
+            --footer-grid-columns: minmax(0, 1fr) auto;
+            --footer-copyright-text-align: start;
+            --footer-gap: 24px;
         }
     }
     @media (max-width: 768px) {
@@ -84,7 +83,6 @@
             );
         }
         .footer__inner {
-            flex-direction: column;
             align-items: flex-start;
             padding-inline: var(--footer-mobile-padding-inline);
         }
@@ -114,12 +112,14 @@
         }
     }
     @media (max-width: 600px) {
-        .featured-movies__grid {
-            grid-template-columns: repeat(
-                var(--featured-movies-grid-columns-mobile),
-                minmax(0, 1fr)
-            );
-            gap: var(--featured-movies-grid-gap-mobile);
+        .footer {
+            --footer-grid-columns: minmax(0, 1fr);
+            --footer-gap: 20px;
+        }
+        :root[data-theme='dark'] .header {
+            --header-logo-font-size: 22px;
+            --header-logo-mark-size: 28px;
+            --header-logo-mark-gap: 8px;
         }
     }
     @media (min-width: 640px) {
@@ -140,6 +140,14 @@
             --hero-title-font-size: 66px;
             --hero-description-font-size: 15px;
         }
+        .featured-movies {
+            --featured-movies-grid-columns: 3;
+        }
+        :root[data-theme='dark'] .hero {
+            --hero-min-height: 480px;
+            --hero-title-font-size: 64px;
+            --hero-description-font-size: 16px;
+        }
     }
     @media (min-width: 768px) {
         .discover {
@@ -153,6 +161,9 @@
         .discover-sidebar {
             position: sticky;
             top: var(--discover-sidebar-sticky-top);
+        }
+        .featured-movies {
+            --featured-movies-grid-columns: 4;
         }
     }
     @media (min-width: 1024px) {
@@ -168,12 +179,27 @@
             --hero-padding-inline: 40px;
             --hero-title-font-size: 80px;
         }
+        .featured-movies {
+            --featured-movies-grid-columns: 5;
+        }
+        :root[data-theme='dark'] .hero {
+            --hero-min-height: 540px;
+            --hero-title-font-size: 76px;
+            --hero-padding-top: 48px;
+            --hero-padding-bottom: 64px;
+        }
     }
     @media (min-width: 1280px) {
         .discover {
             --discover-padding-block-start: 48px;
             --discover-movie-grid-columns: 5;
             --discover-series-grid-columns: 5;
+        }
+        .featured-movies {
+            --featured-movies-grid-columns: 6;
+        }
+        :root[data-theme='dark'] .hero {
+            --hero-min-height: 560px;
         }
     }
     @media (prefers-reduced-motion: reduce) {

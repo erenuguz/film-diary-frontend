@@ -22,4 +22,24 @@
         color: var(--featured-movies-status-color);
         font-size: var(--featured-movies-status-font-size);
     }
+
+.featured-movies .section-header {
+        --section-header-title-font-family: var(--featured-movies-title-font-family);
+        --section-header-title-font-size: var(--featured-movies-title-font-size);
+        --section-header-title-font-weight: var(--featured-movies-title-font-weight);
+        --section-header-margin-bottom: var(--featured-movies-heading-margin-bottom);
+        --section-header-link-font-size: var(--featured-movies-link-font-size);
+        --section-header-link-color: var(--color-text-primary);
+    }
+
+    .featured-movies .section-header__link {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--featured-movies-link-gap);
+    }
+
+    .featured-movies .section-header__link::after {
+        content: '→';
+        font-size: var(--featured-movies-link-icon-size);
+    }
 }

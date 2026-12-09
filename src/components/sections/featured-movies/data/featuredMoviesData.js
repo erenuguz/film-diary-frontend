@@ -1,9 +1,9 @@
 const featuredMoviesData = {
-    title: 'Keşfedilecek Filmler',
-    description: 'Bir sonraki izleme listen için yeni hikâyeler keşfet.',
+    title: 'Popüler Filmler',
+    description: '',
     linkLabel: 'Tümünü Gör',
     linkHref: '/discover',
-    visibleCount: 5,
+    visibleCount: 6,
 };
 
 export default featuredMoviesData;

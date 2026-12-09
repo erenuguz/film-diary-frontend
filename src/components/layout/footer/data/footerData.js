@@ -3,8 +3,10 @@ const footerData = {
         name: 'Film Diary',
         href: '/',
         description:
-            'İzlediklerini kaydet, yeni hikâyeler keşfet ve arkadaşlarınla birlikte ne izleyeceğinize karar ver.',
+            'Filmler, diziler ve senin hikâyen.',
     },
+    socials: ['Instagram', 'X', 'YouTube'],
+    copyright: 'Tüm hakları saklıdır.',
     links: [
         {
             id: 'discover',

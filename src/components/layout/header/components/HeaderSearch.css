@@ -5,4 +5,20 @@
         margin-inline-start: auto;
         position: relative;
     }
+
+.header-search .input {
+        padding-inline-start: var(--header-search-input-leading-space);
+    }
+
+    .header-search__icon {
+        position: absolute;
+        left: var(--header-search-icon-inset);
+        top: 50%;
+        transform: translateY(-50%);
+        width: var(--header-search-leading-icon-size);
+        height: var(--header-search-leading-icon-size);
+        color: var(--header-search-leading-icon-color);
+        stroke-width: var(--header-search-leading-icon-stroke-width);
+        pointer-events: none;
+    }
 }

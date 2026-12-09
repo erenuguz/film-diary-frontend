@@ -29,6 +29,17 @@ export default function HeaderSearch({autoFocus = false}) {
 
     return (
         <div ref={searchRef} className="header-search" role="search">
+            <svg
+                className="header-search__icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeLinecap="round"
+                aria-hidden="true"
+            >
+                <circle cx="10.5" cy="10.5" r="6.5" />
+                <path d="m16 16 4.5 4.5" />
+            </svg>
             <Input
                 type="search"
                 name="search"

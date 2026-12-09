@@ -1,6 +1,7 @@
+import {Link} from 'react-router';
+import BrandMark from '@/components/ui/brand-mark/BrandMark';
 import footerData from '../data/footerData';
 import './FooterBrand.css';
-import {Link} from 'react-router';
 
 export default function FooterBrand() {
     const {brand} = footerData;
@@ -12,7 +13,8 @@ export default function FooterBrand() {
                 className="footer-brand__name"
                 aria-label="Film Diary ana sayfa"
             >
-                {brand.name}
+                <BrandMark />
+                <span>{brand.name}</span>
             </Link>
 
             <p className="footer-brand__description">{brand.description}</p>

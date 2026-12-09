@@ -9,6 +9,10 @@
         min-width: 0;
     }
     .footer-brand__name {
+        --brand-mark-size: var(--footer-brand-mark-size);
+        display: inline-flex;
+        align-items: center;
+        gap: var(--footer-brand-mark-gap);
         color: var(--footer-brand-name-color);
         font-family: var(--footer-brand-name-font-family);
         font-size: var(--footer-brand-name-font-size);

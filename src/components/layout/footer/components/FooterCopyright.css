@@ -1,0 +1,10 @@
+@layer components {
+    .footer-copyright {
+        display: grid;
+        gap: var(--footer-copyright-gap);
+        color: var(--footer-copyright-color);
+        font-size: var(--footer-copyright-font-size);
+        line-height: var(--footer-copyright-line-height);
+        text-align: var(--footer-copyright-text-align);
+    }
+}

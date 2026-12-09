@@ -8,6 +8,7 @@
         list-style: none;
     }
     .header-nav__link {
+        position: relative;
         display: inline-flex;
         align-items: center;
         padding-block: var(--header-nav-link-padding-block);
@@ -26,5 +27,15 @@
         .header-nav__link:hover {
             color: var(--header-nav-link-hover-color);
         }
+    }
+
+.header-nav__link--active::after {
+        content: '';
+        position: absolute;
+        inset-inline: 0;
+        bottom: 0;
+        height: var(--header-nav-active-line-height);
+        border-radius: var(--radius-pill);
+        background: var(--header-nav-active-line-color);
     }
 }

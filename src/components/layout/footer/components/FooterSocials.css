@@ -1,0 +1,20 @@
+@layer components {
+    .footer-socials {
+        display: flex;
+        align-items: center;
+        gap: var(--footer-social-gap);
+        color: var(--footer-social-color);
+    }
+
+    .footer-socials__item {
+        display: inline-flex;
+    }
+
+    .footer-socials svg {
+        width: var(--footer-social-icon-size);
+        height: var(--footer-social-icon-size);
+        stroke-width: var(--footer-social-icon-stroke-width);
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+}

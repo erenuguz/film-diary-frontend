@@ -6,4 +6,10 @@
         gap: var(--hero-actions-gap);
         margin-top: var(--hero-actions-margin-top);
     }
+
+.hero-actions__play {
+        flex-shrink: 0;
+        width: var(--hero-action-icon-size);
+        height: var(--hero-action-icon-size);
+    }
 }

@@ -6,6 +6,11 @@
     }
 
     .hero-content__eyebrow {
+        display: inline-flex;
+        max-width: 100%;
+        padding: var(--hero-eyebrow-padding);
+        border-radius: var(--hero-eyebrow-radius);
+        background: var(--hero-eyebrow-background);
         margin-bottom: var(--hero-eyebrow-margin-bottom);
         color: var(--hero-eyebrow-color);
         font-size: var(--hero-eyebrow-font-size);

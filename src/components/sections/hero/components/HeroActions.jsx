@@ -7,7 +7,12 @@ export default function HeroActions() {
 
     return (
         <div className="hero-actions">
-            <Button href={discover.href}>{discover.label}</Button>
+            <Button href={discover.href}>
+                <svg className="hero-actions__play" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M4 2.5 13 8 4 13.5Z" fill="currentColor" />
+                </svg>
+                {discover.label}
+            </Button>
 
             <Button href={register.href} variant="secondary">
                 {register.label}

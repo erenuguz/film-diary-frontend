@@ -5,15 +5,6 @@
         overflow: hidden;
         background: var(--hero-background);
 
-        --button-secondary-background: transparent;
-        --button-secondary-text-color: var(--hero-title-color);
-        --button-secondary-border-color: var(--hero-secondary-border-color);
-        --button-secondary-hover-background: var(
-            --hero-secondary-hover-background
-        );
-        --button-secondary-active-background: var(
-            --hero-secondary-hover-background
-        );
     }
 
     .hero__inner {

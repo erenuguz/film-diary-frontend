@@ -5,6 +5,7 @@
         z-index: var(--z-header);
         background: var(--header-background);
         box-shadow: var(--header-shadow);
+        border-bottom: var(--header-border-width) solid var(--header-border-color);
     }
     .header__inner {
         display: flex;
@@ -22,5 +23,19 @@
     .header__theme-toggle {
         display: flex;
         align-items: center;
+    }
+
+.header__inner,
+    .header-mobile-panel,
+    .header-mobile-search {
+        --input-radius: var(--header-control-radius);
+        --input-min-height: var(--header-control-height);
+        --input-font-size: var(--header-control-font-size);
+        --input-background: var(--header-control-background);
+        --button-radius: var(--header-control-radius);
+        --button-medium-height: var(--header-control-height);
+        --button-medium-padding: var(--header-button-padding);
+        --button-medium-font-size: var(--header-control-font-size);
+        --button-shadow: none;
     }
 }

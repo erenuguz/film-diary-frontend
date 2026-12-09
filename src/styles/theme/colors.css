@@ -22,6 +22,9 @@
         --color-hero-primary-hover: #c3d3b2;
         --color-hero-primary-text: #1c271a;
         --color-hero-secondary-background: rgba(255, 255, 255, 0.05);
+        --color-hero-eyebrow-background: rgba(120, 172, 128, 0.16);
+        --color-featured-rating-background: rgba(3, 9, 13, 0.78);
+        --color-featured-rating-text: #ffffff;
     }
     :root,
     :root[data-theme='light'] {
@@ -84,47 +87,47 @@
         color-scheme: dark;
 
         /* Zeminler */
-        --color-background: #191b18;
-        --color-surface: #21241f;
-        --color-surface-raised: #292d26;
-        --color-surface-hover: #32392d;
+        --color-background: #080f13;
+        --color-surface: #10191e;
+        --color-surface-raised: #142027;
+        --color-surface-hover: #1c2c32;
         /* Metinler */
-        --color-text-primary: #eeeee7;
-        --color-text-secondary: #bcc2b3;
-        --color-text-muted: #989f8e;
-        --color-text-on-accent: #1c271a;
+        --color-text-primary: #f2f1e9;
+        --color-text-secondary: #b0b9bc;
+        --color-text-muted: #879398;
+        --color-text-on-accent: #0b1810;
 
         /* Vurgu */
-        --color-accent: #b0c39c;
-        --color-accent-hover: #c3d3b2;
-        --color-accent-active: #9caf88;
-        --color-accent-soft: #303b29;
+        --color-accent: #9bcba1;
+        --color-accent-hover: #b3d9b7;
+        --color-accent-active: #85b88d;
+        --color-accent-soft: #182e25;
 
         /* Kenarlıklar */
-        --color-border: #383d33;
-        --color-border-strong: #4b5343;
-        --color-divider: #32372d;
+        --color-border: #243037;
+        --color-border-strong: #3e5058;
+        --color-divider: #1b272d;
 
         /* Sayfa yüzeyleri */
-        --color-header-surface: rgba(25, 27, 24, 0.94);
-        --color-footer-surface: #161814;
-        --color-backdrop: rgba(0, 0, 0, 0.65);
+        --color-header-surface: rgba(8, 15, 19, 0.96);
+        --color-footer-surface: #080f13;
+        --color-backdrop: rgba(3, 9, 13, 0.72);
 
         /* Bileşenler */
         --color-rating: #f5c518;
-        --color-card-title-hover: #c3d3b2;
-        --color-search-focus: #94a780;
-        --color-pagination-text: #bccdab;
+        --color-card-title-hover: #b3d9b7;
+        --color-search-focus: #9bcba1;
+        --color-pagination-text: #b3d9b7;
         --color-error: #efa99c;
         --color-disabled-text: #737b69;
 
         /* Keşfet */
-        --color-discover-tab-inactive: #969f8a;
-        --color-discover-tab-hover: #c3d3b2;
-        --color-discover-tab-hover-line: #637654;
-        --color-discover-count: #bccdab;
-        --color-discover-year: #989f8e;
-        --color-discover-group-title: #a0aa94;
+        --color-discover-tab-inactive: #8d999d;
+        --color-discover-tab-hover: #d9e5dc;
+        --color-discover-tab-hover-line: #4e6b5d;
+        --color-discover-count: #b8d2bd;
+        --color-discover-year: #879398;
+        --color-discover-group-title: #9aaba6;
 
         /* Afiş üzerindeki kontroller */
         --color-on-image: #ffffff;
@@ -132,7 +135,19 @@
         --color-image-control-border: rgba(255, 255, 255, 0.2);
 
         /* Gölgeler */
-        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
-        --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.12);
+        --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.24);
+        --color-hero-background: #080f13;
+        --color-hero-title: #f3f2e8;
+        --color-hero-description: #e0e5e5;
+        --color-hero-eyebrow: #b5d5b5;
+        --color-hero-shade: rgba(4, 11, 17, 0.12);
+        --color-hero-direction: linear-gradient(90deg, rgba(8, 15, 19, 0.96) 0%, rgba(8, 15, 19, 0.68) 35%, rgba(8, 15, 19, 0.16) 65%, rgba(8, 15, 19, 0.03) 100%);
+        --color-hero-mobile: rgba(4, 11, 17, 0.18);
+        --color-hero-bottom-dark: rgba(8, 15, 19, 0.98);
+        --color-hero-bottom-soft: rgba(8, 15, 19, 0.10);
+        --color-hero-primary-background: #9bcba1;
+        --color-hero-primary-hover: #b3d9b7;
+        --color-hero-primary-text: #09170e;
     }
 }
