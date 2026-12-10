@@ -9,8 +9,8 @@
         row-gap: var(--discover-series-grid-row-gap);
     }
 
-    .discover-series-list--list { grid-template-columns: minmax(0, 1fr); gap: var(--discover-list-gap); }
-    .discover-series-list--list .series-card { display: grid; grid-template-columns: var(--discover-list-poster-width) minmax(0, 1fr); align-items: center; gap: var(--discover-list-gap); padding: var(--discover-list-padding); border: var(--border-width) solid var(--color-border); border-radius: var(--discover-sidebar-radius); background: var(--color-surface); }
-    .discover-series-list--list .series-card-info { padding: 0; }
-    .discover-series-list--list .series-card-info__title a { white-space: normal; }
+    .discover-series-list--list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--discover-list-gap);
+    }
 }

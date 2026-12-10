@@ -866,14 +866,34 @@
         --header-base-height: var(--header-min-height);
         --header-compact-offset: 8px;
         --header-mobile-compact-offset: 6px;
-        --header-compact-height: calc(var(--header-min-height) - var(--header-compact-offset));
+        --header-compact-height: calc(
+            var(--header-min-height) - var(--header-compact-offset)
+        );
         --header-compact-padding-block: 8px;
         --header-glass-blur: 16px;
         --header-glass-saturation: 1.15;
         --header-scrolled-background: var(--color-header-scrolled-surface);
         --header-scrolled-shadow: var(--shadow-header-scrolled);
         --header-nav-indicator-duration: var(--duration-normal);
-
+        --series-horizontal-poster-width: 140px;
+        --series-horizontal-poster-ratio: 2 / 3;
+        --series-horizontal-poster-radius: 10px;
+        --series-horizontal-poster-hover-scale: 1.035;
+        --series-horizontal-padding: 18px;
+        --series-horizontal-gap: 24px;
+        --series-horizontal-radius: 16px;
+        --series-horizontal-info-gap: 8px;
+        --series-horizontal-heading-gap: 12px;
+        --series-horizontal-title-font-size: 20px;
+        --series-horizontal-title-line-height: 1.35;
+        --series-horizontal-title-lines: 2;
+        --series-horizontal-meta-font-size: 12px;
+        --series-horizontal-meta-gap: 6px;
+        --series-horizontal-overview-font-size: 14px;
+        --series-horizontal-overview-line-height: 1.6;
+        --series-horizontal-overview-lines: 2;
+        --series-horizontal-action-padding-top: 4px;
+        --series-horizontal-control-size: 32px;
         --discover-horizontal-grid-columns: 1;
         --movie-horizontal-background: var(--color-surface);
         --movie-horizontal-border-color: var(--color-border);
@@ -881,28 +901,27 @@
         --movie-horizontal-shadow: var(--shadow-sm);
         --movie-horizontal-hover-shadow: var(--shadow-md);
         --movie-horizontal-radius: 16px;
-        --movie-horizontal-padding: 14px;
-        --movie-horizontal-gap: 16px;
-        --movie-horizontal-poster-width: 110px;
+        --movie-horizontal-poster-width: 140px;
+        --movie-horizontal-padding: 18px;
+        --movie-horizontal-gap: 24px;
+        --movie-horizontal-title-font-size: 20px;
+        --movie-horizontal-overview-font-size: 14px;
+        --movie-horizontal-info-gap: 12px;
         --movie-horizontal-poster-radius: 10px;
         --movie-horizontal-poster-hover-scale: 1.035;
-        --movie-horizontal-info-gap: 8px;
         --movie-horizontal-heading-gap: 10px;
-        --movie-horizontal-title-font-size: 16px;
         --movie-horizontal-title-line-height: 1.35;
         --movie-horizontal-title-lines: 2;
         --movie-horizontal-meta-gap: 5px;
         --movie-horizontal-meta-font-size: 11px;
         --movie-horizontal-meta-line-height: 1.5;
         --movie-horizontal-overview-lines: 2;
-        --movie-horizontal-overview-font-size: 12px;
         --movie-horizontal-overview-line-height: 1.6;
         --movie-horizontal-action-padding-top: 2px;
         --movie-horizontal-control-size: 32px;
         --movie-horizontal-rating-font-size: 12px;
         --movie-horizontal-empty-icon-size: 28px;
         --movie-horizontal-empty-icon-stroke: 1.4;
-
     }
     .hero {
         --button-medium-height: var(--hero-button-height);

@@ -13,6 +13,7 @@
             --movie-card-poster-hover-scale: 1;
             --movie-horizontal-poster-hover-scale: 1;
             --series-card-poster-hover-scale: 1;
+            --series-horizontal-poster-hover-scale: 1;
         }
 
         :root,

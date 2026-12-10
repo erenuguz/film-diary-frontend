@@ -5,7 +5,10 @@
         }
         .header {
             --header-base-height: var(--header-mobile-min-height);
-            --header-compact-height: calc(var(--header-mobile-min-height) - var(--header-mobile-compact-offset));
+            --header-compact-height: calc(
+                var(--header-mobile-min-height) -
+                    var(--header-mobile-compact-offset)
+            );
         }
         .header__mobile-actions {
             display: flex;
@@ -121,6 +124,7 @@
             --movie-horizontal-gap: 12px;
             --movie-horizontal-title-font-size: 14px;
             --movie-horizontal-info-gap: 6px;
+            --movie-horizontal-overview-font-size: 12px;
         }
         .footer {
             --footer-grid-columns: minmax(0, 1fr);
@@ -130,6 +134,15 @@
             --header-logo-font-size: 22px;
             --header-logo-mark-size: 28px;
             --header-logo-mark-gap: 8px;
+        }
+        .series-horizontal-card {
+            --series-horizontal-poster-width: 88px;
+            --series-horizontal-padding: 12px;
+            --series-horizontal-gap: 12px;
+            --series-horizontal-title-font-size: 14px;
+            --series-horizontal-meta-font-size: 11px;
+            --series-horizontal-overview-font-size: 12px;
+            --series-horizontal-info-gap: 6px;
         }
     }
     @media (min-width: 640px) {
@@ -171,7 +184,9 @@
             top: var(--discover-sidebar-sticky-top);
             --discover-sidebar-toggle-display: none;
             --discover-sidebar-body-display: grid;
-            --discover-sidebar-max-height: calc(100dvh - var(--discover-sidebar-sticky-top) - 24px);
+            --discover-sidebar-max-height: calc(
+                100dvh - var(--discover-sidebar-sticky-top) - 24px
+            );
         }
         .featured-movies {
             --featured-movies-grid-columns: 4;
@@ -198,7 +213,7 @@
     }
     @media (min-width: 1280px) {
         .discover {
-            --discover-horizontal-grid-columns: 2;
+            --discover-horizontal-grid-columns: 1;
         }
         .discover {
             --discover-padding-block-start: 48px;
