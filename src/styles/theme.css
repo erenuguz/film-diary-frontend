@@ -4,5 +4,5 @@
 @import './theme/colors.css';
 @import './theme/components.css';
 @import './theme/responsive.css';
-@import './motion/theme-transition.css';
+@import './motion/theme-switch.css';
 @import './accessibility/reduced-motion.css';

@@ -1,4 +1,4 @@
-let transitionTimer;
+let resetFrame;
 
 export const themeStorageKey = 'film-diary-theme';
 
@@ -21,22 +21,21 @@ export function applyTheme(preference) {
             : preference;
     const root = document.documentElement;
     const changing = root.dataset.theme && root.dataset.theme !== theme;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (changing) {
-        clearTimeout(transitionTimer);
-        delete root.dataset.themeTransition;
-
-        if (!reduceMotion) {
-            root.dataset.themeTransition = 'true';
-            const duration = getComputedStyle(root).getPropertyValue('--duration-theme').trim();
-            const milliseconds = Number.parseFloat(duration) * (duration.endsWith('ms') ? 1 : 1000);
-            transitionTimer = window.setTimeout(() => {
-                delete root.dataset.themeTransition;
-            }, Number.isFinite(milliseconds) ? milliseconds : 0);
-        }
+        cancelAnimationFrame(resetFrame);
+        root.dataset.themeSwitching = 'true';
     }
 
     root.dataset.theme = theme;
     root.style.colorScheme = theme;
+
+    if (changing) {
+        root.getBoundingClientRect();
+        resetFrame = requestAnimationFrame(() => {
+            resetFrame = requestAnimationFrame(() => {
+                delete root.dataset.themeSwitching;
+            });
+        });
+    }
 }
