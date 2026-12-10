@@ -1,0 +1,29 @@
+@layer components {
+    .hero-film-label {
+        position: absolute;
+        right: var(--hero-padding-inline);
+        bottom: var(--hero-film-label-bottom);
+        display: inline-flex;
+        align-items: center;
+        gap: var(--hero-film-label-gap);
+        max-width: calc(100% - var(--hero-padding-inline) * 2);
+        color: var(--hero-film-label-color);
+        font-size: var(--hero-film-label-font-size);
+    }
+
+    .hero-film-label::before {
+        content: '';
+        flex-shrink: 0;
+        width: var(--hero-film-label-line-width);
+        height: var(--hero-film-label-line-height);
+        background: currentColor;
+        opacity: var(--hero-film-label-line-opacity);
+    }
+
+    .hero-film-label__title {
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+}

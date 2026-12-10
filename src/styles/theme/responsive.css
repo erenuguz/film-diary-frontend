@@ -135,7 +135,10 @@
         .hero {
             --hero-min-height: 480px;
             --hero-padding-inline: 32px;
-            --hero-image-position: center;
+            --hero-image-position: right top;
+            --hero-outer-inset: 32px;
+            --hero-margin-top: 32px;
+            --hero-radius: 32px;
             --hero-overlay-mobile-opacity: 0;
             --hero-title-font-size: 64px;
             --hero-description-font-size: 16px;
@@ -170,8 +173,8 @@
             --discover-series-grid-columns: 4;
         }
         .hero {
-            --hero-min-height: 540px;
-            --hero-padding-inline: 40px;
+            --hero-min-height: 560px;
+            --hero-padding-inline: 56px;
             --hero-title-font-size: 76px;
             --hero-padding-top: 48px;
             --hero-padding-bottom: 64px;

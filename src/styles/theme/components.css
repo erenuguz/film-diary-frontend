@@ -37,7 +37,7 @@
         --discover-title-color: var(--color-text-primary);
         --discover-heading-gap: 20px;
         --discover-search-max-width: 300px;
-        --discover-search-background: var(--color-surface);
+        --discover-search-background: var(--color-surface-raised);
         --discover-search-padding: 12px 14px;
         --discover-search-radius: 8px;
         --discover-search-font-size: 12px;
@@ -117,6 +117,17 @@
 
         --hero-max-width: 1360px;
         --hero-min-height: 560px;
+        --hero-margin-top: 24px;
+        --hero-outer-inset: 20px;
+        --hero-radius: 28px;
+        --hero-shadow: var(--shadow-hero);
+        --hero-film-label-bottom: 24px;
+        --hero-film-label-font-size: 11px;
+        --hero-film-label-gap: 12px;
+        --hero-film-label-line-width: 24px;
+        --hero-film-label-line-height: 1px;
+        --hero-film-label-line-opacity: 0.4;
+        --hero-film-label-color: var(--color-hero-description);
         --hero-padding-top: 40px;
         --hero-padding-bottom: 64px;
         --hero-padding-inline: 20px;
@@ -154,12 +165,6 @@
         --hero-overlay-direction: var(--color-hero-direction);
         --hero-overlay-mobile: var(--color-hero-mobile);
         --hero-overlay-mobile-opacity: 1;
-        --hero-overlay-bottom: linear-gradient(
-            to top,
-            var(--color-hero-bottom-dark) 0%,
-            var(--color-hero-bottom-soft) 50%,
-            transparent 100%
-        );
 
         --hero-status-color: var(--color-hero-description);
         --hero-status-font-size: var(--font-size-xs);
@@ -177,9 +182,9 @@
         --featured-movies-status-font-size: var(--font-size-sm);
         --featured-movies-background: var(--color-background);
         --featured-movies-max-width: 1360px;
-        --featured-movies-padding-block: 40px;
+        --featured-movies-padding-block: 56px;
         --featured-movies-padding-inline: 32px;
-        --featured-movies-mobile-padding-block: 32px;
+        --featured-movies-mobile-padding-block: 48px;
         --featured-movies-mobile-padding-inline: 20px;
         --featured-movies-grid-columns: 2;
         --featured-movies-grid-columns-tablet: 3;
@@ -222,7 +227,7 @@
         --button-ghost-border-color: transparent;
         --button-disabled-opacity: 0.4;
 
-        --input-background: var(--color-surface);
+        --input-background: var(--color-surface-raised);
         --input-text-color: var(--color-text-primary);
         --input-placeholder-color: var(--color-text-muted);
         --input-border-width: var(--border-width);

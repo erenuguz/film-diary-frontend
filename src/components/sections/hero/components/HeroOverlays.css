@@ -23,8 +23,4 @@
         background: var(--hero-overlay-mobile);
         opacity: var(--hero-overlay-mobile-opacity);
     }
-
-    .hero-overlays__bottom {
-        background: var(--hero-overlay-bottom);
-    }
 }

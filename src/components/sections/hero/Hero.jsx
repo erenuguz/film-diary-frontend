@@ -1,6 +1,7 @@
 import {useMovieDetails} from '@/features/catalog/hooks/useMovieDetails';
 import HeroBackground from './components/HeroBackground';
 import HeroContent from './components/HeroContent';
+import HeroFilmLabel from './components/HeroFilmLabel';
 import HeroOverlays from './components/HeroOverlays';
 import heroData from './data/heroData';
 import './Hero.css';
@@ -28,6 +29,7 @@ export default function Hero() {
                         {message}
                     </p>
                 )}
+                <HeroFilmLabel title={movie?.title} />
             </div>
         </section>
     );

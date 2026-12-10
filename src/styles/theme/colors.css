@@ -16,8 +16,6 @@
         --color-hero-mobile: rgba(25, 27, 24, 0.25);
         --color-hero-secondary-border: rgba(255, 255, 255, 0.25);
         --color-hero-secondary-hover: rgba(255, 255, 255, 0.10);
-        --color-hero-bottom-dark: rgba(25, 27, 24, 0.92);
-        --color-hero-bottom-soft: rgba(25, 27, 24, 0.10);
         --color-hero-primary-background: #b0c39c;
         --color-hero-primary-hover: #c3d3b2;
         --color-hero-primary-text: #1c271a;
@@ -30,48 +28,63 @@
     :root[data-theme='light'] {
         color-scheme: light;
 
+        --color-hero-background: linear-gradient(110deg, #132625, #162a29);
+        --color-hero-title: #ffffff;
+        --color-hero-description: #d6e1df;
+        --color-hero-eyebrow: #c2d2d0;
+        --color-hero-eyebrow-background: rgba(255, 255, 255, 0.12);
+        --color-hero-direction: linear-gradient(90deg, #132625 0%, rgba(19, 38, 37, 0.92) 30%, rgba(22, 42, 41, 0.35) 65%, rgba(22, 42, 41, 0.08) 100%);
+        --color-hero-shade: rgba(19, 38, 37, 0.12);
+        --color-hero-mobile: rgba(19, 38, 37, 0.25);
+        --color-hero-primary-background: #e6eceb;
+        --color-hero-primary-hover: #ffffff;
+        --color-hero-primary-text: #162827;
+        --color-hero-secondary-background: transparent;
+        --color-header-control-background: #f1f2f0;
+        --shadow-hero: 0 20px 40px rgba(0, 0, 0, 0.08);
+
         /* Zeminler */
-        --color-background: #f5f4f0;
-        --color-surface: #fafaf7;
-        --color-surface-raised: #efefe8;
-        --color-surface-hover: #e9edde;
+        --color-background: #f6f6f4;
+        --color-surface: #ffffff;
+        --color-surface-raised: #f1f2f0;
+        --color-surface-hover: #e6eceb;
         /* Metinler */
-        --color-text-primary: #282d27;
-        --color-text-secondary: #66715c;
-        --color-text-muted: #929985;
+        --color-text-primary: #1a1d1c;
+        --color-text-secondary: #6b7280;
+        --color-text-muted: #8c9493;
         --color-text-on-accent: #ffffff;
 
         /* Vurgu */
-        --color-accent: #45624b;
-        --color-accent-hover: #354e3c;
-        --color-accent-active: #283d2c;
-        --color-accent-soft: #e6ebdd;
+        --color-accent: #2a3a35;
+        --color-accent-hover: #354b43;
+        --color-accent-active: #20302b;
+        --color-accent-soft: #e6eceb;
 
         /* Kenarlıklar */
-        --color-border: #dedfd5;
-        --color-border-strong: #d4d8ca;
-        --color-divider: #e1e2d9;
+        --color-border: #eaeae8;
+        --color-border-strong: #d6dcd9;
+        --color-divider: #eaeae8;
 
         /* Sayfa yüzeyleri */
-        --color-header-surface: rgba(245, 244, 240, 0.94);
-        --color-footer-surface: #efefe8;
+        --color-header-surface: rgba(246, 246, 244, 0.94);
+        --color-footer-surface: #ffffff;
         --color-backdrop: rgba(28, 31, 26, 0.35);
 
         /* Bileşenler */
-        --color-rating: #f5c518;
-        --color-card-title-hover: #607454;
-        --color-search-focus: #829473;
-        --color-pagination-text: #506346;
+        --color-rating: #f5a623;
+        --color-card-title-hover: #2a3a35;
+        --color-search-focus: #627c73;
+        --color-pagination-text: #2a3a35;
         --color-error: #9b3328;
         --color-disabled-text: #b0b4a7;
 
         /* Keşfet */
-        --color-discover-tab-inactive: #969c8e;
-        --color-discover-tab-hover: #59684e;
-        --color-discover-tab-hover-line: #c7cebc;
-        --color-discover-count: #59684f;
-        --color-discover-year: #929587;
-        --color-discover-group-title: #8a9180;
+        --color-discover-tab-inactive: #8c9493;
+        --color-discover-tab-hover: #6b7280;
+        --color-discover-tab-hover-line: #d6dcd9;
+        --color-discover-count: #2a3a35;
+        --color-discover-year: #8c9493;
+        --color-discover-group-title: #8c9493;
 
         /* Afiş üzerindeki kontroller */
         --color-on-image: #ffffff;
@@ -85,6 +98,7 @@
 
     :root[data-theme='dark'] {
         color-scheme: dark;
+        --shadow-hero: 0 20px 40px rgba(0, 0, 0, 0.24);
 
         /* Zeminler */
         --color-background: #080f13;
@@ -144,8 +158,6 @@
         --color-hero-shade: rgba(4, 11, 17, 0.12);
         --color-hero-direction: linear-gradient(90deg, rgba(8, 15, 19, 0.96) 0%, rgba(8, 15, 19, 0.68) 35%, rgba(8, 15, 19, 0.16) 65%, rgba(8, 15, 19, 0.03) 100%);
         --color-hero-mobile: rgba(4, 11, 17, 0.18);
-        --color-hero-bottom-dark: rgba(8, 15, 19, 0.98);
-        --color-hero-bottom-soft: rgba(8, 15, 19, 0.10);
         --color-hero-primary-background: #9bcba1;
         --color-hero-primary-hover: #b3d9b7;
         --color-hero-primary-text: #09170e;

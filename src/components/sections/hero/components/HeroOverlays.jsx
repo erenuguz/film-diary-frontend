@@ -6,7 +6,6 @@ export default function HeroOverlays() {
             <span className="hero-overlays__shade" />
             <span className="hero-overlays__direction" />
             <span className="hero-overlays__mobile" />
-            <span className="hero-overlays__bottom" />
         </div>
     );
 }
