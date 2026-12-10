@@ -30,28 +30,4 @@
         color: var(--movie-card-meta-color);
         font-size: var(--movie-card-meta-font-size);
     }
-
-.movie-card--featured .movie-card-info {
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: baseline;
-        gap: var(--featured-card-info-gap);
-    }
-
-    .movie-card-info__year,
-    .movie-card-info__genres {
-        color: var(--featured-card-secondary-color);
-        font-size: var(--featured-card-secondary-font-size);
-        line-height: var(--featured-card-secondary-line-height);
-    }
-
-    .movie-card-info__year {
-        font-variant-numeric: tabular-nums;
-    }
-
-    .movie-card-info__genres {
-        grid-column: 1 / -1;
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-    }
 }

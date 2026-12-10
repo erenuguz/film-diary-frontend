@@ -28,7 +28,7 @@ export default function FeaturedMovies({movies, loading, error}) {
                 )}
                 <div className="featured-movies__grid">
                     {movies.slice(0, featuredMoviesData.visibleCount).map((movie) => (
-                        <MovieCard key={movie.id} movie={movie} variant="featured" />
+                        <MovieCard key={movie.id} movie={movie} />
                     ))}
                 </div>
             </div>

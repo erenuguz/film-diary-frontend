@@ -2,11 +2,11 @@ import MovieCardInfo from './components/MovieCardInfo';
 import MovieCardPoster from './components/MovieCardPoster';
 import './MovieCard.css';
 
-export default function MovieCard({movie, variant = 'default'}) {
+export default function MovieCard({movie}) {
     return (
-        <article className={`movie-card movie-card--${variant}`}>
-            <MovieCardPoster movie={movie} variant={variant} />
-            <MovieCardInfo movie={movie} variant={variant} />
+        <article className="movie-card">
+            <MovieCardPoster movie={movie} />
+            <MovieCardInfo movie={movie} />
         </article>
     );
 }

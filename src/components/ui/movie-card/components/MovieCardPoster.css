@@ -21,15 +21,4 @@
         transition: transform var(--movie-card-poster-transition-duration)
             var(--ease-standard);
     }
-
-.movie-card-poster__rating {
-        position: absolute;
-        left: var(--featured-card-rating-inset);
-        bottom: var(--featured-card-rating-inset);
-        padding: var(--featured-card-rating-padding);
-        border-radius: var(--featured-card-rating-radius);
-        background: var(--featured-card-rating-background);
-        pointer-events: none;
-        --movie-card-rating-value-color: var(--featured-card-rating-text-color);
-    }
 }

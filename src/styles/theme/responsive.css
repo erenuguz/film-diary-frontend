@@ -116,7 +116,7 @@
             --footer-grid-columns: minmax(0, 1fr);
             --footer-gap: 20px;
         }
-        :root[data-theme='dark'] .header {
+        .header {
             --header-logo-font-size: 22px;
             --header-logo-mark-size: 28px;
             --header-logo-mark-gap: 8px;
@@ -133,20 +133,15 @@
             --discover-heading-search-flex: 0 1 var(--discover-search-max-width);
         }
         .hero {
-            --hero-min-height: 640px;
+            --hero-min-height: 480px;
             --hero-padding-inline: 32px;
             --hero-image-position: center;
             --hero-overlay-mobile-opacity: 0;
-            --hero-title-font-size: 66px;
-            --hero-description-font-size: 15px;
+            --hero-title-font-size: 64px;
+            --hero-description-font-size: 16px;
         }
         .featured-movies {
             --featured-movies-grid-columns: 3;
-        }
-        :root[data-theme='dark'] .hero {
-            --hero-min-height: 480px;
-            --hero-title-font-size: 64px;
-            --hero-description-font-size: 16px;
         }
     }
     @media (min-width: 768px) {
@@ -175,18 +170,14 @@
             --discover-series-grid-columns: 4;
         }
         .hero {
-            --hero-min-height: 680px;
-            --hero-padding-inline: 40px;
-            --hero-title-font-size: 80px;
-        }
-        .featured-movies {
-            --featured-movies-grid-columns: 5;
-        }
-        :root[data-theme='dark'] .hero {
             --hero-min-height: 540px;
+            --hero-padding-inline: 40px;
             --hero-title-font-size: 76px;
             --hero-padding-top: 48px;
             --hero-padding-bottom: 64px;
+        }
+        .featured-movies {
+            --featured-movies-grid-columns: 5;
         }
     }
     @media (min-width: 1280px) {
@@ -198,7 +189,7 @@
         .featured-movies {
             --featured-movies-grid-columns: 6;
         }
-        :root[data-theme='dark'] .hero {
+        .hero {
             --hero-min-height: 560px;
         }
     }

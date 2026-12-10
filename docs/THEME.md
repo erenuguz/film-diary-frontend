@@ -19,6 +19,10 @@ Film ve dizi kartları ayrı dosyalara ve ayrı değişkenlere sahiptir. İkisi 
 
 `display: flex`, `min-width: 0`, `width: 100%` ve liste sıfırlamaları gibi yapısal kurallar için ayrı değişken gerekmez. Renk, yazı boyutu, boşluk, köşe, gölge ve ayarlanabilir ölçüler tema dosyalarında tutulur. JSX içinde tasarım değerleri yazma.
 
+Tema seçimi yerleşimi değiştirmez. Font ailesi, boyutlar, boşluklar, köşeler, grid ve responsive kurallar `components.css` ile `responsive.css` içinde ortak tanımlanır. `data-theme` seçicileri yalnızca `colors.css` içinde renk, yüzey, kenarlık rengi ve gölge değerlerini değiştirir.
+
+Ana sayfa ve Keşfet aynı `MovieCard` bileşenini kullanır. Kart içeriği veya yerleşimi için sayfaya özel bir varyant ekleme; sayfaların kapsayıcı grid düzenleri kendi alanlarına göre responsive olabilir.
+
 ## Yeni bileşen eklemek
 
 1. JSX ve CSS dosyalarını ilgili bileşen klasöründe oluştur.

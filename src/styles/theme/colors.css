@@ -23,8 +23,8 @@
         --color-hero-primary-text: #1c271a;
         --color-hero-secondary-background: rgba(255, 255, 255, 0.05);
         --color-hero-eyebrow-background: rgba(120, 172, 128, 0.16);
-        --color-featured-rating-background: rgba(3, 9, 13, 0.78);
-        --color-featured-rating-text: #ffffff;
+        --color-header-nav-text: var(--color-text-secondary);
+        --color-header-control-background: var(--color-surface);
     }
     :root,
     :root[data-theme='light'] {
@@ -149,5 +149,7 @@
         --color-hero-primary-background: #9bcba1;
         --color-hero-primary-hover: #b3d9b7;
         --color-hero-primary-text: #09170e;
+        --color-header-nav-text: #d9dfdf;
+        --color-header-control-background: rgba(255, 255, 255, 0.025);
     }
 }
