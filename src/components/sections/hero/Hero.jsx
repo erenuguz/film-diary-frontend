@@ -29,7 +29,7 @@ export default function Hero() {
                         {message}
                     </p>
                 )}
-                <HeroFilmLabel title={movie?.title} />
+                <HeroFilmLabel title={movie?.title} movieId={movie?.id} />
             </div>
         </section>
     );

@@ -9,6 +9,7 @@
         max-width: calc(100% - var(--hero-padding-inline) * 2);
         color: var(--hero-film-label-color);
         font-size: var(--hero-film-label-font-size);
+        text-decoration: none;
     }
 
     .hero-film-label::before {
@@ -25,5 +26,13 @@
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
+    }
+    .hero-film-label:hover .hero-film-label__title {
+        text-decoration: underline;
+    }
+
+    .hero-film-label:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 4px;
     }
 }
