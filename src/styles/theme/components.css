@@ -903,6 +903,12 @@
         --movie-horizontal-empty-icon-size: 28px;
         --movie-horizontal-empty-icon-stroke: 1.4;
 
+        --series-card-hover-z-index: 2;
+        --series-card-hover-blur: 1.2px;
+        --series-card-favorite-active-color: var(--color-imdb-yellow);
+        --series-card-favorite-press-scale: 0.9;
+        --series-card-menu-toggle-border-width: var(--border-width);
+
     }
     .hero {
         --button-medium-height: var(--hero-button-height);

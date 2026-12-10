@@ -20,12 +20,35 @@
         width: 100%;
         height: 100%;
         object-fit: var(--series-card-poster-fit);
-        transition: transform var(--series-card-poster-transition-duration)
-            var(--ease-standard);
+        transition:
+            transform var(--series-card-poster-transition-duration) var(--ease-standard),
+            filter var(--duration-normal) var(--ease-standard);
     }
 
     .series-card:hover .series-card-poster__image,
     .series-card:focus-within .series-card-poster__image {
         transform: scale(var(--series-card-poster-hover-scale));
+    }
+
+    .series-card-poster::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: var(--color-card-overlay);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--duration-normal) var(--ease-standard);
+    }
+
+    .series-card-poster:hover::after,
+    .series-card-poster:focus-within::after {
+        opacity: 1;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .series-card-poster:hover .series-card-poster__image {
+            filter: blur(var(--series-card-hover-blur));
+        }
     }
 }

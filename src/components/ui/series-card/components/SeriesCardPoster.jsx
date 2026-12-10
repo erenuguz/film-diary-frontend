@@ -1,5 +1,5 @@
 import {Link} from 'react-router';
-import SeriesCardMenu from './SeriesCardMenu';
+import SeriesCardFavorite from './SeriesCardFavorite';
 import './SeriesCardPoster.css';
 
 export default function SeriesCardPoster({series}) {
@@ -20,7 +20,7 @@ export default function SeriesCardPoster({series}) {
                 )}
             </Link>
 
-            <SeriesCardMenu title={series.title} />
+            <SeriesCardFavorite title={series.title} />
         </div>
     );
 }
