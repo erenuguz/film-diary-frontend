@@ -3,11 +3,12 @@
         --duration-fast: 150ms;
         --duration-normal: 250ms;
         --duration-slow: 500ms;
-        --duration-theme: 200ms;
+        --duration-theme: 400ms;
         --duration-enter: 400ms;
         --motion-stagger: 80ms;
         --motion-enter-distance: 12px;
         --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+        --ease-theme: cubic-bezier(0.45, 0, 0.55, 1);
         --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
     }
 }
