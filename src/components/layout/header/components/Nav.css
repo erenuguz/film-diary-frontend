@@ -1,5 +1,6 @@
 @layer components {
     .header-nav__list {
+        position: relative;
         display: flex;
         align-items: center;
         gap: var(--header-nav-gap);
@@ -29,13 +30,24 @@
         }
     }
 
-.header-nav__link--active::after {
-        content: '';
+    .header-nav__indicator {
         position: absolute;
-        inset-inline: 0;
-        bottom: 0;
+        top: 0;
+        left: 0;
+        width: 0;
         height: var(--header-nav-active-line-height);
         border-radius: var(--radius-pill);
         background: var(--header-nav-active-line-color);
+        opacity: 0;
+        pointer-events: none;
+    }
+    .header-nav__indicator[data-visible='true'] {
+        opacity: 1;
+    }
+    .header-nav__indicator[data-ready='true'] {
+        transition:
+            transform var(--header-nav-indicator-duration) var(--ease-standard),
+            width var(--header-nav-indicator-duration) var(--ease-standard),
+            opacity var(--duration-fast) var(--ease-standard);
     }
 }

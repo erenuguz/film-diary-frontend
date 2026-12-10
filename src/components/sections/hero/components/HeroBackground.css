@@ -12,4 +12,13 @@
         object-fit: var(--hero-image-fit);
         object-position: var(--hero-image-position);
     }
+
+    .hero-background__image[data-loaded='true'] {
+        transform-origin: var(--hero-image-position);
+        animation: hero-background-zoom var(--hero-background-zoom-duration) linear forwards;
+    }
+    @keyframes hero-background-zoom {
+        from { transform: scale(1); }
+        to { transform: scale(var(--hero-background-zoom-scale)); }
+    }
 }

@@ -1,0 +1,12 @@
+@layer motion {
+    :root[data-theme-transition],
+    :root[data-theme-transition] *,
+    :root[data-theme-transition] *::before,
+    :root[data-theme-transition] *::after {
+        transition-property: color, background-color, border-color,
+            box-shadow, fill, stroke, text-decoration-color;
+        transition-duration: var(--duration-theme);
+        transition-timing-function: var(--ease-standard);
+        transition-delay: 0ms;
+    }
+}

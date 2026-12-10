@@ -39,4 +39,25 @@
         font-size: var(--hero-description-font-size);
         line-height: var(--hero-description-line-height);
     }
+
+    .hero-content__title,
+    .hero-content__description {
+        animation: hero-reveal var(--hero-enter-duration) var(--ease-enter) backwards;
+    }
+    .hero-content__title {
+        animation-delay: var(--hero-title-enter-delay);
+    }
+    .hero-content__description {
+        animation-delay: var(--hero-description-enter-delay);
+    }
+    @keyframes hero-reveal {
+        from {
+            opacity: 0;
+            transform: translateY(var(--motion-enter-distance));
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
 }

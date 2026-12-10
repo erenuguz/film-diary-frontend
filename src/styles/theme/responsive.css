@@ -3,6 +3,10 @@
         :root {
             --header-is-mobile: 1;
         }
+        .header {
+            --header-base-height: var(--header-mobile-min-height);
+            --header-compact-height: calc(var(--header-mobile-min-height) - var(--header-mobile-compact-offset));
+        }
         .header__mobile-actions {
             display: flex;
             align-items: center;
@@ -10,7 +14,6 @@
             margin-inline-start: auto;
         }
         .header__inner {
-            min-height: var(--header-mobile-min-height);
             padding-inline: var(--header-mobile-padding-inline);
             gap: var(--header-mobile-gap);
         }
@@ -197,17 +200,6 @@
         }
         .hero {
             --hero-min-height: 560px;
-        }
-    }
-    @media (prefers-reduced-motion: reduce) {
-        :root {
-            --movie-card-hover-blur: 0px;
-            --movie-card-hover-offset: 0px;
-            --duration-fast: 0ms;
-            --duration-normal: 0ms;
-            --duration-slow: 0ms;
-            --movie-card-poster-hover-scale: 1;
-            --series-card-poster-hover-scale: 1;
         }
     }
 }

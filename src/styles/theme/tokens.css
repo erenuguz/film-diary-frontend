@@ -35,9 +35,6 @@
         --focus-ring-width: 2px;
         --focus-ring-offset: 2px;
         --focus-ring-color: var(--color-accent);
-        --duration-fast: 150ms;
-        --duration-normal: 250ms;
-        --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
         --container-max-width: 1200px;
         --container-padding-inline: var(--space-8);
         --container-padding-inline-mobile: var(--space-4);
@@ -47,6 +44,5 @@
         --z-modal: 400;
         --font-family-serif:
             ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
-        --duration-slow: 500ms;
     }
 }

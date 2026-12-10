@@ -1,3 +1,4 @@
+import {useScrollThreshold} from '@/hooks/useScrollThreshold';
 import Logo from './components/Logo';
 import Nav from './components/Nav';
 import './Header.css';
@@ -11,6 +12,7 @@ import MobileSearch from './components/MobileSearch';
 import ThemeToggle from '@/features/theme/components/ThemeToggle';
 
 export default function Header() {
+    const scrolled = useScrollThreshold('--header-scroll-threshold');
     const {
         isMenuOpen,
         isSearchOpen,
@@ -22,32 +24,34 @@ export default function Header() {
         closeMenu,
     } = useHeaderMenu();
     return (
-        <header ref={headerRef} className="header">
-            <div className="header__inner">
-                <Logo />
-                <Nav />
-                <HeaderSearch />
-                <div className="header__theme-toggle">
-                    <ThemeToggle />
-                </div>
-                <HeaderActions />
-                <div className="header__mobile-actions">
-                    <ThemeToggle />
-                    <SearchToggle
-                        isOpen={isSearchOpen}
-                        onClick={toggleSearch}
-                        buttonRef={searchToggleRef}
-                    />
+        <header ref={headerRef} className="header" data-scrolled={scrolled}>
+            <div className="header__surface">
+                <div className="header__inner">
+                    <Logo />
+                    <Nav />
+                    <HeaderSearch />
+                    <div className="header__theme-toggle">
+                        <ThemeToggle />
+                    </div>
+                    <HeaderActions />
+                    <div className="header__mobile-actions">
+                        <ThemeToggle />
+                        <SearchToggle
+                            isOpen={isSearchOpen}
+                            onClick={toggleSearch}
+                            buttonRef={searchToggleRef}
+                        />
 
-                    <MobileToggle
-                        isOpen={isMenuOpen}
-                        onClick={toggleMenu}
-                        buttonRef={toggleRef}
-                    />
+                        <MobileToggle
+                            isOpen={isMenuOpen}
+                            onClick={toggleMenu}
+                            buttonRef={toggleRef}
+                        />
+                    </div>
                 </div>
+                {isSearchOpen && <MobileSearch />}
+                {isMenuOpen && <MobilePanel onClose={closeMenu} />}
             </div>
-            {isSearchOpen && <MobileSearch />}
-            {isMenuOpen && <MobilePanel onClose={closeMenu} />}
         </header>
     );
 }

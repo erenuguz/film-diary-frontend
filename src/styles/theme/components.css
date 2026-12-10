@@ -855,6 +855,25 @@
         --movie-card-rating-inset: 8px;
         --movie-card-rating-padding: 4px 7px;
         --movie-card-rating-radius: 7px;
+        --hero-enter-duration: var(--duration-enter);
+        --hero-title-enter-delay: 0ms;
+        --hero-description-enter-delay: var(--motion-stagger);
+        --hero-first-action-enter-delay: calc(var(--motion-stagger) * 2);
+        --hero-second-action-enter-delay: calc(var(--motion-stagger) * 3);
+        --hero-background-zoom-scale: 1.04;
+        --hero-background-zoom-duration: 24s;
+        --header-scroll-threshold: 32;
+        --header-base-height: var(--header-min-height);
+        --header-compact-offset: 8px;
+        --header-mobile-compact-offset: 6px;
+        --header-compact-height: calc(var(--header-min-height) - var(--header-compact-offset));
+        --header-compact-padding-block: 8px;
+        --header-glass-blur: 16px;
+        --header-glass-saturation: 1.15;
+        --header-scrolled-background: var(--color-header-scrolled-surface);
+        --header-scrolled-shadow: var(--shadow-header-scrolled);
+        --header-nav-indicator-duration: var(--duration-normal);
+
     }
     .hero {
         --button-medium-height: var(--hero-button-height);

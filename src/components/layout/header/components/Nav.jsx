@@ -1,11 +1,16 @@
+import {useRef} from 'react';
+import {useNavIndicator} from '../hooks/useNavIndicator';
 import navData from '../data/navData';
 import './Nav.css';
 import {NavLink} from 'react-router';
 
 export default function Nav() {
+    const listRef = useRef(null);
+    const indicatorRef = useRef(null);
+    useNavIndicator(listRef, indicatorRef);
     return (
         <nav className="header-nav" aria-label="Ana menü">
-            <ul className="header-nav__list">
+            <ul ref={listRef} className="header-nav__list">
                 {navData.map((item) => (
                     <li key={item.id}>
                         <NavLink
@@ -23,6 +28,7 @@ export default function Nav() {
                         </NavLink>
                     </li>
                 ))}
+                <li ref={indicatorRef} className="header-nav__indicator" aria-hidden="true" />
             </ul>
         </nav>
     );

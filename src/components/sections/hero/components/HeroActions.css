@@ -7,9 +7,17 @@
         margin-top: var(--hero-actions-margin-top);
     }
 
-.hero-actions__play {
+    .hero-actions__play {
         flex-shrink: 0;
         width: var(--hero-action-icon-size);
         height: var(--hero-action-icon-size);
+    }
+
+    .hero-actions > .button {
+        animation: hero-reveal var(--hero-enter-duration) var(--ease-enter) backwards;
+        animation-delay: var(--hero-first-action-enter-delay);
+    }
+    .hero-actions > .button:nth-child(2) {
+        animation-delay: var(--hero-second-action-enter-delay);
     }
 }

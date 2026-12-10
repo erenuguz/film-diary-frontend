@@ -1,5 +1,8 @@
-@layer theme, base, components, responsive;
+@layer theme, base, components, responsive, motion, accessibility;
 @import './theme/tokens.css';
+@import './theme/motion.css';
 @import './theme/colors.css';
 @import './theme/components.css';
 @import './theme/responsive.css';
+@import './motion/theme-transition.css';
+@import './accessibility/reduced-motion.css';
