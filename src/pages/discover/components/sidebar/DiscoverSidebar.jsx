@@ -24,15 +24,29 @@ export default function DiscoverSidebar({
     maxRating,
     onRatingChange,
     ratingError,
-    duration, onDurationChange, originalLanguage, onLanguageChange, providerIds, onProviderToggle,
+    duration,
+    onDurationChange,
+    originalLanguage,
+    onLanguageChange,
+    providerIds,
+    onProviderToggle,
 }) {
     const [expanded, setExpanded] = useState(false);
 
     return (
         <aside className="discover-sidebar" aria-label="İçerik filtreleri">
             <FiltersHeader onClear={onClear} canClear={canClear} />
-            <SidebarToggle expanded={expanded} onToggle={() => setExpanded((value) => !value)} />
+            <SidebarToggle
+                expanded={expanded}
+                onToggle={() => setExpanded((value) => !value)}
+            />
             <div className="discover-sidebar__body" data-expanded={expanded}>
+                <GenreFilter
+                    key={category}
+                    category={category}
+                    selectedGenreIds={selectedGenreIds}
+                    onGenreToggle={onGenreToggle}
+                />
                 <YearFilter
                     yearFrom={yearFrom}
                     yearTo={yearTo}
@@ -45,14 +59,18 @@ export default function DiscoverSidebar({
                     onRatingChange={onRatingChange}
                     error={ratingError}
                 />
-                <DurationFilter value={duration} onChange={onDurationChange} category={category} />
-                <LanguageFilter value={originalLanguage} onChange={onLanguageChange} />
-                <PlatformFilter selectedIds={providerIds} onToggle={onProviderToggle} />
-                <GenreFilter
-                    key={category}
+                <DurationFilter
+                    value={duration}
+                    onChange={onDurationChange}
                     category={category}
-                    selectedGenreIds={selectedGenreIds}
-                    onGenreToggle={onGenreToggle}
+                />
+                <LanguageFilter
+                    value={originalLanguage}
+                    onChange={onLanguageChange}
+                />
+                <PlatformFilter
+                    selectedIds={providerIds}
+                    onToggle={onProviderToggle}
                 />
                 <HideWatchedFilter />
             </div>

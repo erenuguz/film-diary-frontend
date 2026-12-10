@@ -1,24 +1,128 @@
 @layer components {
     .discover-sort {
+        position: relative;
+        min-width: 0;
+        font-size: var(--discover-sort-font-size);
+    }
+
+    .discover-sort__trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--discover-sort-gap);
+        max-width: 100%;
+        min-height: var(--discover-sort-height);
+        padding: var(--discover-sort-padding);
+        border: var(--border-width) solid var(--discover-sort-border);
+        border-radius: var(--discover-sort-radius);
+        background: var(--discover-sort-background);
+        color: var(--discover-sort-color);
+        font: inherit;
+        box-sizing: border-box;
+        cursor: pointer;
+        transition: border-color var(--duration-fast) var(--ease-standard);
+    }
+
+    .discover-sort__trigger strong {
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .discover-sort__trigger:hover:not(:disabled),
+    .discover-sort__trigger[aria-expanded='true'] {
+        border-color: var(--color-accent);
+    }
+
+    .discover-sort__trigger:disabled {
+        opacity: var(--button-disabled-opacity);
+        cursor: not-allowed;
+    }
+
+    .discover-sort__trigger:focus-visible {
+        outline: var(--discover-filter-focus-outline);
+        outline-offset: var(--discover-filter-focus-offset);
+    }
+
+    .discover-sort__arrow {
+        flex-shrink: 0;
+        width: var(--discover-sort-icon-size);
+        height: var(--discover-sort-icon-size);
+        margin-left: var(--discover-sort-gap);
+        stroke-width: var(--discover-sort-icon-stroke);
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: transform var(--duration-fast) var(--ease-standard);
+    }
+
+    .discover-sort__trigger[aria-expanded='true'] .discover-sort__arrow {
+        transform: rotate(180deg);
+    }
+
+    .discover-sort__menu {
+        position: absolute;
+        top: calc(100% + var(--discover-sort-menu-offset));
+        right: 0;
+        z-index: var(--z-dropdown);
+        display: grid;
+        gap: var(--discover-sort-menu-gap);
+        width: 100%;
+        box-sizing: border-box;
+        max-width: calc(100vw - var(--discover-padding-inline) * 2);
+        padding: var(--discover-sort-menu-padding);
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--discover-sort-menu-radius);
+        background: var(--color-surface);
+        box-shadow: var(--shadow-md);
+        animation: discover-sort-open var(--duration-fast) var(--ease-standard);
+    }
+
+    .discover-sort__option {
         display: flex;
         align-items: center;
-        gap: var(--space-2);
-        font-size: var(--discover-results-toolbar-font-size);
-    }
-    .discover-sort label {
-        color: var(--color-text-muted);
-    }
-    .discover-sort select {
-        max-width: 100%;
+        justify-content: space-between;
+        gap: var(--space-3);
+        padding: var(--discover-sort-option-padding);
         border: 0;
-        padding: 0;
+        border-radius: var(--discover-sort-option-radius);
         background: transparent;
-        color: var(--color-discover-tab-hover);
-        font-size: inherit;
-        font-weight: var(--font-weight-medium);
+        color: var(--color-text-secondary);
+        font: inherit;
+        text-align: left;
         cursor: pointer;
-        opacity: 1;
+        transition:
+            background var(--duration-fast) var(--ease-standard),
+            color var(--duration-fast) var(--ease-standard);
     }
-    .discover-sort select:disabled { cursor: not-allowed; }
-    .discover-sort select:focus-visible { outline: var(--discover-filter-focus-outline); outline-offset: var(--discover-filter-focus-offset); }
+
+    .discover-sort__option:hover,
+    .discover-sort__option:focus-visible {
+        outline: none;
+        background: var(--color-surface-hover);
+        color: var(--color-text-primary);
+    }
+
+    .discover-sort__option[aria-checked='true'] {
+        background: var(--color-accent-soft);
+        color: var(--color-accent);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .discover-sort__option svg {
+        flex-shrink: 0;
+        width: var(--discover-sort-icon-size);
+        height: var(--discover-sort-icon-size);
+        stroke-width: var(--discover-sort-icon-stroke);
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    @keyframes discover-sort-open {
+        from {
+            opacity: 0;
+            transform: translateY(var(--discover-sort-menu-enter-offset));
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
 }

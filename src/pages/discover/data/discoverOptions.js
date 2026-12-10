@@ -11,21 +11,25 @@ export const sortOptions = [
 
 export const yearLimits = {min: 1888, max: new Date().getFullYear() + 5};
 export const durationOptions = [
-    {value: 'all', label: 'Tümü'},
-    {value: 'short', label: '0–90 dk'},
+    {value: 'under60', label: '0–60 dk'},
+    {value: 'short', label: '61–90 dk'},
     {value: 'medium', label: '91–120 dk'},
     {value: 'long', label: '120+ dk'},
 ];
+
 export const languageOptions = [
-    {value: '', label: 'Tümü'},
     {value: 'tr', label: 'Türkçe'},
     {value: 'en', label: 'İngilizce'},
 ];
 export const otherLanguageOptions = [
-    {value: 'fr', label: 'Fransızca'}, {value: 'de', label: 'Almanca'},
-    {value: 'es', label: 'İspanyolca'}, {value: 'it', label: 'İtalyanca'},
-    {value: 'ja', label: 'Japonca'}, {value: 'ko', label: 'Korece'},
-    {value: 'hi', label: 'Hintçe'}, {value: 'zh', label: 'Çince'},
+    {value: 'fr', label: 'Fransızca'},
+    {value: 'de', label: 'Almanca'},
+    {value: 'es', label: 'İspanyolca'},
+    {value: 'it', label: 'İtalyanca'},
+    {value: 'ja', label: 'Japonca'},
+    {value: 'ko', label: 'Korece'},
+    {value: 'hi', label: 'Hintçe'},
+    {value: 'zh', label: 'Çince'},
 ];
 export const providerOptions = [
     {id: 8, name: 'Netflix', mark: 'N', brand: 'netflix'},

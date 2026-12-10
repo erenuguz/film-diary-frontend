@@ -1,0 +1,44 @@
+@layer components {
+    .discover-filter-expand {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--discover-sort-gap);
+        width: 100%;
+        min-height: var(--discover-sort-height);
+        box-sizing: border-box;
+        margin-top: var(--discover-genres-toggle-margin-top);
+        padding: var(--discover-sort-padding);
+        border: var(--border-width) solid var(--discover-sort-border);
+        border-radius: var(--discover-sort-radius);
+        background: var(--discover-sort-background);
+        color: var(--discover-sort-color);
+        font-size: var(--discover-genres-toggle-font-size);
+        cursor: pointer;
+        transition: border-color var(--duration-fast) var(--ease-standard);
+    }
+
+    .discover-filter-expand:hover,
+    .discover-filter-expand[aria-expanded='true'] {
+        border-color: var(--color-accent);
+    }
+
+    .discover-filter-expand svg {
+        flex-shrink: 0;
+        width: var(--discover-sort-icon-size);
+        height: var(--discover-sort-icon-size);
+        stroke-width: var(--discover-sort-icon-stroke);
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: transform var(--duration-fast) var(--ease-standard);
+    }
+
+    .discover-filter-expand[aria-expanded='true'] svg {
+        transform: rotate(180deg);
+    }
+
+    .discover-filter-expand:focus-visible {
+        outline: var(--discover-filter-focus-outline);
+        outline-offset: var(--discover-filter-focus-offset);
+    }
+}
