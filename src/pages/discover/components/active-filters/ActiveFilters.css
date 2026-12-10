@@ -14,7 +14,9 @@
         flex-wrap: wrap;
         align-items: center;
         gap: var(--discover-active-filters-gap);
-        margin-top: var(--discover-active-filters-margin-top);
+        margin-top: 0;
+        flex: 1 1 var(--discover-active-filters-basis);
+        min-width: 0;
     }
 
     .discover-active-filters__label {

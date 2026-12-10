@@ -1,0 +1,14 @@
+@layer components {
+    .discover-range__values { display: flex; justify-content: space-between; color: var(--color-text-muted); font-size: var(--discover-range-value-size); font-variant-numeric: tabular-nums; }
+    .discover-range { position: relative; height: var(--discover-range-height); margin-top: var(--discover-range-margin); }
+    .discover-range__track { position: absolute; top: 50%; width: 100%; height: var(--discover-range-track-height); transform: translateY(-50%); border-radius: var(--radius-pill); background: linear-gradient(to right, var(--color-border-strong) var(--range-start), var(--color-accent) var(--range-start), var(--color-accent) var(--range-end), var(--color-border-strong) var(--range-end)); }
+    .discover-range input { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; pointer-events: none; outline: none; }
+    .discover-range__lower { z-index: var(--range-lower-layer); }
+    .discover-range__upper { z-index: 2; }
+    .discover-range input::-webkit-slider-runnable-track { background: transparent; height: var(--discover-range-track-height); }
+    .discover-range input::-moz-range-track { background: transparent; height: var(--discover-range-track-height); }
+    .discover-range input::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: var(--discover-range-thumb-size); height: var(--discover-range-thumb-size); margin-top: calc((var(--discover-range-track-height) - var(--discover-range-thumb-size)) / 2); border-radius: 50%; border: var(--discover-range-thumb-border) solid var(--color-accent); background: var(--color-surface); box-shadow: var(--shadow-sm); pointer-events: auto; cursor: grab; }
+    .discover-range input::-moz-range-thumb { width: var(--discover-range-thumb-size); height: var(--discover-range-thumb-size); box-sizing: border-box; border-radius: 50%; border: var(--discover-range-thumb-border) solid var(--color-accent); background: var(--color-surface); pointer-events: auto; cursor: grab; }
+    .discover-range input:focus-visible::-webkit-slider-thumb { outline: var(--discover-filter-focus-outline); outline-offset: var(--discover-filter-focus-offset); }
+    .discover-range input:focus-visible::-moz-range-thumb { outline: var(--discover-filter-focus-outline); outline-offset: var(--discover-filter-focus-offset); }
+}

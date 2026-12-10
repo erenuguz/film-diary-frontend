@@ -1,0 +1,13 @@
+@layer components {
+    .discover-platforms { display: grid; gap: var(--discover-platform-gap); }
+    .discover-platforms button { display: flex; align-items: center; gap: var(--discover-platform-gap); padding: var(--discover-platform-padding); min-height: var(--discover-platform-height); border: var(--border-width) solid transparent; border-radius: var(--discover-choice-radius); background: var(--color-surface-raised); color: var(--color-text-secondary); text-align: left; font-size: var(--discover-choice-font-size); cursor: pointer; transition: background var(--duration-fast); }
+    .discover-platforms button:hover { background: var(--color-surface-hover); }
+    .discover-platforms button[aria-pressed='true'] { border-color: var(--color-accent); background: var(--color-accent-soft); color: var(--color-text-primary); }
+    .discover-platforms button:focus-visible { outline: var(--discover-filter-focus-outline); outline-offset: var(--discover-filter-focus-offset); }
+    .discover-platforms__brand { display: grid; place-items: center; flex-shrink: 0; width: var(--discover-platform-mark-width); font-size: var(--discover-platform-mark-font-size); font-weight: var(--font-weight-semibold); }
+    .discover-platforms__brand--netflix { color: var(--color-brand-netflix); font-size: var(--discover-platform-netflix-size); }
+    .discover-platforms__brand--prime { color: var(--color-brand-prime); }
+    .discover-platforms__brand--disney { color: var(--color-brand-disney); font-style: italic; }
+    .discover-platforms__brand--mubi { color: var(--color-brand-mubi); }
+    .discover-platforms__check { margin-left: auto; color: var(--color-accent); }
+}

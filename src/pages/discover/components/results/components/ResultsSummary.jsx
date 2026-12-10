@@ -9,9 +9,8 @@ export default function ResultsSummary({count, contentLabel, loading, error}) {
                 'İçerikler yüklenemedi.'
             ) : (
                 <>
-                    Keşfetmen için{' '}
                     <strong>{count.toLocaleString('tr-TR')}</strong>{' '}
-                    {contentLabel}
+                    {contentLabel} bulundu
                 </>
             )}
         </p>

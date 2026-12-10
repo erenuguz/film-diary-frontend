@@ -1,5 +1,7 @@
 @layer components {
     .discover-summary {
+        text-align: right;
+        margin-bottom: var(--discover-summary-margin-bottom);
         color: var(--color-text-muted);
         font-size: var(--discover-results-toolbar-font-size);
     }

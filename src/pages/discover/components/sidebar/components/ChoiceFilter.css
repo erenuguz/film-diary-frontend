@@ -1,0 +1,7 @@
+@layer components {
+    .discover-choice-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--discover-choice-gap); }
+    .discover-choice-options button, .discover-choice-options select { min-width: 0; width: 100%; padding: var(--discover-choice-padding); border: var(--border-width) solid transparent; border-radius: var(--discover-choice-radius); background: var(--color-surface-raised); color: var(--color-text-secondary); font-size: var(--discover-choice-font-size); text-align: center; cursor: pointer; transition: background var(--duration-fast); }
+    .discover-choice-options [aria-pressed='true'], .discover-choice-options select[data-active='true'] { background: var(--color-accent-soft); border-color: var(--color-accent); color: var(--color-text-primary); }
+    .discover-choice-options button:hover { background: var(--color-surface-hover); }
+    .discover-choice-options :focus-visible { outline: var(--discover-filter-focus-outline); outline-offset: var(--discover-filter-focus-offset); }
+}

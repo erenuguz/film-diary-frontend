@@ -159,6 +159,9 @@
         .discover-sidebar {
             position: sticky;
             top: var(--discover-sidebar-sticky-top);
+            --discover-sidebar-toggle-display: none;
+            --discover-sidebar-body-display: grid;
+            --discover-sidebar-max-height: calc(100dvh - var(--discover-sidebar-sticky-top) - 24px);
         }
         .featured-movies {
             --featured-movies-grid-columns: 4;
@@ -167,7 +170,7 @@
     @media (min-width: 1024px) {
         .discover {
             --discover-padding-inline: 40px;
-            --discover-sidebar-width: 190px;
+            --discover-sidebar-width: 240px;
             --discover-layout-gap: 48px;
             --discover-movie-grid-columns: 4;
             --discover-series-grid-columns: 4;
@@ -198,6 +201,8 @@
     }
     @media (prefers-reduced-motion: reduce) {
         :root {
+            --movie-card-hover-blur: 0px;
+            --movie-card-hover-offset: 0px;
             --duration-fast: 0ms;
             --duration-normal: 0ms;
             --duration-slow: 0ms;

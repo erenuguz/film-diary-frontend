@@ -18,7 +18,7 @@
         font-size: var(--discover-filter-title-font-size);
         font-weight: var(--font-weight-semibold);
         letter-spacing: var(--discover-filter-title-letter-spacing);
-        text-transform: uppercase;
+        text-transform: none;
     }
     .discover-filter-group__body {
         clear: both;

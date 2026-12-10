@@ -1,8 +1,13 @@
+import {useState} from 'react';
+import MovieCardRating from './MovieCardRating';
+import MovieCardHoverActions from './MovieCardHoverActions';
 import {Link} from 'react-router';
 import MovieCardMenu from './MovieCardMenu';
 import './MovieCardPoster.css';
 
 export default function MovieCardPoster({movie}) {
+    const [menuOpen, setMenuOpen] = useState(false);
+
     return (
         <div className="movie-card-poster">
             <Link
@@ -19,7 +24,9 @@ export default function MovieCardPoster({movie}) {
                     />
                 )}
             </Link>
-            <MovieCardMenu />
+            <MovieCardRating rating={movie.rating} />
+            <MovieCardHoverActions movie={movie} onListOpen={() => setMenuOpen(true)} />
+            <MovieCardMenu isOpen={menuOpen} onOpenChange={setMenuOpen} title={movie.title} />
         </div>
     );
 }

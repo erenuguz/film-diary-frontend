@@ -1,3 +1,6 @@
+import {useState} from 'react';
+import ActiveFilters from '../active-filters/ActiveFilters';
+import DiscoverViewToggle from './components/DiscoverViewToggle';
 import discoverData from '../../data/discoverData';
 import {useDiscoverContents} from '../../hooks/useDiscoverContents';
 import DiscoverEmptyState from './components/DiscoverEmptyState';
@@ -10,12 +13,14 @@ import './DiscoverResults.css';
 
 export default function DiscoverResults({
     filters,
+    activeFilters,
     validationError,
     canClear,
     onClear,
     onSortChange,
     onPageChange,
 }) {
+    const [view, setView] = useState('grid');
     const {items, totalPages, totalResults, loading, error} =
         useDiscoverContents(filters, {enabled: !validationError});
     const source = discoverData[filters.category];
@@ -24,18 +29,13 @@ export default function DiscoverResults({
     return (
         <div className="discover-results" aria-busy={loading}>
             <div className="discover-results__toolbar">
-                <ResultsSummary
-                    count={totalResults}
-                    contentLabel={source.contentLabel}
-                    loading={loading}
-                    error={hasError}
-                />
-                <DiscoverSort
-                    value={filters.sort}
-                    onChange={onSortChange}
-                    disabled={Boolean(filters.query.trim())}
-                />
+                <ActiveFilters filters={activeFilters} />
+                <div className="discover-results__controls">
+                    <DiscoverSort value={filters.sort} onChange={onSortChange} disabled={Boolean(filters.query.trim())} />
+                    <DiscoverViewToggle value={view} onChange={setView} />
+                </div>
             </div>
+            <ResultsSummary count={totalResults} contentLabel={source.contentLabel} loading={loading} error={hasError} />
             {validationError && (
                 <p className="discover-results__status" role="status">
                     Sonuçları görmek için filtre aralığını düzelt.
@@ -58,9 +58,9 @@ export default function DiscoverResults({
                 items.length === 0 ? (
                     <DiscoverEmptyState onClear={onClear} canClear={canClear} />
                 ) : filters.category === 'movie' ? (
-                    <MovieGrid movies={items} />
+                    <MovieGrid movies={items} view={view} />
                 ) : (
-                    <SeriesList series={items} />
+                    <SeriesList series={items} view={view} />
                 )
             )}
             {!hasError && (filters.page > 1 || totalPages > 1) && (

@@ -16,7 +16,9 @@
         color: var(--color-discover-tab-hover);
         font-size: inherit;
         font-weight: var(--font-weight-medium);
-        cursor: not-allowed;
+        cursor: pointer;
         opacity: 1;
     }
+    .discover-sort select:disabled { cursor: not-allowed; }
+    .discover-sort select:focus-visible { outline: var(--discover-filter-focus-outline); outline-offset: var(--discover-filter-focus-offset); }
 }

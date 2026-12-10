@@ -8,9 +8,9 @@ export default function FiltersHeader({onClear, canClear}) {
                 type="button"
                 onClick={onClear}
                 disabled={!canClear}
-                aria-label="Keşfet aramasını temizle"
+                aria-label="Filtreleri temizle"
             >
-                Temizle
+                Filtreleri temizle
             </button>
         </div>
     );

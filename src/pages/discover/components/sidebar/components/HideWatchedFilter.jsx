@@ -1,12 +1,10 @@
-import FilterGroup from './FilterGroup';
+import './HideWatchedFilter.css';
 
 export default function HideWatchedFilter() {
     return (
-        <FilterGroup title="İzleme durumu" disabled>
-            <label className="discover-filter-option">
-                <input type="checkbox" name="hide-watched" />
-                <span>İzlediklerimi gizle</span>
-            </label>
-        </FilterGroup>
+        <div className="discover-hide-watched">
+            <label><span>İzlediklerimi gizle</span><input type="checkbox" role="switch" disabled aria-describedby="hide-watched-note" /></label>
+            <p id="hide-watched-note">İzleme geçmişi eklendiğinde kullanılabilecek.</p>
+        </div>
     );
 }

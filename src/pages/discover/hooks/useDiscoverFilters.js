@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import {durationOptions, languageOptions, otherLanguageOptions, providerOptions} from '../data/discoverOptions';
 import {getRatingRangeError} from '../utils/getRatingRangeError';
 import {getYearRangeError} from '../utils/getYearRangeError';
 
@@ -26,12 +27,15 @@ export function useDiscoverFilters() {
         selectedGenres: [],
         yearRange: emptyRange(),
         ratingRange: emptyRange(),
+        duration: 'all',
+        originalLanguage: '',
+        providerIds: [],
         sort: 'popular',
         page: 1,
     });
 
     const {
-        category, query, selectedGenres, yearRange, ratingRange, sort, page,
+        category, query, selectedGenres, yearRange, ratingRange, sort, page, duration, originalLanguage, providerIds,
     } = state;
     const genreIds = selectedGenres.map((genre) => genre.id);
     const yearError = getYearRangeError(yearRange.from, yearRange.to);
@@ -40,10 +44,11 @@ export function useDiscoverFilters() {
     const ratingLabel = ratingError ? '' : getRatingLabel(ratingRange);
     const canClear = Boolean(
         query.trim() || selectedGenres.length ||
-        yearRange.from || yearRange.to || ratingRange.from || ratingRange.to
+        yearRange.from || yearRange.to || ratingRange.from || ratingRange.to ||
+        duration !== 'all' || originalLanguage || providerIds.length
     );
     const params = {
-        category, page, query, genreIds, sort,
+        category, page, query, genreIds, sort, duration, originalLanguage, providerIds,
         yearFrom: yearRange.from,
         yearTo: yearRange.to,
         minRating: ratingRange.from,
@@ -68,6 +73,7 @@ export function useDiscoverFilters() {
                 selectedGenres: [],
                 yearRange: emptyRange(),
                 ratingRange: emptyRange(),
+                duration: 'all', originalLanguage: '', providerIds: [],
             } : {}),
         }));
     }
@@ -113,6 +119,23 @@ export function useDiscoverFilters() {
         setState((current) => ({...current, ratingRange: emptyRange(), page: 1}));
     }
 
+    function changeDuration(value) {
+        setState((current) => ({...current, duration: value, query: '', page: 1}));
+    }
+
+    function changeLanguage(value) {
+        setState((current) => ({...current, originalLanguage: value, query: '', page: 1}));
+    }
+
+    function toggleProvider(id) {
+        setState((current) => ({
+            ...current, query: '', page: 1,
+            providerIds: current.providerIds.includes(id)
+                ? current.providerIds.filter((value) => value !== id)
+                : [...current.providerIds, id].sort((a, b) => a - b),
+        }));
+    }
+
     function changeSort(value) {
         setState((current) => ({...current, sort: value, page: 1}));
     }
@@ -128,14 +151,25 @@ export function useDiscoverFilters() {
             selectedGenres: [],
             yearRange: emptyRange(),
             ratingRange: emptyRange(),
+            duration: 'all', originalLanguage: '', providerIds: [],
             page: 1,
         }));
     }
 
+    const activeFilters = [
+        ...selectedGenres.map((genre) => ({id: `genre-${genre.id}`, label: genre.name, onRemove: () => removeGenre(genre.id)})),
+        ...(query.trim() ? [{id: 'query', label: `Arama: ${query.trim()}`, onRemove: () => changeQuery('')}] : []),
+        ...(yearLabel ? [{id: 'years', label: yearLabel, onRemove: clearYears}] : []),
+        ...(ratingLabel ? [{id: 'ratings', label: ratingLabel, onRemove: clearRatings}] : []),
+        ...(duration !== 'all' ? [{id: 'duration', label: `Süre: ${durationOptions.find((option) => option.value === duration).label}`, onRemove: () => changeDuration('all')}] : []),
+        ...(originalLanguage ? [{id: 'language', label: [...languageOptions, ...otherLanguageOptions].find((option) => option.value === originalLanguage)?.label || originalLanguage, onRemove: () => changeLanguage('')}] : []),
+        ...providerIds.map((id) => ({id: `provider-${id}`, label: providerOptions.find((provider) => provider.id === id)?.name, onRemove: () => toggleProvider(id)})),
+    ];
+
     return {
-        params, selectedGenres, yearError, ratingError, yearLabel, ratingLabel, canClear,
+        params, activeFilters, selectedGenres, yearError, ratingError, yearLabel, ratingLabel, canClear,
         changeCategory, changeQuery, toggleGenre, removeGenre,
         changeYear, clearYears, changeRating, clearRatings,
-        changeSort, changePage, clearFilters,
+        changeSort, changePage, clearFilters, changeDuration, changeLanguage, toggleProvider,
     };
 }

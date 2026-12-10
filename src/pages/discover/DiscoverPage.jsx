@@ -1,4 +1,3 @@
-import ActiveFilters from './components/active-filters/ActiveFilters';
 import DiscoverHeading from './components/heading/DiscoverHeading';
 import DiscoverResults from './components/results/DiscoverResults';
 import DiscoverSidebar from './components/sidebar/DiscoverSidebar';
@@ -19,15 +18,7 @@ export default function DiscoverPage() {
                         category={params.category}
                         onCategoryChange={filters.changeCategory}
                     />
-                    <ActiveFilters
-                        filters={filters.selectedGenres}
-                        yearLabel={filters.yearLabel}
-                        ratingLabel={filters.ratingLabel}
-                        onRemove={filters.removeGenre}
-                        onYearRemove={filters.clearYears}
-                        onRatingRemove={filters.clearRatings}
-                        onClear={filters.clearFilters}
-                    />
+
                 </div>
                 <div className="discover__layout">
                     <DiscoverSidebar
@@ -44,9 +35,16 @@ export default function DiscoverPage() {
                         maxRating={params.maxRating}
                         onRatingChange={filters.changeRating}
                         ratingError={filters.ratingError}
+                        duration={params.duration}
+                        onDurationChange={filters.changeDuration}
+                        originalLanguage={params.originalLanguage}
+                        onLanguageChange={filters.changeLanguage}
+                        providerIds={params.providerIds}
+                        onProviderToggle={filters.toggleProvider}
                     />
                     <DiscoverResults
                         filters={params}
+                        activeFilters={filters.activeFilters}
                         validationError={filters.yearError || filters.ratingError}
                         canClear={filters.canClear}
                         onClear={filters.clearFilters}

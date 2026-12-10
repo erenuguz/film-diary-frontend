@@ -1,0 +1,7 @@
+@layer components {
+    .discover-view-toggle { display: flex; flex-shrink: 0; padding: var(--discover-view-padding); background: var(--color-surface-raised); border: var(--border-width) solid var(--color-border); border-radius: var(--discover-view-radius); }
+    .discover-view-toggle button { display: grid; place-items: center; width: var(--discover-view-button-size); height: var(--discover-view-button-size); border: 0; border-radius: var(--discover-view-button-radius); background: transparent; color: var(--color-text-muted); cursor: pointer; transition: background var(--duration-fast), color var(--duration-fast); }
+    .discover-view-toggle button[aria-pressed='true'] { background: var(--color-accent-soft); color: var(--color-accent); }
+    .discover-view-toggle button:focus-visible { outline: var(--discover-filter-focus-outline); outline-offset: var(--discover-filter-focus-offset); }
+    .discover-view-toggle svg { width: var(--discover-view-icon-size); height: var(--discover-view-icon-size); }
+}

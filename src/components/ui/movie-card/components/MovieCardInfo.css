@@ -25,9 +25,15 @@
     .movie-card-info__meta {
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        justify-content: flex-start;
         gap: var(--movie-card-meta-gap);
         color: var(--movie-card-meta-color);
         font-size: var(--movie-card-meta-font-size);
+    }
+    .movie-card-info__genres {
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
     }
 }

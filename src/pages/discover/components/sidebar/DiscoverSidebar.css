@@ -6,9 +6,17 @@
         min-width: 0;
         padding: var(--discover-sidebar-padding);
         background: var(--discover-sidebar-background);
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--discover-sidebar-radius);
+        max-height: var(--discover-sidebar-max-height);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-border-strong) transparent;
     }
     .discover-sidebar__note {
         color: var(--color-text-muted);
         font-size: var(--discover-filter-note-font-size);
     }
+    .discover-sidebar__body { display: var(--discover-sidebar-body-display); gap: var(--discover-sidebar-gap); }
+    .discover-sidebar__body[data-expanded='true'] { display: grid; }
 }

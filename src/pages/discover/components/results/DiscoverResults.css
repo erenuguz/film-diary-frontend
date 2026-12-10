@@ -18,4 +18,5 @@
     .discover-results__status--error {
         color: var(--color-error);
     }
+    .discover-results__controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--discover-results-controls-gap); margin-left: auto; }
 }

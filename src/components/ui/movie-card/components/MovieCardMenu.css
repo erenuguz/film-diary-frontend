@@ -66,4 +66,11 @@
     .movie-card-menu__panel button:focus-visible {
         background: var(--movie-card-menu-item-hover-background);
     }
+    .movie-card-menu__hint {
+        margin: 0;
+        padding: var(--movie-card-menu-item-padding);
+        color: var(--color-text-muted);
+        font-size: var(--movie-card-menu-item-font-size);
+    }
+    .movie-card-menu__panel button:disabled { opacity: var(--button-disabled-opacity); cursor: not-allowed; }
 }

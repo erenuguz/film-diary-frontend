@@ -1,8 +1,7 @@
-import {useEffect, useId, useRef, useState} from 'react';
+import {useEffect, useId, useRef} from 'react';
 import './MovieCardMenu.css';
 
-export default function MovieCardMenu() {
-    const [isOpen, setIsOpen] = useState(false);
+export default function MovieCardMenu({isOpen, onOpenChange, title}) {
     const menuId = useId();
     const containerRef = useRef(null);
     const buttonRef = useRef(null);
@@ -14,13 +13,13 @@ export default function MovieCardMenu() {
 
         function handleOutsideClick(event) {
             if (!containerRef.current?.contains(event.target)) {
-                setIsOpen(false);
+                onOpenChange(false);
             }
         }
 
         function handleEscape(event) {
             if (event.key === 'Escape') {
-                setIsOpen(false);
+                onOpenChange(false);
                 buttonRef.current?.focus();
             }
         }
@@ -32,7 +31,7 @@ export default function MovieCardMenu() {
             document.removeEventListener('pointerdown', handleOutsideClick);
             document.removeEventListener('keydown', handleEscape);
         };
-    }, [isOpen]);
+    }, [isOpen, onOpenChange]);
 
     return (
         <div className="movie-card-menu" ref={containerRef}>
@@ -40,10 +39,10 @@ export default function MovieCardMenu() {
                 ref={buttonRef}
                 type="button"
                 className="movie-card-menu__toggle"
-                aria-label="Film işlemleri"
+                aria-label={`${title} film işlemleri`}
                 aria-expanded={isOpen}
                 aria-controls={isOpen ? menuId : undefined}
-                onClick={() => setIsOpen((current) => !current)}
+                onClick={() => onOpenChange((current) => !current)}
             >
                 <svg
                     viewBox="0 0 24 24"
@@ -60,13 +59,14 @@ export default function MovieCardMenu() {
                     id={menuId}
                     className="movie-card-menu__panel"
                     role="group"
-                    aria-label="Film işlemleri"
+                    aria-label={`${title} film işlemleri`}
                 >
-                    <button type="button" onClick={() => setIsOpen(false)}>
+                    <p className="movie-card-menu__hint">Hesap ve listeler yakında</p>
+                    <button type="button" disabled>
                         Favorilere ekle
                     </button>
 
-                    <button type="button" onClick={() => setIsOpen(false)}>
+                    <button type="button" disabled>
                         İstek listesine ekle
                     </button>
                 </div>

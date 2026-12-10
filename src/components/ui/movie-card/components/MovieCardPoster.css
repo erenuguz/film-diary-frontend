@@ -18,7 +18,23 @@
         width: 100%;
         height: 100%;
         object-fit: var(--movie-card-poster-fit);
-        transition: transform var(--movie-card-poster-transition-duration)
-            var(--ease-standard);
+        transition: transform var(--movie-card-poster-transition-duration) var(--ease-standard), filter var(--duration-normal) var(--ease-standard);
+    }
+    .movie-card-poster::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: var(--color-card-overlay);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--duration-normal) var(--ease-standard);
+    }
+    .movie-card-poster:hover::after,
+    .movie-card-poster:focus-within::after { opacity: 1; }
+    @media (hover: hover) and (pointer: fine) {
+        .movie-card-poster:hover .movie-card-poster__image {
+            filter: blur(var(--movie-card-hover-blur));
+        }
     }
 }
