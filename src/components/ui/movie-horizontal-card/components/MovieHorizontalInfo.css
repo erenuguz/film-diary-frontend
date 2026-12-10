@@ -1,0 +1,70 @@
+@layer components {
+    .movie-horizontal-info {
+        display: flex;
+        flex-direction: column;
+        align-self: stretch;
+        min-width: 0;
+        gap: var(--movie-horizontal-info-gap);
+    }
+
+    .movie-horizontal-info__heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: var(--movie-horizontal-heading-gap);
+        min-width: 0;
+    }
+
+    .movie-horizontal-info__title {
+        min-width: 0;
+        font-size: var(--movie-horizontal-title-font-size);
+        font-weight: var(--font-weight-semibold);
+        line-height: var(--movie-horizontal-title-line-height);
+        letter-spacing: var(--movie-card-title-letter-spacing);
+        color: var(--color-text-primary);
+        overflow-wrap: anywhere;
+    }
+
+    .movie-horizontal-info__title a {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: var(--movie-horizontal-title-lines);
+        line-clamp: var(--movie-horizontal-title-lines);
+        overflow: hidden;
+        transition: color var(--duration-fast) var(--ease-standard);
+    }
+
+    .movie-horizontal-info__title a:hover {
+        color: var(--color-card-title-hover);
+    }
+
+    .movie-horizontal-info__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--movie-horizontal-meta-gap);
+        color: var(--color-text-muted);
+        font-size: var(--movie-horizontal-meta-font-size);
+        line-height: var(--movie-horizontal-meta-line-height);
+        overflow-wrap: anywhere;
+    }
+
+    .movie-horizontal-info__overview {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: var(--movie-horizontal-overview-lines);
+        line-clamp: var(--movie-horizontal-overview-lines);
+        overflow: hidden;
+        overflow-wrap: anywhere;
+        color: var(--color-text-secondary);
+        font-size: var(--movie-horizontal-overview-font-size);
+        line-height: var(--movie-horizontal-overview-line-height);
+    }
+
+    .movie-horizontal-info__actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        margin-top: auto;
+        padding-top: var(--movie-horizontal-action-padding-top);
+    }
+}

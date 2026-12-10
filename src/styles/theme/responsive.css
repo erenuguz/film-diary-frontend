@@ -115,6 +115,13 @@
         }
     }
     @media (max-width: 600px) {
+        .movie-horizontal-card {
+            --movie-horizontal-poster-width: 88px;
+            --movie-horizontal-padding: 12px;
+            --movie-horizontal-gap: 12px;
+            --movie-horizontal-title-font-size: 14px;
+            --movie-horizontal-info-gap: 6px;
+        }
         .footer {
             --footer-grid-columns: minmax(0, 1fr);
             --footer-gap: 20px;
@@ -190,6 +197,9 @@
         }
     }
     @media (min-width: 1280px) {
+        .discover {
+            --discover-horizontal-grid-columns: 2;
+        }
         .discover {
             --discover-padding-block-start: 48px;
             --discover-movie-grid-columns: 5;

@@ -1,0 +1,41 @@
+@layer components {
+    .movie-horizontal-poster {
+        position: relative;
+        display: block;
+        width: 100%;
+        aspect-ratio: var(--movie-card-poster-ratio);
+        overflow: hidden;
+        border-radius: var(--movie-horizontal-poster-radius);
+        background: var(--movie-card-poster-background);
+    }
+
+    .movie-horizontal-poster__image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform var(--duration-slow) var(--ease-standard);
+    }
+
+    .movie-horizontal-poster__empty {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: var(--movie-horizontal-info-gap);
+        color: var(--color-text-muted);
+        font-size: var(--movie-horizontal-meta-font-size);
+    }
+
+    .movie-horizontal-poster__empty svg {
+        width: var(--movie-horizontal-empty-icon-size);
+        height: var(--movie-horizontal-empty-icon-size);
+        stroke-width: var(--movie-horizontal-empty-icon-stroke);
+    }
+
+    .movie-horizontal-poster:focus-visible {
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+        outline-offset: var(--focus-ring-offset);
+    }
+}

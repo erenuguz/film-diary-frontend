@@ -25,4 +25,12 @@
     .movie-card-rating__value {
         font-variant-numeric: tabular-nums;
     }
+
+    .movie-card-rating--inline {
+        position: static;
+        z-index: auto;
+        padding: 0;
+        background: transparent;
+        font-size: var(--movie-horizontal-rating-font-size);
+    }
 }

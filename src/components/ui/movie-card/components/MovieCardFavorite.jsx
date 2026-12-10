@@ -1,13 +1,13 @@
 import {useState} from 'react';
 import './MovieCardFavorite.css';
 
-export default function MovieCardFavorite({title}) {
+export default function MovieCardFavorite({title, placement = 'poster'}) {
     const [favorite, setFavorite] = useState(false);
 
     return (
         <button
             type="button"
-            className="movie-card-favorite"
+            className={`movie-card-favorite${placement === 'inline' ? ' movie-card-favorite--inline' : ''}`}
             aria-label={`${title} favori seçimi`}
             aria-pressed={favorite}
             onClick={() => setFavorite((current) => !current)}

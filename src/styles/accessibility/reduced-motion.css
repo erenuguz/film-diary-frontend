@@ -11,6 +11,7 @@
             --movie-card-hover-offset: 0px;
             --movie-card-favorite-press-scale: 1;
             --movie-card-poster-hover-scale: 1;
+            --movie-horizontal-poster-hover-scale: 1;
             --series-card-poster-hover-scale: 1;
         }
 

@@ -50,4 +50,20 @@
         outline: var(--discover-filter-focus-outline);
         outline-offset: var(--discover-filter-focus-offset);
     }
+
+    .movie-card-favorite--inline {
+        position: static;
+        z-index: auto;
+        flex-shrink: 0;
+        width: var(--movie-horizontal-control-size);
+        height: var(--movie-horizontal-control-size);
+        border-color: var(--color-border);
+        background: var(--color-surface-raised);
+        color: var(--color-text-secondary);
+        backdrop-filter: none;
+    }
+
+    .movie-card-favorite--inline:hover {
+        background: var(--color-surface-hover);
+    }
 }

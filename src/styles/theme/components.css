@@ -874,6 +874,35 @@
         --header-scrolled-shadow: var(--shadow-header-scrolled);
         --header-nav-indicator-duration: var(--duration-normal);
 
+        --discover-horizontal-grid-columns: 1;
+        --movie-horizontal-background: var(--color-surface);
+        --movie-horizontal-border-color: var(--color-border);
+        --movie-horizontal-hover-border-color: var(--color-border-strong);
+        --movie-horizontal-shadow: var(--shadow-sm);
+        --movie-horizontal-hover-shadow: var(--shadow-md);
+        --movie-horizontal-radius: 16px;
+        --movie-horizontal-padding: 14px;
+        --movie-horizontal-gap: 16px;
+        --movie-horizontal-poster-width: 110px;
+        --movie-horizontal-poster-radius: 10px;
+        --movie-horizontal-poster-hover-scale: 1.035;
+        --movie-horizontal-info-gap: 8px;
+        --movie-horizontal-heading-gap: 10px;
+        --movie-horizontal-title-font-size: 16px;
+        --movie-horizontal-title-line-height: 1.35;
+        --movie-horizontal-title-lines: 2;
+        --movie-horizontal-meta-gap: 5px;
+        --movie-horizontal-meta-font-size: 11px;
+        --movie-horizontal-meta-line-height: 1.5;
+        --movie-horizontal-overview-lines: 2;
+        --movie-horizontal-overview-font-size: 12px;
+        --movie-horizontal-overview-line-height: 1.6;
+        --movie-horizontal-action-padding-top: 2px;
+        --movie-horizontal-control-size: 32px;
+        --movie-horizontal-rating-font-size: 12px;
+        --movie-horizontal-empty-icon-size: 28px;
+        --movie-horizontal-empty-icon-stroke: 1.4;
+
     }
     .hero {
         --button-medium-height: var(--hero-button-height);
