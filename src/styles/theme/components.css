@@ -156,10 +156,6 @@
         --hero-overlay-mobile-opacity: 1;
         --hero-overlay-bottom: linear-gradient(
             to top,
-            var(--color-background) 0%,
-            transparent 12%
-        ), linear-gradient(
-            to top,
             var(--color-hero-bottom-dark) 0%,
             var(--color-hero-bottom-soft) 50%,
             transparent 100%
