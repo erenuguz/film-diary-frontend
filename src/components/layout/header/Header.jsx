@@ -22,6 +22,7 @@ export default function Header() {
         toggleSearch,
         toggleMenu,
         closeMenu,
+        closeSearch,
     } = useHeaderMenu();
     return (
         <header ref={headerRef} className="header" data-scrolled={scrolled}>
@@ -49,7 +50,7 @@ export default function Header() {
                         />
                     </div>
                 </div>
-                {isSearchOpen && <MobileSearch />}
+                {isSearchOpen && <MobileSearch onClose={closeSearch} />}
                 {isMenuOpen && <MobilePanel onClose={closeMenu} />}
             </div>
         </header>

@@ -142,15 +142,6 @@
             --header-logo-mark-size: 28px;
             --header-logo-mark-gap: 8px;
         }
-        .series-horizontal-card {
-            --series-horizontal-poster-width: 88px;
-            --series-horizontal-padding: 12px;
-            --series-horizontal-gap: 12px;
-            --series-horizontal-title-font-size: 14px;
-            --series-horizontal-meta-font-size: 11px;
-            --series-horizontal-overview-font-size: 12px;
-            --series-horizontal-info-gap: 6px;
-        }
     }
     @media (min-width: 640px) {
         .discover {

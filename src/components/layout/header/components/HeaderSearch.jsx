@@ -4,7 +4,7 @@ import {useCatalogSearch} from '@/features/catalog/hooks/useCatalogSearch';
 import SearchResults from './search-results/SearchResults';
 import './HeaderSearch.css';
 
-export default function HeaderSearch({autoFocus = false}) {
+export default function HeaderSearch({autoFocus = false, onSelect}) {
     const [query, setQuery] = useState('');
     const {movies, series, warnings, loading, error} = useCatalogSearch(query);
     const [isOpen, setIsOpen] = useState(false);
@@ -61,7 +61,10 @@ export default function HeaderSearch({autoFocus = false}) {
                     loading={loading}
                     error={error}
                     warnings={warnings}
-                    onSelect={() => setIsOpen(false)}
+                    onSelect={() => {
+                        setIsOpen(false);
+                        onSelect?.();
+                    }}
                 />
             )}
         </div>

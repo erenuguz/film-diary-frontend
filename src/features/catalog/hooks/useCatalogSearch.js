@@ -1,62 +1,71 @@
-import {useEffect, useState} from 'react';
+import {useEffect, useMemo, useState} from 'react';
 import {searchMovies, searchSeries} from '../api/catalogApi';
 import {toMovie} from '../mappers/movieMapper';
 import {toSeries} from '../mappers/seriesMapper';
 
 export function useCatalogSearch(query) {
-    const [state, setState] = useState({
-        query: '',
-        movies: [],
-        series: [],
-        warnings: [],
-        error: null,
-    });
     const searchTerm = query.trim();
+    const request = useMemo(() => ({query: searchTerm}), [searchTerm]);
+    const [state, setState] = useState({
+        request: null,
+        movies: null,
+        series: null,
+    });
 
     useEffect(() => {
-        if (!searchTerm) return;
+        if (!request.query) return;
 
         const controller = new AbortController();
-        const timer = setTimeout(async () => {
+        const timer = setTimeout(() => {
             const options = {signal: controller.signal};
-            const [movies, series] = await Promise.allSettled([
-                searchMovies(searchTerm, 1, options).then((data) => data.items.map(toMovie)),
-                searchSeries(searchTerm, 1, options).then((data) => data.items.map(toSeries)),
-            ]);
 
-            if (controller.signal.aborted) return;
+            function settle(category, result) {
+                if (controller.signal.aborted) return;
 
-            const moviesFailed = movies.status === 'rejected';
-            const seriesFailed = series.status === 'rejected';
-            const allFailed = moviesFailed && seriesFailed;
-            const warnings = [];
+                setState((current) => ({
+                    ...(current.request === request
+                        ? current
+                        : {request, movies: null, series: null}),
+                    [category]: result,
+                }));
+            }
 
-            if (!allFailed && moviesFailed) warnings.push('Film sonuçları şu anda alınamıyor.');
-            if (!allFailed && seriesFailed) warnings.push('Dizi sonuçları şu anda alınamıyor.');
+            searchMovies(request.query, 1, options)
+                .then((data) => data.items.map(toMovie))
+                .then(
+                    (items) => settle('movies', {items, failed: false}),
+                    () => settle('movies', {items: [], failed: true}),
+                );
 
-            setState({
-                query: searchTerm,
-                movies: moviesFailed ? [] : movies.value,
-                series: seriesFailed ? [] : series.value,
-                warnings,
-                error: allFailed ? 'Arama şu anda yapılamıyor.' : null,
-            });
+            searchSeries(request.query, 1, options)
+                .then((data) => data.items.map(toSeries))
+                .then(
+                    (items) => settle('series', {items, failed: false}),
+                    () => settle('series', {items: [], failed: true}),
+                );
         }, 300);
 
         return () => {
             clearTimeout(timer);
             controller.abort();
         };
-    }, [searchTerm]);
+    }, [request]);
 
-    const loading = Boolean(searchTerm) && state.query !== searchTerm;
-    const hasCurrentResult = Boolean(searchTerm) && !loading;
+    const current = state.request === request ? state : null;
+    const movies = current?.movies;
+    const series = current?.series;
+    const loading = Boolean(searchTerm) && (!movies || !series);
+    const allFailed = movies?.failed && series?.failed;
+    const warnings = [];
+
+    if (!allFailed && movies?.failed) warnings.push('Film sonuçları şu anda alınamıyor.');
+    if (!allFailed && series?.failed) warnings.push('Dizi sonuçları şu anda alınamıyor.');
 
     return {
-        movies: hasCurrentResult ? state.movies : [],
-        series: hasCurrentResult ? state.series : [],
-        warnings: hasCurrentResult ? state.warnings : [],
-        error: hasCurrentResult ? state.error : null,
+        movies: searchTerm ? movies?.items ?? [] : [],
+        series: searchTerm ? series?.items ?? [] : [],
+        warnings: searchTerm ? warnings : [],
+        error: searchTerm && allFailed ? 'Arama şu anda yapılamıyor.' : null,
         loading,
     };
 }

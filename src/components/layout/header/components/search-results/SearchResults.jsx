@@ -19,7 +19,7 @@ export default function SearchResults({
                 <p role="alert">Arama yapılamadı. Tekrar deneyebilirsin.</p>
             )}
 
-            {!loading && !error && warnings.map((warning) => (
+            {!error && warnings.map((warning) => (
                 <p key={warning} role="status">{warning}</p>
             ))}
 
@@ -27,7 +27,7 @@ export default function SearchResults({
                 <p role="status">Sonuç bulunamadı.</p>
             )}
 
-            {!loading && !error && hasResults && (
+            {!error && hasResults && (
                 <>
                     <SearchResultGroup
                         title="Filmler"

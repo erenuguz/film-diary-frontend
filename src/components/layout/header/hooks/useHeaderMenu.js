@@ -22,6 +22,10 @@ export default function useHeaderMenu() {
         setIsMenuOpen(false);
     };
 
+    const closeSearch = () => {
+        setIsSearchOpen(false);
+    };
+
     useEffect(() => {
         if (!isMenuOpen && !isSearchOpen) return;
 
@@ -78,5 +82,6 @@ export default function useHeaderMenu() {
         toggleMenu,
         toggleSearch,
         closeMenu,
+        closeSearch,
     };
 }
