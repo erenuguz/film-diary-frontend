@@ -1,6 +1,0 @@
-@layer components {
-    .series-card {
-        min-width: 0;
-        background: var(--series-card-background);
-    }
-}

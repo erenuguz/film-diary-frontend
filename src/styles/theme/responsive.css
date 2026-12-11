@@ -118,13 +118,20 @@
         }
     }
     @media (max-width: 600px) {
-        .movie-horizontal-card {
-            --movie-horizontal-poster-width: 88px;
-            --movie-horizontal-padding: 12px;
-            --movie-horizontal-gap: 12px;
-            --movie-horizontal-title-font-size: 14px;
-            --movie-horizontal-info-gap: 6px;
-            --movie-horizontal-overview-font-size: 12px;
+        .content-card--horizontal {
+            --content-card-horizontal-poster-width: 104px;
+            --content-card-horizontal-padding: 12px;
+            --content-card-horizontal-gap: 12px;
+            --content-card-horizontal-title-font-size: 14px;
+            --content-card-horizontal-info-gap: 6px;
+            --content-card-overview-font-size: 12px;
+            --content-card-control-inset: 6px;
+            --content-card-favorite-size: 28px;
+            --content-card-rating-font-size: 10px;
+            --content-card-rating-line-height: 16px;
+            --content-card-rating-padding: 3px 5px;
+            --content-card-horizontal-action-height: 30px;
+            --content-card-horizontal-action-inset: 6px;
         }
         .footer {
             --footer-grid-columns: minmax(0, 1fr);
@@ -212,9 +219,6 @@
         }
     }
     @media (min-width: 1280px) {
-        .discover {
-            --discover-horizontal-grid-columns: 1;
-        }
         .discover {
             --discover-padding-block-start: 48px;
             --discover-movie-grid-columns: 5;

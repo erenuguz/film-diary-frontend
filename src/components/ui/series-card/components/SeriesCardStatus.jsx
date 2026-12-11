@@ -8,10 +8,5 @@ const statusLabels = {
 
 export default function SeriesCardStatus({status}) {
     const label = statusLabels[status];
-
-    if (!label) {
-        return null;
-    }
-
-    return <p className="series-card-status">{label}</p>;
+    return label ? <p className="series-card-status">{label}</p> : null;
 }

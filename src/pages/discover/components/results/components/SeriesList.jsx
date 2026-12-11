@@ -1,10 +1,8 @@
 import SeriesCard from '@/components/ui/series-card/SeriesCard';
-import SeriesHorizontalCard from '@/components/ui/series-horizontal-card/SeriesHorizontalCard';
+
 import './SeriesList.css';
 
 export default function SeriesList({series, view = 'grid'}) {
-    const Card = view === 'list' ? SeriesHorizontalCard : SeriesCard;
-
     return (
         <div
             className={`discover-series-list${
@@ -12,7 +10,11 @@ export default function SeriesList({series, view = 'grid'}) {
             }`}
         >
             {series.map((item) => (
-                <Card key={item.id} series={item} />
+                <SeriesCard
+                    key={item.id}
+                    series={item}
+                    variant={view === 'list' ? 'horizontal' : 'vertical'}
+                />
             ))}
         </div>
     );

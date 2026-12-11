@@ -1,0 +1,70 @@
+@layer components {
+    .content-card-hover-actions {
+        position: absolute;
+        inset: auto var(--content-card-action-inset) var(--content-card-action-inset);
+        z-index: var(--content-card-action-z-index);
+        display: grid;
+        gap: var(--content-card-action-gap);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(var(--content-card-action-offset));
+        transition:
+            opacity var(--duration-normal) var(--ease-standard),
+            transform var(--duration-normal) var(--ease-standard),
+            visibility var(--duration-normal);
+    }
+
+    .content-card-poster:focus-within .content-card-hover-actions {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .content-card-hover-actions > * {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: var(--content-card-action-height);
+        padding: var(--content-card-action-padding);
+        border: var(--border-width) solid var(--color-image-control-border);
+        border-radius: var(--content-card-action-radius);
+        background: var(--color-card-overlay-button);
+        color: var(--color-on-image);
+        font-size: var(--content-card-action-font-size);
+        font-weight: var(--font-weight-semibold);
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background var(--duration-fast) var(--ease-standard);
+    }
+
+    .content-card-hover-actions button {
+        background: var(--color-accent);
+        color: var(--color-text-on-accent);
+        border-color: transparent;
+    }
+
+    .content-card-hover-actions button:hover {
+        background: var(--color-accent-hover);
+    }
+
+    .content-card-hover-actions a:hover {
+        background: var(--color-image-control);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .content-card-poster:hover .content-card-hover-actions {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    }
+
+    @media (hover: none) {
+        .content-card-hover-actions {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+        }
+    }
+}
