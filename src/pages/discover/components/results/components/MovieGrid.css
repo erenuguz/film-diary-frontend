@@ -10,7 +10,7 @@
     }
 
     .discover-movie-grid--list {
-        grid-template-columns: repeat(var(--discover-horizontal-grid-columns), minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1fr);
         gap: var(--discover-list-gap);
     }
 }

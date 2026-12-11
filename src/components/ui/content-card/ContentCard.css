@@ -1,0 +1,5 @@
+@layer components {
+    .content-card {
+        min-width: 0;
+    }
+}

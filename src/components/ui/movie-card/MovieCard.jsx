@@ -1,12 +1,14 @@
-import MovieCardInfo from './components/MovieCardInfo';
-import MovieCardPoster from './components/MovieCardPoster';
-import './MovieCard.css';
+import ContentCard from '@/components/ui/content-card/ContentCard';
+import MovieCardMetadata from './components/MovieCardMetadata';
 
-export default function MovieCard({movie}) {
+export default function MovieCard({movie, variant = 'vertical'}) {
     return (
-        <article className="movie-card">
-            <MovieCardPoster movie={movie} />
-            <MovieCardInfo movie={movie} />
-        </article>
+        <ContentCard
+            content={movie}
+            href={`/movies/${movie.id}`}
+            contentType="movie"
+            variant={variant}
+            metadata={<MovieCardMetadata movie={movie} />}
+        />
     );
 }
