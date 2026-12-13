@@ -44,3 +44,7 @@ export function discoverSeries(filters = {}, options) {
     const params = buildDiscoverQuery(filters);
     return getJson(`/api/catalog/tmdb/series/discover?${params}`, options);
 }
+export function getCardCredits(contentType, id, options) {
+    const resource = contentType === 'series' ? 'series' : 'movies';
+    return getJson(`/api/catalog/tmdb/${resource}/${id}/credits`, options);
+}

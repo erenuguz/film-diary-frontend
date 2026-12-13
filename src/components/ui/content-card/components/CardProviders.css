@@ -1,0 +1,26 @@
+@layer components {
+    .card-providers {
+        display: grid;
+        gap: var(--space-1);
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-xs);
+    }
+
+    .card-providers ul {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-2);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .card-providers img {
+        display: block;
+        width: var(--content-card-provider-logo-size);
+        height: var(--content-card-provider-logo-size);
+        border-radius: var(--content-card-provider-logo-radius);
+        object-fit: contain;
+    }
+}

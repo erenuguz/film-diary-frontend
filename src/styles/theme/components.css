@@ -342,7 +342,6 @@
         --section-header-link-padding-block: var(--space-2);
         --section-header-link-transition-duration: var(--duration-fast);
 
-
         --features-background: var(--color-background);
         --features-max-width: var(--container-max-width);
         --features-padding-block: var(--space-12);
@@ -506,7 +505,6 @@
         --checkbox-option-radius: var(--radius-pill);
         --checkbox-option-font-size: var(--font-size-sm);
         --checkbox-option-accent-color: var(--color-accent);
-
 
         --filter-chip-background: var(--color-accent-soft);
         --filter-chip-text-color: var(--color-accent);
@@ -747,8 +745,6 @@
         --header-scrolled-shadow: var(--shadow-header-scrolled);
         --header-nav-indicator-duration: var(--duration-normal);
 
-
-
         --content-card-poster-ratio: 2 / 3;
         --content-card-poster-radius: 10px;
         --content-card-poster-background: var(--color-divider);
@@ -801,10 +797,12 @@
         --content-card-horizontal-action-padding: 6px 3px;
         --content-card-horizontal-action-inset: 8px;
         --content-card-horizontal-action-gap: 6px;
+        --content-card-side-panel-width: 10rem;
+        --content-card-provider-logo-size: 28px;
+        --content-card-provider-logo-radius: 6px;
         --series-card-status-color: var(--color-text-muted);
         --series-card-status-font-size: 10px;
         --series-card-status-font-weight: var(--font-weight-medium);
-
     }
     .hero {
         --button-medium-height: var(--hero-button-height);

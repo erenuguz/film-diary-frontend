@@ -2,18 +2,35 @@
     .content-card--horizontal {
         --content-card-info-padding: 0;
         --content-card-info-gap: var(--content-card-horizontal-info-gap);
-        --content-card-title-font-size: var(--content-card-horizontal-title-font-size);
-        --content-card-title-line-height: var(--content-card-horizontal-title-line-height);
+        --content-card-title-font-size: var(
+            --content-card-horizontal-title-font-size
+        );
+        --content-card-title-line-height: var(
+            --content-card-horizontal-title-line-height
+        );
         --content-card-title-lines: 2;
         --content-card-meta-lines: 2;
-        --content-card-action-font-size: var(--content-card-horizontal-action-font-size);
-        --content-card-action-height: var(--content-card-horizontal-action-height);
-        --content-card-action-padding: var(--content-card-horizontal-action-padding);
-        --content-card-action-inset: var(--content-card-horizontal-action-inset);
+        --content-card-action-font-size: var(
+            --content-card-horizontal-action-font-size
+        );
+        --content-card-action-height: var(
+            --content-card-horizontal-action-height
+        );
+        --content-card-action-padding: var(
+            --content-card-horizontal-action-padding
+        );
+        --content-card-action-inset: var(
+            --content-card-horizontal-action-inset
+        );
         --content-card-action-gap: var(--content-card-horizontal-action-gap);
 
         display: grid;
-        grid-template-columns: var(--content-card-horizontal-poster-width) minmax(0, 1fr);
+        grid-template-columns:
+            var(--content-card-horizontal-poster-width)
+            minmax(0, 1fr);
+        grid-template-areas:
+            'poster info'
+            'panel panel';
         align-items: start;
         gap: var(--content-card-horizontal-gap);
         padding: var(--content-card-horizontal-padding);
@@ -28,6 +45,42 @@
 
     .content-card--horizontal:focus-within {
         border-color: var(--color-border-strong);
+    }
+    .content-card--horizontal .content-card-info__title {
+        font-family: var(--font-family-serif);
+    }
+
+    .content-card--horizontal {
+        --content-card-overview-lines: 2;
+    }
+    .content-card--horizontal > .content-card-poster {
+        grid-area: poster;
+    }
+
+    .content-card--horizontal > .content-card-info {
+        grid-area: info;
+    }
+
+    .content-card--horizontal .content-card-poster::after {
+        display: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .content-card--horizontal
+            .content-card-poster:hover
+            .content-card-poster__image {
+            filter: none;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .content-card--horizontal {
+            grid-template-columns:
+                var(--content-card-horizontal-poster-width)
+                minmax(0, 1fr)
+                var(--content-card-side-panel-width);
+            grid-template-areas: 'poster info panel';
+        }
     }
 
     @media (hover: hover) and (pointer: fine) {
