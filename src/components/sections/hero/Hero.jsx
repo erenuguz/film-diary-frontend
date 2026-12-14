@@ -4,9 +4,11 @@ import HeroContent from './components/HeroContent';
 import HeroFilmLabel from './components/HeroFilmLabel';
 import HeroOverlays from './components/HeroOverlays';
 import heroData from './data/heroData';
+import useHeroViewportHeight from './hooks/useHeroViewportHeight';
 import './Hero.css';
 
 export default function Hero() {
+    const heroRef = useHeroViewportHeight();
     const {movie, loading, error} = useMovieDetails(heroData.movieId);
 
     const message = loading
@@ -16,7 +18,7 @@ export default function Hero() {
           : '';
 
     return (
-        <section className="hero" aria-labelledby="hero-title">
+        <section ref={heroRef} className="hero" aria-labelledby="hero-title">
             {movie?.backdropUrl && (
                 <HeroBackground
                     url={movie.backdropUrl}

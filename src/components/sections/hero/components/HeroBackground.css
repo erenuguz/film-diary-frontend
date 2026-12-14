@@ -39,9 +39,12 @@
         }
     }
 
-    .hero-background__image[data-loaded='true'] {
-        animation: hero-background-zoom var(--hero-background-zoom-duration) linear forwards;
+    @media (width > 1024px) {
+        .hero-background__image[data-loaded='true'] {
+            animation: hero-background-zoom var(--hero-background-zoom-duration) linear forwards;
+        }
     }
+
     @keyframes hero-background-zoom {
         from { transform: scale(1); }
         to { transform: scale(var(--hero-background-zoom-scale)); }

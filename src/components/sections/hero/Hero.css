@@ -59,9 +59,16 @@
 
         .hero__inner {
             justify-content: flex-end;
-            min-height: 100svh;
+            min-height: var(--hero-viewport-height, 100svh);
             padding: calc(var(--app-header-space) + 24px)
                 var(--hero-mobile-padding-inline) var(--hero-mobile-padding-bottom);
+        }
+
+        .hero__status {
+            position: absolute;
+            inset-block-start: calc(var(--app-header-space) + 12px);
+            inset-inline: var(--hero-mobile-padding-inline);
+            margin: 0;
         }
 
         .hero::after {
