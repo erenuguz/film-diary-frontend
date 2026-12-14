@@ -69,6 +69,29 @@
         font-weight: var(--font-weight-medium);
     }
 
+    @media (width > 1024px) {
+        .content-banner {
+            margin-block-start: calc(-1 * var(--app-header-space));
+            padding-block-start: var(--app-header-space);
+            overflow: hidden;
+        }
+
+        .content-banner::after {
+            content: '';
+            position: absolute;
+            z-index: 1;
+            inset: auto 0 0;
+            height: var(--content-banner-desktop-fade-height);
+            background: linear-gradient(to bottom, transparent, var(--content-page-background));
+            pointer-events: none;
+        }
+
+        .content-summary,
+        .content-banner__state {
+            z-index: 2;
+        }
+    }
+
     @media (max-width: 767px) {
         .content-summary {
             grid-template-columns: minmax(0, 1fr);

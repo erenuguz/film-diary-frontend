@@ -10,4 +10,12 @@
         mask-image: var(--content-banner-image-mask);
         pointer-events: none;
     }
+
+    @media (width > 1024px) {
+        .content-backdrop {
+            width: 100%;
+            object-position: var(--content-banner-desktop-image-position);
+            mask-image: var(--content-banner-desktop-image-mask);
+        }
+    }
 }
