@@ -8,9 +8,20 @@ export default function CardInfo({
     status,
     overview,
     credits,
+    backdropUrl,
 }) {
     return (
-        <div className="content-card-info">
+        <div
+            className="content-card-info"
+            data-backdrop={backdropUrl ? 'true' : undefined}
+            style={
+                backdropUrl
+                    ? {
+                          '--content-card-backdrop-image': `url(${JSON.stringify(backdropUrl)})`,
+                      }
+                    : undefined
+            }
+        >
             <h3 className="content-card-info__title">
                 <Link to={href} title={title}>
                     {title}

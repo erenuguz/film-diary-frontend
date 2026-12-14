@@ -4,6 +4,7 @@ export function toSeries(series) {
         title: series.title,
         overview: series.overview,
         posterUrl: series.posterUrl,
+        backdropUrl: series.backdropUrl ?? null,
         originalTitle: series.originalTitle,
         firstAirDate: series.firstAirDate,
         numberOfSeasons: series.numberOfSeasons,

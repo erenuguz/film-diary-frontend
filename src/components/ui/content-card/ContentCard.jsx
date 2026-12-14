@@ -57,6 +57,9 @@ export default function ContentCard({
                         />
                     )
                 }
+                backdropUrl={
+                    layout === 'horizontal' ? content.backdropUrl : null
+                }
             />
             {layout === 'horizontal' && (
                 <CardSidePanel

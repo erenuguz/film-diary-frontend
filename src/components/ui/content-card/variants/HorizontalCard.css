@@ -81,6 +81,26 @@
                 var(--content-card-side-panel-width);
             grid-template-areas: 'poster info panel';
         }
+        .content-card--horizontal .content-card-info[data-backdrop='true'] {
+            position: relative;
+            isolation: isolate;
+        }
+
+        .content-card--horizontal
+            .content-card-info[data-backdrop='true']::before {
+            content: '';
+            position: absolute;
+            inset-block: 0;
+            inset-inline-end: 0;
+            z-index: -1;
+            width: var(--content-card-backdrop-width);
+            border-radius: var(--content-card-horizontal-radius);
+            background: var(--content-card-backdrop-image) center right / cover
+                no-repeat;
+            opacity: var(--content-card-backdrop-opacity);
+            mask-image: linear-gradient(to right, transparent, #000 80%);
+            pointer-events: none;
+        }
     }
 
     @media (hover: hover) and (pointer: fine) {
