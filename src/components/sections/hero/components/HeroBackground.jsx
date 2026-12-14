@@ -7,6 +7,7 @@ export default function HeroBackground({url, atmosphereEnabled}) {
 
     return (
         <div className="hero-background" aria-hidden="true">
+            <img className="hero-background__extension" src={url} alt="" decoding="async" />
             <img
                 className="hero-background__image"
                 src={url}

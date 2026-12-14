@@ -59,7 +59,7 @@
 
         .hero__inner {
             justify-content: flex-end;
-            min-height: var(--hero-min-height);
+            min-height: 100svh;
             padding: calc(var(--app-header-space) + 24px)
                 var(--hero-mobile-padding-inline) var(--hero-mobile-padding-bottom);
         }
