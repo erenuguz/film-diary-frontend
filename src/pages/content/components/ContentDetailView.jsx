@@ -19,6 +19,10 @@ export default function ContentDetailView({content, contentType}) {
                 voteCount={content.voteCount}
                 cast={credits?.cast}
                 castFailed={failed}
+                seriesId={contentType === 'series' ? content.id : null}
+                seasons={content.seasons}
+                movieId={contentType === 'movie' ? content.id : null}
+                collectionId={content.collectionId}
             />
         </>
     );

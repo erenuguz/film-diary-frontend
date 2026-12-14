@@ -1,0 +1,38 @@
+@layer components {
+    .detail-seasons {
+        display: grid;
+        gap: var(--space-3);
+        padding: var(--detail-panel-padding);
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--detail-panel-radius);
+        background: var(--color-surface);
+    }
+
+    .detail-seasons__tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+    }
+
+    .detail-seasons__tabs button {
+        padding: var(--space-1) var(--space-3);
+        border: var(--border-width) solid transparent;
+        border-radius: var(--radius-pill);
+        background: var(--color-surface-raised);
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-semibold);
+        cursor: pointer;
+    }
+
+    .detail-seasons__tabs button[aria-pressed='true'] {
+        border-color: var(--color-content-banner-chip-text);
+        background: var(--color-content-banner-chip);
+        color: var(--color-content-banner-chip-text);
+    }
+
+    .detail-seasons__message {
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-sm);
+    }
+}

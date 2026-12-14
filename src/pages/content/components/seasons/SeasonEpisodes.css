@@ -1,0 +1,45 @@
+@layer components {
+    .season-episodes {
+        display: grid;
+        gap: var(--space-2);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .season-episodes li {
+        display: grid;
+        grid-template-columns: var(--detail-episode-photo-width) minmax(0, 1fr);
+        align-items: center;
+        gap: var(--space-3);
+        padding: var(--space-2);
+        border-radius: var(--radius-sm);
+        background: var(--color-surface-raised);
+    }
+
+    .season-episodes .detail-preview-image,
+    .season-episodes__placeholder {
+        aspect-ratio: 16 / 9;
+        border-radius: var(--radius-sm);
+        background: var(--color-surface-hover);
+    }
+
+    .season-episodes__description {
+        display: grid;
+        min-width: 0;
+        gap: var(--space-1);
+        overflow-wrap: anywhere;
+    }
+
+    .season-episodes__description span {
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-xs);
+    }
+
+    .season-episodes__retry {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+    }
+}

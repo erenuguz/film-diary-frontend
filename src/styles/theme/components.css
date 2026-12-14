@@ -605,6 +605,7 @@
         --detail-section-heading-size: clamp(1.125rem, 1.85vw, 1.5rem);
         --detail-panel-padding: clamp(12px, 1.35vw, 18px);
         --detail-panel-radius: var(--radius-md);
+        --detail-collection-card-min-width: 108px;
         --detail-rating-size: clamp(1.75rem, 3.4vw, 2.625rem);
         --detail-episode-photo-width: clamp(56px, 9vw, 104px);
         --detail-comment-avatar-size: 30px;

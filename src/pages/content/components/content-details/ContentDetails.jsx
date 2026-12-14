@@ -1,20 +1,26 @@
 import {detailPreviewData} from '../../data/detailPreviewData';
 import CastSection from '../cast/CastSection';
-import SeasonsPreview from '../sections/SeasonsPreview';
+import SeasonsSection from '../seasons/SeasonsSection';
+import MovieCollectionSection from '../collection/MovieCollectionSection';
 import CommentsPreview from '../sections/CommentsPreview';
 import SimilarContentPreview from '../sections/SimilarContentPreview';
 import ContentSidebar from '../sidebar/ContentSidebar';
 import './ContentDetails.css';
 
-export default function ContentDetails({contentType, rating, voteCount, cast, castFailed}) {
+export default function ContentDetails({
+    contentType, rating, voteCount, cast, castFailed, seriesId, seasons, movieId, collectionId,
+}) {
     const preview = detailPreviewData[contentType];
 
     return (
         <div className="content-details">
             <div className="content-details__sections">
                 <CastSection cast={cast} failed={castFailed} />
+                {contentType === 'series' && <SeasonsSection seriesId={seriesId} seasons={seasons} />}
+                {contentType === 'movie' && collectionId > 0 && (
+                    <MovieCollectionSection collectionId={collectionId} movieId={movieId} />
+                )}
                 <p className="content-details__preview-label">Tasarım önizlemesi · Örnek içerik</p>
-                {preview.seasons && <SeasonsPreview series={preview.seasons} />}
                 <CommentsPreview />
                 <SimilarContentPreview items={preview.similar} />
             </div>

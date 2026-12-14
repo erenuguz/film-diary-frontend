@@ -5,6 +5,7 @@ export function toMovie(movie) {
         overview: movie.overview,
         posterUrl: movie.posterUrl,
         backdropUrl: movie.backdropUrl ?? null,
+        collectionId: movie.collectionId ?? null,
         originalTitle: movie.originalTitle,
         releaseDate: movie.releaseDate,
         runtime: movie.runtime,

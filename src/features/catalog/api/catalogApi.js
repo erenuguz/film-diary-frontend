@@ -5,6 +5,10 @@ export function getMovieDetails(tmdbId, options) {
     return getJson(`/api/catalog/tmdb/movies/${tmdbId}`, options);
 }
 
+export function getMovieCollection(collectionId, options) {
+    return getJson(`/api/catalog/tmdb/movies/collections/${collectionId}`, options);
+}
+
 export function getPopularMovies(page = 1, options) {
     return getJson(`/api/catalog/tmdb/movies/popular?page=${page}`, options);
 }
@@ -25,6 +29,10 @@ export function discoverMovies(filters = {}, options) {
 
 export function getSeriesDetails(tmdbId, options) {
     return getJson(`/api/catalog/tmdb/series/${tmdbId}`, options);
+}
+
+export function getSeriesSeason(tmdbId, seasonNumber, options) {
+    return getJson(`/api/catalog/tmdb/series/${tmdbId}/seasons/${seasonNumber}`, options);
 }
 
 export function getPopularSeries(page = 1, options) {

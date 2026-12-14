@@ -34,14 +34,6 @@ export const detailPreviewData = {
             ['Gece Nöbeti', '2023–2025', '8,5'],
         ], [3, 4, 6, 1, 5]),
         diary: {status: 'İzliyorum', score: '8', note: 'İlk sezona hafta sonu devam edeceğim.'},
-        seasons: {
-            count: 3, watched: 2, total: 24,
-            episodes: [
-                {title: 'Dönüş', code: 'S1B1', minutes: 48, image: scenes[3], watched: true},
-                {title: 'Eski dosya', code: 'S1B2', minutes: 46, image: scenes[4], watched: true},
-                {title: 'Kuzey yolu', code: 'S1B3', minutes: 51, image: scenes[6], watched: false},
-            ],
-        },
     },
 };
 

@@ -9,6 +9,7 @@ export function toSeries(series) {
         firstAirDate: series.firstAirDate,
         numberOfSeasons: series.numberOfSeasons,
         numberOfEpisodes: series.numberOfEpisodes,
+        seasons: series.seasons ?? [],
         genres: series.genres ?? [],
         lastAirDate: series.lastAirDate,
         status: series.status,
