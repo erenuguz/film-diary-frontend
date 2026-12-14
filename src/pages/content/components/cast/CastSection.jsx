@@ -19,7 +19,9 @@ export default function CastSection({cast, failed}) {
 
     function goToPage(index) {
         const element = viewport.current;
-        if (element) element.scrollTo({left: index * element.clientWidth});
+        if (!element) return;
+        element.focus({preventScroll: true});
+        element.scrollTo({left: index * element.clientWidth});
     }
 
     function updatePage(event) {
@@ -28,21 +30,7 @@ export default function CastSection({cast, failed}) {
     }
 
     return (
-        <DetailSection
-            id="detail-cast"
-            title="Oyuncular"
-            action={groups.length > 0 && (
-                <div className="detail-cast__actions">
-                    {canScroll && (
-                        <>
-                            <Button size="small" variant="secondary" aria-label="Önceki oyuncular" disabled={page === 0} onClick={() => goToPage(0)}>←</Button>
-                            <Button size="small" variant="secondary" aria-label="Sonraki oyuncular" disabled={page === 1} onClick={() => goToPage(1)}>→</Button>
-                        </>
-                    )}
-                    <Button size="small" variant="ghost" disabled>Tümünü gör</Button>
-                </div>
-            )}
-        >
+        <DetailSection id="detail-cast" title="Oyuncular">
             {groups.length > 0 ? (
                 <div
                     ref={viewport}
@@ -55,7 +43,27 @@ export default function CastSection({cast, failed}) {
                     {groups.map((actors, index) => (
                         <ul className="detail-cast__page" key={index} aria-label={`Oyuncular ${index + 1}. grup`}>
                             {actors.map((actor, slot) => (
-                                <li key={`${actor.id}-${slot}`}><ActorCard actor={actor} /></li>
+                                <li className="detail-cast__slot" key={`${actor.id}-${slot}`}>
+                                    <ActorCard actor={actor} />
+                                    {canScroll && page === index && slot === actors.length - 1 && (
+                                        <div className="detail-cast__actions">
+                                            <Button
+                                                size="small"
+                                                variant="secondary"
+                                                className="detail-cast__arrow"
+                                                aria-label={index === 0 ? 'Sonraki oyuncular' : 'Önceki oyuncular'}
+                                                onClick={() => goToPage(1 - index)}
+                                            >
+                                                {index === 0 ? '→' : '←'}
+                                            </Button>
+                                            {index === 1 && (
+                                                <Button size="small" variant="secondary" className="detail-cast__all" disabled>
+                                                    Tümünü gör
+                                                </Button>
+                                            )}
+                                        </div>
+                                    )}
+                                </li>
                             ))}
                         </ul>
                     ))}
