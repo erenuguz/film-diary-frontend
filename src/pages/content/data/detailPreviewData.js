@@ -12,10 +12,6 @@ const scenes = [
     '1470252649378-9c29740c9fa8',
 ].map((id) => photo(id, 640));
 
-function gallery(labels, images) {
-    return labels.map((title, index) => ({title, image: scenes[images[index]]}));
-}
-
 function suggestions(items, images) {
     return items.map(([title, caption, rating], index) => ({
         title, caption, rating, image: scenes[images[index]],
@@ -24,13 +20,6 @@ function suggestions(items, images) {
 
 export const detailPreviewData = {
     movie: {
-        facts: [
-            ['Orijinal ad', 'The Distant Signal'], ['Dil', 'İngilizce'],
-            ['Yapım yılı', '2024'], ['Tür', 'Bilim kurgu, Dram'],
-            ['Süre', '112 dk'], ['Yaş sınırı', '13+'],
-            ['Ülke', 'Birleşik Krallık'], ['Yapım şirketi', 'Kuzey Stüdyo'],
-        ],
-        media: gallery(['Fragman önizlemesi', 'İstasyona yaklaşırken', 'Gece göğü'], [0, 1, 2]),
         similar: suggestions([
             ['Uzak Yörünge', '2022', '8,2'], ['Sessiz Vadi', '2019', '7,8'],
             ['Gece Atlası', '2023', '8,0'], ['Kuzey Işığı', '2021', '7,5'],
@@ -39,13 +28,6 @@ export const detailPreviewData = {
         diary: {status: 'İzledim', score: '9', note: 'Son sahneyi tekrar izlemek istiyorum.'},
     },
     series: {
-        facts: [
-            ['Orijinal ad', 'The Edge of Town'], ['Dil', 'Türkçe'],
-            ['Yayın yılları', '2021–2024'], ['Tür', 'Gizem, Dram'],
-            ['Sezon', '3 sezon'], ['Ülke', 'Türkiye'],
-            ['Bölüm', '24 bölüm'], ['Yapım şirketi', 'Kuzey Stüdyo'],
-        ],
-        media: gallery(['Fragman önizlemesi', 'Kasaba yolu', 'Gün doğumu'], [3, 4, 6]),
         similar: suggestions([
             ['Kasaba Dosyası', '2022–2024', '8,3'], ['Kayıp İz', '2020–2023', '8,1'],
             ['Son Durak', '2021–2025', '7,9'], ['Kıyı Hattı', '2024', '7,6'],

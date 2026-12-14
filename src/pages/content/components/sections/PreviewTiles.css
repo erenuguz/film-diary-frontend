@@ -7,12 +7,6 @@
         padding: 0;
         list-style: none;
         font-size: var(--font-size-xs);
-        --detail-tile-ratio: 16 / 10;
-    }
-
-    .detail-preview-tiles--media {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        --detail-tile-ratio: 16 / 9;
     }
 
     .detail-preview-tiles li {
@@ -28,28 +22,19 @@
     }
 
     .detail-preview-tiles .detail-preview-image {
-        aspect-ratio: var(--detail-tile-ratio);
+        aspect-ratio: 16 / 10;
     }
 
     .detail-preview-tiles__caption {
         color: var(--color-text-secondary);
     }
 
-    .detail-preview-tiles__play,
     .detail-preview-tiles__score {
         position: absolute;
         display: grid;
         place-items: center;
         border-radius: var(--radius-pill);
         background: var(--color-card-rating-background);
-    }
-
-    .detail-preview-tiles__play {
-        inset: 50% auto auto 50%;
-        transform: translate(-50%, -50%);
-        width: 2.5rem;
-        height: 2.5rem;
-        color: var(--color-on-image);
     }
 
     .detail-preview-tiles__score {

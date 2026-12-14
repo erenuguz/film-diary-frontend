@@ -8,18 +8,10 @@
         padding-block: var(--space-5) var(--space-10);
     }
 
-    .content-details__sections,
-    .content-details__preview {
-        display: grid;
-        min-width: 0;
-    }
-
     .content-details__sections {
+        display: grid;
         gap: var(--detail-section-gap);
-    }
-
-    .content-details__preview {
-        gap: var(--space-3);
+        min-width: 0;
     }
 
     .content-details__preview-label {

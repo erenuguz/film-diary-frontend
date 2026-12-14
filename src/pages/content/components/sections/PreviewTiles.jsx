@@ -1,16 +1,13 @@
 import PreviewImage from './PreviewImage';
 import './PreviewTiles.css';
 
-export default function PreviewTiles({items, variant}) {
+export default function PreviewTiles({items}) {
     return (
-        <ul className={`detail-preview-tiles detail-preview-tiles--${variant}`}>
-            {items.map(({title, caption, image, rating}, index) => (
+        <ul className="detail-preview-tiles">
+            {items.map(({title, caption, image, rating}) => (
                 <li key={title}>
                     <div className="detail-preview-tiles__visual">
                         <PreviewImage src={image} />
-                        {variant === 'media' && index === 0 && (
-                            <span className="detail-preview-tiles__play" aria-hidden="true">▶</span>
-                        )}
                         {rating && <span className="detail-preview-tiles__score">★ {rating}</span>}
                     </div>
                     <strong>{title}</strong>
