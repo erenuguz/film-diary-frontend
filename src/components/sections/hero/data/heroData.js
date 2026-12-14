@@ -1,5 +1,5 @@
 const heroData = {
-    movieId: 157336,
+    movieId: 1368337,
 
     eyebrow: 'Filmler, diziler ve senin hikâyen',
 
