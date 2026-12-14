@@ -1,0 +1,159 @@
+@layer components {
+    .hero-atmosphere {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        pointer-events: none;
+    }
+
+    .hero-atmosphere > span {
+        position: absolute;
+    }
+
+    .hero-atmosphere__mist-back {
+        inset: 21% -10% 19%;
+        background:
+            radial-gradient(ellipse at 14% 52%, #b5c7d355, transparent 28%),
+            radial-gradient(ellipse at 85% 58%, #afc7d866, transparent 28%),
+            radial-gradient(ellipse at 37% 81%, #afc3d83d, transparent 24%);
+        animation: hero-atmosphere-mist-back 10s -3s ease-in-out infinite alternate;
+    }
+
+    .hero-atmosphere__mist-front {
+        inset: 57% -23% -21%;
+        background:
+            radial-gradient(ellipse at 19% 54%, #b8c9d3b0, #7393a153 25%, transparent 49%),
+            radial-gradient(ellipse at 80% 42%, #a9c5d1a8, #7e939a44 24%, transparent 50%),
+            radial-gradient(ellipse at 50% 80%, #879fa6a6, transparent 49%);
+        animation: hero-atmosphere-mist-front 13s -5s ease-in-out infinite alternate;
+    }
+
+    .hero-atmosphere__ash {
+        inset: -20% -20%;
+        background-image:
+            radial-gradient(ellipse 2px .8px at 6% 13%, #d1dce1 38%, transparent 100%),
+            radial-gradient(ellipse 2px 1px at 24% 50%, #c4d2df 38%, transparent 100%),
+            radial-gradient(ellipse 1px .7px at 38% 17%, #d1dce1 35%, transparent 100%),
+            radial-gradient(ellipse 2.7px 1px at 53% 72%, #d8e0e4 35%, transparent 100%),
+            radial-gradient(ellipse 2px .8px at 61% 33%, #96acbb 36%, transparent 100%),
+            radial-gradient(ellipse 1.5px 1px at 72% 90%, #bbcad4 40%, transparent 100%),
+            radial-gradient(ellipse 2px .9px at 81% 56%, #d1dce1 42%, transparent 100%),
+            radial-gradient(ellipse 1px .8px at 94% 28%, #a3b7c5 40%, transparent 100%);
+        background-size: 330px 240px;
+        transform-origin: center;
+        animation: hero-atmosphere-ash-drift 5s -1.5s linear infinite;
+    }
+
+    .hero-atmosphere__embers {
+        inset: 38% -20% -15%;
+        background-image:
+            radial-gradient(ellipse 5px 1.8px at 8% 60%, #ffe0a6 10%, #ff8a48 40%, #e64f2800 100%),
+            radial-gradient(ellipse 3px 1.3px at 22% 82%, #ffd297 12%, #f6783d 43%, transparent 100%),
+            radial-gradient(ellipse 2.5px 1.2px at 40% 49%, #ffc581 12%, #ed6c38 43%, transparent 100%),
+            radial-gradient(ellipse 4px 1.6px at 57% 75%, #ffcf93 12%, #ff7737 43%, transparent 100%),
+            radial-gradient(ellipse 2.5px 1.3px at 71% 93%, #ffe0a6 12%, #f6783d 43%, transparent 100%),
+            radial-gradient(ellipse 3.8px 1.4px at 89% 54%, #ffd297 12%, #f6783d 43%, transparent 100%);
+        background-size: 390px 220px;
+        animation: hero-atmosphere-embers-rise 6s -2s linear infinite;
+    }
+
+    .hero-atmosphere__light,
+    .hero-atmosphere__gust,
+    .hero-atmosphere__sparks {
+        opacity: 0;
+        animation-duration: 12s;
+        animation-delay: -1s;
+        animation-iteration-count: infinite;
+        animation-timing-function: linear;
+    }
+
+    .hero-atmosphere__light {
+        inset: 3% -10% 8%;
+        background:
+            radial-gradient(ellipse 46% 38% at 14% 50%, #c3d9ea7a 0%, #a9cde23d 34%, transparent 100%),
+            radial-gradient(ellipse 41% 26% at 80% 75%, #fa884d50, transparent 100%);
+        animation-name: hero-atmosphere-passing-light;
+    }
+
+    .hero-atmosphere__gust {
+        inset: 23% -12% 0%;
+        transform-origin: center;
+        background-image:
+            radial-gradient(ellipse 8px 1.2px at 5% 43%, #c5d5dfcf 12%, transparent 100%),
+            radial-gradient(ellipse 5px 1px at 14% 30%, #e0e9efbb 15%, transparent 100%),
+            radial-gradient(ellipse 11px 2px at 30% 59%, #cad8e1d8 12%, transparent 100%),
+            radial-gradient(ellipse 4px 1px at 41% 39%, #e0e9efd9 15%, transparent 100%),
+            radial-gradient(ellipse 6px 1.3px at 57% 78%, #c5d5dfdd 10%, transparent 100%),
+            radial-gradient(ellipse 9px 1.7px at 71% 49%, #e0e9efcc 10%, transparent 100%),
+            radial-gradient(ellipse 4px 1px at 77% 65%, #d8e2ebc4 16%, transparent 100%),
+            radial-gradient(ellipse 7px 1.6px at 93% 91%, #cad8e1c0 12%, transparent 100%);
+        background-size: 410px 210px;
+        animation-name: hero-atmosphere-gust-pass;
+    }
+
+    .hero-atmosphere__sparks {
+        inset: 58% -14% -14%;
+        background:
+            radial-gradient(ellipse 19px 3px at 13% 67%, #ffe1ab 6%, #ff8248 27%, #ed4e1a66 52%, transparent 100%),
+            radial-gradient(ellipse 8px 2px at 24% 46%, #ffe4b2 9%, #ff8747 33%, transparent 100%),
+            radial-gradient(ellipse 11px 2.3px at 30% 82%, #ffca80 12%, #f56032 38%, transparent 100%),
+            radial-gradient(ellipse 6px 1.6px at 62% 75%, #fff0be 10%, #ff8b48 39%, transparent 100%),
+            radial-gradient(ellipse 16px 2.8px at 75% 65%, #ffe5b0 7%, #ff8448 30%, #ed4e1a66 56%, transparent 100%),
+            radial-gradient(ellipse 9px 2px at 86% 84%, #ffda9d 9%, #ff793f 34%, transparent 100%);
+        animation-name: hero-atmosphere-sparks-burst;
+    }
+
+    @keyframes hero-atmosphere-mist-back {
+        from { transform: translate3d(-7%, 1%, 0); opacity: .42; }
+        to   { transform: translate3d(7%, -4%, 0); opacity: .79; }
+    }
+
+    @keyframes hero-atmosphere-mist-front {
+        from { transform: translate3d(-12%, 3%, 0) scale(1); opacity: .49; }
+        to   { transform: translate3d(10%, -7%, 0) scale(1.08); opacity: .76; }
+    }
+
+    @keyframes hero-atmosphere-ash-drift {
+        0%   { transform: translate3d(-140px, 61px, 0) rotate(-16deg); opacity: 0; }
+        20%  { opacity: .54; }
+        78%  { opacity: .44; }
+        100% { transform: translate3d(140px, -61px, 0) rotate(-16deg); opacity: 0; }
+    }
+
+    @keyframes hero-atmosphere-embers-rise {
+        0%   { transform: translate3d(-60px, 15%, 0) rotate(-18deg); opacity: 0; }
+        23%  { opacity: .88; }
+        72%  { opacity: .61; }
+        100% { transform: translate3d(135px, -24%, 0) rotate(-18deg); opacity: 0; }
+    }
+
+    @keyframes hero-atmosphere-passing-light {
+        0%, 15% { transform: translate3d(-19%, 3%, 0); opacity: 0; }
+        33%     { opacity: .86; }
+        55%, 100% { transform: translate3d(19%, -3%, 0); opacity: 0; }
+    }
+
+    @keyframes hero-atmosphere-gust-pass {
+        0%, 19% { transform: translate3d(-21%, 9%, 0) rotate(-18deg); opacity: 0; }
+        31%     { opacity: .86; }
+        38%     { opacity: .63; }
+        55%, 100% { transform: translate3d(21%, -9%, 0) rotate(-18deg); opacity: 0; }
+    }
+
+    @keyframes hero-atmosphere-sparks-burst {
+        0%, 25% { transform: translate3d(-19%, 17%, 0) rotate(-20deg); opacity: 0; }
+        34%     { opacity: 1; }
+        40%     { opacity: .57; }
+        58%, 100% { transform: translate3d(23%, -21%, 0) rotate(-20deg); opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+        .hero-atmosphere__ash,
+        .hero-atmosphere__gust { inset-inline: -42%; }
+        .hero-atmosphere__sparks { inset-inline: -7%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hero-atmosphere { display: none; }
+    }
+}

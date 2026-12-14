@@ -1,5 +1,6 @@
 const heroData = {
     movieId: 1368337,
+    atmosphereEnabled: true,
 
     eyebrow: 'Filmler, diziler ve senin hikâyen',
 

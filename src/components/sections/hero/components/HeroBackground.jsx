@@ -1,7 +1,8 @@
 import {useState} from 'react';
+import HeroAtmosphere from './HeroAtmosphere';
 import './HeroBackground.css';
 
-export default function HeroBackground({url}) {
+export default function HeroBackground({url, atmosphereEnabled}) {
     const [loadedUrl, setLoadedUrl] = useState(null);
 
     return (
@@ -15,6 +16,7 @@ export default function HeroBackground({url}) {
                 fetchPriority="high"
                 decoding="async"
             />
+            {atmosphereEnabled && loadedUrl === url && <HeroAtmosphere />}
         </div>
     );
 }

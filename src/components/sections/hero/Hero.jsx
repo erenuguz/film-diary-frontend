@@ -17,7 +17,12 @@ export default function Hero() {
 
     return (
         <section className="hero" aria-labelledby="hero-title">
-            {movie?.backdropUrl && <HeroBackground url={movie.backdropUrl} />}
+            {movie?.backdropUrl && (
+                <HeroBackground
+                    url={movie.backdropUrl}
+                    atmosphereEnabled={heroData.atmosphereEnabled}
+                />
+            )}
 
             <HeroOverlays />
 
