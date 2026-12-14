@@ -14,7 +14,10 @@
         --discover-padding-block-end: 64px;
         --discover-heading-gap: 12px;
         --discover-filter-bar-gap: 8px;
-        --discover-filter-panel-width: 240px;
+        --discover-filter-panel-compact-width: 176px;
+        --discover-filter-panel-range-width: 224px;
+        --discover-filter-panel-wide-width: 256px;
+        --discover-filter-option-row-height: 32px;
         --discover-filter-panel-padding: 12px;
         --discover-filter-panel-radius: 12px;
         --discover-toolbar-margin: 16px;
@@ -100,8 +103,9 @@
         --hero-mobile-fade-height: 24px;
         --hero-desktop-fade-height: clamp(96px, 20svh, 176px);
         --hero-desktop-image-position: right 20%;
---hero-desktop-image-scale: 1.04;
-        --hero-desktop-height: 100svh;--hero-desktop-copy-inset: clamp(32px, 4vw, 56px);
+        --hero-desktop-image-scale: 1.04;
+        --hero-desktop-height: 100svh;
+        --hero-desktop-copy-inset: clamp(32px, 4vw, 56px);
         --hero-desktop-copy-top: calc(var(--app-header-space) + 20px);
         --hero-desktop-copy-bottom: 64px;
         --hero-desktop-copy-width: 540px;
@@ -261,7 +265,9 @@
         --header-shadow: none;
         --header-max-width: 1360px;
         --header-height: 64px;
-        --app-header-space: calc(var(--header-height) + 2 * var(--header-floating-top));
+        --app-header-space: calc(
+            var(--header-height) + 2 * var(--header-floating-top)
+        );
         --header-floating-top: 12px;
         --header-floating-inset: clamp(18px, 2.5vw, 40px);
         --header-padding-inline: var(--container-padding-inline);
@@ -624,13 +630,19 @@
         --content-banner-image-width: 79%;
         --content-banner-image-position: right center;
         --content-banner-image-mask: linear-gradient(
-            to right, transparent 3%, rgb(0 0 0 / 12%) 25%,
-            rgb(0 0 0 / 35%) 52%, #000 83%
+            to right,
+            transparent 3%,
+            rgb(0 0 0 / 12%) 25%,
+            rgb(0 0 0 / 35%) 52%,
+            #000 83%
         );
         --content-banner-desktop-image-position: right 9%;
         --content-banner-desktop-image-mask: linear-gradient(
-            to right, transparent 12%, rgb(0 0 0 / 12%) 32%,
-            rgb(0 0 0 / 44%) 56%, #000 87%
+            to right,
+            transparent 12%,
+            rgb(0 0 0 / 12%) 32%,
+            rgb(0 0 0 / 44%) 56%,
+            #000 87%
         );
         --content-banner-desktop-fade-height: clamp(56px, 10svh, 96px);
         --content-summary-columns: var(--content-poster-width) minmax(0, 1fr);

@@ -1,6 +1,13 @@
 import {useEffect, useId, useRef} from 'react';
 
-export default function FilterPopover({label, open, onToggle, onClose, children}) {
+export default function FilterPopover({
+    label,
+    size,
+    open,
+    onToggle,
+    onClose,
+    children,
+}) {
     const id = useId();
     const wrapperRef = useRef(null);
     const triggerRef = useRef(null);
@@ -39,9 +46,17 @@ export default function FilterPopover({label, open, onToggle, onClose, children}
                 ref={triggerRef}
             >
                 {label}
-                <span className="discover-filter-trigger__arrow" aria-hidden="true" />
+                <span
+                    className="discover-filter-trigger__arrow"
+                    aria-hidden="true"
+                />
             </button>
-            <div className="discover-filter-popover__panel" id={id} hidden={!open}>
+            <div
+                className="discover-filter-popover__panel"
+                data-size={size}
+                id={id}
+                hidden={!open}
+            >
                 {children}
             </div>
         </div>
