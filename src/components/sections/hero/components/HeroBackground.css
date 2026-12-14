@@ -11,10 +11,11 @@
         height: 100%;
         object-fit: var(--hero-image-fit);
         object-position: var(--hero-image-position);
+        transform-origin: var(--hero-image-position);
+        scale: var(--hero-image-scale, 1);
     }
 
     .hero-background__image[data-loaded='true'] {
-        transform-origin: var(--hero-image-position);
         animation: hero-background-zoom var(--hero-background-zoom-duration) linear forwards;
     }
     @keyframes hero-background-zoom {

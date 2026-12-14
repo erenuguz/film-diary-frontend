@@ -31,8 +31,36 @@
         color: var(--hero-status-color);
         font-size: var(--hero-status-font-size);
     }
+
     @media (width > 1024px) {
         .hero {
+            --hero-content-max-width: var(--hero-cinema-copy-width);
+            --hero-title-font-size: var(--hero-cinema-title-size);
+            --hero-title-letter-spacing: -0.025em;
+            --hero-title-line-height: 1.02;
+            --hero-description-max-width: var(--hero-cinema-description-width);
+            --hero-description-font-size: var(--hero-cinema-description-size);
+            --hero-description-margin-top: var(--hero-cinema-description-gap);
+            --hero-description-line-height: 1.58;
+            --hero-overlay-direction: var(--color-hero-cinema-direction);
+            --hero-background: var(--color-hero-cinema-base);
+            --hero-overlay-shade: transparent;
+            --hero-image-position: var(--hero-cinema-image-position);
+            --hero-image-scale: var(--hero-cinema-image-scale);
+            --hero-actions-margin-top: var(--hero-cinema-actions-gap);
+            --hero-actions-gap: clamp(10px, 0.9vw, 19px);
+            --hero-eyebrow-margin-bottom: var(--hero-cinema-eyebrow-gap);
+            --hero-eyebrow-padding: clamp(5px, 0.48vw, 10px) clamp(12px, 1.18vw, 24px);
+            --hero-eyebrow-font-size: var(--hero-cinema-eyebrow-size);
+            --hero-eyebrow-font-weight: var(--font-weight-bold);
+            --hero-eyebrow-letter-spacing: 0.15em;
+            --hero-eyebrow-color: var(--color-hero-cinema-accent);
+            --hero-eyebrow-background: var(--color-hero-cinema-eyebrow);
+            --hero-button-height: var(--hero-cinema-button-height);
+            --hero-button-padding: 0 var(--hero-cinema-button-inset);
+            --hero-button-font-size: var(--hero-cinema-button-size);
+            --hero-action-icon-size: var(--hero-cinema-button-icon);
+
             width: 100%;
             max-width: none;
             border-radius: 0;
@@ -47,21 +75,43 @@
             height: var(--hero-desktop-fade-height);
             background: linear-gradient(
                 to bottom,
-                transparent,
-                color-mix(in srgb, var(--color-background) 42%, transparent) 52%,
+                transparent 5%,
+                color-mix(in srgb, var(--color-background) 38%, transparent) 58%,
                 var(--color-background)
             );
             pointer-events: none;
         }
 
         .hero__inner {
-            min-height: calc(var(--hero-min-height) + var(--app-header-space));
-            padding-block-start: calc(var(--hero-padding-top) + var(--app-header-space));
-            padding-block-end: max(var(--hero-padding-bottom), calc(var(--hero-desktop-fade-height) * 0.65));
+            justify-content: flex-start;
+            max-width: var(--hero-cinema-max-width);
+            min-height: var(--hero-cinema-height);
+            padding-block: var(--hero-cinema-copy-top) var(--hero-cinema-copy-bottom);
+            padding-inline: var(--hero-cinema-copy-inset);
+        }
+
+        .hero-content__eyebrow {
+            border: var(--border-width) solid var(--color-hero-cinema-eyebrow-border);
+        }
+
+        .hero-content__title > span:last-child {
+            color: var(--color-hero-cinema-accent);
+        }
+
+        .hero-actions > .button {
+            --button-font-weight: var(--font-weight-bold);
         }
 
         .hero-film-label {
-            bottom: calc(var(--hero-desktop-fade-height) * 0.78);
+            right: var(--hero-cinema-credit-inset);
+            bottom: var(--hero-cinema-credit-bottom);
+            font-size: var(--hero-cinema-credit-size);
+        }
+
+        .hero-film-label::before {
+            color: var(--color-hero-cinema-accent);
+            width: var(--hero-cinema-credit-line);
+            opacity: 0.85;
         }
     }
 }

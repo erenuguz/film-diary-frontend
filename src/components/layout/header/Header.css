@@ -71,5 +71,35 @@
             margin-inline: auto;
             border-radius: var(--radius-pill);
         }
+
+        .app--home .header {
+            inset-block-start: var(--home-header-top);
+            inset-inline: var(--home-header-inset);
+            --header-height: var(--home-header-height);
+            --header-padding-inline: var(--home-header-inner-inset);
+            --header-gap: var(--home-header-gap);
+            --header-logo-nav-extra-gap: var(--home-header-logo-nav-gap);
+            --header-logo-font-size: var(--home-header-logo-size);
+            --header-nav-gap: var(--home-header-gap);
+            --header-nav-font-size: var(--home-header-text-size);
+            --header-nav-font-weight: var(--font-weight-semibold);
+            --header-control-height: var(--home-header-control-height);
+            --header-control-font-size: var(--home-header-text-size);
+            --header-search-width: var(--home-header-search-width);
+            --header-actions-gap: clamp(10px, 1.45vw, 32px);
+        }
+
+        .app--home .header__surface,
+        .app--home .header__inner {
+            max-width: var(--hero-cinema-max-width);
+        }
+
+        .app--home .header__theme-toggle {
+            --theme-toggle-size: clamp(34px, 2.45vw, 56px);
+        }
+
+        .app--home .header-actions .button {
+            --button-font-weight: var(--font-weight-bold);
+        }
     }
 }

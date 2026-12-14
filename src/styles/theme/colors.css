@@ -21,6 +21,14 @@
             rgba(25, 27, 24, 0.1) 100%
         );
 
+        --color-hero-cinema-base: #0b1116;
+        --color-hero-cinema-accent: #bddfc5;
+        --color-hero-cinema-eyebrow: rgb(140 194 154 / 10%);
+        --color-hero-cinema-eyebrow-border: rgb(172 214 181 / 38%);
+        --color-hero-cinema-direction: linear-gradient(
+            90deg, #0b1116 15%, rgb(11 17 22 / 98%) 29%,
+            rgb(11 17 22 / 73%) 46%, rgb(11 17 22 / 14%) 82%, rgb(11 17 22 / 7%) 100%
+        );
         --color-hero-mobile: rgba(25, 27, 24, 0.25);
         --color-hero-secondary-border: rgba(255, 255, 255, 0.25);
         --color-hero-secondary-hover: rgba(255, 255, 255, 0.10);
