@@ -34,32 +34,16 @@
 
     @media (width > 1024px) {
         .hero {
-            --hero-content-max-width: var(--hero-cinema-copy-width);
-            --hero-title-font-size: var(--hero-cinema-title-size);
-            --hero-title-letter-spacing: -0.025em;
-            --hero-title-line-height: 1.02;
-            --hero-description-max-width: var(--hero-cinema-description-width);
-            --hero-description-font-size: var(--hero-cinema-description-size);
-            --hero-description-margin-top: var(--hero-cinema-description-gap);
-            --hero-description-line-height: 1.58;
+            --hero-content-max-width: var(--hero-desktop-copy-width);
+            --hero-title-font-size: var(--hero-desktop-title-size);
+            --hero-description-max-width: var(--hero-desktop-description-width);
             --hero-overlay-direction: var(--color-hero-cinema-direction);
             --hero-background: var(--color-hero-cinema-base);
             --hero-overlay-shade: transparent;
-            --hero-image-position: var(--hero-cinema-image-position);
-            --hero-image-scale: var(--hero-cinema-image-scale);
-            --hero-actions-margin-top: var(--hero-cinema-actions-gap);
-            --hero-actions-gap: clamp(10px, 0.9vw, 19px);
-            --hero-eyebrow-margin-bottom: var(--hero-cinema-eyebrow-gap);
-            --hero-eyebrow-padding: clamp(5px, 0.48vw, 10px) clamp(12px, 1.18vw, 24px);
-            --hero-eyebrow-font-size: var(--hero-cinema-eyebrow-size);
-            --hero-eyebrow-font-weight: var(--font-weight-bold);
-            --hero-eyebrow-letter-spacing: 0.15em;
+            --hero-image-position: var(--hero-desktop-image-position);
+            --hero-image-scale: var(--hero-desktop-image-scale);
             --hero-eyebrow-color: var(--color-hero-cinema-accent);
             --hero-eyebrow-background: var(--color-hero-cinema-eyebrow);
-            --hero-button-height: var(--hero-cinema-button-height);
-            --hero-button-padding: 0 var(--hero-cinema-button-inset);
-            --hero-button-font-size: var(--hero-cinema-button-size);
-            --hero-action-icon-size: var(--hero-cinema-button-icon);
 
             width: 100%;
             max-width: none;
@@ -83,11 +67,9 @@
         }
 
         .hero__inner {
-            justify-content: flex-start;
-            max-width: var(--hero-cinema-max-width);
-            min-height: var(--hero-cinema-height);
-            padding-block: var(--hero-cinema-copy-top) var(--hero-cinema-copy-bottom);
-            padding-inline: var(--hero-cinema-copy-inset);
+            min-height: var(--hero-desktop-height);
+            padding-block: var(--hero-desktop-copy-top) var(--hero-desktop-copy-bottom);
+            padding-inline: var(--hero-desktop-copy-inset);
         }
 
         .hero-content__eyebrow {
@@ -103,14 +85,11 @@
         }
 
         .hero-film-label {
-            right: var(--hero-cinema-credit-inset);
-            bottom: var(--hero-cinema-credit-bottom);
-            font-size: var(--hero-cinema-credit-size);
+            right: var(--hero-desktop-credit-inset);
         }
 
         .hero-film-label::before {
             color: var(--color-hero-cinema-accent);
-            width: var(--hero-cinema-credit-line);
             opacity: 0.85;
         }
     }
