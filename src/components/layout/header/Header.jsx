@@ -1,16 +1,17 @@
-import {useScrollThreshold} from '@/hooks/useScrollThreshold';
-import Logo from './components/Logo';
-import Nav from './components/Nav';
-import './Header.css';
-import HeaderSearch from './components/HeaderSearch';
-import HeaderActions from './components/HeaderActions';
-import MobileToggle from './components/MobileToggle';
-import useHeaderMenu from './hooks/useHeaderMenu';
-import MobilePanel from './components/MobilePanel';
-import SearchToggle from './components/SearchToggle';
-import MobileSearch from './components/MobileSearch';
 import ThemeToggle from '@/features/theme/components/ThemeToggle';
+import {useScrollThreshold} from '@/hooks/useScrollThreshold';
+import HeaderActions from './components/HeaderActions';
+import HeaderSearch from './components/HeaderSearch';
+import LoginButton from './components/LoginButton';
+import Logo from './components/Logo';
+import MobilePanel from './components/MobilePanel';
+import MobileSearch from './components/MobileSearch';
+import MobileToggle from './components/MobileToggle';
+import Nav from './components/Nav';
+import SearchToggle from './components/SearchToggle';
+import useHeaderMenu from './hooks/useHeaderMenu';
 import useHeaderVisibility from './hooks/useHeaderVisibility';
+import './Header.css';
 
 export default function Header() {
     const scrolled = useScrollThreshold('--header-scroll-threshold');
@@ -45,6 +46,7 @@ export default function Header() {
                     </div>
                     <HeaderActions />
                     <div className="header__mobile-actions">
+                        <LoginButton />
                         <ThemeToggle />
                         <SearchToggle
                             isOpen={isSearchOpen}

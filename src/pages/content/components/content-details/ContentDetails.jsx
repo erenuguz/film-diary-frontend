@@ -8,7 +8,18 @@ import ContentSidebar from '../sidebar/ContentSidebar';
 import './ContentDetails.css';
 
 export default function ContentDetails({
-    contentType, rating, voteCount, cast, castFailed, seriesId, seasons, movieId, collectionId,
+    contentType,
+    rating,
+    voteCount,
+    cast,
+    castFailed,
+    providers,
+    providersFailed,
+    providersLoading,
+    seriesId,
+    seasons,
+    movieId,
+    collectionId,
 }) {
     const preview = detailPreviewData[contentType];
 
@@ -28,6 +39,9 @@ export default function ContentDetails({
                 diary={preview.diary}
                 rating={rating}
                 voteCount={voteCount}
+                providers={providers}
+                providersFailed={providersFailed}
+                providersLoading={providersLoading}
             />
         </div>
     );

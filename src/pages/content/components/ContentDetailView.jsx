@@ -3,7 +3,7 @@ import ContentSummary from './content-summary/ContentSummary';
 import ContentDetails from './content-details/ContentDetails';
 
 export default function ContentDetailView({content, contentType}) {
-    const {ref, credits, failed} = useCardCredits(contentType, content.id, true);
+    const {ref, credits, failed, loading} = useCardCredits(contentType, content.id, true);
 
     return (
         <>
@@ -19,6 +19,9 @@ export default function ContentDetailView({content, contentType}) {
                 voteCount={content.voteCount}
                 cast={credits?.cast}
                 castFailed={failed}
+                providers={credits?.providers ?? []}
+                providersFailed={failed}
+                providersLoading={loading}
                 seriesId={contentType === 'series' ? content.id : null}
                 seasons={content.seasons}
                 movieId={contentType === 'movie' ? content.id : null}

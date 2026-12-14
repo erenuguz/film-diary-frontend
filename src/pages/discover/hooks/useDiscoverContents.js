@@ -2,6 +2,7 @@ import {useEffect, useState} from 'react';
 import discoverData from '../data/discoverData';
 
 export function useDiscoverContents(filters, {enabled = true} = {}) {
+    const [attempt, setAttempt] = useState(0);
     const [state, setState] = useState({
         requestKey: null,
         items: [],
@@ -9,7 +10,7 @@ export function useDiscoverContents(filters, {enabled = true} = {}) {
         totalResults: 0,
         error: null,
     });
-    const requestKey = JSON.stringify({...filters, query: filters.query.trim()});
+    const requestKey = JSON.stringify({...filters, query: filters.query.trim(), attempt});
 
     useEffect(() => {
         if (!enabled) return;
@@ -65,5 +66,6 @@ export function useDiscoverContents(filters, {enabled = true} = {}) {
         totalResults: hasCurrentResult ? state.totalResults : 0,
         error: hasCurrentResult ? state.error : null,
         loading,
+        retry: () => setAttempt((current) => current + 1),
     };
 }

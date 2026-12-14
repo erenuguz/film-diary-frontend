@@ -1,6 +1,6 @@
 import footerData from '../data/footerData';
-import './FooterNav.css';
 import {Link} from 'react-router';
+import './FooterNav.css';
 
 export default function FooterNav() {
     return (

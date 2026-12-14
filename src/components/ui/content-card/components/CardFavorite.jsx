@@ -6,6 +6,7 @@ export default function CardFavorite({title, selected, onToggle}) {
             className="content-card-favorite"
             type="button"
             aria-label={`${title} favori seçimi`}
+            title="Bu tarayıcıya kaydedilir"
             aria-pressed={selected}
             onClick={onToggle}
         >

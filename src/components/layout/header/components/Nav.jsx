@@ -1,8 +1,8 @@
 import {useRef} from 'react';
 import {useNavIndicator} from '../hooks/useNavIndicator';
 import navData from '../data/navData';
-import './Nav.css';
 import {NavLink} from 'react-router';
+import './Nav.css';
 
 export default function Nav() {
     const listRef = useRef(null);

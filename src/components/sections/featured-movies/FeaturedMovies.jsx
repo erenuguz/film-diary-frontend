@@ -11,8 +11,8 @@ export default function FeaturedMovies({movies, loading, error}) {
         >
             <div className="featured-movies__inner">
                 <SectionHeader
-                    titleId="featured-movies-title"
                     title={featuredMoviesData.title}
+                    titleId="featured-movies-title"
                     description={featuredMoviesData.description}
                     linkLabel={featuredMoviesData.linkLabel}
                     linkHref={featuredMoviesData.linkHref}

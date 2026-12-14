@@ -13,7 +13,7 @@ export function toSeries(series) {
         genres: series.genres ?? [],
         lastAirDate: series.lastAirDate,
         status: series.status,
-        rating: series.tmdbRating ?? 0,
+        rating: Number.isFinite(series.tmdbRating) ? series.tmdbRating : null,
         voteCount: series.tmdbVoteCount ?? 0,
     };
 }

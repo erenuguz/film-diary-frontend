@@ -1,10 +1,10 @@
-import ContentCard from '@/components/ui/content-card/ContentCard';
+import CatalogCard from '@/features/catalog/components/CatalogCard';
 import SeriesCardMetadata from './components/SeriesCardMetadata';
 import SeriesCardStatus from './components/SeriesCardStatus';
 
 export default function SeriesCard({series, variant = 'vertical'}) {
     return (
-        <ContentCard
+        <CatalogCard
             content={series}
             href={`/series/${series.id}`}
             contentType="series"

@@ -1,7 +1,7 @@
 import SectionHeader from '@/components/ui/section-header/SectionHeader';
 import featuresData from './data/featuresData';
-import './Features.css';
 import FeatureCard from './components/FeatureCard';
+import './Features.css';
 
 export default function Features() {
     return (

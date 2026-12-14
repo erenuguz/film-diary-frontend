@@ -71,29 +71,24 @@
         --color-header-control-background: #f1f2f0;
         --shadow-hero: 0 20px 40px rgba(0, 0, 0, 0.08);
 
-        /* Zeminler */
         --color-background: #f6f6f4;
         --color-surface: #ffffff;
         --color-surface-raised: #f1f2f0;
         --color-surface-hover: #e6eceb;
-        /* Metinler */
         --color-text-primary: #1a1d1c;
         --color-text-secondary: #6b7280;
         --color-text-muted: #8c9493;
         --color-text-on-accent: #ffffff;
 
-        /* Vurgu */
         --color-accent: #2a3a35;
         --color-accent-hover: #354b43;
         --color-accent-active: #20302b;
         --color-accent-soft: #e6eceb;
 
-        /* Kenarlıklar */
         --color-border: #eaeae8;
         --color-border-strong: #d6dcd9;
         --color-divider: #eaeae8;
 
-        /* Sayfa yüzeyleri */
         --color-header-surface: rgba(246, 246, 244, 0.94);
         --color-header-floating-surface: rgb(246 246 244 / 78%);
         --color-header-floating-scrolled: rgb(246 246 244 / 92%);
@@ -101,7 +96,6 @@
         --color-footer-surface: #ffffff;
         --color-backdrop: rgba(28, 31, 26, 0.35);
 
-        /* Bileşenler */
         --color-rating: #f5a623;
         --color-card-title-hover: #2a3a35;
         --color-search-focus: #627c73;
@@ -109,7 +103,6 @@
         --color-error: #9b3328;
         --color-disabled-text: #b0b4a7;
 
-        /* Keşfet */
         --color-discover-tab-inactive: #8c9493;
         --color-discover-tab-hover: #6b7280;
         --color-discover-tab-hover-line: #d6dcd9;
@@ -117,12 +110,10 @@
         --color-discover-year: #8c9493;
         --color-discover-group-title: #8c9493;
 
-        /* Afiş üzerindeki kontroller */
         --color-on-image: #ffffff;
         --color-image-control: rgba(0, 0, 0, 0.25);
         --color-image-control-border: rgba(255, 255, 255, 0.25);
 
-        /* Gölgeler */
         --shadow-sm: 0 1px 2px rgba(40, 45, 39, 0.05);
         --shadow-md: 0 12px 32px rgba(40, 45, 39, 0.12);
     }
@@ -140,29 +131,24 @@
         --color-brand-mubi: #d3dff5;
         --shadow-hero: 0 20px 40px rgba(0, 0, 0, 0.24);
 
-        /* Zeminler */
         --color-background: #080f13;
         --color-surface: #10191e;
         --color-surface-raised: #142027;
         --color-surface-hover: #1c2c32;
-        /* Metinler */
         --color-text-primary: #f2f1e9;
         --color-text-secondary: #b0b9bc;
         --color-text-muted: #879398;
         --color-text-on-accent: #0b1810;
 
-        /* Vurgu */
         --color-accent: #9bcba1;
         --color-accent-hover: #b3d9b7;
         --color-accent-active: #85b88d;
         --color-accent-soft: #182e25;
 
-        /* Kenarlıklar */
         --color-border: #243037;
         --color-border-strong: #3e5058;
         --color-divider: #1b272d;
 
-        /* Sayfa yüzeyleri */
         --color-header-surface: rgba(8, 15, 19, 0.96);
         --color-header-floating-surface: rgb(8 15 19 / 70%);
         --color-header-floating-scrolled: rgb(8 15 19 / 91%);
@@ -170,7 +156,6 @@
         --color-footer-surface: #080f13;
         --color-backdrop: rgba(3, 9, 13, 0.72);
 
-        /* Bileşenler */
         --color-rating: #f5c518;
         --color-card-title-hover: #b3d9b7;
         --color-search-focus: #9bcba1;
@@ -178,7 +163,6 @@
         --color-error: #efa99c;
         --color-disabled-text: #737b69;
 
-        /* Keşfet */
         --color-discover-tab-inactive: #8d999d;
         --color-discover-tab-hover: #d9e5dc;
         --color-discover-tab-hover-line: #4e6b5d;
@@ -186,12 +170,10 @@
         --color-discover-year: #879398;
         --color-discover-group-title: #9aaba6;
 
-        /* Afiş üzerindeki kontroller */
         --color-on-image: #ffffff;
         --color-image-control: rgba(0, 0, 0, 0.35);
         --color-image-control-border: rgba(255, 255, 255, 0.2);
 
-        /* Gölgeler */
         --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.12);
         --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.24);
         --color-hero-background: #080f13;

@@ -1,0 +1,25 @@
+@layer components {
+    .discover-content-grid {
+        display: grid;
+        grid-template-columns: repeat(var(--discover-content-columns), minmax(0, 1fr));
+        column-gap: var(--discover-content-column-gap);
+        row-gap: var(--discover-content-row-gap);
+    }
+
+    .discover-movie-grid {
+        --discover-content-columns: var(--discover-movie-grid-columns);
+        --discover-content-column-gap: var(--discover-movie-grid-column-gap);
+        --discover-content-row-gap: var(--discover-movie-grid-row-gap);
+    }
+
+    .discover-series-list {
+        --discover-content-columns: var(--discover-series-grid-columns);
+        --discover-content-column-gap: var(--discover-series-grid-column-gap);
+        --discover-content-row-gap: var(--discover-series-grid-row-gap);
+    }
+
+    .discover-content-grid--list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--discover-list-gap);
+    }
+}

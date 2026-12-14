@@ -36,7 +36,15 @@ export default function FilterPopover({
     }, [open, onClose]);
 
     return (
-        <div className="discover-filter-popover" ref={wrapperRef}>
+        <div
+            className="discover-filter-popover"
+            ref={wrapperRef}
+            onBlur={(event) => {
+                if (open && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+                    onClose();
+                }
+            }}
+        >
             <button
                 type="button"
                 className="discover-filter-trigger"

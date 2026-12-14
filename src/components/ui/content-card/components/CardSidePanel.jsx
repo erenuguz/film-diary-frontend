@@ -1,6 +1,6 @@
 import Button from '@/components/ui/button/Button';
-import './CardSidePanel.css';
 import CardProviders from './CardProviders';
+import './CardSidePanel.css';
 
 const numberFormat = new Intl.NumberFormat('tr-TR');
 const ratingFormat = new Intl.NumberFormat('tr-TR', {
@@ -37,6 +37,7 @@ export default function CardSidePanel({
                 <Button
                     size="small"
                     variant={listed ? 'secondary' : 'primary'}
+                    title="Bu tarayıcıya kaydedilir"
                     aria-pressed={listed}
                     onClick={onListToggle}
                 >

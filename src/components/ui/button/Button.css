@@ -22,7 +22,6 @@
             color var(--button-transition-duration) var(--ease-standard),
             border-color var(--button-transition-duration) var(--ease-standard);
     }
-    /* Boyutlar */
     .button--small {
         --button-height: var(--button-small-height);
         --button-padding: var(--button-small-padding);
@@ -38,7 +37,6 @@
         --button-padding: var(--button-large-padding);
         --button-font-size: var(--button-large-font-size);
     }
-    /* Görünümler */
     .button--primary {
         --button-background: var(--button-primary-background);
         --button-hover-background: var(--button-primary-hover-background);
@@ -63,7 +61,6 @@
         --button-hover-text-color: var(--button-ghost-hover-text-color);
         --button-border-color: var(--button-ghost-border-color);
     }
-    /* Etkileşim durumları */
     @media (hover: hover) {
         .button:hover:not(:disabled) {
             background: var(--button-hover-background);

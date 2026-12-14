@@ -8,6 +8,7 @@ export default function CardPoster({
     title,
     posterUrl,
     rating,
+    voteCount,
     href,
     favorite,
     onFavoriteToggle,
@@ -39,7 +40,7 @@ export default function CardPoster({
                     </span>
                 )}
             </Link>
-            {showOverlay && <CardRating rating={rating} />}
+            {showOverlay && <CardRating rating={rating} voteCount={voteCount} />}
 
             <CardFavorite
                 title={title}
@@ -55,12 +56,6 @@ export default function CardPoster({
                     onListToggle={onListToggle}
                 />
             )}
-            <CardHoverActions
-                href={href}
-                title={title}
-                listed={listed}
-                onListToggle={onListToggle}
-            />
         </div>
     );
 }

@@ -1,28 +1,31 @@
+const REQUEST_TIMEOUT_MS = 25_000;
+
 export async function getJson(url, {signal} = {}) {
-    const response = await fetch(url, {
-        signal,
-        headers: {
-            Accept: 'application/json, application/problem+json',
-        },
-    });
+    const timeout = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
+    const requestSignal = signal ? AbortSignal.any([signal, timeout]) : timeout;
 
-    if (!response.ok) {
-        let message = `İstek başarısız: HTTP ${response.status}`;
+    try {
+        const response = await fetch(url, {
+            signal: requestSignal,
+            headers: {Accept: 'application/json, application/problem+json'},
+        });
 
-        if (response.headers.get('content-type')?.includes('json')) {
-            try {
-                const problem = await response.json();
-                const detail = problem.detail || problem.message;
-                if (typeof detail === 'string' && detail.trim()) {
-                    message = detail;
-                }
-            } catch (error) {
-                if (error.name === 'AbortError') throw error;
+        if (!response.ok) {
+            let message = `İstek başarısız: HTTP ${response.status}`;
+            if (response.headers.get('content-type')?.includes('json')) {
+                const problem = await response.json().catch(() => null);
+                const detail = problem?.detail || problem?.message;
+                if (typeof detail === 'string' && detail.trim()) message = detail;
             }
+            const error = new Error(message);
+            error.status = response.status;
+            throw error;
         }
 
-        throw new Error(message);
+        return await response.json();
+    } catch (error) {
+        if (signal?.aborted) throw signal.reason;
+        if (timeout.aborted) throw new Error('Katalog isteği zaman aşımına uğradı.', {cause: error});
+        throw error;
     }
-
-    return response.json();
 }

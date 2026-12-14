@@ -4,8 +4,9 @@ import {toMovie} from '../mappers/movieMapper';
 import {toSeries} from '../mappers/seriesMapper';
 
 export function useCatalogSearch(query) {
+    const [attempt, setAttempt] = useState(0);
     const searchTerm = query.trim();
-    const request = useMemo(() => ({query: searchTerm}), [searchTerm]);
+    const request = useMemo(() => ({query: searchTerm, attempt}), [searchTerm, attempt]);
     const [state, setState] = useState({
         request: null,
         movies: null,
@@ -67,5 +68,6 @@ export function useCatalogSearch(query) {
         warnings: searchTerm ? warnings : [],
         error: searchTerm && allFailed ? 'Arama şu anda yapılamıyor.' : null,
         loading,
+        retry: () => setAttempt((current) => current + 1),
     };
 }

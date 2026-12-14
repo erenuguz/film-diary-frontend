@@ -69,12 +69,6 @@ export function useDiscoverFilters() {
             ...current,
             query: value,
             page: 1,
-            ...(value.trim() ? {
-                selectedGenres: [],
-                yearRange: emptyRange(),
-                ratingRange: emptyRange(),
-                duration: 'all', originalLanguage: '', providerIds: [],
-            } : {}),
         }));
     }
 
@@ -157,13 +151,13 @@ export function useDiscoverFilters() {
     }
 
     const activeFilters = [
-        ...selectedGenres.map((genre) => ({id: `genre-${genre.id}`, label: genre.name, onRemove: () => removeGenre(genre.id)})),
+        ...(!query.trim() ? selectedGenres.map((genre) => ({id: `genre-${genre.id}`, label: genre.name, onRemove: () => removeGenre(genre.id)})) : []),
         ...(query.trim() ? [{id: 'query', label: `Arama: ${query.trim()}`, onRemove: () => changeQuery('')}] : []),
-        ...(yearLabel ? [{id: 'years', label: yearLabel, onRemove: clearYears}] : []),
-        ...(ratingLabel ? [{id: 'ratings', label: ratingLabel, onRemove: clearRatings}] : []),
-        ...(duration !== 'all' ? [{id: 'duration', label: `Süre: ${durationOptions.find((option) => option.value === duration).label}`, onRemove: () => changeDuration('all')}] : []),
-        ...(originalLanguage ? [{id: 'language', label: [...languageOptions, ...otherLanguageOptions].find((option) => option.value === originalLanguage)?.label || originalLanguage, onRemove: () => changeLanguage('')}] : []),
-        ...providerIds.map((id) => ({id: `provider-${id}`, label: providerOptions.find((provider) => provider.id === id)?.name, onRemove: () => toggleProvider(id)})),
+        ...(!query.trim() && yearLabel ? [{id: 'years', label: yearLabel, onRemove: clearYears}] : []),
+        ...(!query.trim() && ratingLabel ? [{id: 'ratings', label: ratingLabel, onRemove: clearRatings}] : []),
+        ...(!query.trim() && duration !== 'all' ? [{id: 'duration', label: `Süre: ${durationOptions.find((option) => option.value === duration).label}`, onRemove: () => changeDuration('all')}] : []),
+        ...(!query.trim() && originalLanguage ? [{id: 'language', label: [...languageOptions, ...otherLanguageOptions].find((option) => option.value === originalLanguage)?.label || originalLanguage, onRemove: () => changeLanguage('')}] : []),
+        ...(!query.trim() ? providerIds.map((id) => ({id: `provider-${id}`, label: providerOptions.find((provider) => provider.id === id)?.name, onRemove: () => toggleProvider(id)})) : []),
     ];
 
     return {

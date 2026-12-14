@@ -5,7 +5,7 @@ import DiscoverResults from './components/results/DiscoverResults';
 import DiscoverSort from './components/results/components/DiscoverSort';
 import DiscoverViewToggle from './components/results/components/DiscoverViewToggle';
 import ResultsSummary from './components/results/components/ResultsSummary';
-import DiscoverFilterBar from './components/sidebar/DiscoverFilterBar';
+import DiscoverFilterBar from './components/filters/DiscoverFilterBar';
 import discoverData from './data/discoverData';
 import {useDiscoverContents} from './hooks/useDiscoverContents';
 import {useDiscoverFilters} from './hooks/useDiscoverFilters';
@@ -15,7 +15,8 @@ export default function DiscoverPage() {
     const filters = useDiscoverFilters();
     const {params} = filters;
     const [view, setView] = useState('grid');
-    const validationError = filters.yearError || filters.ratingError;
+    const searching = Boolean(params.query.trim());
+    const validationError = searching ? null : filters.yearError || filters.ratingError;
     const contents = useDiscoverContents(params, {enabled: !validationError});
 
     return (
@@ -37,10 +38,13 @@ export default function DiscoverPage() {
                 <div className="discover__toolbar">
                     <DiscoverFilterBar filters={filters} />
                     <div className="discover__view-controls">
-                        <DiscoverSort value={params.sort} onChange={filters.changeSort} disabled={Boolean(params.query.trim())} />
+                        <DiscoverSort value={params.sort} onChange={filters.changeSort} disabled={searching} />
                         <DiscoverViewToggle value={view} onChange={setView} />
                     </div>
                 </div>
+                {searching && (
+                    <p className="discover__search-note">Arama sırasında filtreler duraklatıldı.</p>
+                )}
                 {filters.canClear && (
                     <ActiveFilters filters={filters.activeFilters} onClear={filters.clearFilters} />
                 )}

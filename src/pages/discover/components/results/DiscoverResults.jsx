@@ -1,3 +1,4 @@
+import Button from '@/components/ui/button/Button';
 import DiscoverEmptyState from './components/DiscoverEmptyState';
 import DiscoverPagination from './components/DiscoverPagination';
 import MovieGrid from './components/MovieGrid';
@@ -13,7 +14,7 @@ export default function DiscoverResults({
     onClear,
     onPageChange,
 }) {
-    const {items, totalPages, loading, error} = contents;
+    const {items, totalPages, loading, error, retry} = contents;
     const hasError = validationError || error;
 
     return (
@@ -29,12 +30,10 @@ export default function DiscoverResults({
                 </p>
             )}
             {error && (
-                <p
-                    className="discover-results__status discover-results__status--error"
-                    role="alert"
-                >
-                    İçerikler getirilemedi. {error}
-                </p>
+                <div className="discover-results__status discover-results__status--error">
+                    <p role="alert">İçerikler getirilemedi. {error}</p>
+                    <Button size="small" variant="secondary" onClick={retry}>Tekrar dene</Button>
+                </div>
             )}
             {!loading && !hasError && (
                 items.length === 0 ? (

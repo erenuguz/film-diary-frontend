@@ -1,22 +1,28 @@
+import Button from '@/components/ui/button/Button';
 import SearchResultGroup from './SearchResultGroup';
 import './SearchResults.css';
 
 export default function SearchResults({
+    id,
     movies,
     series,
     loading,
     error,
     warnings = [],
     onSelect,
+    onRetry,
 }) {
     const hasResults = movies.length > 0 || series.length > 0;
 
     return (
-        <div className="header-search__dropdown">
+        <div id={id} className="header-search__dropdown">
             {loading && <p role="status">Aranıyor...</p>}
 
             {error && (
-                <p role="alert">Arama yapılamadı. Tekrar deneyebilirsin.</p>
+                <div>
+                    <p role="alert">Arama yapılamadı.</p>
+                    <Button size="small" variant="secondary" onClick={onRetry}>Tekrar dene</Button>
+                </div>
             )}
 
             {!error && warnings.map((warning) => (

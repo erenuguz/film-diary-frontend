@@ -1,8 +1,8 @@
 import SectionHeader from '@/components/ui/section-header/SectionHeader';
 import groupPreviewData from './data/groupPreviewData';
-import './GroupPreview.css';
 import GroupCard from './components/GroupCard';
 import GroupRecommendation from './components/GroupRecommendation';
+import './GroupPreview.css';
 
 export default function GroupPreview() {
     return (

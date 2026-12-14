@@ -10,7 +10,7 @@ export function toMovie(movie) {
         releaseDate: movie.releaseDate,
         runtime: movie.runtime,
         genres: movie.genres ?? [],
-        rating: movie.tmdbVoteCount >= 0 ? movie.tmdbRating : null,
+        rating: Number.isFinite(movie.tmdbRating) ? movie.tmdbRating : null,
         voteCount: movie.tmdbVoteCount ?? 0,
     };
 }

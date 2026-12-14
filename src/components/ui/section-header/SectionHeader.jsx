@@ -1,5 +1,5 @@
-import './SectionHeader.css';
 import {Link} from 'react-router';
+import './SectionHeader.css';
 
 export default function SectionHeader({
     title,

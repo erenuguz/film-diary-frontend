@@ -1,12 +1,10 @@
-import {useState} from 'react';
-import CardPoster from './components/CardPoster';
+import CardCredits from './components/CardCredits';
 import CardInfo from './components/CardInfo';
+import CardPoster from './components/CardPoster';
+import CardSidePanel from './components/CardSidePanel';
 import './ContentCard.css';
 import './variants/VerticalCard.css';
 import './variants/HorizontalCard.css';
-import CardCredits from './components/CardCredits';
-import CardSidePanel from './components/CardSidePanel';
-import {useCardCredits} from '@/features/catalog/hooks/useCardCredits';
 
 export default function ContentCard({
     content,
@@ -15,32 +13,33 @@ export default function ContentCard({
     variant = 'vertical',
     metadata,
     status,
+    creditsRef,
+    credits,
+    failed,
+    favorite,
+    listed,
+    onFavoriteToggle,
+    onListToggle,
 }) {
-    const [favorite, setFavorite] = useState(false);
-    const [listed, setListed] = useState(false);
     const layout = variant === 'horizontal' ? 'horizontal' : 'vertical';
-    const {ref, credits, failed} = useCardCredits(
-        contentType,
-        content.id,
-        layout === 'horizontal'
-    );
 
     return (
         <article
             className={`content-card content-card--${layout}`}
             data-content-type={contentType}
-            ref={ref}
+            ref={creditsRef}
         >
             <CardPoster
                 title={content.title}
                 posterUrl={content.posterUrl}
                 rating={content.rating}
+                voteCount={content.voteCount}
                 href={href}
                 favorite={favorite}
-                onFavoriteToggle={() => setFavorite((current) => !current)}
+                onFavoriteToggle={onFavoriteToggle}
                 listed={listed}
                 showOverlay={layout === 'vertical'}
-                onListToggle={() => setListed((current) => !current)}
+                onListToggle={onListToggle}
             />
             <CardInfo
                 title={content.title}
@@ -66,7 +65,7 @@ export default function ContentCard({
                     content={content}
                     href={href}
                     listed={listed}
-                    onListToggle={() => setListed((current) => !current)}
+                    onListToggle={onListToggle}
                     providers={credits?.providers ?? []}
                 />
             )}

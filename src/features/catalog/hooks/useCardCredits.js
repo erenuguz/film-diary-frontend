@@ -3,38 +3,47 @@ import {getCardCredits} from '../api/catalogApi';
 
 export function useCardCredits(contentType, id, enabled) {
     const ref = useRef(null);
-    const [credits, setCredits] = useState(null);
-    const [failed, setFailed] = useState(false);
+    const [result, setResult] = useState(null);
+    const key = enabled ? `${contentType}:${id}` : null;
 
     useEffect(() => {
         const element = ref.current;
+        if (!key || !element) return;
+
         const controller = new AbortController();
 
-        if (!enabled || !ref.current) return;
-
-        function load() {
-            getCardCredits(contentType, id, {signal: controller.signal})
-                .then((data) => {
-                    if (!controller.signal.aborted) setCredits(data);
-                })
-                .catch(() => {
-                    if (!controller.signal.aborted) setFailed(true);
-                });
+        async function load() {
+            try {
+                const credits = await getCardCredits(contentType, id, {signal: controller.signal});
+                if (!controller.signal.aborted) setResult({key, credits, failed: false});
+            } catch {
+                if (!controller.signal.aborted) setResult({key, credits: null, failed: true});
+            }
         }
 
-        const observer = new IntersectionObserver(([entry]) => {
-            if (!entry.isIntersecting || controller.signal.aborted) return;
-            observer.disconnect();
+        let observer;
+        if (typeof IntersectionObserver === 'function') {
+            observer = new IntersectionObserver(([entry]) => {
+                if (!entry?.isIntersecting || controller.signal.aborted) return;
+                observer.disconnect();
+                load();
+            });
+            observer.observe(element);
+        } else {
             load();
-        });
-
-        observer.observe(element);
+        }
 
         return () => {
-            observer.disconnect();
+            observer?.disconnect();
             controller.abort();
         };
-    }, [contentType, id, enabled]);
+    }, [contentType, id, key]);
 
-    return {ref, credits, failed};
+    const current = result?.key === key ? result : null;
+    return {
+        ref,
+        credits: current?.credits ?? null,
+        failed: current?.failed ?? false,
+        loading: Boolean(key && !current),
+    };
 }

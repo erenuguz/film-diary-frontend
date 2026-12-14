@@ -1,5 +1,5 @@
-import './Button.css';
 import {Link} from 'react-router';
+import './Button.css';
 
 export default function Button({
     children,
@@ -22,7 +22,7 @@ export default function Button({
         .filter(Boolean)
         .join(' ');
 
-    if (href) {
+    if (href && !disabled) {
         return (
             <Link {...rest} to={href} className={classes}>
                 {children}

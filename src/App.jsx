@@ -1,9 +1,9 @@
 import Header from '@/components/layout/header/Header';
 import Footer from '@/components/layout/footer/Footer';
 import AppRoutes from '@/routes/AppRoutes';
-import './App.css';
 import {useLocation} from 'react-router';
 import ScrollToTop from '@/routes/ScrollToTop';
+import './App.css';
 
 function App() {
     const {pathname} = useLocation();

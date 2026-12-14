@@ -17,6 +17,7 @@ export default function DiscoverSearch({value, onChange}) {
             <input
                 id={inputId}
                 type="search"
+                maxLength={150}
                 name="discover-search"
                 aria-label="Keşfet içinde film veya dizi ara"
                 placeholder="Film ya da dizi ara..."

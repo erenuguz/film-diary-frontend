@@ -1,9 +1,9 @@
-import ContentCard from '@/components/ui/content-card/ContentCard';
+import CatalogCard from '@/features/catalog/components/CatalogCard';
 import MovieCardMetadata from './components/MovieCardMetadata';
 
 export default function MovieCard({movie, variant = 'vertical'}) {
     return (
-        <ContentCard
+        <CatalogCard
             content={movie}
             href={`/movies/${movie.id}`}
             contentType="movie"

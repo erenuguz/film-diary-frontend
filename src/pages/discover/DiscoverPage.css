@@ -29,6 +29,12 @@
         justify-content: flex-end;
     }
 
+    .discover__search-note {
+        margin-block-end: var(--space-2);
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-xs);
+    }
+
     @media (width < 768px) {
         .discover__toolbar {
             display: grid;

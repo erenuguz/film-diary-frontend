@@ -1,34 +1,10 @@
-import {useEffect, useState} from 'react';
+import {useCallback} from 'react';
 import {getMovieCollection} from '../api/catalogApi';
+import {useCatalogResource} from './useCatalogResource';
 
 export function useMovieCollection(collectionId) {
-    const [attempt, setAttempt] = useState(0);
-    const [result, setResult] = useState(null);
+    const load = useCallback((signal) => getMovieCollection(collectionId, {signal}), [collectionId]);
+    const {data: collection, error, loading, retry} = useCatalogResource(collectionId, load);
 
-    useEffect(() => {
-        const controller = new AbortController();
-
-        getMovieCollection(collectionId, {signal: controller.signal})
-            .then((data) => {
-                if (!controller.signal.aborted) {
-                    setResult({collectionId, attempt, data, failed: false});
-                }
-            })
-            .catch(() => {
-                if (!controller.signal.aborted) {
-                    setResult({collectionId, attempt, data: null, failed: true});
-                }
-            });
-
-        return () => controller.abort();
-    }, [collectionId, attempt]);
-
-    const current = result?.collectionId === collectionId && result.attempt === attempt ? result : null;
-
-    return {
-        collection: current?.data,
-        loading: !current,
-        failed: current?.failed ?? false,
-        retry: () => setAttempt((previous) => previous + 1),
-    };
+    return {collection, loading, failed: Boolean(error), retry};
 }
