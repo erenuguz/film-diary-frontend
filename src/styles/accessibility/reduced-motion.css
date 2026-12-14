@@ -7,6 +7,7 @@
             --duration-enter: 0ms;
             --motion-stagger: 0ms;
             --motion-enter-distance: 0px;
+            --actor-card-hover-scale: 1;
             --content-card-poster-hover-scale: 1;
             --content-card-poster-hover-blur: 0px;
             --content-card-favorite-press-scale: 1;

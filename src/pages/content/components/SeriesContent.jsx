@@ -1,6 +1,6 @@
 import {useSeriesDetails} from '@/features/catalog/hooks/useSeriesDetails';
 import ContentSummary from './content-summary/ContentSummary';
-import ContentDetails from './content-details/ContentDetails';
+import ContentDetailView from './ContentDetailView';
 
 export default function SeriesContent({tmdbId}) {
     const {series, loading, error} = useSeriesDetails(tmdbId);
@@ -40,10 +40,5 @@ export default function SeriesContent({tmdbId}) {
         metadata,
     };
 
-    return (
-        <>
-            <ContentSummary content={content} contentType="series" />
-            <ContentDetails contentType="series" rating={content.rating} voteCount={content.voteCount} />
-        </>
-    );
+    return <ContentDetailView content={content} contentType="series" />;
 }

@@ -9,7 +9,7 @@
     }
 
     .content-details__sections,
-    .content-details__overview {
+    .content-details__preview {
         display: grid;
         min-width: 0;
     }
@@ -18,17 +18,13 @@
         gap: var(--detail-section-gap);
     }
 
-    .content-details__overview {
+    .content-details__preview {
         gap: var(--space-3);
     }
 
     .content-details__preview-label {
         color: var(--color-text-secondary);
         font-size: var(--font-size-xs);
-    }
-
-    .content-details [id] {
-        scroll-margin-block-start: var(--space-3);
     }
 
     @media (min-width: 900px) {

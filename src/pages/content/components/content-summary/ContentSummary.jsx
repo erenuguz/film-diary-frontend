@@ -1,4 +1,3 @@
-import {useCardCredits} from '@/features/catalog/hooks/useCardCredits';
 import ContentBackdrop from './components/ContentBackdrop';
 import ContentPoster from './components/ContentPoster';
 import ContentHeading from './components/ContentHeading';
@@ -7,9 +6,7 @@ import ContentOverview from './components/ContentOverview';
 import ContentActions from './components/ContentActions';
 import './ContentSummary.css';
 
-export default function ContentSummary({content, contentType, message, failed}) {
-    const {ref, credits} = useCardCredits(contentType, content?.id, Boolean(content));
-    const leadNames = credits?.leadNames ?? [];
+export default function ContentSummary({content, contentType, message, failed, summaryRef, leadNames = []}) {
     const initials = leadNames[0]?.trim().split(/\s+/).slice(0, 2)
         .map((part) => part[0]).join('').toLocaleUpperCase('tr-TR');
 
@@ -20,7 +17,7 @@ export default function ContentSummary({content, contentType, message, failed}) 
         >
             <ContentBackdrop url={content?.backdropUrl} />
             {content ? (
-                <div className="content-summary" ref={ref}>
+                <div className="content-summary" ref={summaryRef}>
                     <ContentPoster posterUrl={content.posterUrl} title={content.title} />
 
                     <div className="content-summary__details">

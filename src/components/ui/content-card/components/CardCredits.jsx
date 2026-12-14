@@ -13,6 +13,7 @@ export default function CardCredits({contentType, credits, failed}) {
     const label = contentType === 'series' ? 'Yaratıcı' : 'Yönetmen';
     const leadNames = credits?.leadNames?.join(', ');
     const runtime = formatRuntime(credits?.runtime);
+    const cast = credits?.cast?.slice(0, 4) ?? [];
     return (
         <div className="card-credits">
             {failed && <p>Oyuncu bilgileri alınamadı.</p>}
@@ -29,9 +30,9 @@ export default function CardCredits({contentType, credits, failed}) {
                 </p>
             )}
 
-            {credits?.cast?.length > 0 && (
+            {cast.length > 0 && (
                 <ul className="card-credits__cast" aria-label="Oyuncular">
-                    {credits.cast.map((actor) => (
+                    {cast.map((actor) => (
                         <li key={actor.id} className="card-credits__actor">
                             {actor.profileUrl ? (
                                 <img

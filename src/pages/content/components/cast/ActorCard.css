@@ -1,0 +1,53 @@
+@layer components {
+    .actor-card {
+        display: grid;
+        align-content: start;
+        gap: var(--space-1);
+        min-width: 0;
+        overflow-wrap: anywhere;
+        line-height: var(--line-height-tight);
+    }
+
+    .actor-card__photo {
+        position: relative;
+        display: grid;
+        place-items: center;
+        aspect-ratio: var(--actor-card-photo-ratio);
+        overflow: hidden;
+        border-radius: var(--radius-sm);
+        background: var(--color-surface-raised);
+        color: var(--color-text-secondary);
+        font: var(--font-weight-bold) var(--font-size-3xl) var(--font-family-serif);
+    }
+
+    .actor-card__photo img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 32%;
+        transition: transform var(--duration-normal) var(--ease-standard);
+    }
+
+    .actor-card__photo img[hidden] {
+        display: none;
+    }
+
+    .actor-card__name {
+        color: var(--color-text-primary);
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .actor-card__character {
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-xs);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .actor-card:hover .actor-card__photo img {
+            transform: scale(var(--actor-card-hover-scale));
+        }
+    }
+}

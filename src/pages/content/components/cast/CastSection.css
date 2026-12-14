@@ -1,0 +1,45 @@
+@layer components {
+    .detail-cast__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-1);
+        --button-small-padding: var(--space-1) var(--space-2);
+        --button-shadow: none;
+    }
+
+    .detail-cast__viewport {
+        display: flex;
+        overflow-x: auto;
+        scrollbar-width: none;
+        scroll-behavior: smooth;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+    }
+
+    .detail-cast__viewport:focus-visible {
+        outline-offset: calc(-1 * var(--focus-ring-width));
+    }
+
+    .detail-cast__page {
+        flex: 0 0 100%;
+        min-width: 0;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        align-content: start;
+        gap: var(--actor-card-gap);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        scroll-snap-align: start;
+    }
+
+    .detail-cast__message {
+        color: var(--color-text-secondary);
+    }
+
+    @media (max-width: 600px) {
+        .detail-cast__page {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+}

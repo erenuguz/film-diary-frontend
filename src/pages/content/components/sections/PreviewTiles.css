@@ -10,10 +10,6 @@
         --detail-tile-ratio: 16 / 10;
     }
 
-    .detail-preview-tiles--cast {
-        --detail-tile-ratio: 6 / 5;
-    }
-
     .detail-preview-tiles--media {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         --detail-tile-ratio: 16 / 9;
@@ -33,10 +29,6 @@
 
     .detail-preview-tiles .detail-preview-image {
         aspect-ratio: var(--detail-tile-ratio);
-    }
-
-    .detail-preview-tiles--cast img {
-        object-position: center 35%;
     }
 
     .detail-preview-tiles__caption {

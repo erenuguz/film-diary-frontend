@@ -595,6 +595,9 @@
         --content-page-title-letter-spacing: var(--letter-spacing-heading);
         --content-detail-width: 89%;
         --content-detail-max-width: 1280px;
+        --actor-card-photo-ratio: 2 / 3;
+        --actor-card-hover-scale: 1.04;
+        --actor-card-gap: var(--space-3);
         --detail-column-gap: clamp(20px, 2.5vw, 36px);
         --detail-section-gap: clamp(20px, 2vw, 28px);
         --detail-section-heading-size: clamp(1.125rem, 1.85vw, 1.5rem);
