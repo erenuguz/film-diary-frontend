@@ -1,0 +1,43 @@
+@layer components {
+    .detail-watch-preview {
+        display: grid;
+        gap: var(--space-2);
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-xs);
+    }
+
+    .detail-watch-preview ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-1);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .detail-watch-preview li {
+        flex: 1 1 auto;
+        padding: var(--space-1) var(--space-2);
+        border-radius: var(--radius-pill);
+        background: var(--color-surface-raised);
+        text-align: center;
+    }
+
+    .detail-watch-preview li:first-child {
+        background: var(--color-content-banner-chip);
+        color: var(--color-content-banner-chip-text);
+    }
+
+    .detail-watch-preview__empty {
+        display: grid;
+        gap: var(--space-1);
+        padding: var(--space-6) var(--space-3);
+        border-radius: var(--radius-sm);
+        background: var(--color-surface-raised);
+        text-align: center;
+    }
+
+    .detail-watch-preview__empty strong {
+        color: var(--color-text-primary);
+    }
+}

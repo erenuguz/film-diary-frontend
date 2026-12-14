@@ -1,0 +1,28 @@
+@layer components {
+    .detail-rating {
+        display: grid;
+        gap: var(--space-1);
+        color: var(--color-text-secondary);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .detail-rating strong,
+    .detail-rating__star {
+        font-family: var(--font-family-serif);
+        font-size: var(--detail-rating-size);
+        line-height: 1;
+    }
+
+    .detail-rating strong {
+        color: var(--color-text-primary);
+    }
+
+    .detail-rating__star {
+        margin-inline-end: var(--space-2);
+        color: var(--color-rating);
+    }
+
+    .detail-rating__empty {
+        color: var(--color-text-secondary);
+    }
+}

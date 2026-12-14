@@ -1,0 +1,37 @@
+@layer components {
+    .detail-diary {
+        display: grid;
+        gap: var(--space-2);
+        margin: 0;
+        padding-block-start: var(--space-2);
+        border-top: var(--border-width) solid var(--color-border);
+        font-size: var(--font-size-xs);
+    }
+
+    .detail-diary div {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        align-items: start;
+        gap: var(--space-2);
+    }
+
+    .detail-diary dt {
+        color: var(--color-text-secondary);
+    }
+
+    .detail-diary dd {
+        margin: 0;
+    }
+
+    .detail-diary__status {
+        color: var(--color-content-banner-chip-text);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .detail-diary__status span,
+    .detail-diary__note {
+        padding: var(--space-1) var(--space-2);
+        border-radius: var(--radius-sm);
+        background: var(--color-surface-raised);
+    }
+}

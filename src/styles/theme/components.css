@@ -595,6 +595,14 @@
         --content-page-title-letter-spacing: var(--letter-spacing-heading);
         --content-detail-width: 89%;
         --content-detail-max-width: 1280px;
+        --detail-column-gap: clamp(20px, 2.5vw, 36px);
+        --detail-section-gap: clamp(20px, 2vw, 28px);
+        --detail-section-heading-size: clamp(1.125rem, 1.85vw, 1.5rem);
+        --detail-panel-padding: clamp(12px, 1.35vw, 18px);
+        --detail-panel-radius: var(--radius-md);
+        --detail-rating-size: clamp(1.75rem, 3.4vw, 2.625rem);
+        --detail-episode-photo-width: clamp(56px, 9vw, 104px);
+        --detail-comment-avatar-size: 30px;
         --content-banner-min-height: 17.5rem;
         --content-banner-padding-block: clamp(20px, 2.55vw, 34px);
         --content-banner-poster-width: clamp(164px, 17.6vw, 240px);

@@ -1,5 +1,6 @@
 import {useMovieDetails} from '@/features/catalog/hooks/useMovieDetails';
 import ContentSummary from './content-summary/ContentSummary';
+import ContentDetails from './content-details/ContentDetails';
 
 export default function MovieContent({tmdbId}) {
     const {movie, loading, error} = useMovieDetails(tmdbId);
@@ -25,5 +26,10 @@ export default function MovieContent({tmdbId}) {
         metadata,
     };
 
-    return <ContentSummary content={content} contentType="movie" />;
+    return (
+        <>
+            <ContentSummary content={content} contentType="movie" />
+            <ContentDetails contentType="movie" rating={content.rating} voteCount={content.voteCount} />
+        </>
+    );
 }

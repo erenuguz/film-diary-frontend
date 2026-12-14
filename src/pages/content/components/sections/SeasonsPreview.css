@@ -1,0 +1,73 @@
+@layer components {
+    .detail-seasons {
+        display: grid;
+        gap: var(--space-3);
+        padding: var(--detail-panel-padding);
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--detail-panel-radius);
+        background: var(--color-surface);
+        font-size: var(--font-size-xs);
+    }
+
+    .detail-seasons__progress {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: var(--space-1);
+    }
+
+    .detail-seasons__progress progress {
+        grid-column: 1 / -1;
+        width: 100%;
+        height: var(--space-2);
+        accent-color: var(--color-accent);
+    }
+
+    .detail-seasons__tabs,
+    .detail-seasons__episodes {
+        display: grid;
+        gap: var(--space-2);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .detail-seasons__tabs {
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+        text-align: center;
+    }
+
+    .detail-seasons__tabs li {
+        padding: var(--space-1);
+        border-radius: var(--radius-pill);
+        background: var(--color-surface-raised);
+        color: var(--color-text-secondary);
+    }
+
+    .detail-seasons__tabs li[data-active='true'] {
+        background: var(--color-content-banner-chip);
+        color: var(--color-content-banner-chip-text);
+    }
+
+    .detail-seasons__episodes li {
+        display: grid;
+        grid-template-columns: var(--detail-episode-photo-width) minmax(0, 1fr) auto;
+        align-items: center;
+        gap: var(--space-2);
+        padding: var(--space-1);
+        border-radius: var(--radius-sm);
+        background: var(--color-surface-raised);
+    }
+
+    .detail-seasons__episodes div {
+        display: grid;
+    }
+
+    .detail-seasons__episodes span:not(.detail-preview-image) {
+        color: var(--color-text-secondary);
+    }
+
+    .detail-seasons__episodes .detail-preview-image {
+        aspect-ratio: 2 / 1;
+    }
+}
