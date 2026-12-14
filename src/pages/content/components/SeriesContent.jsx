@@ -36,7 +36,6 @@ export default function SeriesContent({tmdbId}) {
 
     const content = {
         ...series,
-        typeLabel: 'Dizi',
         metadata,
     };
 

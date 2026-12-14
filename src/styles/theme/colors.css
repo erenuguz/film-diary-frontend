@@ -34,6 +34,10 @@
     }
     :root,
     :root[data-theme='light'] {
+        --color-content-banner-background: #f1efe9;
+        --color-content-banner-chip: #e1eee9;
+        --color-content-banner-chip-text: #194d45;
+        --color-content-banner-action-surface: rgb(250 249 245 / 68%);
         color-scheme: light;
         --color-header-scrolled-surface: rgba(246, 246, 244, 0.82);
         --shadow-header-scrolled: 0 6px 24px rgba(26, 29, 28, 0.08);
@@ -107,6 +111,10 @@
     }
 
     :root[data-theme='dark'] {
+        --color-content-banner-background: #101618;
+        --color-content-banner-chip: #203a38;
+        --color-content-banner-chip-text: #b0e4d4;
+        --color-content-banner-action-surface: rgb(19 27 29 / 75%);
         color-scheme: dark;
         --color-header-scrolled-surface: rgba(8, 15, 19, 0.82);
         --shadow-header-scrolled: 0 6px 24px rgba(0, 0, 0, 0.24);

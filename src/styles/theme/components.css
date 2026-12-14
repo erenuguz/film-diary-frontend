@@ -595,10 +595,29 @@
         --content-page-title-font-weight: var(--font-weight-bold);
         --content-page-title-line-height: var(--line-height-tight);
         --content-page-title-letter-spacing: var(--letter-spacing-heading);
-        --content-hero-poster-width: clamp(180px, 18vw, 240px);
-        --content-hero-content-width: 900px;
-        --content-hero-title-lines: 2;
-        --content-hero-overview-lines: 3;
+        --content-detail-width: 89%;
+        --content-detail-max-width: 1280px;
+        --content-banner-min-height: 17.5rem;
+        --content-banner-padding-block: clamp(20px, 2.55vw, 34px);
+        --content-banner-poster-width: clamp(164px, 17.6vw, 240px);
+        --content-banner-poster-ratio: 3 / 4;
+        --content-banner-copy-width: clamp(27.5rem, 43vw, 39rem);
+        --content-banner-gap: clamp(20px, 2.35vw, 36px);
+        --content-banner-copy-gap: clamp(10px, 1.1vw, 16px);
+        --content-banner-title-size: clamp(2rem, 3.45vw, 3.15rem);
+        --content-banner-title-lines: 2;
+        --content-banner-overview-lines: 3;
+        --content-banner-copy-size: clamp(0.75rem, 1.05vw, 0.9375rem);
+        --content-banner-credit-size: clamp(32px, 3.4vw, 42px);
+        --content-banner-action-size: clamp(34px, 3.5vw, 42px);
+        --content-banner-image-width: 79%;
+        --content-banner-image-position: right center;
+        --content-banner-image-mask: linear-gradient(
+            to right, transparent 3%, rgb(0 0 0 / 12%) 25%,
+            rgb(0 0 0 / 35%) 52%, #000 83%
+        );
+        --content-detail-header-height: clamp(44px, 4.2vw, 56px);
+        --content-detail-header-controls: clamp(28px, 2.8vw, 34px);
         --content-summary-columns: var(--content-poster-width) minmax(0, 1fr);
         --content-summary-gap: var(--space-10);
         --content-summary-details-gap: var(--space-6);

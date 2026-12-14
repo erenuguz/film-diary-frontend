@@ -1,0 +1,13 @@
+@layer components {
+    .content-backdrop {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-end: 0;
+        width: var(--content-banner-image-width);
+        height: 100%;
+        object-fit: cover;
+        object-position: var(--content-banner-image-position);
+        mask-image: var(--content-banner-image-mask);
+        pointer-events: none;
+    }
+}

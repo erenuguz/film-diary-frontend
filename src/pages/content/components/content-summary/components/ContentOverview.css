@@ -2,13 +2,13 @@
     .content-overview {
         display: -webkit-box;
         -webkit-box-orient: vertical;
-        -webkit-line-clamp: var(--content-hero-overview-lines);
-        line-clamp: var(--content-hero-overview-lines);
+        -webkit-line-clamp: var(--content-banner-overview-lines);
+        line-clamp: var(--content-banner-overview-lines);
         overflow: hidden;
         overflow-wrap: anywhere;
         max-width: var(--content-overview-max-width);
-        color: var(--hero-description-color);
-        font-size: var(--content-overview-text-font-size);
+        color: var(--color-text-primary);
+        font-size: var(--content-banner-copy-size);
         line-height: var(--content-overview-text-line-height);
     }
 }

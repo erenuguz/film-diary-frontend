@@ -22,7 +22,6 @@ export default function MovieContent({tmdbId}) {
 
     const content = {
         ...movie,
-        typeLabel: 'Film',
         metadata,
     };
 

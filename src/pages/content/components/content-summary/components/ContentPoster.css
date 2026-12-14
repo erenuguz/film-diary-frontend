@@ -2,10 +2,9 @@
     .content-poster {
         display: block;
         width: 100%;
-        max-width: var(--content-poster-width);
-        aspect-ratio: var(--content-poster-ratio);
-        margin-inline: var(--content-poster-margin-inline);
-        object-fit: var(--content-poster-fit);
+        max-width: var(--content-banner-poster-width);
+        aspect-ratio: var(--content-banner-poster-ratio);
+        object-fit: cover;
         border-radius: var(--content-poster-radius);
         box-shadow: var(--content-poster-shadow);
     }
@@ -13,7 +12,7 @@
     .content-poster--empty {
         display: grid;
         place-items: center;
-        background: var(--hero-eyebrow-background);
-        color: var(--hero-description-color);
+        background: var(--color-surface-raised);
+        color: var(--color-text-secondary);
     }
 }

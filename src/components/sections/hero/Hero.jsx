@@ -1,7 +1,8 @@
 import {useMovieDetails} from '@/features/catalog/hooks/useMovieDetails';
-import MediaHero from '@/components/ui/media-hero/MediaHero';
+import HeroBackground from './components/HeroBackground';
 import HeroContent from './components/HeroContent';
 import HeroFilmLabel from './components/HeroFilmLabel';
+import HeroOverlays from './components/HeroOverlays';
 import heroData from './data/heroData';
 import './Hero.css';
 
@@ -15,16 +16,21 @@ export default function Hero() {
           : '';
 
     return (
-        <MediaHero backdropUrl={movie?.backdropUrl} labelledBy="hero-title">
-            <HeroContent />
+        <section className="hero" aria-labelledby="hero-title">
+            {movie?.backdropUrl && <HeroBackground url={movie.backdropUrl} />}
 
-            {message && (
-                <p className="hero__status" role="status">
-                    {message}
-                </p>
-            )}
+            <HeroOverlays />
 
-            <HeroFilmLabel title={movie?.title} movieId={movie?.id} />
-        </MediaHero>
+            <div className="hero__inner">
+                <HeroContent />
+
+                {message && (
+                    <p className="hero__status" role="status">
+                        {message}
+                    </p>
+                )}
+                <HeroFilmLabel title={movie?.title} movieId={movie?.id} />
+            </div>
+        </section>
     );
 }

@@ -10,7 +10,7 @@
     }
 
     .content-metadata__item {
-        color: var(--hero-description-color);
+        color: var(--color-text-primary);
         font-size: var(--content-metadata-item-font-size);
     }
 
@@ -21,8 +21,8 @@
 
     .content-metadata__item--genre {
         padding: var(--content-metadata-item-padding);
-        background: var(--hero-eyebrow-background);
-        color: var(--hero-title-color);
+        background: var(--color-content-banner-chip);
+        color: var(--color-content-banner-chip-text);
         border-radius: var(--content-metadata-item-radius);
     }
 }
