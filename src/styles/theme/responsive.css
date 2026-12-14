@@ -181,6 +181,8 @@
             grid-template-columns: var(--discover-sidebar-width) minmax(0, 1fr);
         }
         .discover-sidebar {
+            position: sticky;
+            inset-block-start: calc(var(--app-header-space) + var(--space-2));
             --discover-sidebar-toggle-display: none;
             --discover-sidebar-body-display: grid;
         }
