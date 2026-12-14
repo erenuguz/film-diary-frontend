@@ -43,7 +43,6 @@
             --hero-eyebrow-font-size: 10px;
             --hero-eyebrow-color: var(--color-hero-cinema-accent);
             --hero-eyebrow-background: var(--color-hero-cinema-eyebrow);
-            --hero-image-position: var(--hero-mobile-image-position);
             --hero-background: var(--color-hero-cinema-base);
             --hero-overlay-direction: var(--color-hero-mobile-direction);
             --hero-overlay-shade: transparent;
@@ -60,7 +59,7 @@
 
         .hero__inner {
             justify-content: flex-end;
-            min-height: var(--hero-mobile-height);
+            min-height: var(--hero-min-height);
             padding: calc(var(--app-header-space) + 24px)
                 var(--hero-mobile-padding-inline) var(--hero-mobile-padding-bottom);
         }

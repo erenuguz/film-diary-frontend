@@ -155,6 +155,16 @@
             --featured-movies-grid-columns: 3;
         }
     }
+    @media (640px <= width <= 1024px) {
+        .hero {
+            --hero-image-position: right top;
+        }
+    }
+    @media (640px <= width < 1024px) {
+        .hero {
+            --hero-min-height: 480px;
+        }
+    }
     @media (min-width: 768px) {
         .discover {
             --discover-layout-gap: 32px;
