@@ -1,8 +1,35 @@
 @layer components {
-    .discover-language-options {
-        grid-column: 1 / -1;
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--discover-choice-gap);
+    .discover-language-filter {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-2);
+        padding-block-start: var(--discover-filter-group-padding);
+        border-top: var(--border-width) solid var(--color-divider);
+        font-size: var(--discover-filter-title-font-size);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .discover-language-filter select {
+        width: 62%;
+        min-height: var(--discover-platform-height);
+        padding: var(--discover-choice-padding);
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--discover-choice-radius);
+        background: var(--color-surface-raised);
+        color: var(--color-text-primary);
+        font-size: var(--discover-choice-font-size);
+        font-weight: var(--font-weight-regular);
+        cursor: pointer;
+    }
+
+    .discover-language-filter select:focus-visible {
+        outline: var(--discover-filter-focus-outline);
+        outline-offset: var(--discover-filter-focus-offset);
+    }
+
+    .discover-language-filter + .discover-filter-group {
+        padding-block-start: var(--discover-filter-group-padding);
+        border-top: var(--border-width) solid var(--color-divider);
     }
 }

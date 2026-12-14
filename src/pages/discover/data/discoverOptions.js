@@ -32,8 +32,8 @@ export const otherLanguageOptions = [
     {value: 'zh', label: 'Çince'},
 ];
 export const providerOptions = [
-    {id: 8, name: 'Netflix', mark: 'N', brand: 'netflix'},
-    {id: 119, name: 'Prime Video', mark: 'prime', brand: 'prime'},
-    {id: 337, name: 'Disney+', mark: 'Disney+', brand: 'disney'},
-    {id: 11, name: 'MUBI', mark: 'MUBI', brand: 'mubi'},
+    {id: 8, name: 'Netflix', brand: 'netflix'},
+    {id: 119, name: 'Prime Video', brand: 'prime'},
+    {id: 337, name: 'Disney+', brand: 'disney'},
+    {id: 11, name: 'MUBI', brand: 'mubi'},
 ];

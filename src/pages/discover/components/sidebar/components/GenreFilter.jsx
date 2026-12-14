@@ -4,7 +4,7 @@ import {useDiscoverGenres} from '../../../hooks/useDiscoverGenres';
 import './GenreFilter.css';
 import FilterExpandButton from './FilterExpandButton';
 
-const INITIAL_VISIBLE_COUNT = 6;
+const INITIAL_VISIBLE_COUNT = 4;
 
 export default function GenreFilter({
     category,
@@ -73,7 +73,7 @@ export default function GenreFilter({
                             expanded={expanded}
                             controls={listId}
                             onToggle={() => setExpanded((current) => !current)}
-                            moreLabel={`Daha fazla göster (${hiddenCount})`}
+                            moreLabel="Daha fazla tür"
                         />
                     )}
                 </>

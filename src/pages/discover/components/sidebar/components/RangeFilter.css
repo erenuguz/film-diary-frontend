@@ -1,6 +1,18 @@
 @layer components {
-    .discover-range__values { display: flex; justify-content: space-between; color: var(--color-text-muted); font-size: var(--discover-range-value-size); font-variant-numeric: tabular-nums; }
-    .discover-range { position: relative; height: var(--discover-range-height); margin-top: var(--discover-range-margin); }
+    .discover-range__row {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: var(--space-2);
+    }
+
+    .discover-range__value {
+        color: var(--color-text-secondary);
+        font-size: var(--discover-range-value-size);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .discover-range { position: relative; height: var(--discover-range-height); }
     .discover-range__track { position: absolute; top: 50%; width: 100%; height: var(--discover-range-track-height); transform: translateY(-50%); border-radius: var(--radius-pill); background: linear-gradient(to right, var(--color-border-strong) var(--range-start), var(--color-accent) var(--range-start), var(--color-accent) var(--range-end), var(--color-border-strong) var(--range-end)); }
     .discover-range input { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; pointer-events: none; outline: none; }
     .discover-range__lower { z-index: var(--range-lower-layer); }

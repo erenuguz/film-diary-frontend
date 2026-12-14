@@ -1,6 +1,7 @@
 @layer components {
     .discover-genre-options {
         display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: var(--discover-genre-options-gap);
     }
 
@@ -23,6 +24,10 @@
     .discover-genre-option:hover {
         background: var(--color-surface-hover);
         color: var(--color-text-primary);
+    }
+
+    .discover-genre-option__name {
+        overflow-wrap: anywhere;
     }
 
     .discover-genre-option__input {

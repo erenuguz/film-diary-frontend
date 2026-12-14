@@ -3,5 +3,12 @@
     .discover-hide-watched label { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); font-size: var(--discover-filter-option-font-size); }
     .discover-hide-watched input { appearance: none; margin: 0; width: var(--discover-switch-width); height: var(--discover-switch-height); border-radius: var(--radius-pill); background: var(--color-border-strong); cursor: not-allowed; }
     .discover-hide-watched input::before { content: ''; display: block; width: var(--discover-switch-thumb); height: var(--discover-switch-thumb); margin: var(--discover-switch-inset); border-radius: 50%; background: var(--color-surface); }
-    .discover-hide-watched p { color: var(--color-text-muted); font-size: var(--discover-filter-note-font-size); margin-top: var(--space-2); line-height: var(--line-height-normal); }
+    .discover-hide-watched p {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
 }

@@ -16,10 +16,18 @@
         margin-bottom: var(--discover-filter-options-gap);
         color: var(--discover-filter-title-color);
         font-size: var(--discover-filter-title-font-size);
+        line-height: var(--line-height-tight);
         font-weight: var(--font-weight-semibold);
         letter-spacing: var(--discover-filter-title-letter-spacing);
         text-transform: none;
     }
+    .discover-filter-group__caption {
+        float: right;
+        color: var(--color-text-secondary);
+        font-size: var(--discover-filter-clear-font-size);
+        font-weight: var(--font-weight-medium);
+    }
+
     .discover-filter-group__body {
         clear: both;
     }

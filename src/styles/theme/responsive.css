@@ -181,13 +181,8 @@
             grid-template-columns: var(--discover-sidebar-width) minmax(0, 1fr);
         }
         .discover-sidebar {
-            position: sticky;
-            top: var(--discover-sidebar-sticky-top);
             --discover-sidebar-toggle-display: none;
             --discover-sidebar-body-display: grid;
-            --discover-sidebar-max-height: calc(
-                100dvh - var(--discover-sidebar-sticky-top) - 24px
-            );
         }
         .featured-movies {
             --featured-movies-grid-columns: 4;
@@ -196,8 +191,8 @@
     @media (min-width: 1024px) {
         .discover {
             --discover-padding-inline: 40px;
-            --discover-sidebar-width: 240px;
-            --discover-layout-gap: 48px;
+            --discover-sidebar-width: 216px;
+            --discover-layout-gap: 32px;
             --discover-movie-grid-columns: 4;
             --discover-series-grid-columns: 4;
         }

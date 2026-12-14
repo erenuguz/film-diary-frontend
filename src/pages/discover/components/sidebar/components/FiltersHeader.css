@@ -10,16 +10,17 @@
         font-weight: var(--font-weight-semibold);
     }
     .discover-filters-header button {
-        padding: 0;
-        border: 0;
-        background: transparent;
-        color: var(--color-text-muted);
+        padding: 3px 7px;
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--discover-choice-radius);
+        background: var(--color-surface-raised);
+        color: var(--color-accent);
         font-size: var(--discover-filter-clear-font-size);
         cursor: pointer;
         transition: color var(--duration-fast) var(--ease-standard);
     }
     .discover-filters-header button:hover:not(:disabled) {
-        color: var(--color-accent);
+        background: var(--color-surface-hover);
     }
     .discover-filters-header button:disabled {
         color: var(--color-disabled-text);

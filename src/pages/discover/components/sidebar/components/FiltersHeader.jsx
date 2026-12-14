@@ -10,7 +10,7 @@ export default function FiltersHeader({onClear, canClear}) {
                 disabled={!canClear}
                 aria-label="Filtreleri temizle"
             >
-                Filtreleri temizle
+                Temizle
             </button>
         </div>
     );
