@@ -1,4 +1,0 @@
-@layer components {
-    .discover-sidebar-toggle { display: var(--discover-sidebar-toggle-display); align-items: center; justify-content: space-between; padding: var(--discover-choice-padding); border: var(--border-width) solid var(--color-border); border-radius: var(--discover-choice-radius); background: var(--color-surface-raised); color: var(--color-text-primary); font-size: var(--discover-filter-option-font-size); cursor: pointer; }
-    .discover-sidebar-toggle:focus-visible { outline: var(--discover-filter-focus-outline); outline-offset: var(--discover-filter-focus-offset); }
-}

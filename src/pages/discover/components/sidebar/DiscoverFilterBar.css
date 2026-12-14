@@ -1,0 +1,104 @@
+@layer components {
+    .discover-filter-bar,
+    .discover-filter-bar__groups {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--discover-filter-bar-gap);
+        min-width: 0;
+    }
+
+    .discover-filter-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        min-height: var(--discover-sort-height);
+        padding: var(--discover-sort-padding);
+        border: var(--border-width) solid var(--discover-sort-border);
+        border-radius: var(--radius-pill);
+        background: var(--discover-sort-background);
+        color: var(--color-text-primary);
+        font-size: var(--discover-filter-title-font-size);
+        white-space: nowrap;
+        cursor: pointer;
+    }
+
+    .discover-filter-trigger:hover,
+    .discover-filter-trigger[aria-expanded='true'] {
+        border-color: var(--color-accent);
+    }
+
+    .discover-filter-trigger__arrow {
+        width: 6px;
+        height: 6px;
+        border: solid currentColor;
+        border-width: 0 1px 1px 0;
+        transform: translateY(-2px) rotate(45deg);
+        transition: transform var(--duration-fast);
+    }
+
+    .discover-filter-trigger[aria-expanded='true'] .discover-filter-trigger__arrow {
+        transform: translateY(1px) rotate(225deg);
+    }
+
+    .discover-filter-bar__toggle {
+        display: none;
+    }
+
+    .discover-filter-popover {
+        position: relative;
+    }
+
+    .discover-filter-popover__panel {
+        position: absolute;
+        z-index: var(--z-dropdown);
+        inset-block-start: calc(100% + var(--space-2));
+        inset-inline-start: 0;
+        width: var(--discover-filter-panel-width);
+        padding: var(--discover-filter-panel-padding);
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--discover-filter-panel-radius);
+        background: var(--color-surface);
+        box-shadow: var(--shadow-md);
+    }
+
+    .discover-filter-popover__panel[hidden] {
+        display: none;
+    }
+
+    @media (width < 768px) {
+        .discover-filter-bar {
+            display: contents;
+        }
+
+        .discover-filter-bar__toggle {
+            display: inline-flex;
+        }
+
+        .discover-filter-bar__groups {
+            display: none;
+            grid-column: 1 / -1;
+            grid-template-columns: minmax(0, 1fr);
+            padding: var(--discover-filter-panel-padding);
+            border: var(--border-width) solid var(--color-border);
+            border-radius: var(--discover-filter-panel-radius);
+            background: var(--color-surface);
+        }
+
+        .discover-filter-bar__groups[data-expanded='true'] {
+            display: grid;
+        }
+
+        .discover-filter-popover > .discover-filter-trigger {
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .discover-filter-popover__panel {
+            position: static;
+            width: auto;
+            margin-block-start: var(--space-2);
+            box-shadow: none;
+        }
+    }
+}

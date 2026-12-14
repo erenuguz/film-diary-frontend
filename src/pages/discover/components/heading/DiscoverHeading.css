@@ -1,35 +1,29 @@
 @layer components {
     .discover-heading {
         display: flex;
-        flex-direction: var(--discover-heading-direction);
-        align-items: var(--discover-heading-alignment);
+        align-items: center;
         justify-content: space-between;
         gap: var(--discover-heading-gap);
-    }
-
-    .discover-heading__main {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        min-width: 0;
-        gap: var(--discover-heading-main-gap);
-    }
-
-    .discover-heading__title {
-        margin: 0;
-        color: var(--discover-title-color);
-        font-family: var(--discover-title-font-family);
-        font-size: var(--discover-title-font-size);
-        font-weight: var(--discover-title-font-weight);
-        line-height: var(--discover-title-line-height);
-        letter-spacing: var(--discover-title-letter-spacing);
+        padding-block-end: var(--discover-header-padding-bottom);
+        border-bottom: var(--border-width) solid var(--color-border);
     }
 
     .discover-heading__tools {
         display: flex;
-        flex: var(--discover-heading-search-flex);
-        width: 100%;
+        flex: 1;
+        align-items: center;
+        justify-content: flex-end;
+        gap: var(--discover-heading-gap);
         min-width: 0;
-        max-width: var(--discover-search-max-width);
+    }
+
+    @media (width < 640px) {
+        .discover-heading {
+            display: grid;
+        }
+
+        .discover-heading__tools {
+            justify-content: space-between;
+        }
     }
 }

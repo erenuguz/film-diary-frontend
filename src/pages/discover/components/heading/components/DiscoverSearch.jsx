@@ -19,7 +19,7 @@ export default function DiscoverSearch({value, onChange}) {
                 type="search"
                 name="discover-search"
                 aria-label="Keşfet içinde film veya dizi ara"
-                placeholder="Bir film ya da dizi ara..."
+                placeholder="Film ya da dizi ara..."
                 value={value}
                 onChange={(event) => onChange(event.target.value)}
             />

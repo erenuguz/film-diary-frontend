@@ -1,41 +1,23 @@
-import {useState} from 'react';
-import ActiveFilters from '../active-filters/ActiveFilters';
-import DiscoverViewToggle from './components/DiscoverViewToggle';
-import discoverData from '../../data/discoverData';
-import {useDiscoverContents} from '../../hooks/useDiscoverContents';
 import DiscoverEmptyState from './components/DiscoverEmptyState';
 import DiscoverPagination from './components/DiscoverPagination';
-import DiscoverSort from './components/DiscoverSort';
 import MovieGrid from './components/MovieGrid';
-import ResultsSummary from './components/ResultsSummary';
 import SeriesList from './components/SeriesList';
 import './DiscoverResults.css';
 
 export default function DiscoverResults({
     filters,
-    activeFilters,
+    contents,
+    view,
     validationError,
     canClear,
     onClear,
-    onSortChange,
     onPageChange,
 }) {
-    const [view, setView] = useState('grid');
-    const {items, totalPages, totalResults, loading, error} =
-        useDiscoverContents(filters, {enabled: !validationError});
-    const source = discoverData[filters.category];
+    const {items, totalPages, loading, error} = contents;
     const hasError = validationError || error;
 
     return (
         <div className="discover-results" aria-busy={loading}>
-            <div className="discover-results__toolbar">
-                <ActiveFilters filters={activeFilters} />
-                <div className="discover-results__controls">
-                    <DiscoverSort value={filters.sort} onChange={onSortChange} disabled={Boolean(filters.query.trim())} />
-                    <DiscoverViewToggle value={view} onChange={setView} />
-                </div>
-            </div>
-            <ResultsSummary count={totalResults} contentLabel={source.contentLabel} loading={loading} error={hasError} />
             {validationError && (
                 <p className="discover-results__status" role="status">
                     Sonuçları görmek için filtre aralığını düzelt.

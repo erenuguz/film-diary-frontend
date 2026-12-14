@@ -14,14 +14,8 @@
         flex-wrap: wrap;
         align-items: center;
         gap: var(--discover-active-filters-gap);
-        margin-top: 0;
-        flex: 1 1 var(--discover-active-filters-basis);
+        margin-block-end: var(--discover-toolbar-margin);
         min-width: 0;
-    }
-
-    .discover-active-filters__label {
-        color: var(--discover-active-filters-label-color);
-        font-size: var(--discover-active-filters-label-font-size);
     }
 
     .discover-active-filters__clear {

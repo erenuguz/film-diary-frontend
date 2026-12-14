@@ -2,14 +2,6 @@
     .discover-results {
         min-width: 0;
     }
-    .discover-results__toolbar {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--discover-results-toolbar-gap);
-        margin-bottom: var(--discover-results-toolbar-margin-bottom);
-    }
     .discover-results__status {
         padding: var(--discover-status-padding);
         font-size: var(--discover-status-font-size);
@@ -18,5 +10,4 @@
     .discover-results__status--error {
         color: var(--color-error);
     }
-    .discover-results__controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--discover-results-controls-gap); margin-left: auto; }
 }

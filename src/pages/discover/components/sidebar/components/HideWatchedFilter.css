@@ -1,5 +1,4 @@
 @layer components {
-    .discover-hide-watched { border-top: var(--border-width) solid var(--color-divider); padding-top: var(--discover-filter-group-padding); }
     .discover-hide-watched label { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); font-size: var(--discover-filter-option-font-size); }
     .discover-hide-watched input { appearance: none; margin: 0; width: var(--discover-switch-width); height: var(--discover-switch-height); border-radius: var(--radius-pill); background: var(--color-border-strong); cursor: not-allowed; }
     .discover-hide-watched input::before { content: ''; display: block; width: var(--discover-switch-thumb); height: var(--discover-switch-thumb); margin: var(--discover-switch-inset); border-radius: 50%; background: var(--color-surface); }
