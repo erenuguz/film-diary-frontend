@@ -1,5 +1,5 @@
 import Nav from './Nav';
-import HeaderActions from './HeaderActions';
+import RegisterButton from './RegisterButton';
 import './MobilePanel.css';
 
 export default function MobilePanel({onClose}) {
@@ -16,7 +16,9 @@ export default function MobilePanel({onClose}) {
             onClick={handleLinkClick}
         >
             <Nav />
-            <HeaderActions />
+            <div className="header-actions">
+                <RegisterButton />
+            </div>
         </div>
     );
 }

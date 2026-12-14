@@ -32,6 +32,54 @@
         font-size: var(--hero-status-font-size);
     }
 
+    @media (width <= 1024px) {
+        .hero {
+            --hero-title-font-size: var(--hero-mobile-title-size);
+            --hero-title-line-height: 1.02;
+            --hero-description-font-size: 14px;
+            --hero-description-margin-top: 14px;
+            --hero-actions-margin-top: 20px;
+            --hero-eyebrow-margin-bottom: 12px;
+            --hero-eyebrow-font-size: 10px;
+            --hero-eyebrow-color: var(--color-hero-cinema-accent);
+            --hero-eyebrow-background: var(--color-hero-cinema-eyebrow);
+            --hero-image-position: var(--hero-mobile-image-position);
+            --hero-background: var(--color-hero-cinema-base);
+            --hero-overlay-direction: var(--color-hero-mobile-direction);
+            --hero-overlay-shade: transparent;
+            --hero-overlay-mobile-opacity: 0;
+            --hero-button-height: 42px;
+            --hero-button-padding: 8px 18px;
+            --hero-padding-inline: var(--hero-mobile-padding-inline);
+
+            width: 100%;
+            max-width: none;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        .hero__inner {
+            justify-content: flex-end;
+            min-height: var(--hero-mobile-height);
+            padding: calc(var(--app-header-space) + 24px)
+                var(--hero-mobile-padding-inline) var(--hero-mobile-padding-bottom);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            z-index: var(--hero-overlay-z-index);
+            inset: auto 0 0;
+            height: var(--hero-mobile-fade-height);
+            background: linear-gradient(transparent, var(--color-background));
+            pointer-events: none;
+        }
+    }
+
+    .hero-content__title > span:last-child {
+        color: var(--color-hero-cinema-accent);
+    }
+
     @media (width > 1024px) {
         .hero {
             --hero-content-max-width: var(--hero-desktop-copy-width);
@@ -74,10 +122,6 @@
 
         .hero-content__eyebrow {
             border: var(--border-width) solid var(--color-hero-cinema-eyebrow-border);
-        }
-
-        .hero-content__title > span:last-child {
-            color: var(--color-hero-cinema-accent);
         }
 
         .hero-actions > .button {

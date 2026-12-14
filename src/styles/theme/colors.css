@@ -29,6 +29,12 @@
             90deg, #0b1116 15%, rgb(11 17 22 / 98%) 29%,
             rgb(11 17 22 / 73%) 46%, rgb(11 17 22 / 14%) 82%, rgb(11 17 22 / 7%) 100%
         );
+        --color-hero-mobile-direction: linear-gradient(
+            to bottom,
+            rgb(11 17 22 / 10%) 24%,
+            rgb(11 17 22 / 64%) 56%,
+            #0b1116 87%
+        );
         --color-hero-mobile: rgba(25, 27, 24, 0.25);
         --color-hero-secondary-border: rgba(255, 255, 255, 0.25);
         --color-hero-secondary-hover: rgba(255, 255, 255, 0.10);
