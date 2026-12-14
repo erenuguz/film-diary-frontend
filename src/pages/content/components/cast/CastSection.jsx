@@ -32,41 +32,55 @@ export default function CastSection({cast, failed}) {
     return (
         <DetailSection id="detail-cast" title="Oyuncular">
             {groups.length > 0 ? (
-                <div
-                    ref={viewport}
-                    className="detail-cast__viewport"
-                    aria-label="Oyuncu kartları"
-                    role="region"
-                    tabIndex={canScroll ? 0 : undefined}
-                    onScroll={canScroll ? updatePage : undefined}
-                >
-                    {groups.map((actors, index) => (
-                        <ul className="detail-cast__page" key={index} aria-label={`Oyuncular ${index + 1}. grup`}>
-                            {actors.map((actor, slot) => (
-                                <li className="detail-cast__slot" key={`${actor.id}-${slot}`}>
-                                    <ActorCard actor={actor} />
-                                    {canScroll && page === index && slot === actors.length - 1 && (
-                                        <div className="detail-cast__actions">
-                                            <Button
-                                                size="small"
-                                                variant="secondary"
-                                                className="detail-cast__arrow"
-                                                aria-label={index === 0 ? 'Sonraki oyuncular' : 'Önceki oyuncular'}
-                                                onClick={() => goToPage(1 - index)}
-                                            >
-                                                {index === 0 ? '→' : '←'}
-                                            </Button>
-                                            {index === 1 && (
-                                                <Button size="small" variant="secondary" className="detail-cast__all" disabled>
-                                                    Tümünü gör
-                                                </Button>
-                                            )}
-                                        </div>
-                                    )}
-                                </li>
-                            ))}
-                        </ul>
-                    ))}
+                <div className="detail-cast__slider" data-paged={canScroll}>
+                    <div
+                        ref={viewport}
+                        className="detail-cast__viewport"
+                        aria-label="Oyuncu kartları"
+                        role="region"
+                        tabIndex={canScroll ? 0 : undefined}
+                        onScroll={canScroll ? updatePage : undefined}
+                    >
+                        {groups.map((actors, index) => (
+                            <ul className="detail-cast__page" key={index} aria-label={`Oyuncular ${index + 1}. grup`}>
+                                {actors.map((actor, slot) => (
+                                    <li key={`${actor.id}-${slot}`}><ActorCard actor={actor} /></li>
+                                ))}
+                            </ul>
+                        ))}
+                    </div>
+
+                    {page > 0 && (
+                        <Button
+                            size="small"
+                            variant="secondary"
+                            className="detail-cast__arrow detail-cast__previous"
+                            aria-label="Önceki oyuncular"
+                            onClick={() => goToPage(0)}
+                        >
+                            ‹
+                        </Button>
+                    )}
+
+                    {canScroll && (
+                        <div className="detail-cast__rail">
+                            <Button
+                                size="small"
+                                variant="secondary"
+                                className="detail-cast__arrow"
+                                aria-label="Sonraki oyuncular"
+                                disabled={page === groups.length - 1}
+                                onClick={() => goToPage(page + 1)}
+                            >
+                                ›
+                            </Button>
+                            {page === groups.length - 1 && (
+                                <Button size="small" variant="ghost" className="detail-cast__all" disabled>
+                                    Tümünü gör
+                                </Button>
+                            )}
+                        </div>
+                    )}
                 </div>
             ) : (
                 <p className="detail-cast__message" role="status">

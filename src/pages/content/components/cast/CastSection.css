@@ -1,36 +1,59 @@
 @layer components {
-    .detail-cast__slot {
+    .detail-cast__slider {
+        --actor-columns: 5;
+        --actor-controls-middle: calc(
+            (100cqw - var(--actor-control-rail-width) - var(--actor-card-gap)
+                - (var(--actor-columns) - 1) * var(--actor-card-gap))
+                / var(--actor-columns) / (var(--actor-card-photo-ratio)) / 2
+        );
+
         position: relative;
+        container-type: inline-size;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--actor-card-gap);
         min-width: 0;
     }
 
-    .detail-cast__actions {
-        position: absolute;
-        inset-block-start: var(--space-2);
-        inset-inline-end: var(--space-2);
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: var(--space-1);
-        --button-small-height: var(--actor-control-size);
-        --button-small-padding: 0 var(--space-2);
-        --button-radius: var(--radius-pill);
-        --button-secondary-background: var(--color-card-rating-background);
-        --button-secondary-hover-background: var(--color-card-overlay-button);
-        --button-secondary-active-background: var(--color-image-control);
-        --button-secondary-text-color: var(--color-on-image);
-        --button-secondary-border-color: var(--color-image-control-border);
-        --button-shadow: none;
+    .detail-cast__slider[data-paged='true'] {
+        grid-template-columns: minmax(0, 1fr) var(--actor-control-rail-width);
+    }
+
+    .detail-cast__rail {
+        display: grid;
+        align-content: start;
+        justify-items: center;
+        gap: var(--space-2);
+        padding-block-start: max(0px, calc(var(--actor-controls-middle) - var(--actor-control-size) / 2));
     }
 
     .detail-cast__arrow {
+        --button-small-height: var(--actor-control-size);
+        --button-small-padding: 0;
+        --button-radius: var(--radius-pill);
+        --button-secondary-background: var(--color-surface);
+        --button-shadow: var(--shadow-sm);
+
         width: var(--actor-control-size);
         padding: 0;
-        font-size: var(--font-size-md);
+        font-size: var(--font-size-lg);
+    }
+
+    .detail-cast__previous {
+        position: absolute;
+        z-index: 1;
+        inset-block-start: var(--actor-controls-middle);
+        inset-inline-start: var(--space-1);
+        transform: translateY(-50%);
     }
 
     .detail-cast__all {
-        --button-disabled-opacity: 0.9;
+        --button-disabled-opacity: 0.8;
+        --button-small-height: auto;
+        --button-small-padding: var(--space-1);
+        --button-ghost-text-color: var(--color-text-primary);
+        --button-shadow: none;
+
         white-space: nowrap;
         animation: detail-cast-action-enter var(--duration-fast) var(--ease-standard);
     }
@@ -57,7 +80,7 @@
         flex: 0 0 100%;
         min-width: 0;
         display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(var(--actor-columns), minmax(0, 1fr));
         align-content: start;
         gap: var(--actor-card-gap);
         margin: 0;
@@ -71,8 +94,8 @@
     }
 
     @media (max-width: 600px) {
-        .detail-cast__page {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+        .detail-cast__slider {
+            --actor-columns: 3;
         }
     }
 }

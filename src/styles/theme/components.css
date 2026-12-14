@@ -599,6 +599,7 @@
         --actor-card-hover-scale: 1.04;
         --actor-card-gap: var(--space-3);
         --actor-control-size: 36px;
+        --actor-control-rail-width: clamp(64px, 7vw, 88px);
         --detail-column-gap: clamp(20px, 2.5vw, 36px);
         --detail-section-gap: clamp(20px, 2vw, 28px);
         --detail-section-heading-size: clamp(1.125rem, 1.85vw, 1.5rem);
