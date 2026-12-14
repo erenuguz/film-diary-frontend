@@ -7,7 +7,11 @@ import ScrollToTop from '@/routes/ScrollToTop';
 
 function App() {
     const {pathname} = useLocation();
-    const pageClass = pathname === '/discover' ? 'app app--discover' : 'app';
+    const pageClass = [
+        'app',
+        pathname === '/' && 'app--home',
+        pathname === '/discover' && 'app--discover',
+    ].filter(Boolean).join(' ');
 
     return (
         <div className={pageClass}>

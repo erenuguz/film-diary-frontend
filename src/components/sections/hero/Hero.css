@@ -9,7 +9,6 @@
         margin-inline: auto;
         border-radius: var(--hero-radius);
         box-shadow: var(--hero-shadow);
-
     }
 
     .hero__inner {
@@ -31,5 +30,38 @@
     .hero__status {
         color: var(--hero-status-color);
         font-size: var(--hero-status-font-size);
+    }
+    @media (width > 1024px) {
+        .hero {
+            width: 100%;
+            max-width: none;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            z-index: var(--hero-overlay-z-index);
+            inset: auto 0 0;
+            height: var(--hero-desktop-fade-height);
+            background: linear-gradient(
+                to bottom,
+                transparent,
+                color-mix(in srgb, var(--color-background) 42%, transparent) 52%,
+                var(--color-background)
+            );
+            pointer-events: none;
+        }
+
+        .hero__inner {
+            min-height: calc(var(--hero-min-height) + var(--app-header-space));
+            padding-block-start: calc(var(--hero-padding-top) + var(--app-header-space));
+            padding-block-end: max(var(--hero-padding-bottom), calc(var(--hero-desktop-fade-height) * 0.65));
+        }
+
+        .hero-film-label {
+            bottom: calc(var(--hero-desktop-fade-height) * 0.78);
+        }
     }
 }

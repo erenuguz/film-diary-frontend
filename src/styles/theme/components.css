@@ -19,7 +19,7 @@
         --discover-padding-block-end: 64px;
         --discover-sidebar-sticky-offset: 32px;
         --discover-sidebar-sticky-top: calc(
-            var(--header-height) + var(--discover-sidebar-sticky-offset)
+            var(--app-header-space) + var(--discover-sidebar-sticky-offset)
         );
         --discover-title-font-family: var(--font-family-serif);
         --discover-title-font-size: 36px;
@@ -120,6 +120,7 @@
         --hero-outer-inset: 20px;
         --hero-radius: 28px;
         --hero-shadow: var(--shadow-hero);
+        --hero-desktop-fade-height: clamp(132px, 15vw, 188px);
         --hero-film-label-bottom: 24px;
         --hero-film-label-font-size: 11px;
         --hero-film-label-gap: 12px;
@@ -273,6 +274,9 @@
         --header-shadow: none;
         --header-max-width: 1360px;
         --header-height: 64px;
+        --app-header-space: var(--header-height);
+        --header-floating-top: 12px;
+        --header-floating-inset: clamp(18px, 2.5vw, 40px);
         --header-padding-inline: var(--container-padding-inline);
         --header-gap: 20px;
         --header-logo-color: var(--color-text-primary);

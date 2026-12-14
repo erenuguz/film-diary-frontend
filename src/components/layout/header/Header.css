@@ -50,4 +50,26 @@
         --button-medium-font-size: var(--header-control-font-size);
         --button-shadow: none;
     }
+    @media (width > 1024px) {
+        .header {
+            inset-block-start: var(--header-floating-top);
+            inset-inline: var(--header-floating-inset);
+            --header-background: var(--color-header-floating-surface);
+            --header-scrolled-background: var(--color-header-floating-scrolled);
+        }
+
+        .header__surface,
+        .header[data-scrolled='true'] .header__surface {
+            box-shadow:
+                inset 0 0 0 var(--border-width) var(--color-header-floating-border),
+                var(--header-scrolled-shadow);
+            backdrop-filter: blur(var(--header-glass-blur)) saturate(var(--header-glass-saturation));
+        }
+
+        .header__surface {
+            max-width: var(--header-max-width);
+            margin-inline: auto;
+            border-radius: var(--radius-pill);
+        }
+    }
 }

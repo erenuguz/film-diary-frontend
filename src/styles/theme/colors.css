@@ -81,6 +81,9 @@
 
         /* Sayfa yüzeyleri */
         --color-header-surface: rgba(246, 246, 244, 0.94);
+        --color-header-floating-surface: rgb(246 246 244 / 78%);
+        --color-header-floating-scrolled: rgb(246 246 244 / 92%);
+        --color-header-floating-border: rgb(255 255 255 / 52%);
         --color-footer-surface: #ffffff;
         --color-backdrop: rgba(28, 31, 26, 0.35);
 
@@ -147,6 +150,9 @@
 
         /* Sayfa yüzeyleri */
         --color-header-surface: rgba(8, 15, 19, 0.96);
+        --color-header-floating-surface: rgb(8 15 19 / 70%);
+        --color-header-floating-scrolled: rgb(8 15 19 / 91%);
+        --color-header-floating-border: rgb(255 255 255 / 14%);
         --color-footer-surface: #080f13;
         --color-backdrop: rgba(3, 9, 13, 0.72);
 

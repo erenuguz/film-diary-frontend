@@ -1,9 +1,18 @@
 @layer components {
     :root {
-        scroll-padding-block-start: var(--header-height);
+        scroll-padding-block-start: var(--app-header-space);
     }
 
     .app__main {
-        padding-block-start: var(--header-height);
+        padding-block-start: var(--app-header-space);
+    }
+    @media (width > 1024px) {
+        :root {
+            --app-header-space: calc(var(--header-height) + 2 * var(--header-floating-top));
+        }
+
+        .app--home .app__main {
+            padding-block-start: 0;
+        }
     }
 }
