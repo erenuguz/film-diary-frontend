@@ -5,22 +5,31 @@
     }
 
     .content-heading__type {
-        color: var(--content-heading-type-color);
+        color: var(--hero-eyebrow-color);
         font-size: var(--content-heading-type-font-size);
         font-weight: var(--content-heading-type-font-weight);
     }
 
     .content-heading__title {
-        color: var(--content-heading-title-color);
+        color: var(--hero-title-color);
         font-size: var(--content-heading-title-font-size);
         font-weight: var(--content-heading-title-font-weight);
         line-height: var(--content-heading-title-line-height);
         letter-spacing: var(--content-heading-title-letter-spacing);
+        font-family: var(--font-family-serif);
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: var(--content-hero-title-lines);
+        line-clamp: var(--content-hero-title-lines);
+        overflow: hidden;
         overflow-wrap: anywhere;
     }
 
     .content-heading__original-title {
-        color: var(--content-heading-original-color);
+        color: var(--hero-description-color);
         font-size: var(--content-heading-original-font-size);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 }

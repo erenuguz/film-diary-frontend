@@ -7,17 +7,12 @@ export default function ContentPage({contentType}) {
     const {movieId, seriesId} = useParams();
 
     return (
-        <section
-            className="content-page"
-            aria-labelledby="content-title"
-        >
-            <div className="content-page__inner">
-                {contentType === 'movie' ? (
-                    <MovieContent tmdbId={movieId} />
-                ) : (
-                    <SeriesContent tmdbId={seriesId} />
-                )}
-            </div>
-        </section>
+        <div className="content-page">
+            {contentType === 'movie' ? (
+                <MovieContent key={movieId} tmdbId={movieId} />
+            ) : (
+                <SeriesContent key={seriesId} tmdbId={seriesId} />
+            )}
+        </div>
     );
 }

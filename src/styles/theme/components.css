@@ -595,6 +595,10 @@
         --content-page-title-font-weight: var(--font-weight-bold);
         --content-page-title-line-height: var(--line-height-tight);
         --content-page-title-letter-spacing: var(--letter-spacing-heading);
+        --content-hero-poster-width: clamp(180px, 18vw, 240px);
+        --content-hero-content-width: 900px;
+        --content-hero-title-lines: 2;
+        --content-hero-overview-lines: 3;
         --content-summary-columns: var(--content-poster-width) minmax(0, 1fr);
         --content-summary-gap: var(--space-10);
         --content-summary-details-gap: var(--space-6);

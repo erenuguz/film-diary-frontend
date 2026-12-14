@@ -1,14 +1,6 @@
 @layer components {
     .content-page {
-        padding: var(--content-page-padding-block)
-            var(--content-page-padding-inline);
         background: var(--content-page-background);
         color: var(--content-page-text-color);
-    }
-
-    .content-page__inner {
-        width: 100%;
-        max-width: var(--content-page-max-width);
-        margin-inline: auto;
     }
 }

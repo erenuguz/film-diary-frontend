@@ -1,0 +1,35 @@
+@layer components {
+    .hero {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background: var(--hero-background);
+        width: calc(100% - var(--hero-outer-inset) * 2);
+        max-width: calc(var(--hero-max-width) - var(--hero-outer-inset) * 2);
+        margin: var(--hero-margin-top) auto 0;
+        border-radius: var(--hero-radius);
+        box-shadow: var(--hero-shadow);
+    }
+
+    .hero__inner {
+        position: relative;
+        z-index: var(--hero-content-z-index);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: var(--hero-gap);
+        width: 100%;
+        max-width: var(--hero-max-width);
+        min-height: var(--hero-min-height);
+        margin-inline: auto;
+        padding: var(--hero-padding-top) var(--hero-padding-inline)
+            var(--hero-padding-bottom);
+    }
+
+    @media (min-width: 1024px) {
+        .hero__inner {
+            height: var(--hero-min-height);
+        }
+    }
+}

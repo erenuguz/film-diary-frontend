@@ -4,29 +4,34 @@ import ContentSummary from './content-summary/ContentSummary';
 export default function SeriesContent({tmdbId}) {
     const {series, loading, error} = useSeriesDetails(tmdbId);
 
-    if (loading) {
+    if (loading || error) {
         return (
-            <p id="content-title" role="status">
-                Dizi yükleniyor...
-            </p>
+            <ContentSummary
+                message={error ? `Dizi bilgileri getirilemedi. ${error}` : 'Dizi yükleniyor...'}
+                failed={Boolean(error)}
+            />
         );
     }
 
-    if (error) {
-        return (
-            <p id="content-title" role="alert">
-                Dizi bilgileri getirilemedi. {error}
-            </p>
-        );
-    }
-
-    const year = series.firstAirDate?.slice(0, 4);
+    const startYear = series.firstAirDate?.slice(0, 4);
+    const endYear = series.lastAirDate?.slice(0, 4);
+    const ended = ['Ended', 'Canceled'].includes(series.status);
+    const years = startYear && ended && endYear && endYear !== startYear
+        ? `${startYear}–${endYear}`
+        : startYear;
+    const statusLabels = {
+        'Returning Series': 'Devam ediyor',
+        Ended: 'Final yaptı',
+        Canceled: 'İptal edildi',
+        'In Production': 'Yapım aşamasında',
+        Planned: 'Planlanıyor',
+    };
 
     const metadata = [
-        year,
+        years,
         series.numberOfSeasons > 0 ? `${series.numberOfSeasons} sezon` : null,
         series.numberOfEpisodes > 0 ? `${series.numberOfEpisodes} bölüm` : null,
-        ...series.genres,
+        statusLabels[series.status],
     ].filter(Boolean);
 
     const content = {
@@ -35,5 +40,5 @@ export default function SeriesContent({tmdbId}) {
         metadata,
     };
 
-    return <ContentSummary content={content} />;
+    return <ContentSummary content={content} contentType="series" />;
 }

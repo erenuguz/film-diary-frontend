@@ -1,18 +1,13 @@
 @layer components {
     .content-overview {
-        display: grid;
-        gap: var(--content-overview-gap);
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: var(--content-hero-overview-lines);
+        line-clamp: var(--content-hero-overview-lines);
+        overflow: hidden;
+        overflow-wrap: anywhere;
         max-width: var(--content-overview-max-width);
-    }
-
-    .content-overview h2 {
-        color: var(--content-overview-title-color);
-        font-size: var(--content-overview-title-font-size);
-        font-weight: var(--content-overview-title-font-weight);
-    }
-
-    .content-overview p {
-        color: var(--content-overview-text-color);
+        color: var(--hero-description-color);
         font-size: var(--content-overview-text-font-size);
         line-height: var(--content-overview-text-line-height);
     }

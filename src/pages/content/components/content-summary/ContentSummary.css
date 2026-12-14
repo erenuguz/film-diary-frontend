@@ -1,14 +1,31 @@
 @layer components {
     .content-summary {
+        --content-poster-width: var(--content-hero-poster-width);
+        --content-summary-details-gap: var(--space-4);
+
         display: grid;
         grid-template-columns: var(--content-summary-columns);
-        align-items: start;
+        align-items: center;
         gap: var(--content-summary-gap);
+        width: 100%;
+        max-width: var(--content-hero-content-width);
     }
 
     .content-summary__details {
         display: grid;
         gap: var(--content-summary-details-gap);
         min-width: 0;
+    }
+
+    .content-summary__lead,
+    .content-summary__message {
+        color: var(--hero-description-color);
+        font-size: var(--font-size-sm);
+    }
+
+    .content-summary__lead {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 }
