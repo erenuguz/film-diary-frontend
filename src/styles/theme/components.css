@@ -641,7 +641,7 @@
             to right, transparent 3%, rgb(0 0 0 / 12%) 25%,
             rgb(0 0 0 / 35%) 52%, #000 83%
         );
-        --content-banner-desktop-image-position: right 11%;
+        --content-banner-desktop-image-position: right 9%;
         --content-banner-desktop-image-mask: linear-gradient(
             to right, transparent 12%, rgb(0 0 0 / 12%) 32%,
             rgb(0 0 0 / 44%) 56%, #000 87%
