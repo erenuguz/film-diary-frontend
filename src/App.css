@@ -1,1 +1,9 @@
-/* Responsive styles are managed in src/styles/theme.css. */
+@layer components {
+    :root {
+        scroll-padding-block-start: var(--header-height);
+    }
+
+    .app__main {
+        padding-block-start: var(--header-height);
+    }
+}

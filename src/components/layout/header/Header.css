@@ -1,15 +1,11 @@
 @layer components {
     .header {
-        position: sticky;
-        top: 0;
+        position: fixed;
+        inset: 0 0 auto;
         z-index: var(--z-header);
-        min-height: var(--header-base-height);
-        --header-surface-height: var(--header-base-height);
-        --header-surface-padding: var(--header-padding-block);
     }
     .header__surface {
-        position: absolute;
-        inset: 0 0 auto;
+        position: relative;
         background: var(--header-background);
         box-shadow: var(--header-shadow);
         backdrop-filter: blur(0px) saturate(1);
@@ -17,10 +13,6 @@
             background-color var(--duration-normal) var(--ease-standard),
             box-shadow var(--duration-normal) var(--ease-standard),
             backdrop-filter var(--duration-normal) var(--ease-standard);
-    }
-    .header[data-scrolled='true'] {
-        --header-surface-height: var(--header-compact-height);
-        --header-surface-padding: var(--header-compact-padding-block);
     }
     .header[data-scrolled='true'] .header__surface {
         background: var(--header-scrolled-background);
@@ -33,12 +25,9 @@
         gap: var(--header-gap);
         width: 100%;
         max-width: var(--header-max-width);
-        min-height: var(--header-surface-height);
+        height: var(--header-height);
         margin-inline: auto;
-        padding: var(--header-surface-padding) var(--header-padding-inline);
-        transition:
-            min-height var(--duration-normal) var(--ease-standard),
-            padding-block var(--duration-normal) var(--ease-standard);
+        padding-inline: var(--header-padding-inline);
     }
     .header__mobile-actions {
         display: none;

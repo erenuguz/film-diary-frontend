@@ -6,7 +6,7 @@
         background: var(--hero-background);
         width: calc(100% - var(--hero-outer-inset) * 2);
         max-width: calc(var(--hero-max-width) - var(--hero-outer-inset) * 2);
-        margin: var(--hero-margin-top) auto 0;
+        margin-inline: auto;
         border-radius: var(--hero-radius);
         box-shadow: var(--hero-shadow);
 

@@ -19,7 +19,7 @@
         --discover-padding-block-end: 64px;
         --discover-sidebar-sticky-offset: 32px;
         --discover-sidebar-sticky-top: calc(
-            var(--header-min-height) + var(--discover-sidebar-sticky-offset)
+            var(--header-height) + var(--discover-sidebar-sticky-offset)
         );
         --discover-title-font-family: var(--font-family-serif);
         --discover-title-font-size: 36px;
@@ -117,7 +117,6 @@
         --discover-genre-check-start-scale: 0.75;
         --hero-max-width: 1360px;
         --hero-min-height: 560px;
-        --hero-margin-top: 24px;
         --hero-outer-inset: 20px;
         --hero-radius: 28px;
         --hero-shadow: var(--shadow-hero);
@@ -273,14 +272,13 @@
         --header-border-width: var(--border-width);
         --header-shadow: none;
         --header-max-width: 1360px;
-        --header-min-height: 72px;
-        --header-padding-block: 12px;
+        --header-height: 64px;
         --header-padding-inline: var(--container-padding-inline);
         --header-gap: 20px;
         --header-logo-color: var(--color-text-primary);
         --header-logo-hover-color: var(--color-accent);
         --header-logo-font-family: var(--font-family-serif);
-        --header-logo-font-size: 24px;
+        --header-logo-font-size: 26px;
         --header-logo-font-weight: var(--font-weight-semibold);
         --header-logo-line-height: var(--line-height-tight);
         --header-logo-letter-spacing: -0.035em;
@@ -290,7 +288,8 @@
         --header-nav-link-color: var(--color-header-nav-text);
         --header-nav-link-hover-color: var(--color-text-primary);
         --header-nav-link-active-color: var(--color-text-primary);
-        --header-nav-font-size: 13px;
+        --header-nav-font-size: 14px;
+        --header-logo-nav-extra-gap: 14px;
         --header-nav-font-weight: var(--font-weight-medium);
         --header-nav-line-height: var(--line-height-normal);
         --header-nav-transition-duration: var(--duration-fast);
@@ -300,7 +299,6 @@
         --header-search-toggle-size: var(--header-toggle-size);
         --header-search-icon-size: 20px;
         --header-search-icon-stroke-width: 2;
-        --header-mobile-min-height: 64px;
         --header-mobile-padding-inline: var(--container-padding-inline-mobile);
         --header-toggle-size: 40px;
         --header-toggle-padding: 0;
@@ -616,8 +614,6 @@
             to right, transparent 3%, rgb(0 0 0 / 12%) 25%,
             rgb(0 0 0 / 35%) 52%, #000 83%
         );
-        --content-detail-header-height: clamp(44px, 4.2vw, 56px);
-        --content-detail-header-controls: clamp(28px, 2.8vw, 34px);
         --content-summary-columns: var(--content-poster-width) minmax(0, 1fr);
         --content-summary-gap: var(--space-10);
         --content-summary-details-gap: var(--space-6);
@@ -680,7 +676,7 @@
         --header-nav-active-line-color: var(--color-accent);
         --header-control-radius: var(--radius-pill);
         --header-control-height: 38px;
-        --header-control-font-size: 13px;
+        --header-control-font-size: 14px;
         --header-control-background: var(--color-header-control-background);
         --header-button-padding: 8px 18px;
         --header-search-input-leading-space: 40px;
@@ -755,13 +751,6 @@
         --hero-background-zoom-scale: 1.04;
         --hero-background-zoom-duration: 24s;
         --header-scroll-threshold: 32;
-        --header-base-height: var(--header-min-height);
-        --header-compact-offset: 8px;
-        --header-mobile-compact-offset: 6px;
-        --header-compact-height: calc(
-            var(--header-min-height) - var(--header-compact-offset)
-        );
-        --header-compact-padding-block: 8px;
         --header-glass-blur: 16px;
         --header-glass-saturation: 1.15;
         --header-scrolled-background: var(--color-header-scrolled-surface);

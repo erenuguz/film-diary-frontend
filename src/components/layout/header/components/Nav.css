@@ -1,4 +1,8 @@
 @layer components {
+    .header__inner > .header-nav {
+        margin-inline-start: var(--header-logo-nav-extra-gap);
+    }
+
     .header-nav__list {
         position: relative;
         display: flex;
