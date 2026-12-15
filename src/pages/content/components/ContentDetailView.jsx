@@ -1,6 +1,6 @@
 import {useCardCredits} from '@/features/catalog/hooks/useCardCredits';
-import ContentSummary from './content-summary/ContentSummary';
-import ContentDetails from './content-details/ContentDetails';
+import ContentSummary from '../sections/summary/ContentSummary';
+import ContentDetails from './details-layout/ContentDetails';
 
 export default function ContentDetailView({content, contentType}) {
     const {ref, credits, failed, loading} = useCardCredits(contentType, content.id, true);

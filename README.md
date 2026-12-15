@@ -26,9 +26,11 @@ npm run preview
 - `src/api`: ortak HTTP iletişimi ve hata yanıtlarının okunması.
 - `src/features/catalog`: katalog istekleri, yanıt dönüşümleri ve veri hook'ları.
 - `src/features/theme`: tema seçimi ve tercihin saklanması.
-- `src/pages`: sayfalar ve sayfaya özgü bileşenler.
-- `src/components`: ortak arayüz, yerleşim ve ana sayfa bölümleri.
+- `src/pages`: rota girişleri, sayfaya özgü bölümler (`sections`) ve yerel bileşenler.
+- `src/components`: ortak arayüz (`ui`) ve uygulama yerleşimi (`layout`).
 - `src/styles/theme`: merkezi tasarım değerleri ve responsive kurallar.
+
+Örneğin ana sayfa bölümleri `src/pages/home/sections` altında. Detaydaki oyuncular için `src/pages/content/sections/cast` içinde önce `CastSection`, sonra `CastList`, ardından `ActorCard` ve kartın görsel/metin bileşenleri bulunur.
 
 Film ve dizi kartları ayrı bileşenlerdir. Keşfet'te tür, yıl, puan aralığı ve sıralama aynı liste isteğine gönderilir. Filtre veya sıralama değişikliği sayfayı ilk sayfaya döndürür. Yazıyla arama ayrı uçları kullanır ve keşif filtrelerini temizler.
 

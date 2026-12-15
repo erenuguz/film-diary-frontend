@@ -1,5 +1,5 @@
 import {useSeriesDetails} from '@/features/catalog/hooks/useSeriesDetails';
-import ContentSummary from './content-summary/ContentSummary';
+import ContentSummary from '../sections/summary/ContentSummary';
 import ContentDetailView from './ContentDetailView';
 
 export default function SeriesContent({tmdbId}) {

@@ -1,7 +1,7 @@
-import FooterBrand from './components/FooterBrand';
-import FooterCopyright from './components/FooterCopyright';
-import FooterNav from './components/FooterNav';
-import FooterSocials from './components/FooterSocials';
+import FooterBrand from './components/footer-brand/FooterBrand';
+import FooterCopyright from './components/footer-copyright/FooterCopyright';
+import FooterNav from './components/footer-nav/FooterNav';
+import FooterSocials from './components/footer-socials/FooterSocials';
 import './Footer.css';
 
 export default function Footer() {

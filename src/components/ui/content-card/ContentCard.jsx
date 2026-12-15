@@ -1,7 +1,7 @@
-import CardCredits from './components/CardCredits';
-import CardInfo from './components/CardInfo';
-import CardPoster from './components/CardPoster';
-import CardSidePanel from './components/CardSidePanel';
+import CardCredits from './components/card-credits/CardCredits';
+import CardInfo from './components/card-info/CardInfo';
+import CardPoster from './components/card-poster/CardPoster';
+import CardSidePanel from './components/card-side-panel/CardSidePanel';
 import './ContentCard.css';
 import './variants/VerticalCard.css';
 import './variants/HorizontalCard.css';

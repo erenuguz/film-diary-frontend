@@ -1,5 +1,5 @@
 import {useMovieDetails} from '@/features/catalog/hooks/useMovieDetails';
-import ContentSummary from './content-summary/ContentSummary';
+import ContentSummary from '../sections/summary/ContentSummary';
 import ContentDetailView from './ContentDetailView';
 
 export default function MovieContent({tmdbId}) {

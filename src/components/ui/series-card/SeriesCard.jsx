@@ -1,6 +1,6 @@
 import CatalogCard from '@/features/catalog/components/CatalogCard';
-import SeriesCardMetadata from './components/SeriesCardMetadata';
-import SeriesCardStatus from './components/SeriesCardStatus';
+import SeriesCardMetadata from './components/series-card-metadata/SeriesCardMetadata';
+import SeriesCardStatus from './components/series-card-status/SeriesCardStatus';
 
 export default function SeriesCard({series, variant = 'vertical'}) {
     return (

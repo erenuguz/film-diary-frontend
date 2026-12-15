@@ -1,11 +1,10 @@
 import {useState} from 'react';
-import ActiveFilters from './components/active-filters/ActiveFilters';
-import DiscoverHeading from './components/heading/DiscoverHeading';
-import DiscoverResults from './components/results/DiscoverResults';
-import DiscoverSort from './components/results/components/DiscoverSort';
-import DiscoverViewToggle from './components/results/components/DiscoverViewToggle';
-import ResultsSummary from './components/results/components/ResultsSummary';
-import DiscoverFilterBar from './components/filters/DiscoverFilterBar';
+import ActiveFilters from './sections/filters/components/active-filters/ActiveFilters';
+import DiscoverHeading from './sections/heading/DiscoverHeading';
+import DiscoverResults from './sections/results/DiscoverResults';
+import DiscoverResultsToolbar from './sections/results/toolbar/DiscoverResultsToolbar';
+import ResultsSummary from './sections/heading/components/results-summary/ResultsSummary';
+import DiscoverFilterBar from './sections/filters/DiscoverFilterBar';
 import discoverData from './data/discoverData';
 import {useDiscoverContents} from './hooks/useDiscoverContents';
 import {useDiscoverFilters} from './hooks/useDiscoverFilters';
@@ -37,10 +36,13 @@ export default function DiscoverPage() {
                 </DiscoverHeading>
                 <div className="discover__toolbar">
                     <DiscoverFilterBar filters={filters} />
-                    <div className="discover__view-controls">
-                        <DiscoverSort value={params.sort} onChange={filters.changeSort} disabled={searching} />
-                        <DiscoverViewToggle value={view} onChange={setView} />
-                    </div>
+                    <DiscoverResultsToolbar
+                        sort={params.sort}
+                        onSortChange={filters.changeSort}
+                        searching={searching}
+                        view={view}
+                        onViewChange={setView}
+                    />
                 </div>
                 {searching && (
                     <p className="discover__search-note">Arama sırasında filtreler duraklatıldı.</p>
