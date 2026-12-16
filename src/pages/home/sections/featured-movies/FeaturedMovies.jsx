@@ -1,9 +1,12 @@
 import MovieCard from '@/components/ui/movie-card/MovieCard';
 import SectionHeader from '@/components/ui/section-header/SectionHeader';
+import {usePopularMovies} from '@/features/catalog/hooks/usePopularMovies';
 import featuredMoviesData from './data/featuredMoviesData';
 import './FeaturedMovies.css';
 
-export default function FeaturedMovies({movies, loading, error}) {
+export default function FeaturedMovies() {
+    const {movies, loading, error} = usePopularMovies();
+
     return (
         <section
             className="featured-movies"

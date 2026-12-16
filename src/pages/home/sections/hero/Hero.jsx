@@ -1,8 +1,7 @@
 import {useMovieDetails} from '@/features/catalog/hooks/useMovieDetails';
-import HeroBackground from './components/hero-background/HeroBackground';
 import HeroContent from './components/hero-content/HeroContent';
 import HeroFilmLabel from './components/hero-film-label/HeroFilmLabel';
-import HeroOverlays from './components/hero-overlays/HeroOverlays';
+import HeroVisual from './components/hero-visual/HeroVisual';
 import heroData from './data/heroData';
 import useHeroViewportHeight from './hooks/useHeroViewportHeight';
 import './Hero.css';
@@ -19,14 +18,10 @@ export default function Hero() {
 
     return (
         <section ref={heroRef} className="hero" aria-labelledby="hero-title">
-            {movie?.backdropUrl && (
-                <HeroBackground
-                    url={movie.backdropUrl}
-                    atmosphereEnabled={heroData.atmosphereEnabled}
-                />
-            )}
-
-            <HeroOverlays />
+            <HeroVisual
+                url={movie?.backdropUrl}
+                atmosphereEnabled={heroData.atmosphereEnabled}
+            />
 
             <div className="hero__inner">
                 <HeroContent />
