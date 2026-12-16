@@ -1,5 +1,6 @@
 import DiscoverSearch from './components/discover-search/DiscoverSearch';
 import DiscoverTabs from './components/discover-tabs/DiscoverTabs';
+import ResultsSummary from './components/results-summary/ResultsSummary';
 import './DiscoverHeading.css';
 
 export default function DiscoverHeading({
@@ -7,14 +8,22 @@ export default function DiscoverHeading({
     onQueryChange,
     category,
     onCategoryChange,
-    children,
+    totalResults,
+    contentLabel,
+    loading,
+    error,
 }) {
     return (
         <div className="discover-heading">
             <DiscoverTabs category={category} onCategoryChange={onCategoryChange} />
             <div className="discover-heading__tools">
                 <DiscoverSearch value={query} onChange={onQueryChange} />
-                {children}
+                <ResultsSummary
+                    count={totalResults}
+                    contentLabel={contentLabel}
+                    loading={loading}
+                    error={error}
+                />
             </div>
         </div>
     );

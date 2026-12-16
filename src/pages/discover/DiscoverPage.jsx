@@ -1,10 +1,7 @@
 import {useState} from 'react';
-import ActiveFilters from './sections/filters/components/active-filters/ActiveFilters';
+import DiscoverControls from './sections/controls/DiscoverControls';
 import DiscoverHeading from './sections/heading/DiscoverHeading';
 import DiscoverResults from './sections/results/DiscoverResults';
-import DiscoverResultsToolbar from './sections/results/toolbar/DiscoverResultsToolbar';
-import ResultsSummary from './sections/heading/components/results-summary/ResultsSummary';
-import DiscoverFilterBar from './sections/filters/DiscoverFilterBar';
 import discoverData from './data/discoverData';
 import {useDiscoverContents} from './hooks/useDiscoverContents';
 import {useDiscoverFilters} from './hooks/useDiscoverFilters';
@@ -26,30 +23,17 @@ export default function DiscoverPage() {
                     onQueryChange={filters.changeQuery}
                     category={params.category}
                     onCategoryChange={filters.changeCategory}
-                >
-                    <ResultsSummary
-                        count={contents.totalResults}
-                        contentLabel={discoverData[params.category].contentLabel}
-                        loading={contents.loading}
-                        error={validationError || contents.error}
-                    />
-                </DiscoverHeading>
-                <div className="discover__toolbar">
-                    <DiscoverFilterBar filters={filters} />
-                    <DiscoverResultsToolbar
-                        sort={params.sort}
-                        onSortChange={filters.changeSort}
-                        searching={searching}
-                        view={view}
-                        onViewChange={setView}
-                    />
-                </div>
-                {searching && (
-                    <p className="discover__search-note">Arama sırasında filtreler duraklatıldı.</p>
-                )}
-                {filters.canClear && (
-                    <ActiveFilters filters={filters.activeFilters} onClear={filters.clearFilters} />
-                )}
+                    totalResults={contents.totalResults}
+                    contentLabel={discoverData[params.category].contentLabel}
+                    loading={contents.loading}
+                    error={validationError || contents.error}
+                />
+                <DiscoverControls
+                    filters={filters}
+                    searching={searching}
+                    view={view}
+                    onViewChange={setView}
+                />
                 <DiscoverResults
                     filters={params}
                     contents={contents}

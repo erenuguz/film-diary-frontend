@@ -11,39 +11,4 @@
         padding: var(--discover-padding-block-start)
             var(--discover-padding-inline) var(--discover-padding-block-end);
     }
-    .discover__toolbar,
-    .discover__view-controls {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: var(--discover-filter-bar-gap);
-    }
-
-    .discover__toolbar {
-        justify-content: space-between;
-        margin-block: var(--discover-toolbar-margin);
-    }
-
-    .discover__view-controls {
-        margin-inline-start: auto;
-        justify-content: flex-end;
-    }
-
-    .discover__search-note {
-        margin-block-end: var(--space-2);
-        color: var(--color-text-secondary);
-        font-size: var(--font-size-xs);
-    }
-
-    @media (width < 768px) {
-        .discover__toolbar {
-            display: grid;
-            grid-template-columns: auto minmax(0, 1fr);
-        }
-
-        .discover__view-controls {
-            grid-row: 1;
-            grid-column: 2;
-        }
-    }
 }
