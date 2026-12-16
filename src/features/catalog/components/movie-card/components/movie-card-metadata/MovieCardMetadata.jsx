@@ -1,4 +1,4 @@
-import CardMetadata from '@/components/ui/content-card/components/card-metadata/CardMetadata';
+import CardMetadata from '../../../card-metadata/CardMetadata';
 
 export default function MovieCardMetadata({movie}) {
     const year = movie.releaseDate?.slice(0, 4) || movie.year || '—';

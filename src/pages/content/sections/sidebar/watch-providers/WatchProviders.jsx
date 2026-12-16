@@ -1,4 +1,4 @@
-import CardProviders from '@/components/ui/content-card/components/card-providers/CardProviders';
+import WatchProviderList from '@/features/catalog/components/watch-provider-list/WatchProviderList';
 import SidebarPanel from '../sidebar-panel/SidebarPanel';
 import './WatchProviders.css';
 
@@ -8,7 +8,7 @@ export default function WatchProviders({providers, failed, loading}) {
             <div className="detail-watch-preview">
                 <p>Türkiye · Abonelik</p>
                 {providers.length > 0 ? (
-                    <CardProviders providers={providers} />
+                    <WatchProviderList providers={providers} />
                 ) : (
                     <p className="detail-watch-preview__empty" role="status">
                         {loading ? 'Platformlar yükleniyor…' : failed

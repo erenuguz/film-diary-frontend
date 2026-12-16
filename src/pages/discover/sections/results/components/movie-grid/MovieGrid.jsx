@@ -1,4 +1,4 @@
-import MovieCard from '@/components/ui/movie-card/MovieCard';
+import MovieCard from '@/features/catalog/components/movie-card/MovieCard';
 import '../DiscoverContentGrid.css';
 
 export default function MovieGrid({movies, view = 'grid'}) {

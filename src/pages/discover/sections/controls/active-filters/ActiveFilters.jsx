@@ -1,4 +1,4 @@
-import FilterChip from '@/components/ui/filter-chip/FilterChip';
+import FilterChip from './filter-chip/FilterChip';
 import './ActiveFilters.css';
 
 export default function ActiveFilters({filters, onClear}) {

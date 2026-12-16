@@ -1,5 +1,4 @@
 import Button from '@/components/ui/button/Button';
-import CardProviders from '../card-providers/CardProviders';
 import './CardSidePanel.css';
 
 const numberFormat = new Intl.NumberFormat('tr-TR');
@@ -13,7 +12,7 @@ export default function CardSidePanel({
     href,
     listed,
     onListToggle,
-    providers = [],
+    providerList,
 }) {
     const hasRating = content.voteCount > 0 && Number.isFinite(content.rating);
 
@@ -32,7 +31,7 @@ export default function CardSidePanel({
             ) : (
                 <p className="card-side-panel__rating">Henüz puan yok</p>
             )}
-            <CardProviders providers={providers} />
+            {providerList}
             <div className="card-side-panel__actions">
                 <Button
                     size="small"

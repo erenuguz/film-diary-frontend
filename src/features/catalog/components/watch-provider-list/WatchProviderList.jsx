@@ -1,6 +1,6 @@
-import './CardProviders.css';
+import './WatchProviderList.css';
 
-export default function CardProviders({providers}) {
+export default function WatchProviderList({providers}) {
     if (providers.length === 0) return null;
 
     return (

@@ -1,4 +1,4 @@
-import SeriesCard from '@/components/ui/series-card/SeriesCard';
+import SeriesCard from '@/features/catalog/components/series-card/SeriesCard';
 
 import '../DiscoverContentGrid.css';
 

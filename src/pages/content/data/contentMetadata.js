@@ -1,10 +1,4 @@
-const statusLabels = {
-    'Returning Series': 'Devam ediyor',
-    Ended: 'Final yaptı',
-    Canceled: 'İptal edildi',
-    'In Production': 'Yapım aşamasında',
-    Planned: 'Planlanıyor',
-};
+import {seriesStatusLabels} from '@/features/catalog/data/seriesStatusLabels';
 
 export function getMovieMetadata(movie) {
     return [
@@ -25,6 +19,6 @@ export function getSeriesMetadata(series) {
         years,
         series.numberOfSeasons > 0 ? `${series.numberOfSeasons} sezon` : null,
         series.numberOfEpisodes > 0 ? `${series.numberOfEpisodes} bölüm` : null,
-        statusLabels[series.status],
+        seriesStatusLabels[series.status],
     ].filter(Boolean);
 }

@@ -1,5 +1,5 @@
 import {Link} from 'react-router';
-import BrandMark from '@/components/ui/brand-mark/BrandMark';
+import BrandMark from './brand-mark/BrandMark';
 import footerData from '../../data/footerData';
 import './FooterBrand.css';
 

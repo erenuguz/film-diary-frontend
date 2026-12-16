@@ -1,4 +1,4 @@
-import CatalogCard from '@/features/catalog/components/CatalogCard';
+import CatalogCard from '../CatalogCard';
 import SeriesCardMetadata from './components/series-card-metadata/SeriesCardMetadata';
 import SeriesCardStatus from './components/series-card-status/SeriesCardStatus';
 

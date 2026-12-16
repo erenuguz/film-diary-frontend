@@ -1,18 +1,7 @@
 import Button from '@/components/ui/button/Button';
 import {useSeriesSeason} from '@/features/catalog/hooks/useSeriesSeason';
-import PreviewImage from '@/pages/content/components/preview-image/PreviewImage';
+import EpisodeItem from './episode-item/EpisodeItem';
 import './SeasonEpisodes.css';
-
-const dateFormat = new Intl.DateTimeFormat('tr-TR', {
-    dateStyle: 'medium',
-    timeZone: 'UTC',
-});
-
-function formatAirDate(airDate) {
-    if (!airDate) return '';
-    const date = new Date(airDate);
-    return Number.isNaN(date.getTime()) ? '' : dateFormat.format(date);
-}
 
 export default function SeasonEpisodes({seriesId, seasonNumber}) {
     const {episodes, loading, failed, retry} = useSeriesSeason(seriesId, seasonNumber);
@@ -32,18 +21,8 @@ export default function SeasonEpisodes({seriesId, seasonNumber}) {
 
     return (
         <ol className="season-episodes" aria-label="Sezonun bölümleri">
-            {episodes.map(({id, number, title, runtime, airDate, stillUrl}) => (
-                <li key={id}>
-                    {stillUrl ? <PreviewImage src={stillUrl} /> : <span className="season-episodes__placeholder" aria-hidden="true" />}
-                    <div className="season-episodes__description">
-                        <strong>{title?.trim() || `${number}. Bölüm`}</strong>
-                        <span>{[
-                            `${number}. Bölüm`,
-                            runtime > 0 ? `${runtime} dk` : '',
-                            formatAirDate(airDate),
-                        ].filter(Boolean).join(' · ')}</span>
-                    </div>
-                </li>
+            {episodes.map((episode) => (
+                <EpisodeItem key={episode.id} episode={episode} />
             ))}
         </ol>
     );

@@ -1,4 +1,4 @@
-import MovieCard from '@/components/ui/movie-card/MovieCard';
+import MovieCard from '@/features/catalog/components/movie-card/MovieCard';
 import SectionHeader from '@/components/ui/section-header/SectionHeader';
 import {usePopularMovies} from '@/features/catalog/hooks/usePopularMovies';
 import featuredMoviesData from './data/featuredMoviesData';

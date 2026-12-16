@@ -1,8 +1,7 @@
-import {Link} from 'react-router';
 import Button from '@/components/ui/button/Button';
 import {useMovieCollection} from '@/features/catalog/hooks/useMovieCollection';
 import DetailSection from '@/pages/content/components/detail-section/DetailSection';
-import PreviewImage from '@/pages/content/components/preview-image/PreviewImage';
+import CollectionMovieCard from './collection-movie-card/CollectionMovieCard';
 import './MovieCollectionSection.css';
 
 export default function MovieCollectionSection({collectionId, movieId}) {
@@ -25,15 +24,9 @@ export default function MovieCollectionSection({collectionId, movieId}) {
                     <>
                         {collection.title && <p className="detail-collection__label">{collection.title}</p>}
                         <ul className="detail-collection__movies">
-                            {movies.map(({id, title, posterUrl, releaseDate}) => (
-                                <li key={id}>
-                                    <Link className="detail-collection__movie" to={`/movies/${id}`}>
-                                        {posterUrl ? <PreviewImage src={posterUrl} /> : (
-                                            <span className="detail-collection__placeholder" aria-hidden="true" />
-                                        )}
-                                        <strong>{title}</strong>
-                                        {releaseDate && <span>{releaseDate.slice(0, 4)}</span>}
-                                    </Link>
+                            {movies.map((movie) => (
+                                <li key={movie.id}>
+                                    <CollectionMovieCard movie={movie} />
                                 </li>
                             ))}
                         </ul>

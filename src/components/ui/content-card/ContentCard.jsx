@@ -15,6 +15,7 @@ export default function ContentCard({
     status,
     creditsRef,
     credits,
+    providerList,
     failed,
     favorite,
     listed,
@@ -66,7 +67,7 @@ export default function ContentCard({
                     href={href}
                     listed={listed}
                     onListToggle={onListToggle}
-                    providers={credits?.providers ?? []}
+                    providerList={providerList}
                 />
             )}
         </article>

@@ -1,14 +1,12 @@
 import ThemeToggle from '@/features/theme/components/theme-toggle/ThemeToggle';
-import {useScrollThreshold} from '@/hooks/useScrollThreshold';
+import {useScrollThreshold} from './hooks/useScrollThreshold';
 import HeaderActions from './components/header-actions/HeaderActions';
 import HeaderSearch from './components/header-search/HeaderSearch';
-import LoginButton from './components/header-actions/components/login-button/LoginButton';
 import Logo from './components/logo/Logo';
+import MobileHeaderActions from './components/mobile-header-actions/MobileHeaderActions';
 import MobilePanel from './components/mobile-panel/MobilePanel';
 import MobileSearch from './components/mobile-search/MobileSearch';
-import MobileToggle from './components/mobile-toggle/MobileToggle';
 import Nav from './components/nav/Nav';
-import SearchToggle from './components/search-toggle/SearchToggle';
 import useHeaderMenu from './hooks/useHeaderMenu';
 import useHeaderVisibility from './hooks/useHeaderVisibility';
 import './Header.css';
@@ -45,21 +43,14 @@ export default function Header() {
                         <ThemeToggle />
                     </div>
                     <HeaderActions />
-                    <div className="header__mobile-actions">
-                        <LoginButton />
-                        <ThemeToggle />
-                        <SearchToggle
-                            isOpen={isSearchOpen}
-                            onClick={toggleSearch}
-                            buttonRef={searchToggleRef}
-                        />
-
-                        <MobileToggle
-                            isOpen={isMenuOpen}
-                            onClick={toggleMenu}
-                            buttonRef={toggleRef}
-                        />
-                    </div>
+                    <MobileHeaderActions
+                        isMenuOpen={isMenuOpen}
+                        isSearchOpen={isSearchOpen}
+                        menuButtonRef={toggleRef}
+                        searchButtonRef={searchToggleRef}
+                        onToggleMenu={toggleMenu}
+                        onToggleSearch={toggleSearch}
+                    />
                 </div>
                 {isSearchOpen && <MobileSearch onClose={closeSearch} />}
                 {isMenuOpen && <MobilePanel onClose={closeMenu} />}

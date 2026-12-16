@@ -1,5 +1,5 @@
 import Nav from '../nav/Nav';
-import RegisterButton from '../header-actions/components/register-button/RegisterButton';
+import RegisterButton from '../account-buttons/register-button/RegisterButton';
 import './MobilePanel.css';
 
 export default function MobilePanel({onClose}) {

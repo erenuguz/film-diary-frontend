@@ -1,4 +1,4 @@
-import CatalogCard from '@/features/catalog/components/CatalogCard';
+import CatalogCard from '../CatalogCard';
 import MovieCardMetadata from './components/movie-card-metadata/MovieCardMetadata';
 
 export default function MovieCard({movie, variant = 'vertical'}) {

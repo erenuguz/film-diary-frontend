@@ -1,4 +1,4 @@
-import CardMetadata from '@/components/ui/content-card/components/card-metadata/CardMetadata';
+import CardMetadata from '../../../card-metadata/CardMetadata';
 
 export default function SeriesCardMetadata({series}) {
     const startYear = series.firstAirDate?.slice(0, 4);
