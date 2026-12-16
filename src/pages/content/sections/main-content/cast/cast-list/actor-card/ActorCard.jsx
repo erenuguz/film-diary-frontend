@@ -1,5 +1,5 @@
-import ActorInfo from './components/ActorInfo';
-import ActorPhoto from './components/ActorPhoto';
+import ActorInfo from './ActorInfo';
+import ActorPhoto from './ActorPhoto';
 import './ActorCard.css';
 
 export default function ActorCard({actor}) {

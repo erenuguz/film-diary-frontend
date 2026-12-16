@@ -1,5 +1,5 @@
 import {useMovieDetails} from '@/features/catalog/hooks/useMovieDetails';
-import ContentSummary from '../sections/summary/ContentSummary';
+import ContentHero from '../sections/hero/ContentHero';
 import ContentDetailView from './ContentDetailView';
 
 export default function MovieContent({tmdbId}) {
@@ -7,7 +7,7 @@ export default function MovieContent({tmdbId}) {
 
     if (loading || error) {
         return (
-            <ContentSummary
+            <ContentHero
                 message={error ? `Film bilgileri getirilemedi. ${error}` : 'Film yükleniyor...'}
                 failed={Boolean(error)}
             />

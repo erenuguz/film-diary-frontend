@@ -1,6 +1,6 @@
-import ContentRating from './components/content-rating/ContentRating';
-import DiaryPreview from './components/diary-preview/DiaryPreview';
-import WatchProviders from './components/watch-providers/WatchProviders';
+import ContentRating from './content-rating/ContentRating';
+import DiaryPreview from './diary-preview/DiaryPreview';
+import WatchProviders from './watch-providers/WatchProviders';
 import './ContentSidebar.css';
 
 export default function ContentSidebar({diary, rating, voteCount, providers, providersFailed, providersLoading}) {

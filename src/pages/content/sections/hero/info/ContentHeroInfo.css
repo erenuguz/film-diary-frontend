@@ -1,0 +1,13 @@
+@layer components {
+    .content-summary__details {
+        display: grid;
+        gap: var(--content-banner-copy-gap);
+        min-width: 0;
+    }
+
+    @media (max-width: 767px) {
+        .content-summary__details {
+            width: min(100%, var(--content-banner-copy-width));
+        }
+    }
+}

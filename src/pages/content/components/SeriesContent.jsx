@@ -1,5 +1,5 @@
 import {useSeriesDetails} from '@/features/catalog/hooks/useSeriesDetails';
-import ContentSummary from '../sections/summary/ContentSummary';
+import ContentHero from '../sections/hero/ContentHero';
 import ContentDetailView from './ContentDetailView';
 
 export default function SeriesContent({tmdbId}) {
@@ -7,7 +7,7 @@ export default function SeriesContent({tmdbId}) {
 
     if (loading || error) {
         return (
-            <ContentSummary
+            <ContentHero
                 message={error ? `Dizi bilgileri getirilemedi. ${error}` : 'Dizi yükleniyor...'}
                 failed={Boolean(error)}
             />

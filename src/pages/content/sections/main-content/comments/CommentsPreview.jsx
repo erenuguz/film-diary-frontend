@@ -1,6 +1,6 @@
 import Button from '@/components/ui/button/Button';
-import {reviewPreviews} from '../../data/detailPreviewData';
-import DetailSection from '../../components/detail-section/DetailSection';
+import {reviewPreviews} from '@/pages/content/data/detailPreviewData';
+import DetailSection from '@/pages/content/components/detail-section/DetailSection';
 import './CommentsPreview.css';
 
 export default function CommentsPreview() {

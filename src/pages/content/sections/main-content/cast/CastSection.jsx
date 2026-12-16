@@ -1,5 +1,5 @@
-import DetailSection from '../../components/detail-section/DetailSection';
-import CastList from './components/cast-list/CastList';
+import DetailSection from '@/pages/content/components/detail-section/DetailSection';
+import CastList from './cast-list/CastList';
 import './CastSection.css';
 
 export default function CastSection({cast, failed}) {

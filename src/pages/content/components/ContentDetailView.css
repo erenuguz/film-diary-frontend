@@ -8,17 +8,6 @@
         padding-block: var(--space-5) var(--space-10);
     }
 
-    .content-details__sections {
-        display: grid;
-        gap: var(--detail-section-gap);
-        min-width: 0;
-    }
-
-    .content-details__preview-label {
-        color: var(--color-text-secondary);
-        font-size: var(--font-size-xs);
-    }
-
     @media (min-width: 900px) {
         .content-details {
             grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr);

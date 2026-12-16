@@ -1,8 +1,8 @@
 import {Link} from 'react-router';
 import Button from '@/components/ui/button/Button';
 import {useMovieCollection} from '@/features/catalog/hooks/useMovieCollection';
-import DetailSection from '../../components/detail-section/DetailSection';
-import PreviewImage from '../../components/preview-image/PreviewImage';
+import DetailSection from '@/pages/content/components/detail-section/DetailSection';
+import PreviewImage from '@/pages/content/components/preview-image/PreviewImage';
 import './MovieCollectionSection.css';
 
 export default function MovieCollectionSection({collectionId, movieId}) {

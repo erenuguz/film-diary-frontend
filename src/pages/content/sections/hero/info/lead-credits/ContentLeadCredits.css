@@ -1,0 +1,36 @@
+@layer components {
+    .content-summary__lead {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        min-width: 0;
+        font-size: var(--font-size-xs);
+    }
+
+    .content-summary__lead-mark {
+        display: grid;
+        place-items: center;
+        flex: 0 0 var(--content-banner-credit-size);
+        height: var(--content-banner-credit-size);
+        border-radius: var(--radius-pill);
+        background: var(--color-content-banner-chip);
+        color: var(--color-content-banner-chip-text);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .content-summary__lead p {
+        display: grid;
+        min-width: 0;
+    }
+
+    .content-summary__lead p span {
+        color: var(--color-text-secondary);
+    }
+
+    .content-summary__lead strong {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-weight: var(--font-weight-medium);
+    }
+}

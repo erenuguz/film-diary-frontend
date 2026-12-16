@@ -1,6 +1,6 @@
 import {useState} from 'react';
-import DetailSection from '../../components/detail-section/DetailSection';
-import SeasonEpisodes from './components/season-episodes/SeasonEpisodes';
+import DetailSection from '@/pages/content/components/detail-section/DetailSection';
+import SeasonEpisodes from './season-episodes/SeasonEpisodes';
 import './SeasonsSection.css';
 
 export default function SeasonsSection({seriesId, seasons = []}) {
