@@ -3,4 +3,19 @@
         background: var(--content-page-background);
         color: var(--content-page-text-color);
     }
+
+    .content-details {
+        display: grid;
+        align-items: start;
+        gap: var(--detail-column-gap);
+        width: min(var(--content-detail-width), var(--content-detail-max-width));
+        margin-inline: auto;
+        padding-block: var(--space-5) var(--space-10);
+    }
+
+    @media (min-width: 900px) {
+        .content-details {
+            grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr);
+        }
+    }
 }
