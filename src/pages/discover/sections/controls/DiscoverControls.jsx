@@ -1,6 +1,6 @@
 import ActiveFilters from './active-filters/ActiveFilters';
 import DiscoverFilterBar from './filters/DiscoverFilterBar';
-import DiscoverSort from './sort/DiscoverSort';
+import DiscoverSortPreview from './sort/DiscoverSortPreview';
 import DiscoverViewToggle from './view/DiscoverViewToggle';
 import './DiscoverControls.css';
 
@@ -10,11 +10,7 @@ export default function DiscoverControls({filters, searching, view, onViewChange
             <div className="discover__toolbar">
                 <DiscoverFilterBar filters={filters} />
                 <div className="discover__view-controls">
-                    <DiscoverSort
-                        value={filters.params.sort}
-                        onChange={filters.changeSort}
-                        disabled={searching}
-                    />
+                    <DiscoverSortPreview />
                     <DiscoverViewToggle value={view} onChange={onViewChange} />
                 </div>
             </div>
