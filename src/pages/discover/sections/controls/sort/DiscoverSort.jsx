@@ -17,22 +17,20 @@ const sortGroups = [
         {value: 'runtime-asc', label: 'Önce en kısa', unavailable: true},
         {value: 'runtime-desc', label: 'Önce en uzun', unavailable: true},
     ]},
-    {title: 'Popülerlik', note: 'Ay ve yıl için trend verisi sağlanmıyor.', options: [
+    {title: 'Popülerlik', options: [
         {value: 'popular', label: 'Tüm zamanlar'},
         {value: 'popular-week', label: 'Haftanın'},
-        {value: 'popular-month', label: 'Ayın', unavailable: true},
-        {value: 'popular-year', label: 'Yılın', unavailable: true},
     ]},
 ];
-
-const options = sortGroups.flatMap((group) => group.options);
 
 export default function DiscoverSort({value, onChange, disabled, weeklyAvailable}) {
     const [open, setOpen] = useState(false);
     const triggerRef = useRef(null);
     const close = useCallback(() => setOpen(false), []);
-    const selected = options.find((option) => option.value === value);
-    const label = disabled ? 'Arama eşleşmesi' : selected?.label;
+    const selectedGroup = sortGroups.find((group) =>
+        group.options.some((option) => option.value === value),
+    );
+    const label = disabled || !selectedGroup ? 'Sırala' : `Sırala · ${selectedGroup.title}`;
 
     function selectOption(nextValue) {
         onChange(nextValue);
@@ -43,7 +41,7 @@ export default function DiscoverSort({value, onChange, disabled, weeklyAvailable
     return (
         <div className="discover-sort">
             <FilterPopover
-                label={<span className="discover-sort__label">Sırala · {label}</span>}
+                label={<span className="discover-sort__label">{label}</span>}
                 size="wide"
                 open={open && !disabled}
                 disabled={disabled}
