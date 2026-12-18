@@ -2,13 +2,6 @@ export const categoryOptions = [
     {value: 'movie', label: 'Filmler'},
     {value: 'series', label: 'Diziler'},
 ];
-export const sortOptions = [
-    {value: 'popular', label: 'Popüler olanlar'},
-    {value: 'rating', label: 'En yüksek puan'},
-    {value: 'newest', label: 'En yeni çıkanlar'},
-    {value: 'votes', label: 'En çok değerlendirilen'},
-];
-
 export const yearLimits = {min: 1888, max: new Date().getFullYear() + 5};
 export const durationOptions = [
     {value: 'under60', label: '0–60 dk'},

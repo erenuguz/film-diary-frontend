@@ -1,149 +1,80 @@
-import {useEffect, useId, useRef, useState} from 'react';
-import {sortOptions} from '@/pages/discover/data/discoverOptions';
+import {useCallback, useRef, useState} from 'react';
+import FilterGroup from '../filters/components/filter-group/FilterGroup';
+import FilterPopover from '../filters/components/filter-popover/FilterPopover';
+import '../filters/components/choice-filter/ChoiceFilter.css';
 import './DiscoverSort.css';
 
-export default function DiscoverSort({value, onChange, disabled = false}) {
+const sortGroups = [
+    {title: 'Yıl', options: [
+        {value: 'newest', label: 'Önce en yeni'},
+        {value: 'oldest', label: 'Önce en eski'},
+    ]},
+    {title: 'Puan', options: [
+        {value: 'rating', label: 'Önce en yüksek'},
+        {value: 'rating-asc', label: 'Önce en düşük'},
+    ]},
+    {title: 'Süre', note: 'Süreye göre sıralama sağlanmıyor.', options: [
+        {value: 'runtime-asc', label: 'Önce en kısa', unavailable: true},
+        {value: 'runtime-desc', label: 'Önce en uzun', unavailable: true},
+    ]},
+    {title: 'Popülerlik', note: 'Ay ve yıl için trend verisi sağlanmıyor.', options: [
+        {value: 'popular', label: 'Tüm zamanlar'},
+        {value: 'popular-week', label: 'Haftanın'},
+        {value: 'popular-month', label: 'Ayın', unavailable: true},
+        {value: 'popular-year', label: 'Yılın', unavailable: true},
+    ]},
+];
+
+const options = sortGroups.flatMap((group) => group.options);
+
+export default function DiscoverSort({value, onChange, disabled, weeklyAvailable}) {
     const [open, setOpen] = useState(false);
-    const containerRef = useRef(null);
     const triggerRef = useRef(null);
-    const menuRef = useRef(null);
-    const menuId = useId();
-    const isOpen = open && !disabled;
-
-    const selectedLabel = disabled
-        ? 'Arama eşleşmesi'
-        : sortOptions.find((option) => option.value === value)?.label;
-
-    useEffect(() => {
-        if (!isOpen) return;
-
-        menuRef.current?.querySelector('[aria-checked="true"]')?.focus();
-
-        function handleOutside(event) {
-            if (!containerRef.current?.contains(event.target)) {
-                setOpen(false);
-            }
-        }
-
-        function handleEscape(event) {
-            if (event.key === 'Escape') {
-                setOpen(false);
-                triggerRef.current?.focus();
-            }
-        }
-
-        document.addEventListener('pointerdown', handleOutside);
-        document.addEventListener('keydown', handleEscape);
-
-        return () => {
-            document.removeEventListener('pointerdown', handleOutside);
-            document.removeEventListener('keydown', handleEscape);
-        };
-    }, [isOpen]);
+    const close = useCallback(() => setOpen(false), []);
+    const selected = options.find((option) => option.value === value);
+    const label = disabled ? 'Arama eşleşmesi' : selected?.label;
 
     function selectOption(nextValue) {
         onChange(nextValue);
-        setOpen(false);
+        close();
         triggerRef.current?.focus();
     }
 
-    function handleMenuKeyDown(event) {
-        const keys = ['ArrowDown', 'ArrowUp', 'Home', 'End'];
-        if (!keys.includes(event.key)) return;
-
-        event.preventDefault();
-
-        const buttons = [...menuRef.current.querySelectorAll('button')];
-        const currentIndex = buttons.indexOf(document.activeElement);
-        let nextIndex;
-
-        if (event.key === 'Home') nextIndex = 0;
-        else if (event.key === 'End') nextIndex = buttons.length - 1;
-        else {
-            const direction = event.key === 'ArrowDown' ? 1 : -1;
-            nextIndex =
-                (currentIndex + direction + buttons.length) % buttons.length;
-        }
-
-        buttons[nextIndex]?.focus();
-    }
-
     return (
-        <div
-            className="discover-sort"
-            ref={containerRef}
-            onBlur={(event) => {
-                if (!event.currentTarget.contains(event.relatedTarget)) {
-                    setOpen(false);
-                }
-            }}
-        >
-            <button
-                ref={triggerRef}
-                type="button"
-                className="discover-sort__trigger"
+        <div className="discover-sort">
+            <FilterPopover
+                label={<span className="discover-sort__label">Sırala · {label}</span>}
+                size="wide"
+                open={open && !disabled}
                 disabled={disabled}
-                aria-label={`Sırala: ${selectedLabel}`}
-                aria-haspopup="menu"
-                aria-expanded={isOpen}
-                aria-controls={isOpen ? menuId : undefined}
-                onClick={() => setOpen((current) => !current)}
-                onKeyDown={(event) => {
-                    if (['ArrowDown', 'ArrowUp'].includes(event.key)) {
-                        event.preventDefault();
-                        setOpen(true);
-                    }
-                }}
+                triggerRef={triggerRef}
+                onToggle={() => setOpen((current) => !current)}
+                onClose={close}
             >
-                <span>Sırala:</span>
-                <strong>{selectedLabel}</strong>
-
-                <svg
-                    className="discover-sort__arrow"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    aria-hidden="true"
-                >
-                    <path d="m7 10 5 5 5-5" />
-                </svg>
-            </button>
-
-            {isOpen && (
-                <div
-                    ref={menuRef}
-                    id={menuId}
-                    className="discover-sort__menu"
-                    role="menu"
-                    aria-label="Sıralama seçenekleri"
-                    onKeyDown={handleMenuKeyDown}
-                >
-                    {sortOptions.map((option) => (
-                        <button
-                            key={option.value}
-                            type="button"
-                            role="menuitemradio"
-                            aria-checked={value === option.value}
-                            tabIndex={value === option.value ? 0 : -1}
-                            className="discover-sort__option"
-                            onClick={() => selectOption(option.value)}
-                        >
-                            <span>{option.label}</span>
-
-                            {value === option.value && (
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    aria-hidden="true"
-                                >
-                                    <path d="m5 12 4 4L19 6" />
-                                </svg>
+                <div className="discover-sort__groups">
+                    {sortGroups.map(({title, note, options: groupOptions}) => (
+                        <FilterGroup key={title} title={title}>
+                            <div className="discover-choice-options discover-choice-options--two-columns">
+                                {groupOptions.map((option) => (
+                                    <button
+                                        key={option.value}
+                                        type="button"
+                                        disabled={option.unavailable || (option.value === 'popular-week' && !weeklyAvailable)}
+                                        aria-pressed={value === option.value}
+                                        onClick={() => selectOption(option.value)}
+                                    >
+                                        {option.label}
+                                    </button>
+                                ))}
+                            </div>
+                            {note && <p className="discover-sort__note">{note}</p>}
+                            {title === 'Popülerlik' && !weeklyAvailable && (
+                                <p className="discover-sort__note">Haftalık trendler filtreler kapalıyken gösterilir.</p>
                             )}
-                        </button>
+                        </FilterGroup>
                     ))}
                 </div>
-            )}
+            </FilterPopover>
         </div>
     );
 }

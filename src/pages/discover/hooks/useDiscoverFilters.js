@@ -48,7 +48,8 @@ export function useDiscoverFilters() {
         duration !== 'all' || originalLanguage || providerIds.length
     );
     const params = {
-        category, page, query, genreIds, sort, duration, originalLanguage, providerIds,
+        category, page, query, genreIds, duration, originalLanguage, providerIds,
+        sort: sort === 'popular-week' && canClear ? 'popular' : sort,
         yearFrom: yearRange.from,
         yearTo: yearRange.to,
         minRating: ratingRange.from,

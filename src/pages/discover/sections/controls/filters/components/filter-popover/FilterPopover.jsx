@@ -7,10 +7,13 @@ export default function FilterPopover({
     onToggle,
     onClose,
     children,
+    disabled = false,
+    triggerRef: triggerRefProp,
 }) {
     const id = useId();
     const wrapperRef = useRef(null);
-    const triggerRef = useRef(null);
+    const localTriggerRef = useRef(null);
+    const triggerRef = triggerRefProp ?? localTriggerRef;
 
     useEffect(() => {
         if (!open) return;
@@ -33,7 +36,7 @@ export default function FilterPopover({
             document.removeEventListener('pointerdown', closeOutside);
             document.removeEventListener('keydown', closeOnEscape);
         };
-    }, [open, onClose]);
+    }, [open, onClose, triggerRef]);
 
     return (
         <div
@@ -48,6 +51,7 @@ export default function FilterPopover({
             <button
                 type="button"
                 className="discover-filter-trigger"
+                disabled={disabled}
                 aria-expanded={open}
                 aria-controls={id}
                 onClick={onToggle}
