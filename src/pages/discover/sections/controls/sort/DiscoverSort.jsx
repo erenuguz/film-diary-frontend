@@ -13,10 +13,6 @@ const sortGroups = [
         {value: 'rating', label: 'Önce en yüksek'},
         {value: 'rating-asc', label: 'Önce en düşük'},
     ]},
-    {title: 'Süre', note: 'Süreye göre sıralama sağlanmıyor.', options: [
-        {value: 'runtime-asc', label: 'Önce en kısa', unavailable: true},
-        {value: 'runtime-desc', label: 'Önce en uzun', unavailable: true},
-    ]},
     {title: 'Popülerlik', options: [
         {value: 'popular', label: 'Tüm zamanlar'},
         {value: 'popular-week', label: 'Haftanın'},
@@ -50,14 +46,14 @@ export default function DiscoverSort({value, onChange, disabled, weeklyAvailable
                 onClose={close}
             >
                 <div className="discover-sort__groups">
-                    {sortGroups.map(({title, note, options: groupOptions}) => (
+                    {sortGroups.map(({title, options: groupOptions}) => (
                         <FilterGroup key={title} title={title}>
                             <div className="discover-choice-options discover-choice-options--two-columns">
                                 {groupOptions.map((option) => (
                                     <button
                                         key={option.value}
                                         type="button"
-                                        disabled={option.unavailable || (option.value === 'popular-week' && !weeklyAvailable)}
+                                        disabled={option.value === 'popular-week' && !weeklyAvailable}
                                         aria-pressed={value === option.value}
                                         onClick={() => selectOption(option.value)}
                                     >
@@ -65,7 +61,6 @@ export default function DiscoverSort({value, onChange, disabled, weeklyAvailable
                                     </button>
                                 ))}
                             </div>
-                            {note && <p className="discover-sort__note">{note}</p>}
                             {title === 'Popülerlik' && !weeklyAvailable && (
                                 <p className="discover-sort__note">Haftalık trendler filtreler kapalıyken gösterilir.</p>
                             )}
