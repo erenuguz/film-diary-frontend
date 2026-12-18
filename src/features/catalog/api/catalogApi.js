@@ -67,3 +67,10 @@ export function getCardCredits(contentType, id, options) {
     const resource = contentType === 'series' ? 'series' : 'movies';
     return getJson(`/api/catalog/tmdb/${resource}/${id}/credits`, options);
 }
+
+export async function getSimilarContent(contentType, id, options) {
+    const resource = contentType === 'series' ? 'series' : 'movies';
+    const items = await getJson(`/api/catalog/tmdb/${resource}/${id}/similar`, options);
+    if (!Array.isArray(items)) throw new Error('Benzer içerik listesi alınamadı.');
+    return items;
+}

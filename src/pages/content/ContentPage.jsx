@@ -47,7 +47,6 @@ export default function ContentPage({contentType}) {
                     contentType={contentType}
                     cast={credits?.cast}
                     castFailed={creditsFailed}
-                    similarItems={preview.similar}
                 />
                 <ContentSidebar
                     diary={preview.diary}

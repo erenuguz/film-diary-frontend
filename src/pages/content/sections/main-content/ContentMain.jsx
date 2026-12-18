@@ -5,7 +5,7 @@ import SeasonsSection from './seasons/SeasonsSection';
 import SimilarContentPreview from './similar/SimilarContentPreview';
 import './ContentMain.css';
 
-export default function ContentMain({content, contentType, cast, castFailed, similarItems}) {
+export default function ContentMain({content, contentType, cast, castFailed}) {
     return (
         <div className="content-details__sections">
             <CastSection cast={cast} failed={castFailed} />
@@ -15,7 +15,7 @@ export default function ContentMain({content, contentType, cast, castFailed, sim
             )}
             <p className="content-details__preview-label">Tasarım önizlemesi · Örnek içerik</p>
             <CommentsPreview />
-            <SimilarContentPreview items={similarItems} />
+            <SimilarContentPreview contentType={contentType} contentId={content.id} />
         </div>
     );
 }
