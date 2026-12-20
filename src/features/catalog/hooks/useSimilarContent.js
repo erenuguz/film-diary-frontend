@@ -8,5 +8,5 @@ export function useSimilarContent(contentType, id) {
         [contentType, id]
     );
 
-    return useCatalogResource(`${contentType}:${id}`, load);
+    return useCatalogResource(id > 0 ? `${contentType}:${id}` : null, load);
 }

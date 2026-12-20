@@ -1,11 +1,9 @@
 import Button from '@/components/ui/button/Button';
-import {useMovieCollection} from '@/features/catalog/hooks/useMovieCollection';
 import DetailSection from '@/pages/content/components/detail-section/DetailSection';
 import CollectionMovieCard from './collection-movie-card/CollectionMovieCard';
 import './MovieCollectionSection.css';
 
-export default function MovieCollectionSection({collectionId, movieId}) {
-    const {collection, loading, failed, retry} = useMovieCollection(collectionId);
+export default function MovieCollectionSection({collection, movieId, loading, failed, retry}) {
     const movies = collection?.movies?.filter(({id}) => id !== movieId) ?? [];
 
     if (!loading && !failed && movies.length === 0) return null;

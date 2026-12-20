@@ -5,6 +5,8 @@ export function useCatalogResource(key, load) {
     const [result, setResult] = useState(null);
 
     useEffect(() => {
+        if (key == null) return;
+
         const controller = new AbortController();
 
         async function fetchResource() {
@@ -24,7 +26,7 @@ export function useCatalogResource(key, load) {
     return {
         data: current?.data ?? null,
         error: current?.error ?? null,
-        loading: !current,
+        loading: key != null && !current,
         retry: () => setAttempt((previous) => previous + 1),
     };
 }

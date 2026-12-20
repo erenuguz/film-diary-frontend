@@ -5,17 +5,17 @@ import SeasonsSection from './seasons/SeasonsSection';
 import SimilarContentPreview from './similar/SimilarContentPreview';
 import './ContentMain.css';
 
-export default function ContentMain({content, contentType, cast, castFailed}) {
+export default function ContentMain({content, contentType, cast, castFailed, similar, collection, season}) {
     return (
         <div className="content-details__sections">
             <CastSection cast={cast} failed={castFailed} />
-            {contentType === 'series' && <SeasonsSection seriesId={content.id} seasons={content.seasons} />}
+            {contentType === 'series' && <SeasonsSection {...season} />}
             {contentType === 'movie' && content.collectionId > 0 && (
-                <MovieCollectionSection collectionId={content.collectionId} movieId={content.id} />
+                <MovieCollectionSection {...collection} movieId={content.id} />
             )}
             <p className="content-details__preview-label">Tasarım önizlemesi · Örnek içerik</p>
             <CommentsPreview />
-            <SimilarContentPreview contentType={contentType} contentId={content.id} />
+            <SimilarContentPreview contentType={contentType} {...similar} />
         </div>
     );
 }

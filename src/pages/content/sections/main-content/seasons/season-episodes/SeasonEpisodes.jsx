@@ -1,11 +1,8 @@
 import Button from '@/components/ui/button/Button';
-import {useSeriesSeason} from '@/features/catalog/hooks/useSeriesSeason';
 import EpisodeItem from './episode-item/EpisodeItem';
 import './SeasonEpisodes.css';
 
-export default function SeasonEpisodes({seriesId, seasonNumber}) {
-    const {episodes, loading, failed, retry} = useSeriesSeason(seriesId, seasonNumber);
-
+export default function SeasonEpisodes({episodes, loading, failed, retry}) {
     if (loading) return <p className="detail-seasons__message" role="status">Bölümler yükleniyor…</p>;
 
     if (failed) {

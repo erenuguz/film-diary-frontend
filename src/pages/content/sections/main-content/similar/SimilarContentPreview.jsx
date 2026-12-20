@@ -1,11 +1,8 @@
 import Button from '@/components/ui/button/Button';
-import {useSimilarContent} from '@/features/catalog/hooks/useSimilarContent';
 import DetailSection from '@/pages/content/components/detail-section/DetailSection';
 import PreviewTiles from './preview-tiles/PreviewTiles';
 
-export default function SimilarContentPreview({contentType, contentId}) {
-    const {data: items, loading, error, retry} = useSimilarContent(contentType, contentId);
-
+export default function SimilarContentPreview({contentType, data: items, loading, error, retry}) {
     return (
         <DetailSection id="detail-similar" title="Benzer İçerikler">
             {loading && <p role="status">Benzer içerikler yükleniyor…</p>}

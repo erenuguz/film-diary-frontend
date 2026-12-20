@@ -1,7 +1,6 @@
 import {useParams} from 'react-router';
-import {useCardCredits} from '@/features/catalog/hooks/useCardCredits';
 import {detailPreviewData} from './data/detailPreviewData';
-import {useContentDetails} from './hooks/useContentDetails';
+import {useContentPageData} from './hooks/useContentPageData';
 import ContentHero from './sections/hero/ContentHero';
 import ContentMain from './sections/main-content/ContentMain';
 import ContentSidebar from './sections/sidebar/ContentSidebar';
@@ -11,13 +10,10 @@ export default function ContentPage({contentType}) {
     const {movieId, seriesId} = useParams();
     const isMovie = contentType === 'movie';
     const tmdbId = isMovie ? movieId : seriesId;
-    const {data: content, error} = useContentDetails(contentType, tmdbId);
     const {
-        ref: summaryRef,
-        credits,
-        failed: creditsFailed,
-        loading: creditsLoading,
-    } = useCardCredits(contentType, content?.id, Boolean(content));
+        content, error, summaryRef, leadNames, cast, providers,
+        creditsFailed, creditsLoading, similar, collection, season,
+    } = useContentPageData(contentType, tmdbId);
     const preview = detailPreviewData[contentType];
 
     if (!content) {
@@ -39,20 +35,23 @@ export default function ContentPage({contentType}) {
                 content={content}
                 contentType={contentType}
                 summaryRef={summaryRef}
-                leadNames={credits?.leadNames}
+                leadNames={leadNames}
             />
             <div className="content-details">
                 <ContentMain
                     content={content}
                     contentType={contentType}
-                    cast={credits?.cast}
+                    cast={cast}
                     castFailed={creditsFailed}
+                    similar={similar}
+                    collection={collection}
+                    season={season}
                 />
                 <ContentSidebar
                     diary={preview.diary}
                     rating={content.rating}
                     voteCount={content.voteCount}
-                    providers={credits?.providers ?? []}
+                    providers={providers}
                     providersFailed={creditsFailed}
                     providersLoading={creditsLoading}
                 />

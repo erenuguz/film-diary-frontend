@@ -1,13 +1,8 @@
-import {useState} from 'react';
 import DetailSection from '@/pages/content/components/detail-section/DetailSection';
 import SeasonEpisodes from './season-episodes/SeasonEpisodes';
 import './SeasonsSection.css';
 
-export default function SeasonsSection({seriesId, seasons = []}) {
-    const [pickedNumber, setPickedNumber] = useState(null);
-    const defaultSeason = seasons.find(({number}) => number > 0) ?? seasons[0];
-    const selectedNumber = pickedNumber ?? defaultSeason?.number;
-
+export default function SeasonsSection({seasons, selectedNumber, onSeasonChange, episodes, loading, failed, retry}) {
     return (
         <DetailSection id="detail-seasons" title="Sezonlar ve Bölümler">
             {selectedNumber === undefined ? (
@@ -20,13 +15,13 @@ export default function SeasonsSection({seriesId, seasons = []}) {
                                 key={number}
                                 type="button"
                                 aria-pressed={number === selectedNumber}
-                                onClick={() => setPickedNumber(number)}
+                                onClick={() => onSeasonChange(number)}
                             >
                                 {number === 0 ? title || 'Özel bölümler' : `${number}. Sezon`}
                             </button>
                         ))}
                     </div>
-                    <SeasonEpisodes key={selectedNumber} seriesId={seriesId} seasonNumber={selectedNumber} />
+                    <SeasonEpisodes episodes={episodes} loading={loading} failed={failed} retry={retry} />
                 </div>
             )}
         </DetailSection>

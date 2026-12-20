@@ -182,3 +182,34 @@
         color: var(--color-card-title-hover);
     }
 }
+
+@layer components {
+    .content-card-metadata {
+        display: grid;
+        gap: var(--space-1);
+        min-width: 0;
+        color: var(--color-text-secondary);
+        font-size: var(--content-card-meta-font-size);
+        line-height: var(--content-card-meta-line-height);
+    }
+
+    .content-card-metadata p {
+        overflow-wrap: anywhere;
+    }
+
+    .content-card--vertical .content-card-metadata__genres {
+        color: var(--color-text-muted);
+    }
+
+    .content-card--vertical .content-card-metadata p {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .content-card--horizontal .content-card-metadata {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-1) var(--space-2);
+    }
+}
