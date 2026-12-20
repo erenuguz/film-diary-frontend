@@ -22,3 +22,11 @@
         line-height: var(--content-card-overview-line-height);
     }
 }
+
+@layer components {
+    .series-card-status {
+        color: var(--series-card-status-color);
+        font-size: var(--series-card-status-font-size);
+        font-weight: var(--series-card-status-font-weight);
+    }
+}

@@ -1,4 +1,4 @@
-import MovieCard from '@/features/catalog/components/movie-card/MovieCard';
+import CatalogCard from '@/features/catalog/CatalogCard';
 import SectionHeader from '@/components/ui/section-header/SectionHeader';
 import {usePopularMovies} from '@/features/catalog/hooks/usePopularMovies';
 import featuredMoviesData from './data/featuredMoviesData';
@@ -31,7 +31,7 @@ export default function FeaturedMovies() {
                 )}
                 <div className="featured-movies__grid">
                     {movies.slice(0, featuredMoviesData.visibleCount).map((movie) => (
-                        <MovieCard key={movie.id} movie={movie} />
+                        <CatalogCard key={movie.id} content={movie} contentType="movie" />
                     ))}
                 </div>
             </div>

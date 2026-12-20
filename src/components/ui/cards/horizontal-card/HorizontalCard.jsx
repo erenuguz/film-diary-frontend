@@ -4,8 +4,8 @@ import CardSidePanel from './card-side-panel/CardSidePanel';
 import './HorizontalCard.css';
 
 export default function HorizontalCard({
-    content, href, contentType, metadata, status, cardRef, credits,
-    providerList, failed, favorite, listed, onFavoriteToggle, onListToggle,
+    content, href, contentType, cardRef, credits,
+    failed, favorite, listed, onFavoriteToggle, onListToggle,
 }) {
     const backdropStyle = content.backdropUrl
         ? {'--content-card-backdrop-image': `url(${JSON.stringify(content.backdropUrl)})`}
@@ -26,16 +26,13 @@ export default function HorizontalCard({
                 onFavoriteToggle={onFavoriteToggle}
             />
             <HorizontalCardInfo
-                title={content.title}
+                content={content}
                 href={href}
-                metadata={metadata}
-                status={status}
-                overview={content.overview}
                 contentType={contentType}
                 credits={credits}
                 failed={failed}
             />
-            <CardSidePanel content={content} href={href} listed={listed} onListToggle={onListToggle} providerList={providerList} />
+            <CardSidePanel content={content} href={href} listed={listed} onListToggle={onListToggle} providers={credits?.providers ?? []} />
         </article>
     );
 }

@@ -4,12 +4,12 @@ import CardOverview from './card-overview/CardOverview';
 import './HorizontalCardInfo.css';
 
 export default function HorizontalCardInfo({
-    title, href, metadata, status, overview, contentType, credits, failed,
+    content, href, contentType, credits, failed,
 }) {
     return (
         <div className="content-card-info">
-            <HorizontalCardMetadata title={title} href={href} metadata={metadata} status={status} />
-            <CardOverview overview={overview} />
+            <HorizontalCardMetadata content={content} href={href} contentType={contentType} />
+            <CardOverview overview={content.overview} />
             <CardCredits contentType={contentType} credits={credits} failed={failed} />
         </div>
     );

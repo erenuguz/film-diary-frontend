@@ -1,4 +1,4 @@
-import SeriesCard from '@/features/catalog/components/series-card/SeriesCard';
+import CatalogCard from '@/features/catalog/CatalogCard';
 
 import '../DiscoverContentGrid.css';
 
@@ -10,9 +10,10 @@ export default function SeriesList({series, view = 'grid'}) {
             }`}
         >
             {series.map((item) => (
-                <SeriesCard
+                <CatalogCard
                     key={item.id}
-                    series={item}
+                    content={item}
+                    contentType="series"
                     variant={view === 'list' ? 'horizontal' : 'vertical'}
                 />
             ))}

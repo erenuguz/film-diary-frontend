@@ -45,13 +45,6 @@
         grid-column: 2;
     }
 
-    .card-side-panel__platforms {
-        display: grid;
-        gap: var(--space-1);
-        color: var(--color-text-secondary);
-        font-size: var(--font-size-xs);
-    }
-
     .card-side-panel__actions .card-side-panel__list-button {
         --button-background: color-mix(in srgb, var(--color-accent) 14%, transparent);
         --button-hover-background: color-mix(in srgb, var(--color-accent) 23%, transparent);

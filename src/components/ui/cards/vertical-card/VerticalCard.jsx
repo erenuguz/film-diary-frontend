@@ -3,7 +3,7 @@ import VerticalCardInfo from './card-info/VerticalCardInfo';
 import './VerticalCard.css';
 
 export default function VerticalCard({
-    content, href, contentType, metadata, status, cardRef,
+    content, href, contentType, cardRef,
     favorite, listed, onFavoriteToggle, onListToggle,
 }) {
     return (
@@ -19,7 +19,7 @@ export default function VerticalCard({
                 listed={listed}
                 onListToggle={onListToggle}
             />
-            <VerticalCardInfo title={content.title} href={href} metadata={metadata} status={status} />
+            <VerticalCardInfo content={content} href={href} contentType={contentType} />
         </article>
     );
 }
