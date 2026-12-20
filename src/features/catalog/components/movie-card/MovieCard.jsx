@@ -8,8 +8,8 @@ export default function MovieCard({movie, variant = 'vertical'}) {
             href={`/movies/${movie.id}`}
             contentType="movie"
             variant={variant}
-            renderMetadata={(credits) => (
-                <MovieCardMetadata movie={movie} runtime={movie.runtime || credits?.runtime} />
+            renderMetadata={(details) => (
+                <MovieCardMetadata movie={movie} runtime={movie.runtime > 0 ? movie.runtime : details?.runtime} />
             )}
         />
     );

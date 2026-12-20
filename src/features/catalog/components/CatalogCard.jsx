@@ -1,11 +1,11 @@
 import ContentCard from '@/components/ui/content-card/ContentCard';
 import {useLocalWatchlist} from '@/features/library/useLocalWatchlist';
-import {useCardCredits} from '../hooks/useCardCredits';
+import {useCatalogCardData} from '../hooks/useCatalogCardData';
 import WatchProviderList from './watch-provider-list/WatchProviderList';
 
 export default function CatalogCard({content, href, contentType, variant, renderMetadata, status}) {
     const watchlist = useLocalWatchlist(contentType, content.id);
-    const {ref, credits, failed} = useCardCredits(contentType, content.id, variant === 'horizontal');
+    const {ref, metadata, credits, failed} = useCatalogCardData(contentType, content, variant);
 
     return (
         <ContentCard
@@ -13,9 +13,9 @@ export default function CatalogCard({content, href, contentType, variant, render
             href={href}
             contentType={contentType}
             variant={variant}
-            metadata={renderMetadata(credits)}
+            metadata={renderMetadata(metadata)}
             status={status}
-            creditsRef={ref}
+            cardRef={ref}
             credits={credits}
             providerList={<WatchProviderList providers={credits?.providers ?? []} heading="Platformlar" />}
             failed={failed}

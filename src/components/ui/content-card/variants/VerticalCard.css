@@ -1,19 +1,14 @@
 @layer components {
     .content-card--vertical {
         --content-card-info-padding: var(--space-3);
-        --content-card-title-font-size: clamp(1rem, 1.35vw, 1.5rem);
-        --content-card-title-line-height: 1.15;
+        --content-card-title-font-size: clamp(0.875rem, 1.15vw, 1.125rem);
+        --content-card-title-line-height: 1.2;
+        --content-card-title-lines: 2;
         --content-card-meta-lines: 1;
-        --content-card-poster-hover-scale: 1.06;
-        --color-card-overlay: linear-gradient(180deg, #05080b20, #070a0e12 34%, #070a0e88 69%, #070a0ef2);
 
         border: var(--border-width) solid var(--color-border);
         border-radius: var(--radius-md);
         background: var(--color-surface);
-        transition:
-            transform var(--duration-normal) var(--ease-standard),
-            border-color var(--duration-normal) var(--ease-standard),
-            box-shadow var(--duration-normal) var(--ease-standard);
     }
 
     .content-card--vertical .content-card-poster {
@@ -21,19 +16,8 @@
     }
 
     .content-card--vertical .content-card-info__title {
+        min-block-size: 2.4em;
         font-family: var(--font-family-serif);
         font-weight: var(--font-weight-medium);
-    }
-
-    .content-card--vertical:focus-within {
-        border-color: var(--color-border-strong);
-    }
-
-    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-        .content-card--vertical:hover {
-            transform: translateY(-3px);
-            border-color: var(--color-border-strong);
-            box-shadow: var(--shadow-md);
-        }
     }
 }

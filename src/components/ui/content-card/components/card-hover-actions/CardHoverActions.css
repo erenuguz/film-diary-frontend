@@ -53,13 +53,14 @@
     }
 
     @media (hover: hover) and (pointer: fine) {
-        .content-card-poster:hover .content-card-hover-actions {
+        .content-card:hover .content-card-hover-actions {
             opacity: 1;
             visibility: visible;
             transform: translateY(0);
         }
 
-        .content-card-poster:is(:hover, :focus-within) .content-card-hover-actions > :last-child {
+        .content-card:hover .content-card-hover-actions > :last-child,
+        .content-card-poster:focus-within .content-card-hover-actions > :last-child {
             animation: content-card-detail-enter var(--duration-normal) var(--ease-standard) both;
         }
     }
@@ -78,7 +79,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .content-card-poster:is(:hover, :focus-within) .content-card-hover-actions > :last-child {
+        .content-card:hover .content-card-hover-actions > :last-child,
+        .content-card-poster:focus-within .content-card-hover-actions > :last-child {
             animation: none;
         }
     }

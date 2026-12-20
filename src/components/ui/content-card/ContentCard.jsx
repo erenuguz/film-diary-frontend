@@ -13,7 +13,7 @@ export default function ContentCard({
     variant = 'vertical',
     metadata,
     status,
-    creditsRef,
+    cardRef,
     credits,
     providerList,
     failed,
@@ -28,7 +28,7 @@ export default function ContentCard({
         <article
             className={`content-card content-card--${layout}`}
             data-content-type={contentType}
-            ref={creditsRef}
+            ref={cardRef}
             style={layout === 'horizontal' && content.backdropUrl
                 ? {'--content-card-backdrop-image': `url(${JSON.stringify(content.backdropUrl)})`}
                 : undefined}

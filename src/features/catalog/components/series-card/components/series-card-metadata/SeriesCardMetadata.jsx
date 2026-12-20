@@ -1,6 +1,6 @@
 import CardMetadata from '../../../card-metadata/CardMetadata';
 
-export default function SeriesCardMetadata({series, showEpisodes}) {
+export default function SeriesCardMetadata({series, numberOfSeasons, showEpisodes}) {
     const startYear = series.firstAirDate?.slice(0, 4);
     const endYear = series.lastAirDate?.slice(0, 4);
     let years = startYear || '—';
@@ -15,7 +15,7 @@ export default function SeriesCardMetadata({series, showEpisodes}) {
         <CardMetadata
             items={[
                 years,
-                series.numberOfSeasons > 0 ? `${series.numberOfSeasons} sezon` : '',
+                numberOfSeasons > 0 ? `${numberOfSeasons} sezon` : '',
                 showEpisodes && series.numberOfEpisodes > 0 ? `${series.numberOfEpisodes} bölüm` : '',
             ]}
             genres={series.genres}

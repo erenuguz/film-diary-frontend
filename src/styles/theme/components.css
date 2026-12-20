@@ -770,7 +770,7 @@
         --content-card-poster-radius: 10px;
         --content-card-poster-background: var(--color-divider);
         --content-card-poster-shadow: var(--shadow-sm);
-        --content-card-poster-hover-scale: 1.025;
+        --content-card-poster-hover-scale: 1.06;
         --content-card-poster-hover-blur: 1.2px;
         --content-card-shade-z-index: 1;
         --content-card-action-z-index: 2;

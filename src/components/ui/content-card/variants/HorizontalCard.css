@@ -36,9 +36,6 @@
         box-shadow: var(--shadow-sm);
         position: relative;
         isolation: isolate;
-        transition:
-            border-color var(--duration-fast) var(--ease-standard),
-            box-shadow var(--duration-fast) var(--ease-standard);
     }
 
     .content-card--horizontal::before {
@@ -49,16 +46,13 @@
         width: var(--content-card-backdrop-width);
         z-index: -1;
         border-radius: inherit;
-        background: var(--content-card-backdrop-image, none) center right / cover no-repeat;
+        background: var(--content-card-backdrop-image, none) center top / cover no-repeat;
         opacity: var(--content-card-backdrop-opacity);
         mask-image: linear-gradient(to right, transparent 15%, #000 85%);
         pointer-events: none;
         transition: opacity var(--duration-normal) var(--ease-standard);
     }
 
-    .content-card--horizontal:focus-within {
-        border-color: var(--color-border-strong);
-    }
     .content-card--horizontal .content-card-info__title {
         font-family: var(--font-family-serif);
         font-weight: var(--font-weight-medium);
@@ -75,18 +69,6 @@
         grid-area: info;
     }
 
-    .content-card--horizontal .content-card-poster::after {
-        display: none;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-        .content-card--horizontal
-            .content-card-poster:hover
-            .content-card-poster__image {
-            filter: none;
-        }
-    }
-
     @media (min-width: 1024px) {
         .content-card--horizontal {
             grid-template-columns:
@@ -98,11 +80,6 @@
     }
 
     @media (hover: hover) and (pointer: fine) {
-        .content-card--horizontal:hover {
-            border-color: var(--color-border-strong);
-            box-shadow: var(--shadow-md);
-        }
-
         .content-card--horizontal:hover::before {
             opacity: calc(var(--content-card-backdrop-opacity) + 0.07);
         }
