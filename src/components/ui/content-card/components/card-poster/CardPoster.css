@@ -46,22 +46,22 @@
         transition: opacity var(--duration-normal) var(--ease-standard);
     }
 
-    .content-card-poster:focus-within::after {
+    .content-card--vertical .content-card-poster:focus-within::after {
         opacity: 1;
     }
 
     @media (hover: hover) and (pointer: fine) {
-        .content-card:hover .content-card-poster__image {
+        .content-card--vertical:hover .content-card-poster__image {
             transform: scale(var(--content-card-poster-hover-scale));
             filter: blur(var(--content-card-poster-hover-blur));
         }
-        .content-card:hover .content-card-poster::after {
+        .content-card--vertical:hover .content-card-poster::after {
             opacity: 1;
         }
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .content-card:hover .content-card-poster__image {
+        .content-card--vertical:hover .content-card-poster__image {
             transform: none;
             filter: none;
         }

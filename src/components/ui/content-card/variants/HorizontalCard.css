@@ -1,5 +1,7 @@
 @layer components {
     .content-card--horizontal {
+        --content-card-horizontal-ease: cubic-bezier(0.2, 0.75, 0.2, 1);
+        --content-card-horizontal-tint: 255 206 151;
         --content-card-info-padding: 0;
         --content-card-info-gap: var(--content-card-horizontal-info-gap);
         --content-card-title-font-size: var(--content-card-horizontal-title-font-size);
@@ -33,9 +35,21 @@
         border: var(--border-width) solid var(--color-border);
         border-radius: var(--content-card-horizontal-radius);
         background: var(--color-surface);
-        box-shadow: var(--shadow-sm);
+        box-shadow: 0 12px 32px #0005;
         position: relative;
         isolation: isolate;
+        transition:
+            transform 0.3s var(--content-card-horizontal-ease),
+            box-shadow 0.3s var(--content-card-horizontal-ease),
+            border-color 0.25s var(--content-card-horizontal-ease);
+    }
+
+    .content-card--horizontal[data-content-type='series'] {
+        --content-card-horizontal-tint: 162 234 208;
+    }
+
+    .content-card--horizontal:focus-within {
+        border-color: rgb(var(--content-card-horizontal-tint) / 32%);
     }
 
     .content-card--horizontal::before {
@@ -46,11 +60,17 @@
         width: var(--content-card-backdrop-width);
         z-index: -1;
         border-radius: inherit;
-        background: var(--content-card-backdrop-image, none) center top / cover no-repeat;
+        background:
+            linear-gradient(
+                90deg,
+                var(--color-surface) 3%,
+                color-mix(in srgb, var(--color-surface) 92.5%, transparent) 45%,
+                color-mix(in srgb, var(--color-surface) 75%, transparent)
+            ),
+            var(--content-card-backdrop-image, none) center top / cover no-repeat;
         opacity: var(--content-card-backdrop-opacity);
-        mask-image: linear-gradient(to right, transparent 15%, #000 85%);
         pointer-events: none;
-        transition: opacity var(--duration-normal) var(--ease-standard);
+        transition: opacity 0.38s var(--content-card-horizontal-ease);
     }
 
     .content-card--horizontal .content-card-info__title {
@@ -69,6 +89,18 @@
         grid-area: info;
     }
 
+    .content-card--horizontal .content-card-poster::after {
+        background: linear-gradient(180deg, #090a0d60, transparent 28%, transparent 72%, #090a0d82);
+        opacity: 1;
+        transition: none;
+    }
+
+    .content-card--horizontal .content-card-poster__image {
+        transition:
+            transform 0.62s var(--content-card-horizontal-ease),
+            filter 0.4s var(--content-card-horizontal-ease);
+    }
+
     @media (min-width: 1024px) {
         .content-card--horizontal {
             grid-template-columns:
@@ -80,8 +112,19 @@
     }
 
     @media (hover: hover) and (pointer: fine) {
+        .content-card--horizontal:hover {
+            border-color: rgb(var(--content-card-horizontal-tint) / 34%);
+            box-shadow: 0 16px 36px #0009, 0 0 25px rgb(var(--content-card-horizontal-tint) / 6%);
+        }
+
         .content-card--horizontal:hover::before {
-            opacity: calc(var(--content-card-backdrop-opacity) + 0.07);
+            opacity: 0.99;
+        }
+    }
+
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+        .content-card--horizontal:hover .content-card-poster__image {
+            transform: scale(1.045);
         }
     }
 }

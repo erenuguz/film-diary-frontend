@@ -821,8 +821,8 @@
         --content-card-side-panel-width: 10rem;
         --content-card-provider-logo-size: 28px;
         --content-card-provider-logo-radius: 6px;
-        --content-card-backdrop-width: 86%;
-        --content-card-backdrop-opacity: 0.16;
+        --content-card-backdrop-width: 77%;
+        --content-card-backdrop-opacity: 0.68;
         --series-card-status-color: var(--color-text-muted);
         --series-card-status-font-size: 10px;
         --series-card-status-font-weight: var(--font-weight-medium);
