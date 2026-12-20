@@ -21,8 +21,9 @@ export default function CardSidePanel({
             {hasRating ? (
                 <div className="card-side-panel__rating">
                     <p>
-                        <strong>{ratingFormat.format(content.rating)}</strong> /
-                        10
+                        <span className="card-side-panel__star" aria-hidden="true">★</span>
+                        <strong>{ratingFormat.format(content.rating)}</strong>
+                        <span>/ 10</span>
                     </p>
                     <p>
                         {numberFormat.format(content.voteCount)} değerlendirme
@@ -31,22 +32,23 @@ export default function CardSidePanel({
             ) : (
                 <p className="card-side-panel__rating">Henüz puan yok</p>
             )}
-            {providerList}
             <div className="card-side-panel__actions">
                 <Button
+                    className="card-side-panel__list-button"
                     size="small"
-                    variant={listed ? 'secondary' : 'primary'}
+                    variant="secondary"
                     title="Bu tarayıcıya kaydedilir"
                     aria-pressed={listed}
                     onClick={onListToggle}
                 >
-                    {listed ? 'Listemde' : '+ Listeme ekle'}
+                    {listed ? 'Listemde' : 'Listeme ekle'}
                 </Button>
 
                 <Button href={href} size="small" variant="secondary">
                     Detay
                 </Button>
             </div>
+            {providerList}
         </div>
     );
 }

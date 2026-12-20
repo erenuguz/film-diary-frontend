@@ -29,6 +29,9 @@ export default function ContentCard({
             className={`content-card content-card--${layout}`}
             data-content-type={contentType}
             ref={creditsRef}
+            style={layout === 'horizontal' && content.backdropUrl
+                ? {'--content-card-backdrop-image': `url(${JSON.stringify(content.backdropUrl)})`}
+                : undefined}
         >
             <CardPoster
                 title={content.title}
@@ -56,9 +59,6 @@ export default function ContentCard({
                             failed={failed}
                         />
                     )
-                }
-                backdropUrl={
-                    layout === 'horizontal' ? content.backdropUrl : null
                 }
             />
             {layout === 'horizontal' && (

@@ -27,14 +27,30 @@
         min-width: 0;
     }
 
-    .card-credits__actor img,
     .card-credits__avatar {
-        flex: 0 0 1.75rem;
-        width: 1.75rem;
-        height: 1.75rem;
+        position: relative;
+        display: grid;
+        place-items: center;
+        flex: 0 0 2rem;
+        width: 2rem;
+        aspect-ratio: 1;
+        overflow: hidden;
+        border: var(--border-width) solid var(--color-border);
         border-radius: 50%;
-        object-fit: cover;
         background: var(--color-surface-raised);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .card-credits__avatar img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .card-credits__avatar img[hidden] {
+        display: none;
     }
 
     .card-credits__actor div {

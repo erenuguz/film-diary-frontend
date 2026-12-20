@@ -2,8 +2,13 @@
     .card-side-panel {
         grid-area: panel;
         display: grid;
-        gap: var(--space-3);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+        align-content: center;
+        align-items: start;
+        gap: var(--space-2) var(--space-3);
         min-width: 0;
+        padding-block-start: var(--space-3);
+        border-block-start: var(--border-width) solid var(--color-border);
     }
 
     .card-side-panel__rating {
@@ -18,20 +23,54 @@
         font-variant-numeric: tabular-nums;
     }
 
-    .card-side-panel__actions {
+    .card-side-panel__rating p:first-child {
         display: flex;
+        align-items: baseline;
         flex-wrap: wrap;
+        gap: var(--space-1);
+    }
+
+    .card-side-panel__star {
+        color: var(--color-imdb-yellow);
+        font-size: var(--font-size-sm);
+    }
+
+    .card-side-panel__actions {
+        display: grid;
         gap: var(--space-2);
+    }
+
+    .card-side-panel__actions,
+    .card-side-panel > .card-providers {
+        grid-column: 2;
+    }
+
+    .card-side-panel__actions .card-side-panel__list-button {
+        --button-background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+        --button-hover-background: color-mix(in srgb, var(--color-accent) 23%, transparent);
+        --button-active-background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+        --button-border-color: color-mix(in srgb, var(--color-accent) 38%, transparent);
+        --button-text-color: var(--color-accent);
+        --button-hover-text-color: var(--color-accent);
+    }
+
+    .card-side-panel__actions .card-side-panel__list-button[aria-pressed='true'] {
+        --button-background: color-mix(in srgb, var(--color-accent) 27%, transparent);
     }
 
     @media (min-width: 1024px) {
         .card-side-panel {
+            align-self: stretch;
+            grid-template-columns: minmax(0, 1fr);
+            padding-block-start: 0;
             padding-inline-start: var(--space-3);
+            border-block-start: 0;
             border-inline-start: var(--border-width) solid var(--color-border);
         }
 
-        .card-side-panel__actions {
-            display: grid;
+        .card-side-panel__actions,
+        .card-side-panel > .card-providers {
+            grid-column: 1;
         }
     }
 }

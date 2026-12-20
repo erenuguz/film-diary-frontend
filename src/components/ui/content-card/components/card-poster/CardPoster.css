@@ -60,6 +60,12 @@
         }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+        .content-card-poster:hover .content-card-poster__image {
+            transform: none;
+        }
+    }
+
     @media (hover: none) {
         .content-card-poster::after {
             opacity: 1;

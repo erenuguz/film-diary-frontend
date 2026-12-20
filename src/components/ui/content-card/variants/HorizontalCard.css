@@ -2,12 +2,8 @@
     .content-card--horizontal {
         --content-card-info-padding: 0;
         --content-card-info-gap: var(--content-card-horizontal-info-gap);
-        --content-card-title-font-size: var(
-            --content-card-horizontal-title-font-size
-        );
-        --content-card-title-line-height: var(
-            --content-card-horizontal-title-line-height
-        );
+        --content-card-title-font-size: var(--content-card-horizontal-title-font-size);
+        --content-card-title-line-height: var(--content-card-horizontal-title-line-height);
         --content-card-title-lines: 2;
         --content-card-meta-lines: 2;
         --content-card-action-font-size: var(
@@ -31,16 +27,33 @@
         grid-template-areas:
             'poster info'
             'panel panel';
-        align-items: start;
+        align-items: center;
         gap: var(--content-card-horizontal-gap);
         padding: var(--content-card-horizontal-padding);
         border: var(--border-width) solid var(--color-border);
         border-radius: var(--content-card-horizontal-radius);
         background: var(--color-surface);
         box-shadow: var(--shadow-sm);
+        position: relative;
+        isolation: isolate;
         transition:
             border-color var(--duration-fast) var(--ease-standard),
             box-shadow var(--duration-fast) var(--ease-standard);
+    }
+
+    .content-card--horizontal::before {
+        content: '';
+        position: absolute;
+        inset-block: 0;
+        inset-inline-end: 0;
+        width: var(--content-card-backdrop-width);
+        z-index: -1;
+        border-radius: inherit;
+        background: var(--content-card-backdrop-image, none) center right / cover no-repeat;
+        opacity: var(--content-card-backdrop-opacity);
+        mask-image: linear-gradient(to right, transparent 15%, #000 85%);
+        pointer-events: none;
+        transition: opacity var(--duration-normal) var(--ease-standard);
     }
 
     .content-card--horizontal:focus-within {
@@ -48,6 +61,7 @@
     }
     .content-card--horizontal .content-card-info__title {
         font-family: var(--font-family-serif);
+        font-weight: var(--font-weight-medium);
     }
 
     .content-card--horizontal {
@@ -81,32 +95,16 @@
                 var(--content-card-side-panel-width);
             grid-template-areas: 'poster info panel';
         }
-        .content-card--horizontal .content-card-info[data-backdrop='true'] {
-            position: relative;
-            isolation: isolate;
-        }
-
-        .content-card--horizontal
-            .content-card-info[data-backdrop='true']::before {
-            content: '';
-            position: absolute;
-            inset-block: 0;
-            inset-inline-end: 0;
-            z-index: -1;
-            width: var(--content-card-backdrop-width);
-            border-radius: var(--content-card-horizontal-radius);
-            background: var(--content-card-backdrop-image) center right / cover
-                no-repeat;
-            opacity: var(--content-card-backdrop-opacity);
-            mask-image: linear-gradient(to right, transparent, #000 80%);
-            pointer-events: none;
-        }
     }
 
     @media (hover: hover) and (pointer: fine) {
         .content-card--horizontal:hover {
             border-color: var(--color-border-strong);
             box-shadow: var(--shadow-md);
+        }
+
+        .content-card--horizontal:hover::before {
+            opacity: calc(var(--content-card-backdrop-opacity) + 0.07);
         }
     }
 }

@@ -9,8 +9,10 @@ export default function SeriesCard({series, variant = 'vertical'}) {
             href={`/series/${series.id}`}
             contentType="series"
             variant={variant}
-            metadata={<SeriesCardMetadata series={series} />}
-            status={<SeriesCardStatus status={series.status} />}
+            renderMetadata={() => (
+                <SeriesCardMetadata series={series} showEpisodes={variant === 'horizontal'} />
+            )}
+            status={variant === 'horizontal' ? <SeriesCardStatus status={series.status} /> : null}
         />
     );
 }

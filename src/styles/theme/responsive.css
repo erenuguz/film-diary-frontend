@@ -120,7 +120,7 @@
             --content-card-horizontal-poster-width: 104px;
             --content-card-horizontal-padding: 12px;
             --content-card-horizontal-gap: 12px;
-            --content-card-horizontal-title-font-size: 14px;
+            --content-card-horizontal-title-font-size: clamp(1.25rem, 5.8vw, 1.85rem);
             --content-card-horizontal-info-gap: 6px;
             --content-card-overview-font-size: 12px;
             --content-card-control-inset: 6px;

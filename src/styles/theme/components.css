@@ -811,8 +811,8 @@
         --content-card-horizontal-gap: 24px;
         --content-card-horizontal-radius: 16px;
         --content-card-horizontal-info-gap: 10px;
-        --content-card-horizontal-title-font-size: 20px;
-        --content-card-horizontal-title-line-height: 1.35;
+        --content-card-horizontal-title-font-size: clamp(1.35rem, 3.1vw, 2.4rem);
+        --content-card-horizontal-title-line-height: 1.1;
         --content-card-horizontal-action-font-size: 10px;
         --content-card-horizontal-action-height: 32px;
         --content-card-horizontal-action-padding: 6px 3px;
@@ -821,8 +821,8 @@
         --content-card-side-panel-width: 10rem;
         --content-card-provider-logo-size: 28px;
         --content-card-provider-logo-radius: 6px;
-        --content-card-backdrop-width: 48%;
-        --content-card-backdrop-opacity: 0.08;
+        --content-card-backdrop-width: 86%;
+        --content-card-backdrop-opacity: 0.16;
         --series-card-status-color: var(--color-text-muted);
         --series-card-status-font-size: 10px;
         --series-card-status-font-weight: var(--font-weight-medium);

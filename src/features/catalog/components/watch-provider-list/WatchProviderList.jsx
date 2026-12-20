@@ -1,10 +1,11 @@
 import './WatchProviderList.css';
 
-export default function WatchProviderList({providers}) {
+export default function WatchProviderList({providers, heading}) {
     if (providers.length === 0) return null;
 
     return (
         <div className="card-providers">
+            {heading && <p>{heading}</p>}
             <ul aria-label="Türkiye’de abonelikle izlenebilen platformlar">
                 {providers.map(({id, name, logoUrl}) => (
                     <li key={id} title={name}>
