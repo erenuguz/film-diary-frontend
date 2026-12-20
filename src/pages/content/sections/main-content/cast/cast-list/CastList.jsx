@@ -1,6 +1,6 @@
 import {useRef, useState} from 'react';
 import Button from '@/components/ui/button/Button';
-import ActorCard from './actor-card/ActorCard';
+import ActorCard from '@/components/ui/cards/actor-card/ActorCard';
 
 const actorsPerPage = 5;
 

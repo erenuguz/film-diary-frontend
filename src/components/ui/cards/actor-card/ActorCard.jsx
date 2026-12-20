@@ -1,5 +1,5 @@
-import ActorInfo from './ActorInfo';
-import ActorPhoto from './ActorPhoto';
+import ActorHeading from './actor-heading/ActorHeading';
+import ActorPhoto from './actor-photo/ActorPhoto';
 import './ActorCard.css';
 
 export default function ActorCard({actor}) {
@@ -8,7 +8,7 @@ export default function ActorCard({actor}) {
     return (
         <div className="actor-card">
             <ActorPhoto name={name} profileUrl={profileUrl} />
-            <ActorInfo name={name} character={character} />
+            <ActorHeading name={name} character={character} />
         </div>
     );
 }

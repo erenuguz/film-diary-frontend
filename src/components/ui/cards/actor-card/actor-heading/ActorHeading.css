@@ -1,0 +1,12 @@
+@layer components {
+    .actor-card__name {
+        color: var(--color-text-primary);
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .actor-card__character {
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-xs);
+    }
+}

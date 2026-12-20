@@ -1,13 +1,4 @@
 @layer components {
-    .actor-card {
-        display: grid;
-        align-content: start;
-        gap: var(--space-1);
-        min-width: 0;
-        overflow-wrap: anywhere;
-        line-height: var(--line-height-tight);
-    }
-
     .actor-card__photo {
         position: relative;
         display: grid;
@@ -32,17 +23,6 @@
 
     .actor-card__photo img[hidden] {
         display: none;
-    }
-
-    .actor-card__name {
-        color: var(--color-text-primary);
-        font-size: var(--font-size-sm);
-        font-weight: var(--font-weight-semibold);
-    }
-
-    .actor-card__character {
-        color: var(--color-text-secondary);
-        font-size: var(--font-size-xs);
     }
 
     @media (hover: hover) and (pointer: fine) {
