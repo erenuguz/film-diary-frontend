@@ -1,5 +1,5 @@
 import {Link} from 'react-router';
-import PreviewImage from '@/pages/content/components/preview-image/PreviewImage';
+import './CollectionMovieCard.css';
 
 export default function CollectionMovieCard({movie}) {
     const {id, title, posterUrl, releaseDate} = movie;
@@ -7,7 +7,15 @@ export default function CollectionMovieCard({movie}) {
     return (
         <Link className="detail-collection__movie" to={`/movies/${id}`}>
             {posterUrl ? (
-                <PreviewImage src={posterUrl} />
+                <span className="detail-collection__poster" aria-hidden="true">
+                    <img
+                        src={posterUrl}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        onError={(event) => { event.currentTarget.hidden = true; }}
+                    />
+                </span>
             ) : (
                 <span className="detail-collection__placeholder" aria-hidden="true" />
             )}

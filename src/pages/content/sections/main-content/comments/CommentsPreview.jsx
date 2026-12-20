@@ -1,15 +1,14 @@
 import Button from '@/components/ui/button/Button';
 import {reviewPreviews} from '@/pages/content/data/detailPreviewData';
-import DetailSection from '@/pages/content/components/detail-section/DetailSection';
 import './CommentsPreview.css';
 
 export default function CommentsPreview() {
     return (
-        <DetailSection
-            id="detail-comments"
-            title="Topluluk yorumları"
-            action={<Button size="small" disabled>Yorum yaz</Button>}
-        >
+        <section className="detail-comments-section" id="detail-comments" aria-labelledby="detail-comments-title">
+            <header>
+                <h2 id="detail-comments-title">Topluluk yorumları</h2>
+                <Button size="small" disabled>Yorum yaz</Button>
+            </header>
             <ul className="detail-comments">
                 {reviewPreviews.map(({author, date, score, text, spoiler}) => (
                     <li key={author}>
@@ -32,6 +31,6 @@ export default function CommentsPreview() {
                     </li>
                 ))}
             </ul>
-        </DetailSection>
+        </section>
     );
 }

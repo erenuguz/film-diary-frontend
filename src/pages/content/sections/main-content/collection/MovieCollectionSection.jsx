@@ -1,5 +1,4 @@
 import Button from '@/components/ui/button/Button';
-import DetailSection from '@/pages/content/components/detail-section/DetailSection';
 import CollectionMovieCard from './collection-movie-card/CollectionMovieCard';
 import './MovieCollectionSection.css';
 
@@ -9,7 +8,10 @@ export default function MovieCollectionSection({collection, movieId, loading, fa
     if (!loading && !failed && movies.length === 0) return null;
 
     return (
-        <DetailSection id="detail-collection" title="Serinin diğer filmleri">
+        <section className="detail-collection-section" id="detail-collection" aria-labelledby="detail-collection-title">
+            <header>
+                <h2 id="detail-collection-title">Serinin diğer filmleri</h2>
+            </header>
             <div className="detail-collection">
                 {loading && <p className="detail-collection__label" role="status">Film serisi yükleniyor…</p>}
                 {failed && (
@@ -31,6 +33,6 @@ export default function MovieCollectionSection({collection, movieId, loading, fa
                     </>
                 )}
             </div>
-        </DetailSection>
+        </section>
     );
 }

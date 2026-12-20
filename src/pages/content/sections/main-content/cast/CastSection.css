@@ -1,4 +1,30 @@
 @layer components {
+    .detail-cast-section {
+        display: grid;
+        gap: var(--space-2);
+        min-width: 0;
+        font-size: var(--font-size-sm);
+        line-height: var(--line-height-normal);
+    }
+
+    .detail-cast-section > header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: var(--space-2);
+    }
+
+    .detail-cast-section > header h2 {
+        color: var(--color-text-primary);
+        font-family: var(--font-family-serif);
+        font-size: var(--detail-section-heading-size);
+        font-weight: var(--font-weight-bold);
+        line-height: var(--line-height-tight);
+    }
+}
+
+@layer components {
     .detail-cast__slider {
         --actor-columns: 5;
         --actor-controls-middle: calc(

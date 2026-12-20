@@ -1,10 +1,12 @@
-import DetailSection from '@/pages/content/components/detail-section/DetailSection';
 import SeasonEpisodes from './season-episodes/SeasonEpisodes';
 import './SeasonsSection.css';
 
 export default function SeasonsSection({seasons, selectedNumber, onSeasonChange, episodes, loading, failed, retry}) {
     return (
-        <DetailSection id="detail-seasons" title="Sezonlar ve Bölümler">
+        <section className="detail-seasons-section" id="detail-seasons" aria-labelledby="detail-seasons-title">
+            <header>
+                <h2 id="detail-seasons-title">Sezonlar ve Bölümler</h2>
+            </header>
             {selectedNumber === undefined ? (
                 <p className="detail-seasons__message">Sezon bilgisi bulunamadı.</p>
             ) : (
@@ -24,6 +26,6 @@ export default function SeasonsSection({seasons, selectedNumber, onSeasonChange,
                     <SeasonEpisodes episodes={episodes} loading={loading} failed={failed} retry={retry} />
                 </div>
             )}
-        </DetailSection>
+        </section>
     );
 }

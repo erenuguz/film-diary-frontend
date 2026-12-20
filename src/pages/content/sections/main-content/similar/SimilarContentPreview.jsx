@@ -1,10 +1,13 @@
 import Button from '@/components/ui/button/Button';
-import DetailSection from '@/pages/content/components/detail-section/DetailSection';
 import PreviewTiles from './preview-tiles/PreviewTiles';
+import './SimilarContentPreview.css';
 
 export default function SimilarContentPreview({contentType, data: items, loading, error, retry}) {
     return (
-        <DetailSection id="detail-similar" title="Benzer İçerikler">
+        <section className="detail-similar-section" id="detail-similar" aria-labelledby="detail-similar-title">
+            <header>
+                <h2 id="detail-similar-title">Benzer İçerikler</h2>
+            </header>
             {loading && <p role="status">Benzer içerikler yükleniyor…</p>}
             {error && (
                 <div>
@@ -14,6 +17,6 @@ export default function SimilarContentPreview({contentType, data: items, loading
             )}
             {items?.length === 0 && <p>Benzer içerik bulunamadı.</p>}
             {items?.length > 0 && <PreviewTiles items={items} contentType={contentType} />}
-        </DetailSection>
+        </section>
     );
 }

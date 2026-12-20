@@ -17,25 +17,6 @@
         background: var(--color-surface-raised);
     }
 
-    .season-episodes .detail-preview-image,
-    .season-episodes__placeholder {
-        aspect-ratio: 16 / 9;
-        border-radius: var(--radius-sm);
-        background: var(--color-surface-hover);
-    }
-
-    .season-episodes__description {
-        display: grid;
-        min-width: 0;
-        gap: var(--space-1);
-        overflow-wrap: anywhere;
-    }
-
-    .season-episodes__description span {
-        color: var(--color-text-secondary);
-        font-size: var(--font-size-xs);
-    }
-
     .season-episodes__retry {
         display: flex;
         align-items: center;

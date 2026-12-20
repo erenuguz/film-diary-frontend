@@ -1,4 +1,4 @@
-import PreviewImage from '@/pages/content/components/preview-image/PreviewImage';
+import './EpisodeItem.css';
 
 const dateFormat = new Intl.DateTimeFormat('tr-TR', {
     dateStyle: 'medium',
@@ -22,7 +22,15 @@ export default function EpisodeItem({episode}) {
     return (
         <li>
             {stillUrl ? (
-                <PreviewImage src={stillUrl} />
+                <span className="season-episodes__image" aria-hidden="true">
+                    <img
+                        src={stillUrl}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        onError={(event) => { event.currentTarget.hidden = true; }}
+                    />
+                </span>
             ) : (
                 <span className="season-episodes__placeholder" aria-hidden="true" />
             )}

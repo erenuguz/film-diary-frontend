@@ -1,5 +1,5 @@
 @layer components {
-    .detail-section {
+    .detail-similar-section {
         display: grid;
         gap: var(--space-2);
         min-width: 0;
@@ -7,7 +7,7 @@
         line-height: var(--line-height-normal);
     }
 
-    .detail-section__header {
+    .detail-similar-section > header {
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
@@ -15,15 +15,11 @@
         gap: var(--space-2);
     }
 
-    .detail-section__header h2 {
+    .detail-similar-section > header h2 {
         color: var(--color-text-primary);
         font-family: var(--font-family-serif);
         font-size: var(--detail-section-heading-size);
         font-weight: var(--font-weight-bold);
         line-height: var(--line-height-tight);
-    }
-
-    .detail-section__header button:disabled {
-        --button-disabled-opacity: 0.75;
     }
 }
