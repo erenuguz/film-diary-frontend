@@ -41,8 +41,15 @@
     }
 
     .card-side-panel__actions,
-    .card-side-panel > .card-providers {
+    .card-side-panel__platforms {
         grid-column: 2;
+    }
+
+    .card-side-panel__platforms {
+        display: grid;
+        gap: var(--space-1);
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-xs);
     }
 
     .card-side-panel__actions .card-side-panel__list-button {
@@ -69,7 +76,7 @@
         }
 
         .card-side-panel__actions,
-        .card-side-panel > .card-providers {
+        .card-side-panel__platforms {
             grid-column: 1;
         }
     }

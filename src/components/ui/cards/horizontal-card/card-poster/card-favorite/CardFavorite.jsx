@@ -1,5 +1,3 @@
-import './CardFavorite.css';
-
 export default function CardFavorite({title, selected, onToggle}) {
     return (
         <button

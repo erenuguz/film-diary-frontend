@@ -1,0 +1,24 @@
+@layer components {
+    .content-card--horizontal .content-card-info__metadata {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: var(--space-1) var(--space-2);
+    }
+
+    .content-card--horizontal .content-card-info {
+        align-content: center;
+    }
+
+    .content-card-info__overview {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: var(--content-card-overview-lines);
+        line-clamp: var(--content-card-overview-lines);
+        overflow: hidden;
+        overflow-wrap: anywhere;
+        color: var(--color-text-secondary);
+        font-size: var(--content-card-overview-font-size);
+        line-height: var(--content-card-overview-line-height);
+    }
+}
