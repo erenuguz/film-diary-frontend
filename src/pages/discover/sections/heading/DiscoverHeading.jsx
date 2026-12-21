@@ -15,7 +15,10 @@ export default function DiscoverHeading({
 }) {
     return (
         <div className="discover-heading">
-            <DiscoverTabs category={category} onCategoryChange={onCategoryChange} />
+            <div className="discover-heading__identity">
+                <h1 id="discover-title" className="discover-heading__title">Keşfet</h1>
+                <DiscoverTabs category={category} onCategoryChange={onCategoryChange} />
+            </div>
             <div className="discover-heading__tools">
                 <DiscoverSearch value={query} onChange={onQueryChange} />
                 <ResultsSummary

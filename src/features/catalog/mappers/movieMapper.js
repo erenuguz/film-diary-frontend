@@ -5,12 +5,11 @@ export function toMovie(movie) {
         overview: movie.overview,
         posterUrl: movie.posterUrl,
         backdropUrl: movie.backdropUrl ?? null,
-        collectionId: movie.collectionId ?? null,
-        originalTitle: movie.originalTitle,
         releaseDate: movie.releaseDate,
         runtime: movie.runtime,
+        collectionId: movie.collectionId ?? null,
         genres: movie.genres ?? [],
-        rating: Number.isFinite(movie.tmdbRating) ? movie.tmdbRating : null,
+        rating: movie.tmdbRating,
         voteCount: movie.tmdbVoteCount ?? 0,
     };
 }

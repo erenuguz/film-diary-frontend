@@ -10,7 +10,8 @@
         background: var(--color-surface-raised);
     }
 
-    .discover-tabs__button {
+    .button.discover-tabs__button {
+        min-height: 0;
         padding: var(--discover-tab-padding);
         border: 0;
         border-radius: var(--radius-pill);
@@ -20,11 +21,12 @@
         cursor: pointer;
     }
 
-    .discover-tabs__button:hover {
+    .button.discover-tabs__button:hover:not(:disabled) {
         color: var(--color-text-primary);
     }
 
-    .discover-tabs__button[aria-pressed='true'] {
+    .button.discover-tabs__button[aria-pressed='true'] {
+        --button-hover-background: var(--color-accent);
         background: var(--color-accent);
         color: var(--color-text-on-accent);
         font-weight: var(--font-weight-semibold);

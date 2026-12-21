@@ -12,11 +12,16 @@ export async function getJson(url, {signal} = {}) {
 
         if (!response.ok) {
             let message = `İstek başarısız: HTTP ${response.status}`;
+
             if (response.headers.get('content-type')?.includes('json')) {
                 const problem = await response.json().catch(() => null);
                 const detail = problem?.detail || problem?.message;
-                if (typeof detail === 'string' && detail.trim()) message = detail;
+
+                if (typeof detail === 'string' && detail.trim()) {
+                    message = detail;
+                }
             }
+
             const error = new Error(message);
             error.status = response.status;
             throw error;
@@ -25,7 +30,11 @@ export async function getJson(url, {signal} = {}) {
         return await response.json();
     } catch (error) {
         if (signal?.aborted) throw signal.reason;
-        if (timeout.aborted) throw new Error('Katalog isteği zaman aşımına uğradı.', {cause: error});
+
+        if (timeout.aborted) {
+            throw new Error('Katalog isteği zaman aşımına uğradı.', {cause: error});
+        }
+
         throw error;
     }
 }

@@ -8,7 +8,7 @@ export default function SeasonEpisodes({episodes, loading, failed, retry}) {
     if (failed) {
         return (
             <div className="season-episodes__retry">
-                <p className="detail-seasons__message" role="status">Bölümler şu anda alınamadı.</p>
+                <p className="detail-seasons__message" role="alert">Bölümler şu anda alınamadı.</p>
                 <Button onClick={retry} variant="secondary" size="small">Tekrar dene</Button>
             </div>
         );

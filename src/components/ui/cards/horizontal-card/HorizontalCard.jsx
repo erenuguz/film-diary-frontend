@@ -1,11 +1,12 @@
 import HorizontalPoster from './card-poster/HorizontalPoster';
 import HorizontalCardInfo from './card-info/HorizontalCardInfo';
 import CardSidePanel from './card-side-panel/CardSidePanel';
+import './HorizontalCardBase.css';
 import './HorizontalCard.css';
 
 export default function HorizontalCard({
-    content, href, contentType, cardRef, credits,
-    failed, favorite, listed, onFavoriteToggle, onListToggle,
+    content, href, contentType = 'movie', cardRef, credits,
+    failed, listed, onListToggle,
 }) {
     const backdropStyle = content.backdropUrl
         ? {'--content-card-backdrop-image': `url(${JSON.stringify(content.backdropUrl)})`}
@@ -22,8 +23,6 @@ export default function HorizontalCard({
                 title={content.title}
                 posterUrl={content.posterUrl}
                 href={href}
-                favorite={favorite}
-                onFavoriteToggle={onFavoriteToggle}
             />
             <HorizontalCardInfo
                 content={content}

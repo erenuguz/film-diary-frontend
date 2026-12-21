@@ -1,4 +1,21 @@
 @layer components {
+    .content-rating-panel {
+        display: grid;
+        gap: var(--space-3);
+        min-width: 0;
+        padding: var(--detail-panel-padding);
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--detail-panel-radius);
+        background: var(--color-surface);
+        font-size: var(--font-size-sm);
+    }
+
+    .content-rating-panel h2 {
+        font-family: var(--font-family-serif);
+        font-size: var(--detail-section-heading-size);
+        line-height: var(--line-height-tight);
+    }
+
     .detail-rating {
         display: grid;
         gap: var(--space-1);

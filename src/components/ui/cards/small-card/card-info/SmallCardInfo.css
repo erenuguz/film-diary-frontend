@@ -1,0 +1,11 @@
+@layer components {
+    .small-card__info {
+        display: grid;
+        gap: var(--space-1);
+        min-width: 0;
+    }
+
+    .small-card__year {
+        color: var(--color-text-secondary);
+    }
+}

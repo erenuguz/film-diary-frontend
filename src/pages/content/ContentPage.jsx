@@ -1,61 +1,65 @@
+import {useCallback} from 'react';
 import {useParams} from 'react-router';
-import {detailPreviewData} from './data/detailPreviewData';
-import {useContentPageData} from './hooks/useContentPageData';
+import {getCardCredits} from '@/features/catalog/api/catalogApi';
+import {useVisibleCatalogResource} from '@/features/catalog/hooks/useVisibleCatalogResource';
+import {useContentDetails} from './hooks/useContentDetails';
 import ContentHero from './sections/hero/ContentHero';
 import ContentMain from './sections/main-content/ContentMain';
 import ContentSidebar from './sections/sidebar/ContentSidebar';
 import './ContentPage.css';
 
+function parseContentId(value) {
+    if (!/^\d+$/.test(value ?? '')) return null;
+    const id = Number(value);
+    return id > 0 && id <= 2_147_483_647 ? id : null;
+}
+
 export default function ContentPage({contentType}) {
     const {movieId, seriesId} = useParams();
     const isMovie = contentType === 'movie';
-    const tmdbId = isMovie ? movieId : seriesId;
-    const {
-        content, error, summaryRef, leadNames, cast, providers,
-        creditsFailed, creditsLoading, similar, collection, season,
-    } = useContentPageData(contentType, tmdbId);
-    const preview = detailPreviewData[contentType];
+    const id = parseContentId(isMovie ? movieId : seriesId);
+    const contentLabel = isMovie ? 'Film' : 'Dizi';
+    const {content, error} = useContentDetails(contentType, id);
 
-    if (!content) {
-        const contentLabel = isMovie ? 'Film' : 'Dizi';
-        const message = error
-            ? `${contentLabel} bilgileri getirilemedi. ${error}`
-            : `${contentLabel} yükleniyor...`;
+    const loadCredits = useCallback(
+        (signal) => getCardCredits(contentType, id, signal),
+        [contentType, id],
+    );
+    const {ref, data: credits, loading: creditsLoading, failed: creditsFailed} = useVisibleCatalogResource(
+        content ? `${contentType}:${id}` : null,
+        loadCredits,
+    );
 
-        return (
-            <div className="content-page">
-                <ContentHero message={message} failed={Boolean(error)} />
-            </div>
-        );
-    }
+    const failureMessage = !id || error?.status === 404
+        ? `${contentLabel} bulunamadı.`
+        : error
+          ? `${contentLabel} bilgileri getirilemedi.`
+          : null;
 
     return (
         <div className="content-page">
             <ContentHero
                 content={content}
                 contentType={contentType}
-                summaryRef={summaryRef}
-                leadNames={leadNames}
+                summaryRef={ref}
+                leadNames={credits?.leadNames}
+                message={failureMessage ?? `${contentLabel} yükleniyor...`}
+                failed={Boolean(failureMessage)}
             />
-            <div className="content-details">
-                <ContentMain
-                    content={content}
-                    contentType={contentType}
-                    cast={cast}
-                    castFailed={creditsFailed}
-                    similar={similar}
-                    collection={collection}
-                    season={season}
-                />
-                <ContentSidebar
-                    diary={preview.diary}
-                    rating={content.rating}
-                    voteCount={content.voteCount}
-                    providers={providers}
-                    providersFailed={creditsFailed}
-                    providersLoading={creditsLoading}
-                />
-            </div>
+            {content && (
+                <div className="content-details">
+                    <ContentMain
+                        collectionId={isMovie ? content.collectionId : null}
+                        contentType={contentType}
+                        contentId={content.id}
+                        seasons={content.seasons}
+                        cast={credits?.cast}
+                        castLoading={creditsLoading}
+                        castFailed={creditsFailed}
+                    />
+                    <ContentSidebar rating={content.rating} voteCount={content.voteCount} />
+                </div>
+            )}
         </div>
     );
 }

@@ -13,12 +13,15 @@ export function readThemePreference() {
 }
 
 export function applyTheme(preference) {
-    const theme =
-        preference === 'system'
-            ? window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light'
-            : preference;
+    let theme = preference;
+
+    if (preference === 'system') {
+        const prefersDark = window.matchMedia(
+            '(prefers-color-scheme: dark)'
+        ).matches;
+        theme = prefersDark ? 'dark' : 'light';
+    }
+
     const root = document.documentElement;
     const changing = root.dataset.theme && root.dataset.theme !== theme;
 

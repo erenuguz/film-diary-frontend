@@ -1,82 +1,21 @@
 import {useCallback, useId, useState} from 'react';
-import DurationFilter from './components/duration-filter/DurationFilter';
-import FilterPopover from './components/filter-popover/FilterPopover';
-import GenreFilter from './components/genre-filter/GenreFilter';
-import HideWatchedFilter from './components/hide-watched-filter/HideWatchedFilter';
-import LanguageFilter from './components/language-filter/LanguageFilter';
-import PlatformFilter from './components/platform-filter/PlatformFilter';
-import RatingFilter from './components/rating-filter/RatingFilter';
-import YearFilter from './components/year-filter/YearFilter';
+import DiscoverFilterGroups from './DiscoverFilterGroups';
 import './DiscoverFilterBar.css';
 
 export default function DiscoverFilterBar({filters}) {
     const [expanded, setExpanded] = useState(false);
     const [openFilter, setOpenFilter] = useState(null);
     const controlsId = useId();
-    const {params} = filters;
     const closeFilter = useCallback(() => setOpenFilter(null), []);
 
     function toggleFilters() {
-        setExpanded(!expanded);
+        setExpanded((current) => !current);
         closeFilter();
     }
 
-    const filterSizes = {
-        Tür: 'wide',
-        'Yapım yılı': 'range',
-        Puan: 'range',
-        Dil: 'wide',
-    };
-
-    const groups = [
-        [
-            'Tür',
-            <GenreFilter
-                key={params.category}
-                category={params.category}
-                selectedGenreIds={params.genreIds}
-                onGenreToggle={filters.toggleGenre}
-            />,
-        ],
-        [
-            'Yapım yılı',
-            <YearFilter
-                yearFrom={params.yearFrom}
-                yearTo={params.yearTo}
-                onYearChange={filters.changeYear}
-            />,
-        ],
-        [
-            'Puan',
-            <RatingFilter
-                minRating={params.minRating}
-                maxRating={params.maxRating}
-                onRatingChange={filters.changeRating}
-            />,
-        ],
-        [
-            params.category === 'series' ? 'Bölüm süresi' : 'Süre',
-            <DurationFilter
-                value={params.duration}
-                onChange={filters.changeDuration}
-                category={params.category}
-            />,
-        ],
-        [
-            'Dil',
-            <LanguageFilter
-                value={params.originalLanguage}
-                onChange={filters.changeLanguage}
-            />,
-        ],
-        [
-            'Platform',
-            <PlatformFilter
-                selectedIds={params.providerIds}
-                onToggle={filters.toggleProvider}
-            />,
-        ],
-    ];
+    function toggleFilter(label) {
+        setOpenFilter((current) => current === label ? null : label);
+    }
 
     return (
         <div
@@ -102,23 +41,12 @@ export default function DiscoverFilterBar({filters}) {
                 id={controlsId}
                 data-expanded={expanded}
             >
-                {groups.map(([label, content]) => (
-                    <FilterPopover
-                        key={label}
-                        label={label}
-                        size={filterSizes[label] ?? 'compact'}
-                        open={openFilter === label}
-                        onToggle={() =>
-                            setOpenFilter((current) =>
-                                current === label ? null : label
-                            )
-                        }
-                        onClose={closeFilter}
-                    >
-                        {content}
-                    </FilterPopover>
-                ))}
-                <HideWatchedFilter />
+                <DiscoverFilterGroups
+                    filters={filters}
+                    openFilter={openFilter}
+                    onToggle={toggleFilter}
+                    onClose={closeFilter}
+                />
             </div>
         </div>
     );

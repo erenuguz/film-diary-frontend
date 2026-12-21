@@ -1,4 +1,3 @@
-import SidebarPanel from '../sidebar-panel/SidebarPanel';
 import './ContentRating.css';
 
 const ratingFormat = new Intl.NumberFormat('tr-TR', {
@@ -11,7 +10,8 @@ export default function ContentRating({rating, voteCount}) {
     const hasRating = Number.isFinite(rating) && Number.isFinite(voteCount) && voteCount > 0;
 
     return (
-        <SidebarPanel id="content-rating-title" title="TMDB puanı">
+        <section className="content-rating-panel" aria-labelledby="content-rating-title">
+            <h2 id="content-rating-title">TMDB puanı</h2>
             {hasRating ? (
                 <div className="detail-rating">
                     <p>
@@ -22,6 +22,6 @@ export default function ContentRating({rating, voteCount}) {
                     <p>{countFormat.format(voteCount)} değerlendirme</p>
                 </div>
             ) : <p className="detail-rating__empty">Henüz değerlendirme yok.</p>}
-        </SidebarPanel>
+        </section>
     );
 }

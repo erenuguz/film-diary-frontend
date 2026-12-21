@@ -7,11 +7,10 @@ const actorsPerPage = 5;
 export default function CastList({cast}) {
     const viewport = useRef(null);
     const [page, setPage] = useState(0);
-    const groups = cast?.length ? [cast.slice(0, actorsPerPage)] : [];
-
-    if (cast?.length > actorsPerPage) {
-        groups.push(cast.slice(actorsPerPage, actorsPerPage * 2));
-    }
+    const groups = Array.from({length: Math.ceil(cast.length / actorsPerPage)}, (_, index) => {
+        const start = index * actorsPerPage;
+        return cast.slice(start, start + actorsPerPage);
+    });
 
     const canScroll = groups.length > 1;
 
@@ -24,7 +23,9 @@ export default function CastList({cast}) {
 
     function updatePage(event) {
         const element = event.currentTarget;
-        setPage(Math.round(element.scrollLeft / element.clientWidth));
+        if (element.clientWidth === 0) return;
+        const nextPage = Math.round(element.scrollLeft / element.clientWidth);
+        setPage(Math.max(0, Math.min(groups.length - 1, nextPage)));
     }
 
     return (
@@ -52,7 +53,7 @@ export default function CastList({cast}) {
                     variant="secondary"
                     className="detail-cast__arrow detail-cast__previous"
                     aria-label="Önceki oyuncular"
-                    onClick={() => goToPage(0)}
+                    onClick={() => goToPage(page - 1)}
                 >
                     ‹
                 </Button>
@@ -70,11 +71,6 @@ export default function CastList({cast}) {
                     >
                         ›
                     </Button>
-                    {page === groups.length - 1 && (
-                        <Button size="small" variant="ghost" className="detail-cast__all" disabled>
-                            Tümünü gör
-                        </Button>
-                    )}
                 </div>
             )}
         </div>

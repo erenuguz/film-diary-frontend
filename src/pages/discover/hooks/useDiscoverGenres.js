@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import discoverData from '../data/discoverData';
+import {getDiscoverGenres} from '@/features/catalog/api/catalogApi';
 
 export function useDiscoverGenres(category) {
     const [state, setState] = useState({
@@ -13,7 +13,7 @@ export function useDiscoverGenres(category) {
 
         async function loadGenres() {
             try {
-                const genres = await discoverData[category].loadGenres({signal: controller.signal});
+                const genres = await getDiscoverGenres(category, controller.signal);
 
                 if (!controller.signal.aborted) {
                     setState({

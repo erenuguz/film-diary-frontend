@@ -40,10 +40,13 @@
         gap: var(--space-2);
     }
 
-    .detail-seasons__tabs button {
+    .detail-seasons__tabs .button {
+        min-height: 0;
         padding: var(--space-1) var(--space-3);
+        box-shadow: none;
         border: var(--border-width) solid transparent;
         border-radius: var(--radius-pill);
+        --button-hover-background: var(--color-surface-raised);
         background: var(--color-surface-raised);
         color: var(--color-text-secondary);
         font-size: var(--font-size-xs);
@@ -52,6 +55,8 @@
     }
 
     .detail-seasons__tabs button[aria-pressed='true'] {
+        --button-hover-background: var(--color-content-banner-chip);
+        --button-hover-text-color: var(--color-content-banner-chip-text);
         border-color: var(--color-content-banner-chip-text);
         background: var(--color-content-banner-chip);
         color: var(--color-content-banner-chip-text);

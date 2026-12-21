@@ -1,27 +1,47 @@
-import {useMovieDetails} from '@/features/catalog/hooks/useMovieDetails';
+import {useEffect, useState} from 'react';
+import {getMovieDetails} from '@/features/catalog/api/catalogApi';
+import HeroBackground from './components/hero-background/HeroBackground';
 import HeroContent from './components/hero-content/HeroContent';
 import HeroFilmLabel from './components/hero-film-label/HeroFilmLabel';
-import HeroVisual from './components/hero-visual/HeroVisual';
-import heroData from './data/heroData';
-import useHeroViewportHeight from './hooks/useHeroViewportHeight';
 import './Hero.css';
 
-export default function Hero() {
-    const heroRef = useHeroViewportHeight();
-    const {movie, loading, error} = useMovieDetails(heroData.movieId);
+export default function Hero({movieId}) {
+    const [result, setResult] = useState(null);
 
-    const message = loading
-        ? 'Arka plan görseli yükleniyor...'
-        : error || !movie?.backdropUrl
-          ? 'Arka plan görseli şu anda gösterilemiyor.'
-          : '';
+    useEffect(() => {
+        const controller = new AbortController();
+
+        async function loadMovie() {
+            try {
+                const movie = await getMovieDetails(movieId, controller.signal);
+
+                if (!controller.signal.aborted) {
+                    setResult({movieId, movie});
+                }
+            } catch {
+                if (!controller.signal.aborted) {
+                    setResult({movieId, movie: null});
+                }
+            }
+        }
+
+        loadMovie();
+        return () => controller.abort();
+    }, [movieId]);
+
+    const current = result?.movieId === movieId ? result : null;
+    const movie = current?.movie;
+
+    let message = '';
+    if (!current) {
+        message = 'Arka plan görseli yükleniyor...';
+    } else if (!movie?.backdropUrl) {
+        message = 'Arka plan görseli şu anda gösterilemiyor.';
+    }
 
     return (
-        <section ref={heroRef} className="hero" aria-labelledby="hero-title">
-            <HeroVisual
-                url={movie?.backdropUrl}
-                atmosphereEnabled={heroData.atmosphereEnabled}
-            />
+        <section className="hero" aria-labelledby="hero-title">
+            <HeroBackground imageUrl={movie?.backdropUrl} />
 
             <div className="hero__inner">
                 <HeroContent />
@@ -31,6 +51,7 @@ export default function Hero() {
                         {message}
                     </p>
                 )}
+
                 <HeroFilmLabel title={movie?.title} movieId={movie?.id} />
             </div>
         </section>

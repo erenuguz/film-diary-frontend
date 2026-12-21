@@ -4,37 +4,4 @@
         gap: var(--space-4);
         min-width: 0;
     }
-
-    .content-sidebar-panel {
-        display: grid;
-        gap: var(--space-3);
-        min-width: 0;
-        padding: var(--detail-panel-padding);
-        border: var(--border-width) solid var(--color-border);
-        border-radius: var(--detail-panel-radius);
-        background: var(--color-surface);
-        font-size: var(--font-size-sm);
-    }
-
-    .content-sidebar-panel__heading {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: var(--space-2);
-    }
-
-    .content-sidebar-panel__heading h2 {
-        font-family: var(--font-family-serif);
-        font-size: var(--detail-section-heading-size);
-        line-height: var(--line-height-tight);
-    }
-
-    .content-sidebar-panel__badge {
-        padding: 0 var(--space-2);
-        border-radius: var(--radius-pill);
-        background: var(--color-content-banner-chip);
-        color: var(--color-content-banner-chip-text);
-        font-size: var(--font-size-xs);
-    }
 }

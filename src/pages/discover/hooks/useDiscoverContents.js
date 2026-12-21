@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import discoverData from '../data/discoverData';
+import {getDiscoverResults} from '@/features/catalog/api/catalogApi';
 
 export function useDiscoverContents(filters, {enabled = true} = {}) {
     const [attempt, setAttempt] = useState(0);
@@ -17,22 +17,18 @@ export function useDiscoverContents(filters, {enabled = true} = {}) {
 
         const controller = new AbortController();
         const params = JSON.parse(requestKey);
-        const {category, query, page, yearFrom, yearTo, minRating, maxRating} = params;
-        const source = discoverData[category];
+        const {query, yearFrom, yearTo, minRating, maxRating} = params;
         const hasTypedFilter = Boolean(query) || [yearFrom, yearTo, minRating, maxRating]
             .some((value) => value !== '');
 
         const timer = setTimeout(async () => {
             try {
-                const options = {signal: controller.signal};
-                const response = query
-                    ? await source.searchPage(query, page, options)
-                    : await source.loadPage(params, options);
+                const response = await getDiscoverResults({...params, signal: controller.signal});
 
                 if (!controller.signal.aborted) {
                     setState({
                         requestKey,
-                        items: response.items.map(source.mapItem),
+                        items: response.items,
                         totalPages: Math.min(response.totalPages, 500),
                         totalResults: response.totalResults,
                         error: null,

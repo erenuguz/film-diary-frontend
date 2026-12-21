@@ -10,24 +10,6 @@ export default function AppRoutes() {
             <Route path="/" element={<HomePage />} />
             <Route path="/discover" element={<DiscoverPage />} />
             <Route
-                path="/diary"
-                element={
-                    <StatusPage
-                        title="Günlüğüm hazırlanıyor"
-                        description="İzleme günlüğü yakında burada olacak."
-                    />
-                }
-            />
-            <Route
-                path="/groups"
-                element={
-                    <StatusPage
-                        title="Gruplarım hazırlanıyor"
-                        description="Arkadaş grupların ve ortak öneriler yakında burada olacak."
-                    />
-                }
-            />
-            <Route
                 path="/login"
                 element={
                     <StatusPage

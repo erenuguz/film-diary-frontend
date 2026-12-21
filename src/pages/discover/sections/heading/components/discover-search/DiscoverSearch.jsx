@@ -1,8 +1,7 @@
-import {useId} from 'react';
+import Input from '@/components/ui/input/Input';
 import './DiscoverSearch.css';
 
 export default function DiscoverSearch({value, onChange}) {
-    const inputId = useId();
     return (
         <div className="discover-search-field" role="search">
             <svg
@@ -14,8 +13,7 @@ export default function DiscoverSearch({value, onChange}) {
                 <circle cx="10.5" cy="10.5" r="6.5" />
                 <path d="m16 16 4.5 4.5" />
             </svg>
-            <input
-                id={inputId}
+            <Input
                 type="search"
                 maxLength={150}
                 name="discover-search"

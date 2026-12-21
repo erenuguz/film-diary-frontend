@@ -3,23 +3,34 @@ import VerticalCardInfo from './card-info/VerticalCardInfo';
 import './VerticalCard.css';
 
 export default function VerticalCard({
-    content, href, contentType, cardRef,
-    favorite, listed, onFavoriteToggle, onListToggle,
+    content,
+    contentType = 'movie',
+    href,
+    cardRef,
+    favorite = false,
+    listed = false,
+    onFavoriteToggle,
+    onListToggle,
 }) {
     return (
-        <article className="content-card content-card--vertical" data-content-type={contentType} ref={cardRef}>
+        <article className="vertical-card" ref={cardRef}>
             <VerticalPoster
                 title={content.title}
                 posterUrl={content.posterUrl}
-                href={href}
-                favorite={favorite}
-                onFavoriteToggle={onFavoriteToggle}
                 rating={content.rating}
                 voteCount={content.voteCount}
+                href={href}
+                favorite={favorite}
                 listed={listed}
+                onFavoriteToggle={onFavoriteToggle}
                 onListToggle={onListToggle}
             />
-            <VerticalCardInfo content={content} href={href} contentType={contentType} />
+
+            <VerticalCardInfo
+                content={content}
+                contentType={contentType}
+                href={href}
+            />
         </article>
     );
 }

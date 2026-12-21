@@ -15,18 +15,22 @@
         transition: border-color var(--input-transition-duration)
             var(--ease-standard);
     }
+
     .input::placeholder {
         color: var(--input-placeholder-color);
         opacity: var(--input-placeholder-opacity);
     }
+
     @media (hover: hover) {
         .input:hover:not(:disabled) {
             border-color: var(--input-hover-border-color);
         }
     }
+
     .input:focus {
         border-color: var(--input-focus-border-color);
     }
+
     .input:disabled {
         opacity: var(--input-disabled-opacity);
         cursor: not-allowed;

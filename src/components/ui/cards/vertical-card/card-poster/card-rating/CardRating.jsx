@@ -1,14 +1,10 @@
-import './CardRating.css';
-
 export default function CardRating({rating, voteCount}) {
-    if (voteCount <= 0 || !Number.isFinite(rating)) return null;
-
-    const value = rating;
+    if (!Number.isFinite(rating) || !(voteCount > 0)) return null;
 
     return (
-        <span className="content-card-rating" aria-label={`TMDB puanı: 10 üzerinden ${value}`}>
+        <span className="vertical-poster__rating" aria-label={`TMDB puanı: 10 üzerinden ${rating}`}>
             <span aria-hidden="true">★</span>
-            <span className="content-card-rating__value">{value.toFixed(1)}</span>
+            <span>{rating.toFixed(1)}</span>
         </span>
     );
 }

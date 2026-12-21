@@ -5,13 +5,13 @@
         min-width: 0;
     }
 
-    .hero-content__eyebrow {
+    .hero-content__slogan {
         display: inline-flex;
         max-width: 100%;
+        margin: 0 0 var(--hero-eyebrow-margin-bottom);
         padding: var(--hero-eyebrow-padding);
         border-radius: var(--hero-eyebrow-radius);
         background: var(--hero-eyebrow-background);
-        margin-bottom: var(--hero-eyebrow-margin-bottom);
         color: var(--hero-eyebrow-color);
         font-size: var(--hero-eyebrow-font-size);
         font-weight: var(--hero-eyebrow-font-weight);
@@ -20,6 +20,7 @@
     }
 
     .hero-content__title {
+        margin: 0;
         color: var(--hero-title-color);
         font-family: var(--hero-title-font-family);
         font-size: var(--hero-title-font-size);
@@ -34,7 +35,7 @@
 
     .hero-content__description {
         max-width: var(--hero-description-max-width);
-        margin-top: var(--hero-description-margin-top);
+        margin: var(--hero-description-margin-top) 0 0;
         color: var(--hero-description-color);
         font-size: var(--hero-description-font-size);
         line-height: var(--hero-description-line-height);
@@ -42,19 +43,24 @@
 
     .hero-content__title,
     .hero-content__description {
-        animation: hero-reveal var(--hero-enter-duration) var(--ease-enter) backwards;
+        animation: hero-reveal var(--hero-enter-duration) var(--ease-enter)
+            backwards;
     }
+
     .hero-content__title {
         animation-delay: var(--hero-title-enter-delay);
     }
+
     .hero-content__description {
         animation-delay: var(--hero-description-enter-delay);
     }
+
     @keyframes hero-reveal {
         from {
             opacity: 0;
             transform: translateY(var(--motion-enter-distance));
         }
+
         to {
             opacity: 1;
             transform: translateY(0);

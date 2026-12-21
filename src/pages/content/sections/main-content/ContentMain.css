@@ -4,9 +4,4 @@
         gap: var(--detail-section-gap);
         min-width: 0;
     }
-
-    .content-details__preview-label {
-        color: var(--color-text-secondary);
-        font-size: var(--font-size-xs);
-    }
 }

@@ -4,6 +4,7 @@ import './ThemeToggle.css';
 
 function subscribeSystemTheme(onChange) {
     const media = window.matchMedia('(prefers-color-scheme: dark)');
+
     media.addEventListener('change', onChange);
     return () => media.removeEventListener('change', onChange);
 }
@@ -17,8 +18,9 @@ export default function ThemeToggle() {
     const systemIsDark = useSyncExternalStore(
         subscribeSystemTheme,
         getSystemTheme,
-        () => false,
+        () => false
     );
+
     const isDark =
         preference === 'system' ? systemIsDark : preference === 'dark';
     const label = isDark ? 'Açık temaya geç' : 'Koyu temaya geç';

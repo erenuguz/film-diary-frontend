@@ -1,30 +1,17 @@
-import Header from '@/components/layout/header/Header';
-import Footer from '@/components/layout/footer/Footer';
-import AppRoutes from '@/routes/AppRoutes';
-import {useLocation} from 'react-router';
-import ScrollToTop from '@/routes/ScrollToTop';
-import './App.css';
+import Footer from './components/layout/footer/Footer';
+import Header from './components/layout/header/Header';
+import AppRoutes from './routes/AppRoutes';
+import ScrollToTop from './routes/ScrollToTop';
 
-function App() {
-    const {pathname} = useLocation();
-    const pageClass = [
-        'app',
-        pathname === '/' && 'app--home',
-        pathname === '/discover' && 'app--discover',
-    ].filter(Boolean).join(' ');
-
+export default function App() {
     return (
-        <div className={pageClass}>
+        <div className="app">
             <ScrollToTop />
             <Header />
-
             <main className="app__main">
                 <AppRoutes />
             </main>
-
             <Footer />
         </div>
     );
 }
-
-export default App;

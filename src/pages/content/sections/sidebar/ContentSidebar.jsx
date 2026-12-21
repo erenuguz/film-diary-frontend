@@ -1,14 +1,10 @@
 import ContentRating from './content-rating/ContentRating';
-import DiaryPreview from './diary-preview/DiaryPreview';
-import WatchProviders from './watch-providers/WatchProviders';
 import './ContentSidebar.css';
 
-export default function ContentSidebar({diary, rating, voteCount, providers, providersFailed, providersLoading}) {
+export default function ContentSidebar({rating, voteCount}) {
     return (
-        <aside className="content-sidebar" aria-label="Puan ve izleme bilgileri">
+        <aside className="content-sidebar" aria-label="Puan bilgileri">
             <ContentRating rating={rating} voteCount={voteCount} />
-            <DiaryPreview diary={diary} />
-            <WatchProviders providers={providers} failed={providersFailed} loading={providersLoading} />
         </aside>
     );
 }

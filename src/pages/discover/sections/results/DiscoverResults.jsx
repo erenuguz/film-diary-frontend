@@ -1,8 +1,7 @@
 import Button from '@/components/ui/button/Button';
 import DiscoverEmptyState from './components/discover-empty-state/DiscoverEmptyState';
 import DiscoverPagination from './components/discover-pagination/DiscoverPagination';
-import MovieGrid from './components/movie-grid/MovieGrid';
-import SeriesList from './components/series-list/SeriesList';
+import DiscoverCardGrid from './components/DiscoverCardGrid';
 import './DiscoverResults.css';
 
 export default function DiscoverResults({
@@ -38,10 +37,8 @@ export default function DiscoverResults({
             {!loading && !hasError && (
                 items.length === 0 ? (
                     <DiscoverEmptyState onClear={onClear} canClear={canClear} />
-                ) : filters.category === 'movie' ? (
-                    <MovieGrid movies={items} view={view} />
                 ) : (
-                    <SeriesList series={items} view={view} />
+                    <DiscoverCardGrid items={items} contentType={filters.category} view={view} />
                 )
             )}
             {!hasError && (filters.page > 1 || totalPages > 1) && (

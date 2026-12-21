@@ -1,20 +1,38 @@
-import {useCallback} from 'react';
+import {useEffect, useState} from 'react';
 import {getMovieDetails, getSeriesDetails} from '@/features/catalog/api/catalogApi';
-import {useCatalogResource} from '@/features/catalog/hooks/useCatalogResource';
-import {toMovie} from '@/features/catalog/mappers/movieMapper';
-import {toSeries} from '@/features/catalog/mappers/seriesMapper';
 import {getMovieMetadata, getSeriesMetadata} from '../data/contentMetadata';
 
-export function useContentDetails(contentType, tmdbId) {
-    const load = useCallback(async (signal) => {
-        if (contentType === 'movie') {
-            const movie = toMovie(await getMovieDetails(tmdbId, {signal}));
-            return {...movie, metadata: getMovieMetadata(movie)};
+export function useContentDetails(contentType, id) {
+    const [result, setResult] = useState(null);
+
+    useEffect(() => {
+        if (!id) return;
+
+        const controller = new AbortController();
+        const isMovie = contentType === 'movie';
+        const getDetails = isMovie ? getMovieDetails : getSeriesDetails;
+        const getMetadata = isMovie ? getMovieMetadata : getSeriesMetadata;
+
+        async function loadDetails() {
+            try {
+                const details = await getDetails(id, controller.signal);
+
+                if (!controller.signal.aborted) {
+                    const content = {...details, metadata: getMetadata(details)};
+                    setResult({contentType, id, content, error: null});
+                }
+            } catch (error) {
+                if (!controller.signal.aborted) {
+                    setResult({contentType, id, content: null, error});
+                }
+            }
         }
 
-        const series = toSeries(await getSeriesDetails(tmdbId, {signal}));
-        return {...series, metadata: getSeriesMetadata(series)};
-    }, [contentType, tmdbId]);
+        loadDetails();
+        return () => controller.abort();
+    }, [contentType, id]);
 
-    return useCatalogResource(`${contentType}:${tmdbId}`, load);
+    const current = result?.contentType === contentType && result.id === id ? result : null;
+
+    return {content: current?.content, error: current?.error};
 }

@@ -1,7 +1,9 @@
 import {Link} from 'react-router';
-import {seriesStatusLabels} from '@/features/catalog/data/seriesStatusLabels';
-
-const visibleStatuses = ['Ended', 'Returning Series', 'Canceled'];
+const seriesStatusLabels = {
+    'Returning Series': 'Devam ediyor',
+    Ended: 'Final yaptı',
+    Canceled: 'İptal edildi',
+};
 
 function formatRuntime(minutes) {
     if (!Number.isInteger(minutes) || minutes <= 0) return null;
@@ -28,7 +30,7 @@ function seriesYears(content) {
 
 export default function HorizontalCardMetadata({content, href, contentType}) {
     const {title, status} = content;
-    const statusLabel = contentType === 'series' && visibleStatuses.includes(status)
+    const statusLabel = contentType === 'series' && Object.hasOwn(seriesStatusLabels, status)
         ? seriesStatusLabels[status]
         : null;
     const items = contentType === 'series'

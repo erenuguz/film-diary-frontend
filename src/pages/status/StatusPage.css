@@ -3,9 +3,31 @@
         width: 100%;
         max-width: var(--status-page-max-width);
         margin-inline: auto;
-        padding: var(--status-page-padding-block)
-            var(--status-page-padding-inline);
+        padding: calc(var(--app-header-space) + var(--status-page-padding-block))
+            var(--status-page-padding-inline) var(--status-page-padding-block);
     }
+
+    .status-page__header {
+        display: grid;
+        gap: var(--section-header-text-gap);
+        margin-block-end: var(--section-header-margin-bottom);
+    }
+
+    .status-page__header h1 {
+        color: var(--section-header-title-color);
+        font-family: var(--section-header-title-font-family);
+        font-size: var(--section-header-title-font-size);
+        font-weight: var(--section-header-title-font-weight);
+        line-height: var(--section-header-title-line-height);
+        letter-spacing: var(--section-header-title-letter-spacing);
+    }
+
+    .status-page__header p {
+        color: var(--section-header-description-color);
+        font-size: var(--section-header-description-font-size);
+        line-height: var(--section-header-description-line-height);
+    }
+
     .status-page__actions {
         display: flex;
         flex-wrap: wrap;

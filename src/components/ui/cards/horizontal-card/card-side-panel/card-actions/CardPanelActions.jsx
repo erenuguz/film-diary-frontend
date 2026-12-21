@@ -7,8 +7,8 @@ export default function CardPanelActions({href, listed, onListToggle}) {
                 className="card-side-panel__list-button"
                 size="small"
                 variant="secondary"
-                title="Bu tarayıcıya kaydedilir"
-                aria-pressed={listed}
+                disabled={!onListToggle}
+                aria-pressed={onListToggle ? Boolean(listed) : undefined}
                 onClick={onListToggle}
             >
                 {listed ? 'Listemde' : 'Listeme ekle'}

@@ -11,8 +11,10 @@ export default function ThemeProvider({children}) {
 
     const changePreference = useCallback((value) => {
         if (!['light', 'dark', 'system'].includes(value)) return;
+
         applyTheme(value);
         setPreference(value);
+
         try {
             localStorage.setItem(themeStorageKey, value);
         } catch {
@@ -22,10 +24,12 @@ export default function ThemeProvider({children}) {
 
     useEffect(() => {
         applyTheme(preference);
+
         const media = window.matchMedia('(prefers-color-scheme: dark)');
         const syncSystem = () => {
             if (preference === 'system') applyTheme(preference);
         };
+
         media.addEventListener('change', syncSystem);
         return () => media.removeEventListener('change', syncSystem);
     }, [preference]);
@@ -38,14 +42,16 @@ export default function ThemeProvider({children}) {
                 setPreference(next);
             }
         };
+
         window.addEventListener('storage', syncStorage);
         return () => window.removeEventListener('storage', syncStorage);
     }, []);
 
     const value = useMemo(
         () => ({preference, changePreference}),
-        [preference, changePreference],
+        [preference, changePreference]
     );
+
     return (
         <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
     );

@@ -1,5 +1,6 @@
 @layer components {
     .content-page {
+        padding-block-start: var(--app-header-space);
         background: var(--content-page-background);
         color: var(--content-page-text-color);
     }

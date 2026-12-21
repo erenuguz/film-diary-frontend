@@ -49,7 +49,6 @@
         display: grid;
         align-content: start;
         justify-items: center;
-        gap: var(--space-2);
         padding-block-start: max(0px, calc(var(--actor-controls-middle) - var(--actor-control-size) / 2));
     }
 
@@ -71,22 +70,6 @@
         inset-block-start: var(--actor-controls-middle);
         inset-inline-start: var(--space-1);
         transform: translateY(-50%);
-    }
-
-    .detail-cast__all {
-        --button-disabled-opacity: 0.8;
-        --button-small-height: auto;
-        --button-small-padding: var(--space-1);
-        --button-ghost-text-color: var(--color-text-primary);
-        --button-shadow: none;
-
-        white-space: nowrap;
-        animation: detail-cast-action-enter var(--duration-fast) var(--ease-standard);
-    }
-
-    @keyframes detail-cast-action-enter {
-        from { opacity: 0; }
-        to { opacity: var(--button-disabled-opacity); }
     }
 
     .detail-cast__viewport {

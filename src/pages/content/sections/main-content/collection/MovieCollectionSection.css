@@ -40,6 +40,7 @@
     }
 
     .detail-collection__movies {
+        --small-card-image-ratio: var(--content-card-poster-ratio);
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--detail-collection-card-min-width)), 1fr));
         gap: var(--actor-card-gap);

@@ -1,36 +1,25 @@
-import {Link} from 'react-router';
-import CardFavorite from './card-favorite/CardFavorite';
+import VerticalPosterImage from './card-image/VerticalPosterImage';
 import CardRating from './card-rating/CardRating';
-import CardActionsMenu from './card-actions-menu/CardActionsMenu';
+import CardFavorite from './card-favorite/CardFavorite';
+import CardActions from './card-actions/CardActions';
 
-export default function VerticalPoster({title, posterUrl, href, favorite, onFavoriteToggle, rating, voteCount, listed, onListToggle}) {
+export default function VerticalPoster({
+    title,
+    posterUrl,
+    rating,
+    voteCount,
+    href,
+    favorite,
+    listed,
+    onFavoriteToggle,
+    onListToggle,
+}) {
     return (
-        <div className="content-card-poster">
-            <Link
-                className="content-card-poster__link"
-                to={href}
-                aria-label={`${title} detaylarını aç`}
-            >
-                {posterUrl ? (
-                    <img
-                        className="content-card-poster__image"
-                        src={posterUrl}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                    />
-                ) : (
-                    <span
-                        className="content-card-poster__empty"
-                        aria-hidden="true"
-                    >
-                        Afiş yok
-                    </span>
-                )}
-            </Link>
+        <div className="vertical-poster">
+            <VerticalPosterImage title={title} posterUrl={posterUrl} href={href} />
             <CardRating rating={rating} voteCount={voteCount} />
-            <CardFavorite title={title} selected={favorite} onToggle={onFavoriteToggle} />
-            <CardActionsMenu href={href} title={title} listed={listed} onListToggle={onListToggle} />
+            <CardFavorite title={title} favorite={favorite} onToggle={onFavoriteToggle} />
+            <CardActions href={href} listed={listed} onListToggle={onListToggle} />
         </div>
     );
 }
