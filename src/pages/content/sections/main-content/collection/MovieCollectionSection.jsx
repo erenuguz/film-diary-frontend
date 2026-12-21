@@ -1,7 +1,7 @@
 import {useCallback, useState} from 'react';
 import Button from '@/components/ui/button/Button';
 import SmallCard from '@/components/ui/cards/small-card/SmallCard';
-import {getMovieCollection} from '@/features/catalog/api/catalogApi';
+import {getMovieCollection} from '@/features/catalog/api/movieApi';
 import {useVisibleCatalogResource} from '@/features/catalog/hooks/useVisibleCatalogResource';
 import './MovieCollectionSection.css';
 

@@ -1,6 +1,7 @@
 import {useCallback} from 'react';
-import HorizontalCard from '@/components/ui/cards/horizontal-card/HorizontalCard';
-import {getCardCredits} from '@/features/catalog/api/catalogApi';
+import MovieHorizontalCard from '@/components/ui/cards/movie-card/horizontal/MovieHorizontalCard';
+import SeriesHorizontalCard from '@/components/ui/cards/series-card/horizontal/SeriesHorizontalCard';
+import {getCardCredits} from '@/features/catalog/api/contentApi';
 import {useVisibleCatalogResource} from '@/features/catalog/hooks/useVisibleCatalogResource';
 
 export default function DiscoverHorizontalCard({content, contentType, href}) {
@@ -13,14 +14,15 @@ export default function DiscoverHorizontalCard({content, contentType, href}) {
         `discover-credits:${contentType}:${id}`,
         loadCredits,
     );
-    const cardContent = contentType === 'series'
+    const isSeries = contentType === 'series';
+    const Card = isSeries ? SeriesHorizontalCard : MovieHorizontalCard;
+    const cardContent = isSeries
         ? {...content, numberOfSeasons: numberOfSeasons > 0 ? numberOfSeasons : credits?.numberOfSeasons}
         : {...content, runtime: runtime > 0 ? runtime : credits?.runtime};
 
     return (
-        <HorizontalCard
+        <Card
             content={cardContent}
-            contentType={contentType}
             href={href}
             cardRef={ref}
             credits={credits}

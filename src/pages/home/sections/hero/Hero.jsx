@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import {getMovieDetails} from '@/features/catalog/api/catalogApi';
+import {getMovieDetails} from '@/features/catalog/api/movieApi';
 import HeroBackground from './components/hero-background/HeroBackground';
 import HeroContent from './components/hero-content/HeroContent';
 import HeroFilmLabel from './components/hero-film-label/HeroFilmLabel';

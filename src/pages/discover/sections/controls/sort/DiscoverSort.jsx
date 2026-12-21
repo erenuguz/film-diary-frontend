@@ -1,7 +1,7 @@
 import {useCallback, useRef, useState} from 'react';
-import FilterGroup from '../filters/components/filter-group/FilterGroup';
-import FilterPopover from '../filters/components/filter-popover/FilterPopover';
-import '../filters/components/choice-filter/ChoiceFilter.css';
+import FilterGroup from '../shared/filter-group/FilterGroup';
+import FilterPopover from '../shared/filter-popover/FilterPopover';
+import '../shared/choice-filter/ChoiceFilter.css';
 import './DiscoverSort.css';
 
 const sortGroups = [

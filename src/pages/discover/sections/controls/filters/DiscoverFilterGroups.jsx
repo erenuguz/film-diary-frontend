@@ -1,11 +1,11 @@
-import DurationFilter from './components/filter-options/DurationFilter';
-import FilterPopover from './components/filter-popover/FilterPopover';
-import GenreFilter from './components/filter-options/GenreFilter';
-import HideWatchedFilter from './components/hide-watched-filter/HideWatchedFilter';
-import LanguageFilter from './components/filter-options/LanguageFilter';
-import PlatformFilter from './components/filter-options/PlatformFilter';
-import RatingFilter from './components/filter-options/RatingFilter';
-import YearFilter from './components/filter-options/YearFilter';
+import DurationFilter from './options/DurationFilter';
+import FilterPopover from '../shared/filter-popover/FilterPopover';
+import GenreFilter from './options/GenreFilter';
+import HideWatchedFilter from './options/hide-watched-filter/HideWatchedFilter';
+import LanguageFilter from './options/LanguageFilter';
+import PlatformFilter from './options/PlatformFilter';
+import RatingFilter from './options/RatingFilter';
+import YearFilter from './options/YearFilter';
 
 export default function DiscoverFilterGroups({filters, openFilter, onToggle, onClose}) {
     const {params} = filters;

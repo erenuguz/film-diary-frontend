@@ -1,6 +1,6 @@
 import {useCallback} from 'react';
 import {useParams} from 'react-router';
-import {getCardCredits} from '@/features/catalog/api/catalogApi';
+import {getCardCredits} from '@/features/catalog/api/contentApi';
 import {useVisibleCatalogResource} from '@/features/catalog/hooks/useVisibleCatalogResource';
 import {useContentDetails} from './hooks/useContentDetails';
 import ContentHero from './sections/hero/ContentHero';

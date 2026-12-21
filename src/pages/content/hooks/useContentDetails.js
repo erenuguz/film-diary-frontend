@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react';
-import {getMovieDetails, getSeriesDetails} from '@/features/catalog/api/catalogApi';
+import {getMovieDetails} from '@/features/catalog/api/movieApi';
+import {getSeriesDetails} from '@/features/catalog/api/seriesApi';
 import {getMovieMetadata, getSeriesMetadata} from '../data/contentMetadata';
 
 export function useContentDetails(contentType, id) {

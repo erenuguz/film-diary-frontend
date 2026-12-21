@@ -1,8 +1,8 @@
 import {useEffect, useState} from 'react';
 import {Link} from 'react-router';
-import {getPopularMovies} from '@/features/catalog/api/catalogApi';
-import VerticalCard from '@/components/ui/cards/vertical-card/VerticalCard';
-import './FeaturedMovies.css';
+import {getPopularMovies} from '@/features/catalog/api/movieApi';
+import MovieVerticalCard from '@/components/ui/cards/movie-card/vertical/MovieVerticalCard';
+import '../shared/FeaturedContent.css';
 
 const VISIBLE_MOVIE_COUNT = 6;
 
@@ -39,48 +39,47 @@ export default function FeaturedMovies() {
 
     return (
         <section
-            className="featured-movies"
+            className="featured-content"
             aria-labelledby="featured-movies-title"
         >
-            <div className="featured-movies__inner">
-                <div className="featured-movies__heading">
+            <div className="featured-content__inner">
+                <div className="featured-content__heading">
                     <h2
                         id="featured-movies-title"
-                        className="featured-movies__title"
+                        className="featured-content__title"
                     >
                         Popüler Filmler
                     </h2>
 
-                    <Link className="featured-movies__link" to="/discover">
+                    <Link className="featured-content__link" to="/discover">
                         Tümünü Gör <span aria-hidden="true">→</span>
                     </Link>
                 </div>
 
                 {loading && (
-                    <p className="featured-movies__status" role="status">
+                    <p className="featured-content__status" role="status">
                         Filmler yükleniyor...
                     </p>
                 )}
 
                 {error && (
-                    <p className="featured-movies__status" role="alert">
+                    <p className="featured-content__status" role="alert">
                         {error}
                     </p>
                 )}
 
                 {!loading && !error && movies.length === 0 && (
-                    <p className="featured-movies__status">
+                    <p className="featured-content__status">
                         Gösterilecek film bulunamadı.
                     </p>
                 )}
 
                 {movies.length > 0 && (
-                    <ul className="featured-movies__grid">
+                    <ul className="featured-content__grid">
                         {movies.slice(0, VISIBLE_MOVIE_COUNT).map((movie) => (
                             <li key={movie.id}>
-                                <VerticalCard
+                                <MovieVerticalCard
                                     content={movie}
-                                    contentType="movie"
                                     href={`/movies/${movie.id}`}
                                 />
                             </li>

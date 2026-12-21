@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import {getDiscoverGenres} from '@/features/catalog/api/catalogApi';
+import {getDiscoverGenres} from '@/features/catalog/api/discoverApi';
 
 export function useDiscoverGenres(category) {
     const [state, setState] = useState({

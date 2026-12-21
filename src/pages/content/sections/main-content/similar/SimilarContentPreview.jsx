@@ -1,5 +1,5 @@
 import {useCallback, useState} from 'react';
-import {getSimilarContent} from '@/features/catalog/api/catalogApi';
+import {getSimilarContent} from '@/features/catalog/api/contentApi';
 import {useVisibleCatalogResource} from '@/features/catalog/hooks/useVisibleCatalogResource';
 import Button from '@/components/ui/button/Button';
 import PreviewTiles from './preview-tiles/PreviewTiles';

@@ -90,9 +90,9 @@
             align-items: flex-start;
             padding-inline: var(--footer-mobile-padding-inline);
         }
-        .featured-movies__inner {
-            padding: var(--featured-movies-mobile-padding-block)
-                var(--featured-movies-mobile-padding-inline);
+        .featured-content__inner {
+            padding: var(--featured-content-mobile-padding-block)
+                var(--featured-content-mobile-padding-inline);
         }
         .features__grid {
             grid-template-columns: repeat(
@@ -145,8 +145,8 @@
         .discover {
             --discover-padding-inline: 32px;
         }
-        .featured-movies {
-            --featured-movies-grid-columns: 3;
+        .featured-content {
+            --featured-content-grid-columns: 3;
         }
     }
     @media (640px <= width <= 1024px) {
@@ -164,8 +164,8 @@
             --discover-movie-grid-columns: 3;
             --discover-series-grid-columns: 3;
         }
-        .featured-movies {
-            --featured-movies-grid-columns: 4;
+        .featured-content {
+            --featured-content-grid-columns: 4;
         }
     }
     @media (min-width: 1024px) {
@@ -174,8 +174,8 @@
             --discover-movie-grid-columns: 4;
             --discover-series-grid-columns: 4;
         }
-        .featured-movies {
-            --featured-movies-grid-columns: 5;
+        .featured-content {
+            --featured-content-grid-columns: 5;
         }
     }
     @media (min-width: 1280px) {
@@ -184,8 +184,8 @@
             --discover-movie-grid-columns: 5;
             --discover-series-grid-columns: 5;
         }
-        .featured-movies {
-            --featured-movies-grid-columns: 6;
+        .featured-content {
+            --featured-content-grid-columns: 6;
         }
     }
 }

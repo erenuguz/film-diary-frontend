@@ -1,0 +1,67 @@
+@layer components {
+    .featured-content {
+        background: var(--featured-content-background);
+    }
+
+    .featured-content__inner {
+        width: 100%;
+        max-width: var(--featured-content-max-width);
+        margin-inline: auto;
+        padding: var(--featured-content-padding-block)
+            var(--featured-content-padding-inline);
+    }
+
+    .featured-content__heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--section-header-gap);
+        margin-bottom: var(--featured-content-heading-margin-bottom);
+    }
+
+    .featured-content__title {
+        font-family: var(--featured-content-title-font-family);
+        font-size: var(--featured-content-title-font-size);
+        font-weight: var(--featured-content-title-font-weight);
+        line-height: var(--section-header-title-line-height);
+        letter-spacing: var(--section-header-title-letter-spacing);
+        overflow-wrap: anywhere;
+    }
+
+    .featured-content__link {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--featured-content-link-gap);
+        color: var(--color-text-primary);
+        flex-shrink: 0;
+        padding-block: var(--section-header-link-padding-block);
+        font-size: var(--featured-content-link-font-size);
+        font-weight: var(--section-header-link-font-weight);
+        transition: color var(--section-header-link-transition-duration) var(--ease-standard);
+    }
+
+    @media (hover: hover) {
+        .featured-content__link:hover {
+            color: var(--section-header-link-hover-color);
+        }
+    }
+
+    .featured-content__link > span {
+        font-size: var(--featured-content-link-icon-size);
+    }
+
+    .featured-content__grid {
+        display: grid;
+        grid-template-columns: repeat(var(--featured-content-grid-columns), minmax(0, 1fr));
+        gap: var(--featured-content-grid-gap);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .featured-content__status {
+        color: var(--featured-content-status-color);
+        font-size: var(--featured-content-status-font-size);
+    }
+}

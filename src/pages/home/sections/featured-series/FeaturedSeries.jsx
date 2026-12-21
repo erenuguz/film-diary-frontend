@@ -1,8 +1,8 @@
 import {useEffect, useState} from 'react';
 import {Link} from 'react-router';
-import VerticalCard from '@/components/ui/cards/vertical-card/VerticalCard';
-import {getDiscoverResults} from '@/features/catalog/api/catalogApi';
-import '../featured-movies/FeaturedMovies.css';
+import SeriesVerticalCard from '@/components/ui/cards/series-card/vertical/SeriesVerticalCard';
+import {getDiscoverResults} from '@/features/catalog/api/discoverApi';
+import '../shared/FeaturedContent.css';
 
 const VISIBLE_SERIES_COUNT = 6;
 
@@ -43,19 +43,19 @@ export default function FeaturedSeries() {
 
     return (
         <section
-            className="featured-movies"
+            className="featured-content"
             aria-labelledby="featured-series-title"
         >
-            <div className="featured-movies__inner">
-                <div className="featured-movies__heading">
+            <div className="featured-content__inner">
+                <div className="featured-content__heading">
                     <h2
                         id="featured-series-title"
-                        className="featured-movies__title"
+                        className="featured-content__title"
                     >
                         Popüler Diziler
                     </h2>
                     <Link
-                        className="featured-movies__link"
+                        className="featured-content__link"
                         to="/discover?category=series"
                     >
                         Tümünü Gör <span aria-hidden="true">→</span>
@@ -63,30 +63,29 @@ export default function FeaturedSeries() {
                 </div>
 
                 {loading && (
-                    <p className="featured-movies__status" role="status">
+                    <p className="featured-content__status" role="status">
                         Diziler yükleniyor...
                     </p>
                 )}
 
                 {error && (
-                    <p className="featured-movies__status" role="alert">
+                    <p className="featured-content__status" role="alert">
                         Popüler diziler şu anda alınamıyor.
                     </p>
                 )}
 
                 {!loading && !error && items.length === 0 && (
-                    <p className="featured-movies__status">
+                    <p className="featured-content__status">
                         Gösterilecek dizi bulunamadı.
                     </p>
                 )}
 
                 {items.length > 0 && (
-                    <ul className="featured-movies__grid">
+                    <ul className="featured-content__grid">
                         {items.slice(0, VISIBLE_SERIES_COUNT).map((series) => (
                             <li key={series.id}>
-                                <VerticalCard
+                                <SeriesVerticalCard
                                     content={series}
-                                    contentType="series"
                                     href={`/series/${series.id}`}
                                 />
                             </li>

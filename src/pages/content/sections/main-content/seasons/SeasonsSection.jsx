@@ -1,6 +1,6 @@
 import {useCallback, useState} from 'react';
 import Button from '@/components/ui/button/Button';
-import {getSeriesSeason} from '@/features/catalog/api/catalogApi';
+import {getSeriesSeason} from '@/features/catalog/api/seriesApi';
 import {useVisibleCatalogResource} from '@/features/catalog/hooks/useVisibleCatalogResource';
 import SeasonEpisodes from './season-episodes/SeasonEpisodes';
 import './SeasonsSection.css';

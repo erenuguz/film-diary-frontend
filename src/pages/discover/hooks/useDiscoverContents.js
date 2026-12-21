@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import {getDiscoverResults} from '@/features/catalog/api/catalogApi';
+import {getDiscoverResults} from '@/features/catalog/api/discoverApi';
 
 export function useDiscoverContents(filters, {enabled = true} = {}) {
     const [attempt, setAttempt] = useState(0);
