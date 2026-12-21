@@ -1,11 +1,11 @@
-import HorizontalCard from '@/components/ui/cards/horizontal-card/HorizontalCard';
 import VerticalCard from '@/components/ui/cards/vertical-card/VerticalCard';
+import DiscoverHorizontalCard from './DiscoverHorizontalCard';
 import './DiscoverContentGrid.css';
 
 export default function DiscoverCardGrid({items, contentType, view}) {
     const isSeries = contentType === 'series';
     const isList = view === 'list';
-    const Card = isList ? HorizontalCard : VerticalCard;
+    const Card = isList ? DiscoverHorizontalCard : VerticalCard;
     const resource = isSeries ? 'series' : 'movies';
     const categoryClass = isSeries ? 'discover-series-list' : 'discover-movie-grid';
     const listClass = isList ? ' discover-content-grid--list' : '';
