@@ -1,6 +1,18 @@
 import {getJson} from '../../../api/httpClient.js';
 import {toSeries} from '../mappers/seriesMapper.js';
 
+export async function getPopularSeries(signal) {
+    const data = await getJson('/api/catalog/tmdb/series/popular?page=1', {signal});
+
+    if (!Array.isArray(data?.items)) {
+        throw new Error('Dizi listesi okunamadı.');
+    }
+
+    return data.items
+        .filter((series) => Number.isInteger(series?.tmdbId) && series.tmdbId > 0)
+        .map(toSeries);
+}
+
 export async function getSeriesDetails(id, signal) {
     const series = await getJson(`/api/catalog/tmdb/series/${id}`, {signal});
 

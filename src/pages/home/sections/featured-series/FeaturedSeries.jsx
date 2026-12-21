@@ -1,7 +1,7 @@
 import {useEffect, useState} from 'react';
 import {Link} from 'react-router';
 import SeriesVerticalCard from '@/components/ui/cards/series-card/vertical/SeriesVerticalCard';
-import {getDiscoverResults} from '@/features/catalog/api/discoverApi';
+import {getPopularSeries} from '@/features/catalog/api/seriesApi';
 import '../shared/FeaturedContent.css';
 
 const VISIBLE_SERIES_COUNT = 6;
@@ -18,12 +18,7 @@ export default function FeaturedSeries() {
 
         async function loadSeries() {
             try {
-                const {items} = await getDiscoverResults({
-                    category: 'series',
-                    sort: 'popular',
-                    page: 1,
-                    signal: controller.signal,
-                });
+                const items = await getPopularSeries(controller.signal);
 
                 if (!controller.signal.aborted) {
                     setState({items, loading: false, error: false});

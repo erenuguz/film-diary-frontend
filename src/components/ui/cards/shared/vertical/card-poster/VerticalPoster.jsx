@@ -1,6 +1,6 @@
 import VerticalPosterImage from './card-image/VerticalPosterImage';
 import CardRating from './card-rating/CardRating';
-import CardFavorite from './card-favorite/CardFavorite';
+import CardFavoriteButton from '../../CardFavoriteButton';
 import CardActions from './card-actions/CardActions';
 
 export default function VerticalPoster({
@@ -18,7 +18,7 @@ export default function VerticalPoster({
         <div className="vertical-poster">
             <VerticalPosterImage title={title} posterUrl={posterUrl} href={href} />
             <CardRating rating={rating} voteCount={voteCount} />
-            <CardFavorite title={title} favorite={favorite} onToggle={onFavoriteToggle} />
+            <CardFavoriteButton title={title} className="vertical-poster__favorite" favorite={favorite} onToggle={onFavoriteToggle} />
             <CardActions href={href} listed={listed} onListToggle={onListToggle} />
         </div>
     );

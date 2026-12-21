@@ -99,13 +99,10 @@
         backdrop-filter: blur(var(--content-card-control-blur));
     }
 
-    .button.vertical-poster__favorite:disabled {
-        opacity: 1;
-        cursor: default;
-    }
-
-    .button.vertical-poster__favorite:hover:not(:disabled) {
+    .button.vertical-poster__favorite:hover,
+    .button.vertical-poster__favorite:active {
         background: var(--color-accent);
+        color: var(--color-on-image);
     }
 
     .vertical-poster__favorite svg {

@@ -76,7 +76,7 @@
 }
 
 @layer components {
-    .content-card-favorite {
+    .button.content-card-favorite {
         position: absolute;
         top: var(--content-card-control-inset);
         right: var(--content-card-control-inset);
@@ -84,14 +84,19 @@
         display: grid;
         place-items: center;
         width: var(--content-card-favorite-size);
-        height: var(--content-card-favorite-size);
+        min-height: var(--content-card-favorite-size);
         padding: 0;
         border: var(--border-width) solid var(--color-image-control-border);
         border-radius: var(--radius-pill);
         background: var(--color-image-control);
         color: var(--color-on-image);
         backdrop-filter: blur(var(--content-card-control-blur));
-        pointer-events: none;
+    }
+
+    .button.content-card-favorite:hover,
+    .button.content-card-favorite:active {
+        background: var(--color-accent);
+        color: var(--color-on-image);
     }
 
     .content-card-favorite svg {
