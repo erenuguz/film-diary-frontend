@@ -1,10 +1,5 @@
 import {useState} from 'react';
-import {
-    durationOptions,
-    languageOptions,
-    otherLanguageOptions,
-    providerOptions,
-} from '../data/discoverOptions';
+import {getActiveFilters} from '../utils/getActiveFilters';
 import {getRatingRangeError} from '../utils/getRatingRangeError';
 import {getYearRangeError} from '../utils/getYearRangeError';
 
@@ -209,59 +204,10 @@ export function useDiscoverFilters(initialCategory = 'movie') {
         }));
     }
 
-    const activeFilters = [
-        ...(!query.trim()
-            ? selectedGenres.map((genre) => ({
-                  id: `genre-${genre.id}`,
-                  label: genre.name,
-                  onRemove: () => removeGenre(genre.id),
-              }))
-            : []),
-        ...(query.trim()
-            ? [
-                  {
-                      id: 'query',
-                      label: `Arama: ${query.trim()}`,
-                      onRemove: () => changeQuery(''),
-                  },
-              ]
-            : []),
-        ...(!query.trim() && yearLabel
-            ? [{id: 'years', label: yearLabel, onRemove: clearYears}]
-            : []),
-        ...(!query.trim() && ratingLabel
-            ? [{id: 'ratings', label: ratingLabel, onRemove: clearRatings}]
-            : []),
-        ...(!query.trim() && duration !== 'all'
-            ? [
-                  {
-                      id: 'duration',
-                      label: `Süre: ${durationOptions.find((option) => option.value === duration).label}`,
-                      onRemove: () => changeDuration('all'),
-                  },
-              ]
-            : []),
-        ...(!query.trim() && originalLanguage
-            ? [
-                  {
-                      id: 'language',
-                      label:
-                          [...languageOptions, ...otherLanguageOptions].find(
-                              (option) => option.value === originalLanguage
-                          )?.label || originalLanguage,
-                      onRemove: () => changeLanguage(''),
-                  },
-              ]
-            : []),
-        ...(!query.trim()
-            ? providerIds.map((id) => ({
-                  id: `provider-${id}`,
-                  label: providerOptions.find((provider) => provider.id === id)
-                      ?.name,
-                  onRemove: () => toggleProvider(id),
-              }))
-            : []),
-    ];
+    const activeFilters = getActiveFilters(
+        {query, selectedGenres, yearLabel, ratingLabel, duration, originalLanguage, providerIds},
+        {changeQuery, removeGenre, clearYears, clearRatings, changeDuration, changeLanguage, toggleProvider},
+    );
 
     return {
         params,

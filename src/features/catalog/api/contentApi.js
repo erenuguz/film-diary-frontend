@@ -1,12 +1,13 @@
 import {getJson} from '../../../api/httpClient.js';
+import {getCatalogResource} from './getCatalogResource.js';
 
 export function getCardCredits(contentType, id, signal) {
-    const resource = contentType === 'series' ? 'series' : 'movies';
+    const resource = getCatalogResource(contentType);
     return getJson(`/api/catalog/tmdb/${resource}/${id}/credits`, {signal});
 }
 
 export async function getSimilarContent(contentType, id, signal) {
-    const resource = contentType === 'series' ? 'series' : 'movies';
+    const resource = getCatalogResource(contentType);
     const items = await getJson(`/api/catalog/tmdb/${resource}/${id}/similar`, {signal});
 
     if (!Array.isArray(items)) {

@@ -1,6 +1,6 @@
-import VerticalCardLayout from '../../shared/vertical/VerticalCardLayout';
-import VerticalCardInfo from '../../shared/vertical/card-info/VerticalCardInfo';
-import {formatMovieRuntime} from '../../shared/formatMovieRuntime';
+import VerticalCardLayout from '@/components/ui/cards/shared/vertical/VerticalCardLayout';
+import VerticalCardInfo from '@/components/ui/cards/shared/vertical/card-info/VerticalCardInfo';
+import {formatMovieRuntime} from '@/components/ui/cards/shared/utils/formatMovieRuntime';
 
 export default function MovieVerticalCard({content, href, ...props}) {
     const facts = [

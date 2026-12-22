@@ -1,0 +1,53 @@
+import {Link} from 'react-router';
+import './FeaturedContent.css';
+
+export default function FeaturedContent({
+    titleId,
+    title,
+    discoverHref,
+    items,
+    loading,
+    error,
+    loadingMessage,
+    emptyMessage,
+    renderCard,
+}) {
+    return (
+        <section className="featured-content" aria-labelledby={titleId}>
+            <div className="featured-content__inner">
+                <div className="featured-content__heading">
+                    <h2 id={titleId} className="featured-content__title">
+                        {title}
+                    </h2>
+                    <Link className="featured-content__link" to={discoverHref}>
+                        Tümünü Gör <span aria-hidden="true">→</span>
+                    </Link>
+                </div>
+
+                {loading && (
+                    <p className="featured-content__status" role="status">
+                        {loadingMessage}
+                    </p>
+                )}
+
+                {error && (
+                    <p className="featured-content__status" role="alert">
+                        {error}
+                    </p>
+                )}
+
+                {!loading && !error && items.length === 0 && (
+                    <p className="featured-content__status">{emptyMessage}</p>
+                )}
+
+                {items.length > 0 && (
+                    <ul className="featured-content__grid">
+                        {items.map((item) => (
+                            <li key={item.id}>{renderCard(item)}</li>
+                        ))}
+                    </ul>
+                )}
+            </div>
+        </section>
+    );
+}

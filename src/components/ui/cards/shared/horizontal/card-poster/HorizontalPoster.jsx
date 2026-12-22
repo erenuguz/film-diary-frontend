@@ -1,5 +1,5 @@
 import HorizontalPosterImage from './card-image/HorizontalPosterImage';
-import CardFavoriteButton from '../../CardFavoriteButton';
+import CardFavoriteButton from '@/components/ui/cards/shared/card-favorite-button/CardFavoriteButton';
 
 export default function HorizontalPoster({title, posterUrl, href}) {
     return (

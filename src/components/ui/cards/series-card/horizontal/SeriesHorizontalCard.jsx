@@ -1,6 +1,6 @@
-import HorizontalCardLayout from '../../shared/horizontal/HorizontalCardLayout';
-import HorizontalCardInfo from '../../shared/horizontal/card-info/HorizontalCardInfo';
-import {formatSeriesYears} from '../../shared/formatSeriesYears';
+import HorizontalCardLayout from '@/components/ui/cards/shared/horizontal/HorizontalCardLayout';
+import HorizontalCardInfo from '@/components/ui/cards/shared/horizontal/card-info/HorizontalCardInfo';
+import {formatSeriesYears} from '@/components/ui/cards/shared/utils/formatSeriesYears';
 
 const statusLabels = {
     'Returning Series': 'Devam ediyor',

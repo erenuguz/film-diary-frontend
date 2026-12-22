@@ -1,5 +1,5 @@
 import {useId} from 'react';
-import FilterGroup from '../../../shared/filter-group/FilterGroup';
+import FilterGroup from '../../shared/filter-group/FilterGroup';
 import './RangeFilter.css';
 
 export default function RangeFilter({title, min, max, step = 1, from, to, onChange, format = String}) {

@@ -1,6 +1,6 @@
-import VerticalCardLayout from '../../shared/vertical/VerticalCardLayout';
-import VerticalCardInfo from '../../shared/vertical/card-info/VerticalCardInfo';
-import {formatSeriesYears} from '../../shared/formatSeriesYears';
+import VerticalCardLayout from '@/components/ui/cards/shared/vertical/VerticalCardLayout';
+import VerticalCardInfo from '@/components/ui/cards/shared/vertical/card-info/VerticalCardInfo';
+import {formatSeriesYears} from '@/components/ui/cards/shared/utils/formatSeriesYears';
 
 export default function SeriesVerticalCard({content, href, ...props}) {
     const facts = [

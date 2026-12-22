@@ -2,10 +2,11 @@ import {getJson} from '../../../api/httpClient.js';
 import {toMovie} from '../mappers/movieMapper.js';
 import {toSeries} from '../mappers/seriesMapper.js';
 import {buildDiscoverQuery} from './buildDiscoverQuery.js';
+import {getCatalogResource} from './getCatalogResource.js';
 
-export async function getDiscoverResults({category, query = '', page = 1, signal, ...filters} = {}) {
+export async function getDiscoverResults({category = 'movie', query = '', page = 1, signal, ...filters} = {}) {
     const isSeries = category === 'series';
-    const resource = isSeries ? 'series' : 'movies';
+    const resource = getCatalogResource(category);
     const searchTerm = query.trim();
     const action = searchTerm ? 'search' : 'discover';
     const params = searchTerm
@@ -31,8 +32,8 @@ export async function getDiscoverResults({category, query = '', page = 1, signal
     };
 }
 
-export async function getDiscoverGenres(category, signal) {
-    const resource = category === 'series' ? 'series' : 'movies';
+export async function getDiscoverGenres(category = 'movie', signal) {
+    const resource = getCatalogResource(category);
     const genres = await getJson(`/api/catalog/tmdb/${resource}/genres`, {signal});
 
     if (!Array.isArray(genres)) {

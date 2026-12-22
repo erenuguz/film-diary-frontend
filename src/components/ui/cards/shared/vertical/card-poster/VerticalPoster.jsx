@@ -1,6 +1,6 @@
 import VerticalPosterImage from './card-image/VerticalPosterImage';
 import CardRating from './card-rating/CardRating';
-import CardFavoriteButton from '../../CardFavoriteButton';
+import CardFavoriteButton from '@/components/ui/cards/shared/card-favorite-button/CardFavoriteButton';
 import CardActions from './card-actions/CardActions';
 
 export default function VerticalPoster({

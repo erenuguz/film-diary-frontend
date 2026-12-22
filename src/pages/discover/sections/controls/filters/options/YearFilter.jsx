@@ -1,4 +1,4 @@
-import RangeFilter from '../shared/range-filter/RangeFilter';
+import RangeFilter from '../range-filter/RangeFilter';
 import {yearLimits} from '@/pages/discover/data/discoverOptions';
 
 export default function YearFilter({yearFrom, yearTo, onYearChange}) {

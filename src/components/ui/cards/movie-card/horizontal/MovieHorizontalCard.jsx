@@ -1,6 +1,6 @@
-import HorizontalCardLayout from '../../shared/horizontal/HorizontalCardLayout';
-import HorizontalCardInfo from '../../shared/horizontal/card-info/HorizontalCardInfo';
-import {formatMovieRuntime} from '../../shared/formatMovieRuntime';
+import HorizontalCardLayout from '@/components/ui/cards/shared/horizontal/HorizontalCardLayout';
+import HorizontalCardInfo from '@/components/ui/cards/shared/horizontal/card-info/HorizontalCardInfo';
+import {formatMovieRuntime} from '@/components/ui/cards/shared/utils/formatMovieRuntime';
 
 export default function MovieHorizontalCard({content, href, credits, failed, ...props}) {
     const facts = [
