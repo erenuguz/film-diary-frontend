@@ -1,7 +1,7 @@
 import ActiveFilters from './active-filters/ActiveFilters';
 import DiscoverFilterBar from './filters/DiscoverFilterBar';
-import DiscoverSort from './sort/DiscoverSort';
-import DiscoverViewToggle from './view/DiscoverViewToggle';
+import DiscoverSort from './discover-sort/DiscoverSort';
+import DiscoverViewToggle from './discover-view-toggle/DiscoverViewToggle';
 import './DiscoverControls.css';
 
 export default function DiscoverControls({filters, searching, view, onViewChange}) {

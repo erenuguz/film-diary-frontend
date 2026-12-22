@@ -1,9 +1,9 @@
 import DurationFilter from './options/DurationFilter';
 import FilterPopover from '../shared/filter-popover/FilterPopover';
-import GenreFilter from './options/GenreFilter';
+import GenreFilter from './options/genre-filter/GenreFilter';
 import HideWatchedFilter from './options/hide-watched-filter/HideWatchedFilter';
 import LanguageFilter from './options/LanguageFilter';
-import PlatformFilter from './options/PlatformFilter';
+import PlatformFilter from './options/platform-filter/PlatformFilter';
 import RatingFilter from './options/RatingFilter';
 import YearFilter from './options/YearFilter';
 

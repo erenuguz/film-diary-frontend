@@ -1,4 +1,4 @@
-import FilterGroup from '../../shared/filter-group/FilterGroup';
+import FilterGroup from '../../../shared/filter-group/FilterGroup';
 import {providerOptions} from '@/pages/discover/data/discoverOptions';
 import './PlatformFilter.css';
 

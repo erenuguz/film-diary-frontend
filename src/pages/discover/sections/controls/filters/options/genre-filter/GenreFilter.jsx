@@ -1,4 +1,4 @@
-import FilterGroup from '../../shared/filter-group/FilterGroup';
+import FilterGroup from '../../../shared/filter-group/FilterGroup';
 import {useDiscoverGenres} from '@/pages/discover/hooks/useDiscoverGenres';
 import './GenreFilter.css';
 
