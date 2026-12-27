@@ -3,6 +3,7 @@ import HomePage from '@/pages/home/HomePage';
 import DiscoverPage from '@/pages/discover/DiscoverPage';
 import StatusPage from '@/pages/status/StatusPage';
 import ContentPage from '@/pages/content/ContentPage';
+import RegisterPage from '@/pages/auth/register/RegisterPage';
 
 export default function AppRoutes() {
     return (
@@ -18,15 +19,7 @@ export default function AppRoutes() {
                     />
                 }
             />
-            <Route
-                path="/register"
-                element={
-                    <StatusPage
-                        title="Kayıt sayfası hazırlanıyor"
-                        description="Hesap oluşturma ekranı henüz kullanıma hazır değil."
-                    />
-                }
-            />
+            <Route path="/register" element={<RegisterPage />} />
             <Route
                 path="/about"
                 element={
