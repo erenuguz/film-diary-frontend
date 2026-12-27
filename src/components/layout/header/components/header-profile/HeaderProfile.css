@@ -1,0 +1,29 @@
+@layer components {
+    .header-profile {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-width: 0;
+        font-size: var(--header-control-font-size);
+        font-weight: 600;
+        anchor-name: --header-profile-trigger;
+    }
+
+    .header-profile__avatar {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: 50%;
+        background: var(--color-accent);
+        color: var(--color-text-on-accent);
+    }
+
+    .header-profile__name {
+        max-width: clamp(4rem, 16vw, 10rem);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}

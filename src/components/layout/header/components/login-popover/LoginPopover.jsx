@@ -1,8 +1,39 @@
 import {Link} from 'react-router';
 import Input from '@/components/ui/input/Input';
 import './LoginPopover.css';
+import Button from '@/components/ui/button/Button';
+import {useState, useContext} from 'react';
+import {AuthContext} from '@/features/auth/AuthContext';
 
 export default function LoginPopover() {
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [error, setError] = useState('');
+    const {signIn} = useContext(AuthContext);
+
+    async function handleSubmit(event) {
+        event.preventDefault();
+        if (isSubmitting) return;
+
+        const form = event.currentTarget;
+        const data = new FormData(form);
+
+        setError('');
+        setIsSubmitting(true);
+
+        try {
+            await signIn(data.get('email'), data.get('password'));
+            form.reset();
+            form.closest('[popover]')?.hidePopover();
+        } catch (error) {
+            setError(
+                error instanceof TypeError
+                    ? 'Sunucuya ulaşılamadı.'
+                    : error.message
+            );
+        } finally {
+            setIsSubmitting(false);
+        }
+    }
     return (
         <section
             id="header-login-popover"
@@ -12,7 +43,7 @@ export default function LoginPopover() {
         >
             <h2 id="header-login-title">Giriş yap</h2>
 
-            <form onSubmit={(event) => event.preventDefault()}>
+            <form onSubmit={handleSubmit}>
                 <label>
                     E-posta
                     <Input
@@ -33,7 +64,16 @@ export default function LoginPopover() {
                     />
                 </label>
 
-                <button type="submit">Giriş yap</button>
+                {error && <p role="alert">{error}</p>}
+
+                <Button
+                    type="submit"
+                    variant="primary"
+                    fullWidth
+                    disabled={isSubmitting}
+                >
+                    {isSubmitting ? 'Giriş yapılıyor…' : 'Giriş yap'}
+                </Button>
             </form>
 
             <p>

@@ -1,14 +1,19 @@
 import LoginButton from '../account-buttons/login-button/LoginButton';
 import RegisterButton from '../account-buttons/register-button/RegisterButton';
 import './HeaderActions.css';
-import LoginPopover from '../login-popover/LoginPopover';
+import HeaderProfile from '../header-profile/HeaderProfile';
 
-export default function HeaderActions() {
+export default function HeaderActions({user, showGuestActions}) {
     return (
         <div className="header-actions">
-            <LoginButton />
-            <LoginPopover />
-            <RegisterButton />
+            {user && <HeaderProfile displayName={user.displayName} />}
+
+            {showGuestActions && (
+                <>
+                    <LoginButton />
+                    <RegisterButton />
+                </>
+            )}
         </div>
     );
 }

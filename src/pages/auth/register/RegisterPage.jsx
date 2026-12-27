@@ -1,23 +1,68 @@
-import {Link} from 'react-router';
 import Input from '@/components/ui/input/Input';
 import '../AuthPage.css';
+import Button from '@/components/ui/button/Button';
+import {useState} from 'react';
+import {registerUser} from '@/features/auth/api/authApi';
 
 export default function RegisterPage() {
+    const [passwordError, setPasswordError] = useState('');
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submitError, setSubmitError] = useState('');
+    const [registered, setRegistered] = useState(false);
+
+    async function handleSubmit(event) {
+        event.preventDefault();
+        if (isSubmitting) return;
+
+        const form = event.currentTarget;
+        const data = new FormData(form);
+        const password = data.get('password');
+
+        setSubmitError('');
+        setRegistered(false);
+
+        if (password !== data.get('confirmPassword')) {
+            setPasswordError('Parolalar eşleşmiyor.');
+            return;
+        }
+
+        setPasswordError('');
+        setIsSubmitting(true);
+
+        try {
+            await registerUser({
+                username: data.get('username'),
+                displayName: data.get('displayName'),
+                email: data.get('email'),
+                password,
+            });
+
+            form.reset();
+            setRegistered(true);
+        } catch (error) {
+            setSubmitError(
+                error instanceof TypeError
+                    ? 'Sunucuya ulaşılamadı. Backend’in çalıştığını kontrol et.'
+                    : error.message
+            );
+        } finally {
+            setIsSubmitting(false);
+        }
+    }
     return (
         <section className="auth-page" aria-labelledby="register-title">
             <div className="auth-page__card">
                 <h1 id="register-title">Hesap oluştur</h1>
                 <p>İzlediklerini kaydet, izlemek istediklerini listele.</p>
 
-                <form
-                    className="auth-page__form"
-                    onSubmit={(event) => event.preventDefault()}
-                >
+                <form className="auth-page__form" onSubmit={handleSubmit}>
                     <label>
                         Kullanıcı adı
                         <Input
                             name="username"
                             autoComplete="username"
+                            pattern="[A-Za-z0-9_]{3,30}"
+                            title="3–30 karakter kullan. Yalnızca A–Z, a–z, rakam ve alt çizgi."
                             required
                         />
                     </label>
@@ -48,6 +93,8 @@ export default function RegisterPage() {
                             name="password"
                             autoComplete="new-password"
                             required
+                            minLength={15}
+                            maxLength={128}
                         />
                     </label>
 
@@ -57,15 +104,38 @@ export default function RegisterPage() {
                             type="password"
                             name="confirmPassword"
                             autoComplete="new-password"
+                            aria-invalid={Boolean(passwordError)}
+                            aria-describedby={
+                                passwordError
+                                    ? 'register-password-error'
+                                    : undefined
+                            }
                             required
                         />
                     </label>
+                    {passwordError && (
+                        <p id="register-password-error" role="alert">
+                            {passwordError}
+                        </p>
+                    )}
 
-                    <button type="submit">Kayıt ol</button>
+                    {submitError && <p role="alert">{submitError}</p>}
+                    {registered && <p role="status">Hesabın oluşturuldu.</p>}
+
+                    <Button type="submit" disabled={isSubmitting} fullWidth>
+                        {isSubmitting ? 'Kaydediliyor…' : 'Kayıt ol'}
+                    </Button>
                 </form>
 
                 <p>
-                    Zaten hesabın var mı? <Link to="/login">Giriş yap</Link>
+                    Zaten hesabın var mı?{' '}
+                    <Button
+                        type="button"
+                        variant="ghost"
+                        popoverTarget="header-login-popover"
+                    >
+                        Giriş yap
+                    </Button>
                 </p>
             </div>
         </section>

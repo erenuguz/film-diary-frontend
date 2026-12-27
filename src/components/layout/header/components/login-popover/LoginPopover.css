@@ -53,3 +53,11 @@
     margin: 1rem 0 0;
     font-size: 0.875rem;
 }
+@media (max-width: 1024px) {
+    .login-popover {
+        inset-inline: 1rem;
+        width: auto;
+        max-width: 20rem;
+        margin-inline: auto;
+    }
+}

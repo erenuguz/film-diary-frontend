@@ -10,6 +10,10 @@ import useHeaderMenu from './hooks/useHeaderMenu';
 import useHeaderVisibility from './hooks/useHeaderVisibility';
 import './Header.css';
 import './components/header-search/HeaderSearch.css';
+import LoginPopover from './components/login-popover/LoginPopover';
+import {useContext} from 'react';
+import {AuthContext} from '@/features/auth/AuthContext';
+import ProfilePopover from './components/profile-popover/ProfilePopover';
 
 function HeaderSearch() {
     return (
@@ -42,6 +46,8 @@ export default function Header() {
     const {isMenuOpen, headerRef, toggleRef, toggleMenu, closeMenu} =
         useHeaderMenu();
     const hideProgress = isMenuOpen ? 0 : scrollProgress;
+    const {user, status} = useContext(AuthContext);
+    const showGuestActions = !user && status !== 'loading';
 
     return (
         <header
@@ -61,15 +67,27 @@ export default function Header() {
                         <ThemeToggle />
                     </div>
 
-                    <HeaderActions />
+                    <HeaderActions
+                        user={user}
+                        showGuestActions={showGuestActions}
+                    />
                     <MobileHeaderActions
+                        user={user}
+                        showGuestActions={showGuestActions}
                         isMenuOpen={isMenuOpen}
                         menuButtonRef={toggleRef}
                         onToggleMenu={toggleMenu}
                     />
+                    <LoginPopover />
+                    {user && <ProfilePopover user={user} />}
                 </div>
 
-                {isMenuOpen && <MobilePanel onClose={closeMenu} />}
+                {isMenuOpen && (
+                    <MobilePanel
+                        onClose={closeMenu}
+                        showGuestActions={showGuestActions}
+                    />
+                )}
             </div>
         </header>
     );
