@@ -39,29 +39,4 @@
             margin-inline: auto;
         }
     }
-    .profile-popover__group {
-        margin-top: 0.75rem;
-        padding-top: 0.625rem;
-        border-top: 1px solid var(--color-header-floating-border);
-    }
-
-    .profile-popover__group-title {
-        margin-inline: 0.5rem;
-        color: var(--color-text-secondary);
-        font-size: var(--font-size-xs);
-    }
-
-    .profile-popover__items {
-        display: grid;
-        gap: 0.125rem;
-        margin: 0.25rem 0 0;
-        padding: 0;
-        list-style: none;
-    }
-
-    .profile-popover .profile-popover__item {
-        justify-content: flex-start;
-        padding-inline: 0.5rem;
-        text-align: start;
-    }
 }

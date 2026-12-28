@@ -2,22 +2,8 @@ import {useCallback, useRef, useState} from 'react';
 import FilterGroup from '../shared/filter-group/FilterGroup';
 import FilterPopover from '../shared/filter-popover/FilterPopover';
 import '../shared/choice-filter/ChoiceFilter.css';
+import sortGroups from '../../../data/discoverSortData';
 import './DiscoverSort.css';
-
-const sortGroups = [
-    {title: 'Yıl', options: [
-        {value: 'newest', label: 'Önce en yeni'},
-        {value: 'oldest', label: 'Önce en eski'},
-    ]},
-    {title: 'Puan', options: [
-        {value: 'rating', label: 'Önce en yüksek'},
-        {value: 'rating-asc', label: 'Önce en düşük'},
-    ]},
-    {title: 'Popülerlik', options: [
-        {value: 'popular', label: 'Tüm zamanlar'},
-        {value: 'popular-week', label: 'Haftanın'},
-    ]},
-];
 
 export default function DiscoverSort({value, onChange, disabled, weeklyAvailable}) {
     const [open, setOpen] = useState(false);

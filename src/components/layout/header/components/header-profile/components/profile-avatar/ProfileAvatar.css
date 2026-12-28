@@ -1,0 +1,12 @@
+@layer components {
+    .header-profile__avatar {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: 50%;
+        background: var(--color-accent);
+        color: var(--color-text-on-accent);
+    }
+}
