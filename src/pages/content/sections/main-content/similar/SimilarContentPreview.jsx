@@ -9,15 +9,25 @@ export default function SimilarContentPreview({contentType, contentId}) {
     const [attempt, setAttempt] = useState(0);
     const loadSimilar = useCallback(
         (signal) => getSimilarContent(contentType, contentId, signal),
-        [contentType, contentId],
+        [contentType, contentId]
     );
-    const {ref, data: items, loading, failed} = useVisibleCatalogResource(
+    const {
+        ref,
+        data: items,
+        loading,
+        failed,
+    } = useVisibleCatalogResource(
         `similar:${contentType}:${contentId}:${attempt}`,
-        loadSimilar,
+        loadSimilar
     );
 
     return (
-        <section ref={ref} className="detail-similar-section" id="detail-similar" aria-labelledby="detail-similar-title">
+        <section
+            ref={ref}
+            className="detail-similar-section"
+            id="detail-similar"
+            aria-labelledby="detail-similar-title"
+        >
             <header>
                 <h2 id="detail-similar-title">Benzer İçerikler</h2>
             </header>
@@ -25,11 +35,23 @@ export default function SimilarContentPreview({contentType, contentId}) {
             {failed && (
                 <div>
                     <p role="alert">Benzer içerikler şu anda getirilemedi.</p>
-                    <Button onClick={() => setAttempt((current) => current + 1)} variant="secondary" size="small">Tekrar dene</Button>
+                    <Button
+                        onClick={() => setAttempt((current) => current + 1)}
+                        variant="secondary"
+                        size="small"
+                    >
+                        Tekrar dene
+                    </Button>
                 </div>
             )}
             {items?.length === 0 && <p>Benzer içerik bulunamadı.</p>}
-            {items?.length > 0 && <PreviewTiles items={items} contentType={contentType} />}
+            {items?.length > 0 && (
+                <PreviewTiles
+                    key={`${contentType}:${contentId}`}
+                    items={items}
+                    contentType={contentType}
+                />
+            )}
         </section>
     );
 }
