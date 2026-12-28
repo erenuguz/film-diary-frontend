@@ -1,8 +1,8 @@
 import ThemeToggle from '@/features/theme/components/theme-toggle/ThemeToggle';
-import LoginButton from '../account-buttons/login-button/LoginButton';
-import MobileToggle from '../mobile-toggle/MobileToggle';
-import SearchToggle from '../search-toggle/SearchToggle';
-import HeaderProfile from '../header-profile/HeaderProfile';
+import LoginButton from '../account/components/guest-buttons/login-button/LoginButton';
+import MobileToggle from './components/mobile-toggle/MobileToggle';
+import SearchToggle from '../search/components/search-toggle/SearchToggle';
+import HeaderProfile from '../account/components/profile/HeaderProfile';
 
 export default function MobileHeaderActions({
     isMenuOpen,

@@ -1,5 +1,5 @@
-import Nav from '../nav/Nav';
-import RegisterButton from '../account-buttons/register-button/RegisterButton';
+import Nav from '@/components/layout/header/components/nav/Nav';
+import RegisterButton from '@/components/layout/header/components/account/components/guest-buttons/register-button/RegisterButton';
 import './MobilePanel.css';
 
 export default function MobilePanel({onClose, showGuestActions}) {

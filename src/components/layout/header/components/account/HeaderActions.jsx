@@ -1,7 +1,7 @@
-import LoginButton from '../account-buttons/login-button/LoginButton';
-import RegisterButton from '../account-buttons/register-button/RegisterButton';
+import LoginButton from './components/guest-buttons/login-button/LoginButton';
+import RegisterButton from './components/guest-buttons/register-button/RegisterButton';
 import './HeaderActions.css';
-import HeaderProfile from '../header-profile/HeaderProfile';
+import HeaderProfile from './components/profile/HeaderProfile';
 
 export default function HeaderActions({user, showGuestActions}) {
     return (

@@ -1,5 +1,5 @@
 import Button from '@/components/ui/button/Button';
-import profileSections from '../../../../data/profileSections';
+import profileSections from '@/components/layout/header/data/profileSections';
 import './ProfileMenu.css';
 
 export default function ProfileMenu() {

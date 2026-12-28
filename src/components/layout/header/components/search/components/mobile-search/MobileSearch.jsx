@@ -1,4 +1,4 @@
-import HeaderSearch from '../header-search/HeaderSearch';
+import HeaderSearch from '../../HeaderSearch';
 import './MobileSearch.css';
 
 export default function MobileSearch({onClose}) {
