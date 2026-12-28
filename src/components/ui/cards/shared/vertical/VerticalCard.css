@@ -17,7 +17,8 @@
     .vertical-poster {
         position: relative;
         aspect-ratio: var(--content-card-poster-ratio);
-        border-radius: calc(var(--radius-md) - 1px) calc(var(--radius-md) - 1px) 0 0;
+        border-radius: calc(var(--radius-md) - 1px) calc(var(--radius-md) - 1px)
+            0 0;
         background: var(--content-card-poster-background);
         box-shadow: var(--content-card-poster-shadow);
     }
@@ -112,11 +113,6 @@
         stroke-width: var(--content-card-icon-stroke);
         stroke-linecap: round;
         stroke-linejoin: round;
-    }
-
-    .vertical-poster__favorite[aria-pressed='true'] svg {
-        fill: var(--color-imdb-yellow);
-        stroke: var(--color-imdb-yellow);
     }
 
     .vertical-poster__actions {
@@ -225,7 +221,8 @@
 
         .vertical-card:hover .vertical-poster__actions > :last-child,
         .vertical-poster:focus-within .vertical-poster__actions > :last-child {
-            animation: vertical-card-detail-enter var(--duration-normal) var(--ease-standard) both;
+            animation: vertical-card-detail-enter var(--duration-normal)
+                var(--ease-standard) both;
         }
 
         .vertical-card:hover .vertical-poster__link img {
@@ -235,8 +232,14 @@
     }
 
     @keyframes vertical-card-detail-enter {
-        from { opacity: 0; transform: translateY(5px); }
-        to { opacity: 1; transform: translateY(0); }
+        from {
+            opacity: 0;
+            transform: translateY(5px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
     }
 
     @media (hover: none) {

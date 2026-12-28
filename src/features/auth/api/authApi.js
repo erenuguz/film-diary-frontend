@@ -20,7 +20,7 @@ export async function registerUser(user) {
         throw new Error('Hesap oluşturulamadı. Lütfen tekrar dene.');
     }
 }
-async function getCsrfHeaders() {
+export async function getCsrfHeaders() {
     const response = await fetch('/api/auth/csrf');
 
     if (!response.ok) {
@@ -57,4 +57,14 @@ export async function getCurrentUser({signal} = {}) {
     }
 
     return response.json();
+}
+export async function logoutUser() {
+    const response = await fetch('/api/auth/logout', {
+        method: 'POST',
+        headers: await getCsrfHeaders(),
+    });
+
+    if (response.status !== 204) {
+        throw new Error('Çıkış yapılamadı. Lütfen tekrar dene.');
+    }
 }

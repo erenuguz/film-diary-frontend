@@ -25,6 +25,10 @@
         font-size: 0.875rem;
     }
 
+    .profile-popover__logout {
+        margin-top: 0.75rem;
+    }
+
     @media (max-width: 1024px) {
         .profile-popover {
             inset-inline: 1rem;

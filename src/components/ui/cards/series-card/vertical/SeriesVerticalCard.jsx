@@ -6,10 +6,17 @@ export default function SeriesVerticalCard({content, href, ...props}) {
     const facts = [
         formatSeriesYears(content),
         content.numberOfSeasons > 0 ? `${content.numberOfSeasons} sezon` : '',
-    ].filter(Boolean).join(' · ');
+    ]
+        .filter(Boolean)
+        .join(' · ');
 
     return (
-        <VerticalCardLayout content={content} href={href} {...props}>
+        <VerticalCardLayout
+            content={content}
+            href={href}
+            contentType="series"
+            {...props}
+        >
             <VerticalCardInfo content={content} href={href} facts={facts} />
         </VerticalCardLayout>
     );

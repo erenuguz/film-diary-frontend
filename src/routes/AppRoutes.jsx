@@ -10,15 +10,6 @@ export default function AppRoutes() {
         <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/discover" element={<DiscoverPage />} />
-            <Route
-                path="/login"
-                element={
-                    <StatusPage
-                        title="Giriş sayfası hazırlanıyor"
-                        description="Giriş ekranı henüz kullanıma hazır değil."
-                    />
-                }
-            />
             <Route path="/register" element={<RegisterPage />} />
             <Route
                 path="/about"

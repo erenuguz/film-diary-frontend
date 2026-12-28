@@ -1,0 +1,17 @@
+@layer components {
+    .card-favorite-button[aria-pressed='true'] svg {
+        fill: var(--color-imdb-yellow);
+        stroke: var(--color-imdb-yellow);
+    }
+
+    .card-favorite-feedback {
+        position: absolute;
+        inset: auto 0.5rem 0.5rem;
+        z-index: var(--content-card-control-z-index);
+        padding: 0.375rem 0.5rem;
+        border-radius: 0.375rem;
+        background: var(--color-background);
+        color: var(--color-text-primary);
+        font-size: 0.75rem;
+    }
+}

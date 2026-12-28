@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 import {AuthContext} from './AuthContext';
-import {getCurrentUser, loginUser} from './api/authApi';
+import {getCurrentUser, loginUser, logoutUser} from './api/authApi';
 
 export default function AuthProvider({children}) {
     const [user, setUser] = useState(null);
@@ -41,9 +41,14 @@ export default function AuthProvider({children}) {
         setUser(account);
         setStatus('ready');
     }
+    async function signOut() {
+        await logoutUser();
+        setUser(null);
+        setStatus('ready');
+    }
 
     return (
-        <AuthContext.Provider value={{user, status, signIn}}>
+        <AuthContext.Provider value={{user, status, signIn, signOut}}>
             {children}
         </AuthContext.Provider>
     );

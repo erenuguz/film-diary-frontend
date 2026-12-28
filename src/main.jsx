@@ -5,13 +5,16 @@ import './index.css';
 import App from './App.jsx';
 import ThemeProvider from './features/theme/ThemeProvider';
 import AuthProvider from './features/auth/AuthProvider';
+import FavoritesProvider from './features/favorites/FavoritesProvider';
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>
         <ThemeProvider>
             <BrowserRouter>
                 <AuthProvider>
-                    <App />
+                    <FavoritesProvider>
+                        <App />
+                    </FavoritesProvider>
                 </AuthProvider>
             </BrowserRouter>
         </ThemeProvider>

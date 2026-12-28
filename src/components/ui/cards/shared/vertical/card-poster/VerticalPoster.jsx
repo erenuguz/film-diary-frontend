@@ -9,17 +9,30 @@ export default function VerticalPoster({
     rating,
     voteCount,
     href,
-    favorite,
     listed,
-    onFavoriteToggle,
     onListToggle,
+    mediaType,
+    tmdbId,
 }) {
     return (
         <div className="vertical-poster">
-            <VerticalPosterImage title={title} posterUrl={posterUrl} href={href} />
+            <VerticalPosterImage
+                title={title}
+                posterUrl={posterUrl}
+                href={href}
+            />
             <CardRating rating={rating} voteCount={voteCount} />
-            <CardFavoriteButton title={title} className="vertical-poster__favorite" favorite={favorite} onToggle={onFavoriteToggle} />
-            <CardActions href={href} listed={listed} onListToggle={onListToggle} />
+            <CardFavoriteButton
+                title={title}
+                mediaType={mediaType}
+                tmdbId={tmdbId}
+                className="vertical-poster__favorite"
+            />
+            <CardActions
+                href={href}
+                listed={listed}
+                onListToggle={onListToggle}
+            />
         </div>
     );
 }
