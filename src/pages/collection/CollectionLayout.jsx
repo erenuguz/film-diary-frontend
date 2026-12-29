@@ -2,8 +2,7 @@ import {useContext} from 'react';
 import {Outlet} from 'react-router';
 import Button from '@/components/ui/button/Button';
 import {AuthContext} from '@/features/auth/AuthContext';
-import CollectionProfile from './components/collection-profile/CollectionProfile';
-import CollectionTabs from './components/collection-tabs/CollectionTabs';
+import CollectionHeader from './components/collection-header/CollectionHeader';
 import './CollectionLayout.css';
 
 export default function CollectionLayout() {
@@ -22,8 +21,7 @@ export default function CollectionLayout() {
             )}
             {user && (
                 <>
-                    <CollectionProfile displayName={user.displayName} />
-                    <CollectionTabs />
+                    <CollectionHeader displayName={user.displayName} />
                     <div className="collection-layout__content">
                         <Outlet />
                     </div>

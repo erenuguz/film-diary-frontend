@@ -3,11 +3,12 @@
         overflow-x: auto;
         overscroll-behavior-inline: contain;
         scrollbar-width: thin;
-        border-block-end: var(--border-width) solid var(--color-border);
+        min-width: 0;
     }
 
     .collection-tabs__list {
         display: flex;
+        justify-content: center;
         gap: var(--space-2);
         width: max-content;
         min-width: 100%;
@@ -22,20 +23,22 @@
         min-height: 44px;
         padding-inline: var(--space-3);
         border-block-end: 2px solid transparent;
-        color: var(--color-text-secondary);
+        color: var(--header-nav-link-color);
         font-size: var(--font-size-sm);
         font-weight: var(--font-weight-semibold);
         white-space: nowrap;
+        transition: color var(--header-nav-transition-duration) var(--ease-standard);
     }
 
-    .collection-tabs__link:hover {
-        color: var(--color-text-primary);
-        background: var(--color-surface-raised);
+    @media (hover: hover) {
+        .collection-tabs__link:hover {
+            color: var(--header-nav-link-hover-color);
+        }
     }
 
     .collection-tabs__link[aria-current='page'] {
         border-block-end-color: var(--color-accent);
-        color: var(--color-text-primary);
+        color: var(--header-nav-link-active-color);
     }
 
     .collection-tabs__link:focus-visible {

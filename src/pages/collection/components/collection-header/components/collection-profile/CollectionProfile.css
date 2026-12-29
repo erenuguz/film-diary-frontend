@@ -7,7 +7,7 @@
         align-items: center;
         gap: var(--space-3);
         min-width: 0;
-        padding-block: var(--space-3) var(--space-4);
+        padding-block: var(--space-2);
     }
 
     .collection-profile__name {
@@ -16,6 +16,8 @@
         color: var(--color-text-primary);
         font-size: var(--font-size-lg);
         font-weight: var(--font-weight-semibold);
-        overflow-wrap: anywhere;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 }

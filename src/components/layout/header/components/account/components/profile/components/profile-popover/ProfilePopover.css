@@ -1,5 +1,10 @@
 @layer components {
     .profile-popover {
+        --button-ghost-hover-background: transparent;
+        --button-ghost-active-background: transparent;
+        --button-ghost-text-color: var(--header-nav-link-color);
+        --button-ghost-hover-text-color: var(--header-nav-link-hover-color);
+
         position: fixed;
         position-anchor: --header-profile-trigger;
         inset: 5rem 1rem auto auto;
