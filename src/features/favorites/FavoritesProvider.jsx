@@ -8,6 +8,10 @@ export default function FavoritesProvider({children}) {
     const [snapshot, setSnapshot] = useState(null);
     const current = user && snapshot?.user === user ? snapshot : null;
     const status = user ? (current?.status ?? 'loading') : 'guest';
+    const favorites = current ? Array.from(current.keys, (key) => {
+        const [mediaType, tmdbId] = key.split(':');
+        return {mediaType, tmdbId: Number(tmdbId)};
+    }) : [];
 
     useEffect(() => {
         if (!user) return;
@@ -59,7 +63,7 @@ export default function FavoritesProvider({children}) {
     }
 
     return (
-        <FavoritesContext.Provider value={{status, isFavorite, setFavorite}}>
+        <FavoritesContext.Provider value={{favorites, status, isFavorite, setFavorite}}>
             {children}
         </FavoritesContext.Provider>
     );

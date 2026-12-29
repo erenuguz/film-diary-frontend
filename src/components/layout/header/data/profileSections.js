@@ -1,11 +1,17 @@
+import collectionTabs from '@/features/collection/data/collectionTabs';
+
 const profileSections = [
     {
         title: 'Koleksiyonum',
-        items: ['Favorilerim', 'İzleme Listem', 'Günlüğüm', 'Listelerim'],
+        items: collectionTabs,
     },
     {
         title: 'Hesabım',
-        items: ['Profilim', 'Gruplarım', 'Hesap Ayarları'],
+        items: [
+            {label: 'Profilim'},
+            {label: 'Gruplarım'},
+            {label: 'Hesap Ayarları'},
+        ],
     },
 ];
 

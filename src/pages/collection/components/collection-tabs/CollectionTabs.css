@@ -1,0 +1,44 @@
+@layer components {
+    .collection-tabs {
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        scrollbar-width: thin;
+        border-block-end: var(--border-width) solid var(--color-border);
+    }
+
+    .collection-tabs__list {
+        display: flex;
+        gap: var(--space-2);
+        width: max-content;
+        min-width: 100%;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .collection-tabs__link {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding-inline: var(--space-3);
+        border-block-end: 2px solid transparent;
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-semibold);
+        white-space: nowrap;
+    }
+
+    .collection-tabs__link:hover {
+        color: var(--color-text-primary);
+        background: var(--color-surface-raised);
+    }
+
+    .collection-tabs__link[aria-current='page'] {
+        border-block-end-color: var(--color-accent);
+        color: var(--color-text-primary);
+    }
+
+    .collection-tabs__link:focus-visible {
+        outline-offset: calc(-1 * var(--focus-ring-width));
+    }
+}
