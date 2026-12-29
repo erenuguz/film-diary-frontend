@@ -1,6 +1,6 @@
 import './HeaderProfile.css';
 import Button from '@/components/ui/button/Button';
-import ProfileAvatar from './components/profile-avatar/ProfileAvatar';
+import ProfileAvatar from '@/features/auth/components/profile-avatar/ProfileAvatar';
 
 export default function HeaderProfile({displayName}) {
     return (
