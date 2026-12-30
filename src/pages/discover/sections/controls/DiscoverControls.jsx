@@ -1,7 +1,7 @@
 import ActiveFilters from './active-filters/ActiveFilters';
 import DiscoverFilterBar from './filters/DiscoverFilterBar';
 import DiscoverSort from './discover-sort/DiscoverSort';
-import DiscoverViewToggle from './discover-view-toggle/DiscoverViewToggle';
+import ViewToggle from '@/components/ui/view-toggle/ViewToggle';
 import './DiscoverControls.css';
 
 export default function DiscoverControls({filters, searching, view, onViewChange}) {
@@ -16,7 +16,7 @@ export default function DiscoverControls({filters, searching, view, onViewChange
                         disabled={searching}
                         weeklyAvailable={!filters.canClear}
                     />
-                    <DiscoverViewToggle value={view} onChange={onViewChange} />
+                    <ViewToggle value={view} onChange={onViewChange} />
                 </div>
             </div>
             {searching && (

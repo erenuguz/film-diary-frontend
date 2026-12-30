@@ -1,8 +1,8 @@
-import './DiscoverViewToggle.css';
+import './ViewToggle.css';
 
-export default function DiscoverViewToggle({value, onChange}) {
+export default function ViewToggle({value, onChange}) {
     return (
-        <div className="discover-view-toggle" role="group" aria-label="Sonuç görünümü">
+        <div className="view-toggle" role="group" aria-label="Sonuç görünümü">
             <button type="button" aria-label="Izgara görünümü" aria-pressed={value === 'grid'} onClick={() => onChange('grid')}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><rect x="14" y="14" width="6" height="6" rx="1" /></svg>
             </button>

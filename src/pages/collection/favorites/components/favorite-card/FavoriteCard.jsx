@@ -1,39 +1,41 @@
-import {useCallback, useState} from 'react';
+import {useCallback} from 'react';
 import Button from '@/components/ui/button/Button';
+import MovieHorizontalCard from '@/components/ui/cards/movie-card/horizontal/MovieHorizontalCard';
 import MovieVerticalCard from '@/components/ui/cards/movie-card/vertical/MovieVerticalCard';
+import SeriesHorizontalCard from '@/components/ui/cards/series-card/horizontal/SeriesHorizontalCard';
 import SeriesVerticalCard from '@/components/ui/cards/series-card/vertical/SeriesVerticalCard';
-import {getMovieDetails} from '@/features/catalog/api/movieApi';
-import {getSeriesDetails} from '@/features/catalog/api/seriesApi';
+import {getCardCredits} from '@/features/catalog/api/contentApi';
 import {useVisibleCatalogResource} from '@/features/catalog/hooks/useVisibleCatalogResource';
 import './FavoriteCard.css';
 
-export default function FavoriteCard({mediaType, tmdbId}) {
-    const [attempt, setAttempt] = useState(0);
-    const isSeries = mediaType === 'series';
-    const loadDetails = useCallback(
-        (signal) => (isSeries ? getSeriesDetails : getMovieDetails)(tmdbId, signal),
-        [isSeries, tmdbId],
+const cards = {
+    movie: {grid: MovieVerticalCard, list: MovieHorizontalCard, route: '/movies/'},
+    series: {grid: SeriesVerticalCard, list: SeriesHorizontalCard, route: '/series/'},
+};
+
+export default function FavoriteCard({item, view, onRetry}) {
+    const {mediaType, tmdbId, content, failed} = item;
+    const hasCredits = view === 'list' && Boolean(content);
+    const loadCredits = useCallback(
+        (signal) => getCardCredits(mediaType, tmdbId, signal),
+        [mediaType, tmdbId],
     );
-    const {ref, data, failed} = useVisibleCatalogResource(
-        [mediaType, tmdbId, attempt].join(':'),
-        loadDetails,
+    const {ref, data: credits, failed: creditsFailed} = useVisibleCatalogResource(
+        hasCredits ? mediaType + ':' + tmdbId : null,
+        loadCredits,
     );
-    const Card = isSeries ? SeriesVerticalCard : MovieVerticalCard;
-    const href = (isSeries ? '/series/' : '/movies/') + tmdbId;
+    const card = cards[mediaType];
+    const Card = card[view];
 
     return (
         <li ref={ref} className="favorite-card">
-            {data ? (
-                <Card content={data} href={href} />
+            {content ? (
+                <Card content={content} href={card.route + tmdbId} credits={credits} failed={creditsFailed} />
             ) : (
                 <div className="favorite-card__status">
                     <p>{failed ? 'İçerik bilgileri alınamadı.' : 'İçerik yükleniyor…'}</p>
                     {failed && (
-                        <Button
-                            onClick={() => setAttempt((value) => value + 1)}
-                            variant="secondary"
-                            size="small"
-                        >
+                        <Button onClick={() => onRetry(item)} variant="secondary" size="small">
                             Tekrar Dene
                         </Button>
                     )}

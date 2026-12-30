@@ -1,4 +1,4 @@
-import {useContext, useEffect, useState} from 'react';
+import {useContext, useEffect, useMemo, useState} from 'react';
 import {AuthContext} from '@/features/auth/AuthContext';
 import {FavoritesContext} from './FavoritesContext';
 import {getFavorites, updateFavorite} from './api/favoritesApi';
@@ -8,10 +8,10 @@ export default function FavoritesProvider({children}) {
     const [snapshot, setSnapshot] = useState(null);
     const current = user && snapshot?.user === user ? snapshot : null;
     const status = user ? (current?.status ?? 'loading') : 'guest';
-    const favorites = current ? Array.from(current.keys, (key) => {
+    const favorites = useMemo(() => current ? Array.from(current.keys, (key) => {
         const [mediaType, tmdbId] = key.split(':');
         return {mediaType, tmdbId: Number(tmdbId)};
-    }) : [];
+    }) : [], [current]);
 
     useEffect(() => {
         if (!user) return;
@@ -49,14 +49,11 @@ export default function FavoritesProvider({children}) {
         setSnapshot((previous) => {
             if (previous?.user !== user) return previous;
 
-            const keys = new Set(previous.keys);
-            const key = `${mediaType}:${tmdbId}`;
+            const key = mediaType + ':' + tmdbId;
+            if (favorite === previous.keys.has(key)) return previous;
 
-            if (favorite) {
-                keys.add(key);
-            } else {
-                keys.delete(key);
-            }
+            const keys = favorite ? new Set([key, ...previous.keys]) : new Set(previous.keys);
+            if (!favorite) keys.delete(key);
 
             return {...previous, keys};
         });
