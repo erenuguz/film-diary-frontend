@@ -1,5 +1,6 @@
 import {useAppearance} from '@/features/settings/appearance/AppearanceContext';
 import {useState} from 'react';
+import DiscoverComments from './sections/comments/DiscoverComments';
 import DiscoverControls from './sections/controls/DiscoverControls';
 import DiscoverHeading from './sections/heading/DiscoverHeading';
 import DiscoverResults from './sections/results/DiscoverResults';
@@ -58,6 +59,7 @@ function DiscoverPageContent({initialCategory}) {
                     onClear={filters.clearFilters}
                     onPageChange={filters.changePage}
                 />
+                <DiscoverComments />
             </div>
         </section>
     );
