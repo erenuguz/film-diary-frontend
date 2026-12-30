@@ -1,16 +1,15 @@
 import Button from '@/components/ui/button/Button';
-import WatchlistButton from '@/features/watchlist/components/watchlist-button/WatchlistButton';
+import ListPicker from '@/features/lists/components/list-picker/ListPicker';
 
-export default function CardPanelActions({href, mediaType, tmdbId}) {
+export default function CardPanelActions({href, mediaType, tmdbId, posterUrl}) {
     return (
         <div className="card-side-panel__actions">
-            <WatchlistButton
+            <ListPicker
                 mediaType={mediaType}
                 tmdbId={tmdbId}
                 className="card-side-panel__list-button"
                 variant="secondary"
-                addLabel="Listeme ekle"
-                removeLabel="Listemde"
+                posterUrl={posterUrl}
             />
 
             <Button href={href} size="small" variant="secondary">

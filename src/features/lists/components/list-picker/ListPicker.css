@@ -1,0 +1,59 @@
+@layer components {
+    .list-picker {
+        position: fixed;
+        --list-picker-width: min(15rem, calc(100% - 1rem));
+        inset: auto;
+        left: clamp(0.5rem, calc(var(--list-picker-x) - var(--list-picker-width) / 2), calc(100% - var(--list-picker-width) - 0.5rem));
+        width: var(--list-picker-width);
+        max-height: min(22rem, calc(var(--list-picker-space) - 0.75rem));
+        margin: 0;
+        padding: var(--space-3);
+        overflow: auto;
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--radius-md);
+        background: var(--color-surface);
+        color: var(--color-text-primary);
+        box-shadow: var(--shadow-md);
+    }
+
+    .list-picker:popover-open {
+        display: grid;
+        gap: var(--space-2);
+    }
+
+    .list-picker[data-placement='below'] {
+        top: calc(var(--list-picker-edge) + var(--space-1));
+    }
+
+    .list-picker[data-placement='above'] {
+        bottom: calc(var(--list-picker-edge) + var(--space-1));
+    }
+
+    .list-picker__custom:not(:empty) {
+        display: grid;
+        padding-block-start: var(--space-2);
+        border-block-start: var(--border-width) solid var(--color-border);
+    }
+
+    .list-picker__option {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        min-height: 2.25rem;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+    }
+
+    .list-picker__option input {
+        flex: none;
+        accent-color: var(--color-accent);
+    }
+
+    .list-picker p {
+        font-size: var(--font-size-xs);
+    }
+
+    .list-picker p[role='alert'] {
+        color: var(--color-error);
+    }
+}

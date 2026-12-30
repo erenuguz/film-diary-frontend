@@ -6,11 +6,13 @@ import ContentPage from '@/pages/content/ContentPage';
 import RegisterPage from '@/pages/auth/register/RegisterPage';
 import collectionTabs from '@/features/collection/data/collectionTabs';
 import CollectionLayout from '@/pages/collection/CollectionLayout';
-import CollectionPlaceholder from '@/pages/collection/components/collection-placeholder/CollectionPlaceholder';
 import FavoritesPage from '@/pages/collection/favorites/FavoritesPage';
 import WatchlistPage from '@/pages/collection/watchlist/WatchlistPage';
 
-const collectionPages = {favorites: FavoritesPage, watchlist: WatchlistPage};
+import ListsPage from '@/pages/collection/lists/ListsPage';
+import ListDetailPage from '@/pages/collection/lists/detail/ListDetailPage';
+
+const collectionPages = {favorites: FavoritesPage, watchlist: WatchlistPage, lists: ListsPage};
 
 export default function AppRoutes() {
     return (
@@ -20,17 +22,18 @@ export default function AppRoutes() {
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/my" element={<CollectionLayout />}>
                 <Route index element={<Navigate to="favorites" replace />} />
-                {collectionTabs.map(({id, label, href}) => {
+                {collectionTabs.map(({id, href}) => {
                     const Page = collectionPages[id];
 
                     return (
                         <Route
                             key={id}
                             path={href}
-                            element={Page ? <Page /> : <CollectionPlaceholder title={label} />}
+                            element={<Page />}
                         />
                     );
                 })}
+                <Route path="lists/:listId" element={<ListDetailPage />} />
             </Route>
             <Route
                 path="/about"

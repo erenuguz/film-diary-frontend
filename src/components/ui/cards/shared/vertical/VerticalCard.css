@@ -215,6 +215,10 @@
             transform: translateY(-3px);
         }
 
+        .vertical-card:has(.list-picker:popover-open) {
+            transform: none;
+        }
+
         .vertical-card:hover .vertical-poster::after {
             opacity: 1;
         }

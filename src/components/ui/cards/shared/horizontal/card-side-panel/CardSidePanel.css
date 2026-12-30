@@ -54,7 +54,7 @@
         --button-hover-text-color: var(--color-accent);
     }
 
-    .card-side-panel__actions .card-side-panel__list-button[aria-pressed='true'] {
+    .card-side-panel__actions .card-side-panel__list-button[data-listed='true'] {
         --button-background: color-mix(in srgb, var(--color-accent) 27%, transparent);
     }
 

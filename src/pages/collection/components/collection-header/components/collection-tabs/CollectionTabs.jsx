@@ -8,7 +8,7 @@ export default function CollectionTabs() {
             <ul className="collection-tabs__list">
                 {collectionTabs.map(({id, label, href}) => (
                     <li key={id}>
-                        <NavLink className="collection-tabs__link" to={href} end>
+                        <NavLink className="collection-tabs__link" to={href} end={id !== 'lists'}>
                             {label}
                         </NavLink>
                     </li>

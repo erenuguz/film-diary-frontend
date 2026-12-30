@@ -1,0 +1,145 @@
+import {useContext, useId, useRef, useState} from 'react';
+import Button from '@/components/ui/button/Button';
+import {AuthContext} from '@/features/auth/AuthContext';
+import {WatchlistContext} from '@/features/watchlist/WatchlistContext';
+import {ListsContext} from '../../ListsContext';
+import {isSameListItem} from '../../data/listStorage';
+import ListEditor from '../list-editor/ListEditor';
+import './ListPicker.css';
+
+export default function ListPicker({mediaType, tmdbId, posterUrl, variant, className}) {
+    const {user, status} = useContext(AuthContext);
+    const watchlist = useContext(WatchlistContext);
+    const {lists, createList, setListItem} = useContext(ListsContext);
+    const [editing, setEditing] = useState(false);
+    const [error, setError] = useState('');
+    const pickerId = useId();
+    const triggerRef = useRef(null);
+    const pickerRef = useRef(null);
+
+    if (!user) {
+        return (
+            <Button
+                size="small"
+                variant={variant}
+                className={className}
+                popoverTarget="header-login-popover"
+                disabled={status === 'loading'}
+            >
+                Listeye ekle
+            </Button>
+        );
+    }
+
+    const item = {mediaType, tmdbId: Number(tmdbId), posterUrl: posterUrl ?? null};
+    const inWatchlist = watchlist.hasItem(mediaType, item.tmdbId);
+    const pending = watchlist.isPending(mediaType, item.tmdbId);
+    const memberships = new Set(lists.filter((list) =>
+        list.items.some((entry) => isSameListItem(entry, item)),
+    ).map((list) => list.id));
+
+    const isListed = inWatchlist || memberships.size > 0;
+
+    async function toggleWatchlist(included) {
+        setError('');
+
+        try {
+            await watchlist.setItem(mediaType, item.tmdbId, included);
+        } catch {
+            setError('İzleme listesi güncellenemedi. Tekrar dene.');
+        }
+    }
+
+    function toggleList(id, included) {
+        setError('');
+
+        try {
+            setListItem(id, item, included);
+        } catch (failure) {
+            setError(failure.message);
+        }
+    }
+
+    function positionPicker(event) {
+        const anchor = event.currentTarget.getBoundingClientRect();
+        const picker = pickerRef.current;
+        const spaceBelow = window.innerHeight - anchor.bottom;
+        const openAbove = spaceBelow < 220 && anchor.top > spaceBelow;
+        const availableSpace = openAbove ? anchor.top : spaceBelow;
+
+        picker.dataset.placement = openAbove ? 'above' : 'below';
+        picker.style.setProperty('--list-picker-x', `${anchor.left + anchor.width / 2}px`);
+        picker.style.setProperty('--list-picker-edge', `${openAbove ? window.innerHeight - anchor.top : anchor.bottom}px`);
+        picker.style.setProperty('--list-picker-space', `${availableSpace}px`);
+        setError('');
+    }
+
+    function openEditor() {
+        pickerRef.current.hidePopover();
+        setEditing(true);
+    }
+
+    return (
+        <>
+            <Button
+                ref={triggerRef}
+                size="small"
+                variant={variant}
+                className={className}
+                popoverTarget={pickerId}
+                aria-controls={pickerId}
+                data-listed={isListed}
+                onClick={positionPicker}
+            >
+                {isListed ? '✓ Listelerde' : 'Listeye ekle'}
+            </Button>
+            <div
+                ref={pickerRef}
+                id={pickerId}
+                className="list-picker"
+                popover="auto"
+                role="group"
+                aria-label="İçeriğin listeleri"
+            >
+                <label className="list-picker__option">
+                    <input
+                        type="checkbox"
+                        checked={inWatchlist}
+                        disabled={watchlist.status !== 'ready' || pending}
+                        onChange={(event) => toggleWatchlist(event.target.checked)}
+                    />
+                    İzleme Listem
+                </label>
+                {watchlist.status === 'error' && <p role="status">İzleme listesi yüklenemedi.</p>}
+                <div className="list-picker__custom">
+                    {lists.map((list) => (
+                        <label key={list.id} className="list-picker__option">
+                            <input
+                                type="checkbox"
+                                checked={memberships.has(list.id)}
+                                onChange={(event) => toggleList(list.id, event.target.checked)}
+                            />
+                            {list.name}
+                        </label>
+                    ))}
+                </div>
+                {error && <p role="alert">{error}</p>}
+                <Button size="small" variant="secondary" onClick={openEditor}>+ Yeni liste</Button>
+            </div>
+            {editing && (
+                <ListEditor
+                    submitLabel="Oluştur ve ekle"
+                    onClose={() => {
+                        setEditing(false);
+                        triggerRef.current?.focus();
+                    }}
+                    onSave={(fields) => {
+                        createList(fields, item);
+                        setEditing(false);
+                        triggerRef.current?.focus();
+                    }}
+                />
+            )}
+        </>
+    );
+}

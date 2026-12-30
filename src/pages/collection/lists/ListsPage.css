@@ -1,0 +1,24 @@
+@layer components {
+    .lists-page__heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: var(--space-3);
+        width: 100%;
+    }
+
+    .lists-page__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+        gap: var(--space-4);
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .lists-page p[role='alert'] {
+        color: var(--color-error);
+    }
+}

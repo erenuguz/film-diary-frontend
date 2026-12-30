@@ -1,14 +1,13 @@
 import Button from '@/components/ui/button/Button';
-import WatchlistButton from '@/features/watchlist/components/watchlist-button/WatchlistButton';
+import ListPicker from '@/features/lists/components/list-picker/ListPicker';
 
-export default function CardActions({href, mediaType, tmdbId}) {
+export default function CardActions({href, mediaType, tmdbId, posterUrl}) {
     return (
         <div className="vertical-poster__actions">
-            <WatchlistButton
+            <ListPicker
                 mediaType={mediaType}
                 tmdbId={tmdbId}
-                addLabel="Listene ekle"
-                removeLabel="✓ Listende"
+                posterUrl={posterUrl}
             />
             <Button href={href} variant="secondary" size="small">
                 Detay

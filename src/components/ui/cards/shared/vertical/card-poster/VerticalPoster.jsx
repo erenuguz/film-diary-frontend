@@ -28,6 +28,7 @@ export default function VerticalPoster({
             />
             <CardActions
                 href={href}
+                posterUrl={posterUrl}
                 mediaType={mediaType}
                 tmdbId={tmdbId}
             />

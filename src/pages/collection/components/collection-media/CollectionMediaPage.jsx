@@ -8,7 +8,7 @@ import './CollectionMediaPage.css';
 
 const initialFilters = {mediaType: 'all', query: '', genres: [], sort: 'added-newest'};
 
-export default function CollectionMediaPage({entries, status, title, searchLabel, emptyMessage, renderUnavailableAction}) {
+export default function CollectionMediaPage({entries, status, title, description, headingAction, searchLabel, emptyMessage, renderUnavailableAction}) {
     const [filters, setFilters] = useState(initialFilters);
     const [view, setView] = useState('grid');
     const {items, retry} = useCollectionMediaDetails(entries);
@@ -45,7 +45,9 @@ export default function CollectionMediaPage({entries, status, title, searchLabel
 
     return (
         <section className="collection-page" aria-labelledby="collection-media-page-title">
+            {headingAction}
             <h1 id="collection-media-page-title">{title}</h1>
+            {description && <p>{description}</p>}
             {status === 'loading' && <p role="status">Liste yükleniyor…</p>}
             {status === 'error' && <p role="alert">Liste yüklenemedi.</p>}
             {status === 'ready' && (

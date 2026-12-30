@@ -1,0 +1,89 @@
+@layer components {
+    .list-card {
+        position: relative;
+        min-width: 0;
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--radius-md);
+        background: var(--color-surface);
+    }
+
+    .list-card:focus-within,
+    .list-card:hover {
+        border-color: var(--color-border-strong);
+    }
+
+    .list-card__link {
+        display: block;
+    }
+
+    .list-card__art {
+        display: grid;
+        height: clamp(6rem, 15vw, 10rem);
+        place-items: center;
+        overflow: hidden;
+        border-radius: var(--radius-md) var(--radius-md) 0 0;
+        background: var(--content-card-poster-background);
+        color: var(--color-text-muted);
+    }
+
+    .list-card__art[data-has-posters='true'] {
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+        align-items: stretch;
+    }
+
+    .list-card__art img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 30%;
+    }
+
+    .list-card__art svg {
+        width: 2rem;
+    }
+
+    .list-card__info {
+        display: grid;
+        gap: var(--space-1);
+        padding: var(--space-3);
+        padding-inline-end: var(--space-8);
+        overflow-wrap: anywhere;
+    }
+
+    .list-card__info p {
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-sm);
+    }
+
+    .list-card__actions {
+        position: absolute;
+        inset: auto var(--space-2) var(--space-2) auto;
+    }
+
+    .list-card__actions summary {
+        display: grid;
+        width: 2rem;
+        height: 2rem;
+        place-items: center;
+        list-style: none;
+        cursor: pointer;
+    }
+
+    .list-card__actions summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .list-card__actions > div {
+        position: absolute;
+        z-index: 1;
+        inset: 100% 0 auto auto;
+        display: grid;
+        gap: var(--space-2);
+        padding: var(--space-2);
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--radius-md);
+        background: var(--color-surface);
+        box-shadow: var(--shadow-md);
+    }
+}

@@ -7,6 +7,7 @@ import ThemeProvider from './features/theme/ThemeProvider';
 import AuthProvider from './features/auth/AuthProvider';
 import FavoritesProvider from './features/favorites/FavoritesProvider';
 import WatchlistProvider from './features/watchlist/WatchlistProvider';
+import ListsProvider from './features/lists/ListsProvider';
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>
@@ -15,7 +16,9 @@ createRoot(document.getElementById('root')).render(
                 <AuthProvider>
                     <FavoritesProvider>
                         <WatchlistProvider>
-                            <App />
+                            <ListsProvider>
+                                <App />
+                            </ListsProvider>
                         </WatchlistProvider>
                     </FavoritesProvider>
                 </AuthProvider>
