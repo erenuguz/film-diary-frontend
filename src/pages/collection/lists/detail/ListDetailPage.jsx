@@ -11,15 +11,22 @@ function renderUnavailableAction({mediaType, tmdbId, posterUrl}) {
 
 export default function ListDetailPage() {
     const {listId} = useParams();
-    const {lists} = useContext(ListsContext);
+    const {lists, status, retry} = useContext(ListsContext);
     const list = lists.find(({id}) => id === listId);
     const backButton = <Button href="/my/lists" variant="secondary" size="small">← Listelerim</Button>;
 
-    if (!list) {
+    if (status !== 'ready' || !list) {
         return (
             <section className="collection-page">
                 {backButton}
-                <h1>Liste bulunamadı</h1>
+                {status === 'ready' && <h1>Liste bulunamadı</h1>}
+                {status === 'loading' && <p role="status">Liste yükleniyor…</p>}
+                {status === 'error' && (
+                    <>
+                        <p role="alert">Liste yüklenemedi.</p>
+                        <Button variant="secondary" onClick={retry}>Tekrar Dene</Button>
+                    </>
+                )}
             </section>
         );
     }

@@ -2,7 +2,7 @@ import {Link} from 'react-router';
 import Button from '@/components/ui/button/Button';
 import './ListCard.css';
 
-export default function ListCard({list, onEdit, onDelete}) {
+export default function ListCard({list, onEdit, onDelete, deleting}) {
     const posters = list.items.filter(({posterUrl}) => posterUrl).slice(0, 4);
 
     return (
@@ -30,7 +30,7 @@ export default function ListCard({list, onEdit, onDelete}) {
                         event.currentTarget.closest('details').open = false;
                         onEdit(list);
                     }}>Düzenle</Button>
-                    <Button size="small" variant="secondary" onClick={() => onDelete(list)}>Sil</Button>
+                    <Button size="small" variant="secondary" onClick={() => onDelete(list)} disabled={deleting}>Sil</Button>
                 </div>
             </details>
         </li>

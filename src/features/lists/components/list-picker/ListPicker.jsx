@@ -3,14 +3,14 @@ import Button from '@/components/ui/button/Button';
 import {AuthContext} from '@/features/auth/AuthContext';
 import {WatchlistContext} from '@/features/watchlist/WatchlistContext';
 import {ListsContext} from '../../ListsContext';
-import {isSameListItem} from '../../data/listStorage';
+import {isSameListItem} from '../../data/listItem';
 import ListEditor from '../list-editor/ListEditor';
 import './ListPicker.css';
 
 export default function ListPicker({mediaType, tmdbId, posterUrl, variant, className}) {
     const {user, status} = useContext(AuthContext);
     const watchlist = useContext(WatchlistContext);
-    const {lists, createList, setListItem} = useContext(ListsContext);
+    const {lists, status: listsStatus, retry, createList, setListItem, isItemPending} = useContext(ListsContext);
     const [editing, setEditing] = useState(false);
     const [error, setError] = useState('');
     const pickerId = useId();
@@ -50,11 +50,11 @@ export default function ListPicker({mediaType, tmdbId, posterUrl, variant, class
         }
     }
 
-    function toggleList(id, included) {
+    async function toggleList(id, included) {
         setError('');
 
         try {
-            setListItem(id, item, included);
+            await setListItem(id, item, included);
         } catch (failure) {
             setError(failure.message);
         }
@@ -117,14 +117,22 @@ export default function ListPicker({mediaType, tmdbId, posterUrl, variant, class
                             <input
                                 type="checkbox"
                                 checked={memberships.has(list.id)}
+                                disabled={isItemPending(list.id, item)}
                                 onChange={(event) => toggleList(list.id, event.target.checked)}
                             />
                             {list.name}
                         </label>
                     ))}
                 </div>
+                {listsStatus === 'loading' && <p role="status">Listeler yükleniyor…</p>}
+                {listsStatus === 'error' && (
+                    <>
+                        <p role="alert">Özel listeler yüklenemedi.</p>
+                        <Button size="small" variant="secondary" onClick={retry}>Tekrar Dene</Button>
+                    </>
+                )}
                 {error && <p role="alert">{error}</p>}
-                <Button size="small" variant="secondary" onClick={openEditor}>+ Yeni liste</Button>
+                <Button size="small" variant="secondary" onClick={openEditor} disabled={listsStatus !== 'ready'}>+ Yeni liste</Button>
             </div>
             {editing && (
                 <ListEditor
@@ -133,8 +141,8 @@ export default function ListPicker({mediaType, tmdbId, posterUrl, variant, class
                         setEditing(false);
                         triggerRef.current?.focus();
                     }}
-                    onSave={(fields) => {
-                        createList(fields, item);
+                    onSave={async (fields) => {
+                        await createList(fields, item);
                         setEditing(false);
                         triggerRef.current?.focus();
                     }}

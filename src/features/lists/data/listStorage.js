@@ -1,34 +1,28 @@
-const emptyLists = [];
+import {importLists} from '../api/listsApi';
 
-export function listStorageKey(userId) {
-    return `film-diary:user-lists:v1:${userId}`;
-}
-
-export function readListSnapshot(key) {
+function getLegacySnapshot(key) {
     try {
-        return window.localStorage.getItem(key);
+        const raw = window.localStorage.getItem(key);
+        const lists = JSON.parse(raw);
+        return Array.isArray(lists) && lists.length ? {raw, lists} : null;
     } catch {
         return null;
     }
 }
 
-export function parseLists(snapshot) {
-    try {
-        const lists = JSON.parse(snapshot);
-        return Array.isArray(lists) ? lists : emptyLists;
-    } catch {
-        return emptyLists;
-    }
-}
+export async function migrateLocalLists(userId, signal) {
+    const key = `film-diary:user-lists:v1:${userId}`;
+    const snapshot = getLegacySnapshot(key);
+    if (!snapshot) return;
 
-export function writeLists(key, lists) {
-    try {
-        window.localStorage.setItem(key, JSON.stringify(lists));
-    } catch {
-        throw new Error('Listeler tarayıcıya kaydedilemedi. Tekrar dene.');
-    }
-}
+    await importLists(snapshot.lists, signal);
+    if (signal.aborted) return;
 
-export function isSameListItem(first, second) {
-    return first.mediaType === second.mediaType && first.tmdbId === second.tmdbId;
+    try {
+        if (window.localStorage.getItem(key) === snapshot.raw) {
+            window.localStorage.removeItem(key);
+        }
+    } catch {
+        // The server already has these lists. A later retry can use the same IDs.
+    }
 }

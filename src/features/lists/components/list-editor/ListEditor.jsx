@@ -7,6 +7,7 @@ export default function ListEditor({list, submitLabel = 'Oluştur', onSave, onCl
     const dialogRef = useRef(null);
     const titleId = useId();
     const [error, setError] = useState('');
+    const [saving, setSaving] = useState(false);
 
     useEffect(() => {
         dialogRef.current.showModal();
@@ -17,8 +18,9 @@ export default function ListEditor({list, submitLabel = 'Oluştur', onSave, onCl
         onClose();
     }
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault();
+        if (saving) return;
         const form = new FormData(event.currentTarget);
         const name = form.get('name').trim();
         const description = form.get('description').trim();
@@ -28,11 +30,15 @@ export default function ListEditor({list, submitLabel = 'Oluştur', onSave, onCl
             return;
         }
 
+        setError('');
+        setSaving(true);
         try {
-            onSave({name, description});
+            await onSave({name, description});
             dialogRef.current?.close();
         } catch (failure) {
             setError(failure.message);
+        } finally {
+            setSaving(false);
         }
     }
 
@@ -43,7 +49,7 @@ export default function ListEditor({list, submitLabel = 'Oluştur', onSave, onCl
             aria-labelledby={titleId}
             onCancel={(event) => {
                 event.preventDefault();
-                closeEditor();
+                if (!saving) closeEditor();
             }}
         >
             <form onSubmit={handleSubmit}>
@@ -58,8 +64,8 @@ export default function ListEditor({list, submitLabel = 'Oluştur', onSave, onCl
                 </label>
                 {error && <p role="alert">{error}</p>}
                 <div className="list-editor__actions">
-                    <Button variant="secondary" onClick={closeEditor}>Vazgeç</Button>
-                    <Button type="submit">{submitLabel}</Button>
+                    <Button variant="secondary" onClick={closeEditor} disabled={saving}>Vazgeç</Button>
+                    <Button type="submit" disabled={saving}>{saving ? 'Kaydediliyor…' : submitLabel}</Button>
                 </div>
             </form>
         </dialog>

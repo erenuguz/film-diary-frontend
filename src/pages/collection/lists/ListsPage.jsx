@@ -7,31 +7,35 @@ import ListCard from './components/list-card/ListCard';
 import './ListsPage.css';
 
 export default function ListsPage() {
-    const {lists, createList, editList, deleteList} = useContext(ListsContext);
+    const {lists, status, retry, createList, editList, deleteList} = useContext(ListsContext);
     const [editing, setEditing] = useState(null);
     const [error, setError] = useState('');
+    const [deleting, setDeleting] = useState(null);
     const navigate = useNavigate();
 
-    function saveList(fields) {
+    async function saveList(fields) {
         if (editing.list) {
-            editList(editing.list.id, fields);
+            await editList(editing.list.id, fields);
             setEditing(null);
             return;
         }
 
-        const id = createList(fields);
+        const id = await createList(fields);
         setEditing(null);
         navigate(id);
     }
 
-    function removeList(list) {
-        if (!window.confirm(`“${list.name}” listesini silmek istiyor musun?`)) return;
+    async function removeList(list) {
+        if (deleting || !window.confirm(`“${list.name}” listesini silmek istiyor musun?`)) return;
 
         setError('');
+        setDeleting(list.id);
         try {
-            deleteList(list.id);
+            await deleteList(list.id);
         } catch (failure) {
             setError(failure.message);
+        } finally {
+            setDeleting(null);
         }
     }
 
@@ -42,13 +46,21 @@ export default function ListsPage() {
                 {lists.length > 0 && <Button onClick={() => setEditing({})}>+ Yeni liste</Button>}
             </div>
             {error && <p role="alert">{error}</p>}
-            {lists.length > 0 ? (
+            {status === 'loading' && <p role="status">Listeler yükleniyor…</p>}
+            {status === 'error' && (
+                <>
+                    <p role="alert">Listeler yüklenemedi.</p>
+                    <Button variant="secondary" onClick={retry}>Tekrar Dene</Button>
+                </>
+            )}
+            {status === 'ready' && lists.length > 0 && (
                 <ul className="lists-page__grid">
                     {lists.map((list) => (
-                        <ListCard key={list.id} list={list} onEdit={(list) => setEditing({list})} onDelete={removeList} />
+                        <ListCard key={list.id} list={list} onEdit={(list) => setEditing({list})} onDelete={removeList} deleting={deleting === list.id} />
                     ))}
                 </ul>
-            ) : (
+            )}
+            {status === 'ready' && lists.length === 0 && (
                 <>
                     <p>Henüz bir listen yok.</p>
                     <Button onClick={() => setEditing({})}>İlk listeni oluştur</Button>

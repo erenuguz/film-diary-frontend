@@ -1,70 +1,126 @@
-import {useCallback, useContext, useMemo, useSyncExternalStore} from 'react';
+import {useContext, useEffect, useRef, useState} from 'react';
 import {AuthContext} from '@/features/auth/AuthContext';
+import * as listsApi from './api/listsApi';
 import {ListsContext} from './ListsContext';
-import {isSameListItem, listStorageKey, parseLists, readListSnapshot, writeLists} from './data/listStorage';
+import {isSameListItem} from './data/listItem';
+import {migrateLocalLists} from './data/listStorage';
 
-const listsChanged = 'film-diary:lists-changed';
+const emptyLists = [];
 
 export default function ListsProvider({children}) {
     const {user} = useContext(AuthContext);
-    const storageKey = user ? listStorageKey(user.id) : null;
+    const [snapshot, setSnapshot] = useState(null);
+    const [attempt, setAttempt] = useState(0);
+    const itemRequests = useRef(new WeakMap());
+    const current = user && snapshot?.user === user && snapshot.attempt === attempt ? snapshot : null;
+    const lists = current?.lists ?? emptyLists;
+    const status = user ? current?.status ?? 'loading' : 'guest';
 
-    const subscribe = useCallback((notify) => {
-        if (!storageKey) return () => {};
+    useEffect(() => {
+        if (!user) return;
 
-        function onStorage(event) {
-            if (event.key === storageKey || event.key === null) notify();
+        const controller = new AbortController();
+        const {signal} = controller;
+
+        async function load() {
+            try {
+                await migrateLocalLists(user.id, signal);
+                const lists = await listsApi.getLists(signal);
+                if (!signal.aborted) {
+                    setSnapshot({user, attempt, signal, lists, status: 'ready', pending: new Set()});
+                }
+            } catch {
+                if (!signal.aborted) setSnapshot({user, attempt, status: 'error'});
+            }
         }
 
-        window.addEventListener('storage', onStorage);
-        window.addEventListener(listsChanged, onStorage);
-        return () => {
-            window.removeEventListener('storage', onStorage);
-            window.removeEventListener(listsChanged, onStorage);
-        };
-    }, [storageKey]);
-    const getSnapshot = useCallback(() => storageKey ? readListSnapshot(storageKey) : null, [storageKey]);
-    const snapshot = useSyncExternalStore(subscribe, getSnapshot);
-    const lists = useMemo(() => parseLists(snapshot), [snapshot]);
+        load();
+        return () => controller.abort();
+    }, [user, attempt]);
 
-    function updateLists(update) {
-        if (!storageKey) throw new Error('Listelerini değiştirmek için giriş yap.');
-
-        writeLists(storageKey, update(parseLists(readListSnapshot(storageKey))));
-        window.dispatchEvent(new StorageEvent(listsChanged, {key: storageKey}));
+    function retry() {
+        setAttempt((value) => value + 1);
     }
 
-    function createList(fields, firstItem) {
-        const id = window.crypto.randomUUID();
-        const list = {...fields, id, items: firstItem ? [firstItem] : []};
-        updateLists((previous) => [list, ...previous]);
-        return id;
+    function requireSignal() {
+        if (status !== 'ready') throw new Error('Listeler henüz yüklenmedi.');
+        current.signal.throwIfAborted();
+        return current.signal;
     }
 
-    function editList(id, fields) {
-        updateLists((previous) => previous.map((list) => list.id === id ? {...list, ...fields} : list));
+    function updateSnapshot(signal, update) {
+        setSnapshot((previous) => previous?.signal === signal && !signal.aborted ? update(previous) : previous);
     }
 
-    function deleteList(id) {
-        updateLists((previous) => previous.filter((list) => list.id !== id));
+    function updateLists(signal, update) {
+        updateSnapshot(signal, (previous) => ({...previous, lists: update(previous.lists)}));
     }
 
-    function setListItem(id, item, included) {
-        updateLists((previous) => previous.map((list) => {
-            if (list.id !== id) return list;
+    async function createList(fields, firstItem) {
+        const signal = requireSignal();
+        const list = await listsApi.createList(fields, firstItem, signal);
+        signal.throwIfAborted();
+        updateLists(signal, (previous) => [list, ...previous]);
+        return list.id;
+    }
 
-            const alreadyIncluded = list.items.some((entry) => isSameListItem(entry, item));
-            if (alreadyIncluded === included) return list;
+    async function editList(id, fields) {
+        const signal = requireSignal();
+        await listsApi.editList(id, fields, signal);
+        updateLists(signal, (previous) => previous.map((list) => list.id === id ? {...list, ...fields} : list));
+    }
 
-            const items = included
-                ? [item, ...list.items]
-                : list.items.filter((entry) => !isSameListItem(entry, item));
-            return {...list, items};
-        }));
+    async function deleteList(id) {
+        const signal = requireSignal();
+        await listsApi.deleteList(id, signal);
+        updateLists(signal, (previous) => previous.filter((list) => list.id !== id));
+    }
+
+    function itemKey(id, {mediaType, tmdbId}) {
+        return `${id}:${mediaType}:${tmdbId}`;
+    }
+
+    function isItemPending(id, item) {
+        return current?.pending?.has(itemKey(id, item)) ?? false;
+    }
+
+    async function setListItem(id, item, included) {
+        const signal = requireSignal();
+        const key = itemKey(id, item);
+        let pending = itemRequests.current.get(signal);
+        if (!pending) {
+            pending = new Set();
+            itemRequests.current.set(signal, pending);
+        }
+        if (pending.has(key)) return;
+
+        pending.add(key);
+        updateSnapshot(signal, (previous) => ({...previous, pending: new Set(previous.pending).add(key)}));
+        try {
+            await listsApi.setListItem(id, item, included, signal);
+            updateLists(signal, (previous) => previous.map((list) => {
+                if (list.id !== id) return list;
+
+                const alreadyIncluded = list.items.some((entry) => isSameListItem(entry, item));
+                if (alreadyIncluded === included) return list;
+
+                const items = included
+                    ? [item, ...list.items]
+                    : list.items.filter((entry) => !isSameListItem(entry, item));
+                return {...list, items};
+            }));
+        } finally {
+            pending.delete(key);
+            updateSnapshot(signal, (previous) => {
+                const updated = new Set(previous.pending);
+                updated.delete(key);
+                return {...previous, pending: updated};
+            });
+        }
     }
 
     return (
-        <ListsContext.Provider value={{lists, createList, editList, deleteList, setListItem}}>
+        <ListsContext.Provider value={{lists, status, retry, createList, editList, deleteList, setListItem, isItemPending}}>
             {children}
         </ListsContext.Provider>
     );
