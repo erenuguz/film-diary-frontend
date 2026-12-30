@@ -7,7 +7,7 @@ import {useFavoriteDetails} from './hooks/useFavoriteDetails';
 import {getFavoriteGenres, getFavoriteKey, getFavoriteResults} from './utils/favoriteResults';
 import './FavoritesPage.css';
 
-const initialFilters = {mediaType: 'all', query: '', genre: '', sort: 'newest'};
+const initialFilters = {mediaType: 'all', query: '', genres: [], sort: 'added-newest'};
 
 export default function FavoritesPage() {
     const {favorites, status} = useContext(FavoritesContext);
@@ -21,19 +21,27 @@ export default function FavoritesPage() {
     const mediaItems = items.filter(({mediaType}) =>
         filters.mediaType === 'all' || mediaType === filters.mediaType,
     );
-    const genres = getFavoriteGenres(mediaItems);
-    if (filters.genre && !genres.includes(filters.genre)) genres.push(filters.genre);
+    const genres = getFavoriteGenres(mediaItems, filters.genres);
     const results = getFavoriteResults(mediaItems, filters);
     const waitingForDetails = mediaItems.some(({content, failed}) => !content && !failed);
     const hasFailedDetails = mediaItems.some(({failed}) => failed);
-    const isFilteringDetails = Boolean(filters.query.trim() || filters.genre);
+    const isFilteringDetails = Boolean(filters.query.trim() || filters.genres.length);
     const layoutClass = view === 'list' ? 'favorites-page__list' : 'favorites-page__grid';
 
     function changeFilter(name, value) {
         setFilters((previous) => ({
             ...previous,
             [name]: value,
-            ...(name === 'mediaType' ? {genre: ''} : {}),
+            ...(name === 'mediaType' ? {genres: []} : {}),
+        }));
+    }
+
+    function toggleGenre(genre) {
+        setFilters((previous) => ({
+            ...previous,
+            genres: previous.genres.includes(genre)
+                ? previous.genres.filter((selected) => selected !== genre)
+                : [...previous.genres, genre],
         }));
     }
 
@@ -46,8 +54,10 @@ export default function FavoritesPage() {
                 <FavoritesToolbar
                     counts={counts}
                     genres={genres}
+                    genresLoading={waitingForDetails && genres.length === 0}
                     filters={filters}
                     onChange={changeFilter}
+                    onGenreToggle={toggleGenre}
                     view={view}
                     onViewChange={setView}
                 />

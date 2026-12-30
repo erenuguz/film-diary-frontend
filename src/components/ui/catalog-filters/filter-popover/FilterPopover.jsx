@@ -1,4 +1,5 @@
 import {useEffect, useId, useRef} from 'react';
+import './FilterPopover.css';
 
 export default function FilterPopover({
     label,

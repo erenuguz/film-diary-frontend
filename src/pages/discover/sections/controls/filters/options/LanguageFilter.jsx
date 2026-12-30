@@ -2,7 +2,7 @@ import {
     languageOptions,
     otherLanguageOptions,
 } from '@/pages/discover/data/discoverOptions';
-import '../../shared/choice-filter/ChoiceFilter.css';
+import '@/components/ui/catalog-filters/choice-options/ChoiceFilter.css';
 
 const languages = [...languageOptions, ...otherLanguageOptions];
 

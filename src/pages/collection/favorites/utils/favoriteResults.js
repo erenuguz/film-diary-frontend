@@ -8,32 +8,44 @@ function normalizeSearch(value) {
     return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replaceAll('ı', 'i');
 }
 
-export function getFavoriteGenres(items) {
-    return [...new Set(items.flatMap(({content}) => content?.genres ?? []))]
-        .sort(titles.compare);
+export function getFavoriteGenres(items, selectedGenres) {
+    const names = items.flatMap(({content}) => content?.genres ?? []);
+    return [...new Set([...names, ...selectedGenres])]
+        .sort(titles.compare)
+        .map((name) => ({id: name, name}));
 }
 
-export function getFavoriteResults(items, {mediaType, query, genre, sort}) {
+function compareReleaseDates(first, second, direction) {
+    const firstDate = first.content?.releaseDate || first.content?.firstAirDate;
+    const secondDate = second.content?.releaseDate || second.content?.firstAirDate;
+
+    if (!firstDate || !secondDate) {
+        return Number(Boolean(secondDate)) - Number(Boolean(firstDate));
+    }
+
+    return direction * firstDate.localeCompare(secondDate);
+}
+
+export function getFavoriteResults(items, {query, genres, sort}) {
     const search = normalizeSearch(query.trim());
-    const results = items.filter(({mediaType: type, content}) =>
-        (mediaType === 'all' || type === mediaType) &&
+    const results = items.filter(({content}) =>
         (!search || [content?.title, content?.originalTitle].some(
             (title) => title && normalizeSearch(title).includes(search),
         )) &&
-        (!genre || content?.genres.includes(genre)),
+        genres.every((genre) => content?.genres?.includes(genre)),
     );
 
     switch (sort) {
-        case 'oldest':
+        case 'added-oldest':
             return results.reverse();
-        case 'title':
-            return results.sort((first, second) => {
-                if (!first.content || !second.content) {
-                    return Number(Boolean(second.content)) - Number(Boolean(first.content));
-                }
-
-                return titles.compare(first.content.title, second.content.title);
-            });
+        case 'oldest':
+            return results.sort((first, second) => compareReleaseDates(first, second, 1));
+        case 'newest':
+            return results.sort((first, second) => compareReleaseDates(first, second, -1));
+        case 'rating-asc':
+            return results.sort((first, second) =>
+                (first.content?.rating ?? Infinity) - (second.content?.rating ?? Infinity),
+            );
         case 'rating':
             return results.sort((first, second) =>
                 (second.content?.rating ?? -1) - (first.content?.rating ?? -1),

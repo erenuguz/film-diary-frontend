@@ -1,5 +1,5 @@
 import DurationFilter from './options/DurationFilter';
-import FilterPopover from '../shared/filter-popover/FilterPopover';
+import FilterPopover from '@/components/ui/catalog-filters/filter-popover/FilterPopover';
 import GenreFilter from './options/genre-filter/GenreFilter';
 import HideWatchedFilter from './options/hide-watched-filter/HideWatchedFilter';
 import LanguageFilter from './options/LanguageFilter';

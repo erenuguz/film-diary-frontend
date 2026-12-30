@@ -1,17 +1,11 @@
 import Input from '@/components/ui/input/Input';
 import ViewToggle from '@/components/ui/view-toggle/ViewToggle';
-import {favoriteMediaTypes, favoriteSortOptions} from '../../data/favoriteControls';
+import CatalogSort from '@/components/ui/catalog-filters/catalog-sort/CatalogSort';
+import {favoriteMediaTypes, favoriteSortGroups} from '../../data/favoriteControls';
+import FavoriteGenreFilter from './components/favorite-genre-filter/FavoriteGenreFilter';
 import './FavoritesToolbar.css';
 
-function ToolbarSelect({className = '', ...props}) {
-    return (
-        <span className={['favorites-toolbar__select-wrap', className].filter(Boolean).join(' ')}>
-            <select className="favorites-toolbar__select" {...props} />
-        </span>
-    );
-}
-
-export default function FavoritesToolbar({counts, genres, filters, onChange, view, onViewChange}) {
+export default function FavoritesToolbar({counts, genres, genresLoading, filters, onChange, onGenreToggle, view, onViewChange}) {
     return (
         <div className="favorites-toolbar">
             <div className="favorites-toolbar__types" role="group" aria-label="İçerik türü">
@@ -41,33 +35,31 @@ export default function FavoritesToolbar({counts, genres, filters, onChange, vie
                 />
             </label>
 
-            <ToolbarSelect
-                aria-label="Tür"
-                value={filters.genre}
-                onChange={(event) => onChange('genre', event.target.value)}
-            >
-                <option value="">Tür</option>
-                {genres.map((genre) => <option key={genre}>{genre}</option>)}
-            </ToolbarSelect>
+            <FavoriteGenreFilter
+                genres={genres}
+                loading={genresLoading}
+                selectedGenres={filters.genres}
+                onToggle={onGenreToggle}
+            />
 
-            <ToolbarSelect
-                aria-label="İzleme durumu"
-                title="İzleme durumu henüz kullanılmıyor"
-                disabled
-            >
-                <option>İzleme durumu</option>
-            </ToolbarSelect>
+            <span className="favorites-toolbar__select-wrap">
+                <select
+                    className="favorites-toolbar__select"
+                    aria-label="İzleme durumu"
+                    title="İzleme durumu henüz kullanılmıyor"
+                    disabled
+                >
+                    <option>İzleme durumu</option>
+                </select>
+            </span>
 
-            <ToolbarSelect
-                className="favorites-toolbar__sort"
-                aria-label="Sıralama"
-                value={filters.sort}
-                onChange={(event) => onChange('sort', event.target.value)}
-            >
-                {favoriteSortOptions.map(({value, label}) => (
-                    <option key={value} value={value}>{label}</option>
-                ))}
-            </ToolbarSelect>
+            <div className="favorites-toolbar__sort">
+                <CatalogSort
+                    value={filters.sort}
+                    onChange={(value) => onChange('sort', value)}
+                    groups={favoriteSortGroups}
+                />
+            </div>
 
             <ViewToggle value={view} onChange={onViewChange} />
         </div>

@@ -1,44 +1,10 @@
 @layer components {
-    .discover-sort .discover-filter-popover__panel {
-        position: absolute;
-        inset-inline: auto 0;
-        width: var(--discover-filter-panel-wide-width);
-        margin-block-start: 0;
-        box-shadow: var(--shadow-md);
-    }
-
-    .discover-sort__groups {
-        display: grid;
-        gap: var(--space-2);
-    }
-
-    .discover-sort .discover-choice-options button:disabled {
-        cursor: default;
-        background: var(--color-surface-raised);
-        opacity: 0.6;
-    }
-
-    .discover-sort__note {
-        margin-block-start: var(--space-1);
-        color: var(--color-text-secondary);
-        font-size: var(--font-size-xs);
-    }
-
-    .discover-sort .discover-filter-trigger {
-        max-width: max(110px, 46vw);
-    }
-
-    .discover-sort__label {
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-
     @media (width < 768px) {
         .discover__view-controls:has(.discover-sort) {
             position: relative;
         }
 
-        .discover-sort .discover-filter-popover {
+        .discover__view-controls .discover-sort .discover-filter-popover {
             position: static;
         }
     }

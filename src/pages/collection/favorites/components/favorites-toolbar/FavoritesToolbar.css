@@ -142,4 +142,18 @@
             max-width: 100%;
         }
     }
+
+    @media (width < 768px) {
+        .favorites-toolbar {
+            position: relative;
+        }
+
+        .favorites-toolbar .discover-filter-popover {
+            position: static;
+        }
+
+        .favorites-toolbar .discover-filter-popover__panel {
+            max-width: 100%;
+        }
+    }
 }

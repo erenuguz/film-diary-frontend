@@ -1,5 +1,5 @@
-import FilterGroup from '../filter-group/FilterGroup';
-import './ChoiceFilter.css';
+import FilterGroup from '@/components/ui/catalog-filters/filter-group/FilterGroup';
+import '@/components/ui/catalog-filters/choice-options/ChoiceFilter.css';
 
 export default function ChoiceFilter({title, value, options, onChange, children}) {
     return (
