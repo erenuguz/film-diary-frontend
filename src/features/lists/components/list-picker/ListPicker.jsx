@@ -7,7 +7,7 @@ import {isSameListItem} from '../../data/listItem';
 import ListEditor from '../list-editor/ListEditor';
 import './ListPicker.css';
 
-export default function ListPicker({mediaType, tmdbId, posterUrl, variant, className}) {
+export default function ListPicker({mediaType, tmdbId, posterUrl, variant, className, menuTrigger}) {
     const {user, status} = useContext(AuthContext);
     const watchlist = useContext(WatchlistContext);
     const {lists, status: listsStatus, retry, createList, setListItem, isItemPending} = useContext(ListsContext);
@@ -23,10 +23,11 @@ export default function ListPicker({mediaType, tmdbId, posterUrl, variant, class
                 size="small"
                 variant={variant}
                 className={className}
+                aria-label={menuTrigger?.label}
                 popoverTarget="header-login-popover"
                 disabled={status === 'loading'}
             >
-                Listeye ekle
+                {menuTrigger?.icon ?? 'Listeye ekle'}
             </Button>
         );
     }
@@ -79,6 +80,33 @@ export default function ListPicker({mediaType, tmdbId, posterUrl, variant, class
         setEditing(true);
     }
 
+    const canToggleWatchlist = watchlist.status === 'ready' && !pending;
+    const customLists = (
+        <div className="list-picker__lists">
+            <div className="list-picker__custom">
+                {lists.map((list) => (
+                    <label key={list.id} className="list-picker__option">
+                        <input
+                            type="checkbox"
+                            checked={memberships.has(list.id)}
+                            disabled={isItemPending(list.id, item)}
+                            onChange={(event) => toggleList(list.id, event.target.checked)}
+                        />
+                        {list.name}
+                    </label>
+                ))}
+            </div>
+            {listsStatus === 'loading' && <p role="status">Listeler yükleniyor…</p>}
+            {listsStatus === 'error' && (
+                <>
+                    <p role="alert">Özel listeler yüklenemedi.</p>
+                    <Button size="small" variant="secondary" onClick={retry}>Tekrar Dene</Button>
+                </>
+            )}
+            <Button size="small" variant="secondary" onClick={openEditor} disabled={listsStatus !== 'ready'}>+ Yeni liste</Button>
+        </div>
+    );
+
     return (
         <>
             <Button
@@ -87,11 +115,11 @@ export default function ListPicker({mediaType, tmdbId, posterUrl, variant, class
                 variant={variant}
                 className={className}
                 popoverTarget={pickerId}
+                aria-label={menuTrigger?.label}
                 aria-controls={pickerId}
-                data-listed={isListed}
                 onClick={positionPicker}
             >
-                {isListed ? '✓ Listelerde' : 'Listeye ekle'}
+                {menuTrigger?.icon ?? (isListed ? '✓ Listelerde' : 'Listeye ekle')}
             </Button>
             <div
                 ref={pickerRef}
@@ -101,38 +129,34 @@ export default function ListPicker({mediaType, tmdbId, posterUrl, variant, class
                 role="group"
                 aria-label="İçeriğin listeleri"
             >
-                <label className="list-picker__option">
-                    <input
-                        type="checkbox"
-                        checked={inWatchlist}
-                        disabled={watchlist.status !== 'ready' || pending}
-                        onChange={(event) => toggleWatchlist(event.target.checked)}
-                    />
-                    İzleme Listem
-                </label>
-                {watchlist.status === 'error' && <p role="status">İzleme listesi yüklenemedi.</p>}
-                <div className="list-picker__custom">
-                    {lists.map((list) => (
-                        <label key={list.id} className="list-picker__option">
-                            <input
-                                type="checkbox"
-                                checked={memberships.has(list.id)}
-                                disabled={isItemPending(list.id, item)}
-                                onChange={(event) => toggleList(list.id, event.target.checked)}
-                            />
-                            {list.name}
-                        </label>
-                    ))}
-                </div>
-                {listsStatus === 'loading' && <p role="status">Listeler yükleniyor…</p>}
-                {listsStatus === 'error' && (
-                    <>
-                        <p role="alert">Özel listeler yüklenemedi.</p>
-                        <Button size="small" variant="secondary" onClick={retry}>Tekrar Dene</Button>
-                    </>
+                {menuTrigger ? (
+                    <button
+                        type="button"
+                        className="list-picker__menu-row"
+                        disabled={!canToggleWatchlist}
+                        onClick={() => toggleWatchlist(!inWatchlist)}
+                    >
+                        {inWatchlist ? 'İzleme listesinden çıkar' : 'İzleme listesine ekle'}
+                    </button>
+                ) : (
+                    <label className="list-picker__option">
+                        <input
+                            type="checkbox"
+                            checked={inWatchlist}
+                            disabled={!canToggleWatchlist}
+                            onChange={(event) => toggleWatchlist(event.target.checked)}
+                        />
+                        İzleme Listem
+                    </label>
                 )}
+                {watchlist.status === 'error' && <p role="status">İzleme listesi yüklenemedi.</p>}
+                {menuTrigger ? (
+                    <details className="list-picker__details">
+                        <summary className="list-picker__menu-row">Listelere ekle</summary>
+                        {customLists}
+                    </details>
+                ) : customLists}
                 {error && <p role="alert">{error}</p>}
-                <Button size="small" variant="secondary" onClick={openEditor} disabled={listsStatus !== 'ready'}>+ Yeni liste</Button>
             </div>
             {editing && (
                 <ListEditor

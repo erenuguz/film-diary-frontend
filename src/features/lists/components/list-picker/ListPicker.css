@@ -29,6 +29,44 @@
         bottom: calc(var(--list-picker-edge) + var(--space-1));
     }
 
+    .list-picker__lists {
+        display: grid;
+        gap: var(--space-2);
+    }
+
+    .list-picker__details .list-picker__custom:not(:empty) {
+        padding-block-start: 0;
+        border-block-start: 0;
+    }
+
+    .list-picker__menu-row {
+        width: 100%;
+        min-height: 2.25rem;
+        padding: var(--space-1) var(--space-2);
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--color-text-primary);
+        font: inherit;
+        font-size: var(--font-size-sm);
+        text-align: start;
+        cursor: pointer;
+    }
+
+    .list-picker__menu-row:hover:not(:disabled),
+    .list-picker__menu-row:focus-visible {
+        background: var(--color-surface-raised);
+    }
+
+    .list-picker__menu-row:disabled {
+        color: var(--color-text-muted);
+        cursor: default;
+    }
+
+    .list-picker__details[open] .list-picker__lists {
+        padding: var(--space-2);
+    }
+
     .list-picker__custom:not(:empty) {
         display: grid;
         padding-block-start: var(--space-2);

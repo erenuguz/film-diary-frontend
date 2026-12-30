@@ -28,13 +28,10 @@ export default function HorizontalCardLayout({
                 title={content.title}
                 posterUrl={content.posterUrl}
                 href={href}
-                mediaType={contentType}
-                tmdbId={content.id}
             />
             {children}
             <CardSidePanel
                 content={content}
-                href={href}
                 mediaType={contentType}
                 providers={credits?.providers ?? []}
             />

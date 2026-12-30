@@ -36,26 +36,11 @@
     }
 
     .card-side-panel__actions {
-        display: grid;
-        gap: var(--space-2);
+        justify-self: end;
     }
 
-    .card-side-panel__actions,
     .card-side-panel__platforms {
-        grid-column: 2;
-    }
-
-    .card-side-panel__actions .card-side-panel__list-button {
-        --button-background: color-mix(in srgb, var(--color-accent) 14%, transparent);
-        --button-hover-background: color-mix(in srgb, var(--color-accent) 23%, transparent);
-        --button-active-background: color-mix(in srgb, var(--color-accent) 30%, transparent);
-        --button-border-color: color-mix(in srgb, var(--color-accent) 38%, transparent);
-        --button-text-color: var(--color-accent);
-        --button-hover-text-color: var(--color-accent);
-    }
-
-    .card-side-panel__actions .card-side-panel__list-button[data-listed='true'] {
-        --button-background: color-mix(in srgb, var(--color-accent) 27%, transparent);
+        grid-column: 1 / -1;
     }
 
     @media (min-width: 1024px) {
@@ -68,9 +53,8 @@
             border-inline-start: var(--border-width) solid var(--color-border);
         }
 
-        .card-side-panel__actions,
-        .card-side-panel__platforms {
-            grid-column: 1;
+        .card-side-panel__actions {
+            grid-row: 1;
         }
     }
 }

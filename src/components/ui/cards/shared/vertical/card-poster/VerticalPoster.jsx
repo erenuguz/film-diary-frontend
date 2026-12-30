@@ -1,7 +1,6 @@
 import VerticalPosterImage from './card-image/VerticalPosterImage';
 import CardRating from './card-rating/CardRating';
-import CardFavoriteButton from '@/components/ui/cards/shared/card-favorite-button/CardFavoriteButton';
-import CardActions from './card-actions/CardActions';
+import CardActions from '../../card-actions/CardActions';
 
 export default function VerticalPoster({
     title,
@@ -20,17 +19,12 @@ export default function VerticalPoster({
                 href={href}
             />
             <CardRating rating={rating} voteCount={voteCount} />
-            <CardFavoriteButton
+            <CardActions
                 title={title}
                 mediaType={mediaType}
                 tmdbId={tmdbId}
-                className="vertical-poster__favorite"
-            />
-            <CardActions
-                href={href}
                 posterUrl={posterUrl}
-                mediaType={mediaType}
-                tmdbId={tmdbId}
+                className="vertical-poster__controls"
             />
         </div>
     );
