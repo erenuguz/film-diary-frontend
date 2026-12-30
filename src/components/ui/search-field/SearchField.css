@@ -1,5 +1,5 @@
 @layer components {
-    .discover-search-field {
+    .search-field {
         display: flex;
         align-items: center;
         flex: 1 1 auto;
@@ -13,17 +13,17 @@
         border-radius: var(--discover-search-radius);
         transition: border-color var(--duration-fast) var(--ease-standard);
     }
-    .discover-search-field:focus-within {
+    .search-field:focus-within {
         border-color: var(--discover-search-focus-border-color);
     }
-    .discover-search-field svg {
+    .search-field svg {
         flex-shrink: 0;
         width: var(--discover-search-icon-size);
         height: var(--discover-search-icon-size);
         color: var(--color-text-muted);
         stroke-width: var(--discover-search-icon-stroke-width);
     }
-    .discover-search-field .input {
+    .search-field .input {
         width: 100%;
         min-width: 0;
         min-height: 0;
@@ -33,7 +33,7 @@
         color: var(--color-text-primary);
         font-size: var(--discover-search-font-size);
     }
-    .discover-search-field input::placeholder {
+    .search-field input::placeholder {
         color: var(--color-text-muted);
         opacity: 1;
     }

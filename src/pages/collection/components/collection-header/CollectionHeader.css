@@ -5,16 +5,12 @@
         align-items: center;
         column-gap: var(--space-3);
         min-width: 0;
-        padding-inline: var(--space-4);
-        border: var(--border-width) solid var(--color-border);
-        border-radius: var(--radius-lg);
-        background: var(--color-surface);
+        border-block-end: var(--border-width) solid var(--color-border);
     }
 
     @media (max-width: 760px) {
         .collection-header {
             grid-template-columns: minmax(0, 1fr);
-            padding-inline: var(--space-3);
         }
     }
 }

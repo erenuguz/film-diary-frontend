@@ -160,7 +160,8 @@
         }
     }
     @media (min-width: 768px) {
-        .discover {
+        .discover,
+        .favorites-page {
             --discover-movie-grid-columns: 3;
             --discover-series-grid-columns: 3;
         }
@@ -171,6 +172,10 @@
     @media (min-width: 1024px) {
         .discover {
             --discover-padding-inline: 40px;
+        }
+
+        .discover,
+        .favorites-page {
             --discover-movie-grid-columns: 4;
             --discover-series-grid-columns: 4;
         }
@@ -181,6 +186,10 @@
     @media (min-width: 1280px) {
         .discover {
             --discover-padding-block-start: 48px;
+        }
+
+        .discover,
+        .favorites-page {
             --discover-movie-grid-columns: 5;
             --discover-series-grid-columns: 5;
         }
