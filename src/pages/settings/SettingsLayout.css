@@ -7,21 +7,6 @@
         padding: var(--app-header-space) var(--container-padding-inline) var(--space-10);
     }
 
-    .settings-layout__header {
-        display: grid;
-        justify-items: start;
-        gap: var(--space-4);
-        margin-block-end: var(--space-5);
-    }
-
-    .settings-layout__header h1 {
-        color: var(--section-header-title-color);
-        font-family: var(--section-header-title-font-family);
-        font-size: var(--section-header-title-font-size);
-        font-weight: var(--section-header-title-font-weight);
-        line-height: var(--section-header-title-line-height);
-    }
-
     .settings-layout__profile {
         --profile-avatar-size: 3rem;
         --profile-avatar-font-size: var(--font-size-xl);
@@ -30,6 +15,7 @@
         gap: var(--space-3);
         min-width: 0;
         width: 100%;
+        margin-block-end: var(--space-5);
         padding: var(--space-3) var(--space-4);
         border: var(--border-width) solid var(--color-border);
         border-radius: var(--radius-lg);
@@ -52,7 +38,7 @@
 
     .settings-layout__body {
         display: grid;
-        grid-template-columns: 12rem minmax(0, 1fr);
+        grid-template-columns: 13rem minmax(0, 1fr);
         align-items: start;
         gap: var(--space-5);
     }
@@ -74,10 +60,44 @@
         background: var(--color-surface);
     }
 
-    .settings-section h2 {
+    .settings-section h1 {
         color: var(--color-text-primary);
         font-size: var(--font-size-xl);
         font-weight: var(--font-weight-semibold);
+    }
+
+    .settings-section h2 {
+        color: var(--color-text-primary);
+        font-size: var(--font-size-md, 1rem);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .settings-section__note {
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-sm);
+    }
+
+    .settings-section__password,
+    .settings-section__password fieldset,
+    .settings-section__password label {
+        display: grid;
+        gap: var(--space-2);
+    }
+
+    .settings-section__password fieldset {
+        justify-items: start;
+        gap: var(--space-3);
+        max-inline-size: 28rem;
+        min-inline-size: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .settings-section__password label {
+        inline-size: 100%;
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-sm);
     }
 
     .settings-section__rows {

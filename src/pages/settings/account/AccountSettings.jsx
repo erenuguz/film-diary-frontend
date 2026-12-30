@@ -1,11 +1,18 @@
 import {useOutletContext} from 'react-router';
+import SettingsOptions from '../components/settings-options/SettingsOptions';
+
+const profileOptions = [
+    {label: 'Profil fotoğrafı', description: 'Profilinin yanında görünen fotoğrafı değiştir.', action: 'Değiştir'},
+    {label: 'Profil bilgileri', description: 'Görünen adını ve kullanıcı adını düzenle.', action: 'Düzenle'},
+    {label: 'E-posta adresi', description: 'Hesabına bağlı e-posta adresini güncelle.', action: 'Güncelle'},
+];
 
 export default function AccountSettings() {
     const {displayName, username, email} = useOutletContext();
 
     return (
         <section className="settings-section" aria-labelledby="account-settings-title">
-            <h2 id="account-settings-title">Hesap Ayarları</h2>
+            <h1 id="account-settings-title">Hesap Ayarları</h1>
             <dl className="settings-section__rows">
                 <div className="settings-section__row">
                     <dt>Görünen ad</dt>
@@ -20,6 +27,8 @@ export default function AccountSettings() {
                     <dd>{email}</dd>
                 </div>
             </dl>
+            <p className="settings-section__note">Profil bilgilerini düzenleme seçenekleri henüz kullanıma açık değil.</p>
+            <SettingsOptions title="Profili düzenle" options={profileOptions} />
         </section>
     );
 }

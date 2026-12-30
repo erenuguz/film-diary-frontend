@@ -8,6 +8,9 @@ import SettingsLayout from '@/pages/settings/SettingsLayout';
 import AccountSettings from '@/pages/settings/account/AccountSettings';
 import AppearanceSettings from '@/pages/settings/appearance/AppearanceSettings';
 import SessionSettings from '@/pages/settings/session/SessionSettings';
+import SecuritySettings from '@/pages/settings/security/SecuritySettings';
+import PreviewSettings from '@/pages/settings/PreviewSettings';
+import settingsSections from '@/pages/settings/data/settingsSections';
 import collectionTabs from '@/features/collection/data/collectionTabs';
 import CollectionLayout from '@/pages/collection/CollectionLayout';
 import FavoritesPage from '@/pages/collection/favorites/FavoritesPage';
@@ -28,7 +31,11 @@ export default function AppRoutes() {
                 <Route index element={<Navigate to="account" replace />} />
                 <Route path="account" element={<AccountSettings />} />
                 <Route path="appearance" element={<AppearanceSettings />} />
+                <Route path="security" element={<SecuritySettings />} />
                 <Route path="session" element={<SessionSettings />} />
+                {settingsSections.filter(({groups}) => groups).map(({path, label, groups}) => (
+                    <Route key={path} path={path} element={<PreviewSettings title={label} groups={groups} />} />
+                ))}
             </Route>
             <Route path="/my" element={<CollectionLayout />}>
                 <Route index element={<Navigate to="favorites" replace />} />

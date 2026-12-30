@@ -1,4 +1,11 @@
 import {useTheme} from '@/features/theme/useTheme';
+import SettingsOptions from '../components/settings-options/SettingsOptions';
+
+const displayOptions = [
+    {label: 'Afiş boyutu', description: 'Keşfet ve koleksiyon ekranlarında daha küçük veya daha büyük afişler kullan.', action: 'Seç'},
+    {label: 'Varsayılan kart görünümü', description: 'Keşfet açıldığında ızgara veya liste görünümünü kullan.', action: 'Seç'},
+    {label: 'Azaltılmış hareket', description: 'Afiş büyümesi ve sayfa geçişleri gibi animasyonları azalt.'},
+];
 
 const themes = [
     {value: 'light', label: 'Açık'},
@@ -11,7 +18,7 @@ export default function AppearanceSettings() {
 
     return (
         <section className="settings-section" aria-labelledby="appearance-settings-title">
-            <h2 id="appearance-settings-title">Görünüm</h2>
+            <h1 id="appearance-settings-title">Görünüm</h1>
             <fieldset className="settings-section__choice">
                 <legend>Tema</legend>
                 <div className="settings-section__theme-options">
@@ -29,6 +36,8 @@ export default function AppearanceSettings() {
                     ))}
                 </div>
             </fieldset>
+            <p className="settings-section__note">Aşağıdaki görünüm seçenekleri henüz kullanıma açık değil.</p>
+            <SettingsOptions title="Kartlar ve animasyonlar" options={displayOptions} />
         </section>
     );
 }
