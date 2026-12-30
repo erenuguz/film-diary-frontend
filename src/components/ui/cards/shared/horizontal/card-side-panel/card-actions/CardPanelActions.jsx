@@ -1,18 +1,17 @@
 import Button from '@/components/ui/button/Button';
+import WatchlistButton from '@/features/watchlist/components/watchlist-button/WatchlistButton';
 
-export default function CardPanelActions({href, listed, onListToggle}) {
+export default function CardPanelActions({href, mediaType, tmdbId}) {
     return (
         <div className="card-side-panel__actions">
-            <Button
+            <WatchlistButton
+                mediaType={mediaType}
+                tmdbId={tmdbId}
                 className="card-side-panel__list-button"
-                size="small"
                 variant="secondary"
-                disabled={!onListToggle}
-                aria-pressed={onListToggle ? Boolean(listed) : undefined}
-                onClick={onListToggle}
-            >
-                {listed ? 'Listemde' : 'Listeme ekle'}
-            </Button>
+                addLabel="Listeme ekle"
+                removeLabel="Listemde"
+            />
 
             <Button href={href} size="small" variant="secondary">
                 Detay

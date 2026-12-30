@@ -1,15 +1,15 @@
 import Input from '@/components/ui/input/Input';
 import ViewToggle from '@/components/ui/view-toggle/ViewToggle';
 import CatalogSort from '@/components/ui/catalog-filters/catalog-sort/CatalogSort';
-import {favoriteMediaTypes, favoriteSortGroups} from '../../data/favoriteControls';
-import FavoriteGenreFilter from './components/favorite-genre-filter/FavoriteGenreFilter';
-import './FavoritesToolbar.css';
+import {collectionMediaTypes, collectionSortGroups} from '../../data/collectionMediaControls';
+import CollectionGenreFilter from './components/collection-genre-filter/CollectionGenreFilter';
+import './CollectionMediaToolbar.css';
 
-export default function FavoritesToolbar({counts, genres, genresLoading, filters, onChange, onGenreToggle, view, onViewChange}) {
+export default function CollectionMediaToolbar({counts, genres, genresLoading, filters, searchLabel, onChange, onGenreToggle, view, onViewChange}) {
     return (
-        <div className="favorites-toolbar">
-            <div className="favorites-toolbar__types" role="group" aria-label="İçerik türü">
-                {favoriteMediaTypes.map(({value, label}) => (
+        <div className="collection-media-toolbar">
+            <div className="collection-media-toolbar__types" role="group" aria-label="İçerik türü">
+                {collectionMediaTypes.map(({value, label}) => (
                     <button
                         key={value}
                         type="button"
@@ -21,30 +21,30 @@ export default function FavoritesToolbar({counts, genres, genresLoading, filters
                 ))}
             </div>
 
-            <label className="favorites-toolbar__search">
+            <label className="collection-media-toolbar__search">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
                     <circle cx="10.5" cy="10.5" r="5.5" />
                     <path d="m15 15 4 4" strokeLinecap="round" />
                 </svg>
                 <Input
                     type="search"
-                    aria-label="Favorilerinde ara"
-                    placeholder="Favorilerinde ara…"
+                    aria-label={searchLabel}
+                    placeholder={searchLabel}
                     value={filters.query}
                     onChange={(event) => onChange('query', event.target.value)}
                 />
             </label>
 
-            <FavoriteGenreFilter
+            <CollectionGenreFilter
                 genres={genres}
                 loading={genresLoading}
                 selectedGenres={filters.genres}
                 onToggle={onGenreToggle}
             />
 
-            <span className="favorites-toolbar__select-wrap">
+            <span className="collection-media-toolbar__select-wrap">
                 <select
-                    className="favorites-toolbar__select"
+                    className="collection-media-toolbar__select"
                     aria-label="İzleme durumu"
                     title="İzleme durumu henüz kullanılmıyor"
                     disabled
@@ -53,11 +53,11 @@ export default function FavoritesToolbar({counts, genres, genresLoading, filters
                 </select>
             </span>
 
-            <div className="favorites-toolbar__sort">
+            <div className="collection-media-toolbar__sort">
                 <CatalogSort
                     value={filters.sort}
                     onChange={(value) => onChange('sort', value)}
-                    groups={favoriteSortGroups}
+                    groups={collectionSortGroups}
                 />
             </div>
 

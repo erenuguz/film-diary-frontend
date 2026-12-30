@@ -6,6 +6,7 @@ import App from './App.jsx';
 import ThemeProvider from './features/theme/ThemeProvider';
 import AuthProvider from './features/auth/AuthProvider';
 import FavoritesProvider from './features/favorites/FavoritesProvider';
+import WatchlistProvider from './features/watchlist/WatchlistProvider';
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>
@@ -13,7 +14,9 @@ createRoot(document.getElementById('root')).render(
             <BrowserRouter>
                 <AuthProvider>
                     <FavoritesProvider>
-                        <App />
+                        <WatchlistProvider>
+                            <App />
+                        </WatchlistProvider>
                     </FavoritesProvider>
                 </AuthProvider>
             </BrowserRouter>

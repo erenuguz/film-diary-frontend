@@ -1,9 +1,9 @@
 @layer components {
-    .favorite-card {
+    .collection-media-card {
         min-width: 0;
     }
 
-    .favorite-card__status {
+    .collection-media-card__status {
         display: grid;
         align-content: center;
         justify-items: center;

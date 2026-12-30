@@ -9,8 +9,6 @@ export default function VerticalPoster({
     rating,
     voteCount,
     href,
-    listed,
-    onListToggle,
     mediaType,
     tmdbId,
 }) {
@@ -30,8 +28,8 @@ export default function VerticalPoster({
             />
             <CardActions
                 href={href}
-                listed={listed}
-                onListToggle={onListToggle}
+                mediaType={mediaType}
+                tmdbId={tmdbId}
             />
         </div>
     );

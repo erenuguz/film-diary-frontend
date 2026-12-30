@@ -1,16 +1,15 @@
 import Button from '@/components/ui/button/Button';
+import WatchlistButton from '@/features/watchlist/components/watchlist-button/WatchlistButton';
 
-export default function CardActions({href, listed, onListToggle}) {
+export default function CardActions({href, mediaType, tmdbId}) {
     return (
         <div className="vertical-poster__actions">
-            <Button
-                size="small"
-                aria-pressed={listed}
-                onClick={onListToggle}
-                disabled={!onListToggle}
-            >
-                {listed ? '✓ Listende' : 'Listene ekle'}
-            </Button>
+            <WatchlistButton
+                mediaType={mediaType}
+                tmdbId={tmdbId}
+                addLabel="Listene ekle"
+                removeLabel="✓ Listende"
+            />
             <Button href={href} variant="secondary" size="small">
                 Detay
             </Button>

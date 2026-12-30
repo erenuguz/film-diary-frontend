@@ -1,5 +1,5 @@
 @layer components {
-    .favorites-page__grid {
+    .collection-media-page__grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
         align-items: start;
@@ -10,7 +10,7 @@
         list-style: none;
     }
 
-    .favorites-page__list {
+    .collection-media-page__list {
         display: grid;
         gap: var(--space-4);
         width: 100%;
@@ -20,7 +20,7 @@
     }
 
     @media (max-width: 600px) {
-        .favorites-page__grid {
+        .collection-media-page__grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
     }

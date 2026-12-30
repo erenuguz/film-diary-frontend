@@ -1,6 +1,6 @@
 const titles = new Intl.Collator('tr', {sensitivity: 'base'});
 
-export function getFavoriteKey({mediaType, tmdbId}) {
+export function getCollectionItemKey({mediaType, tmdbId}) {
     return mediaType + ':' + tmdbId;
 }
 
@@ -8,7 +8,7 @@ function normalizeSearch(value) {
     return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replaceAll('ı', 'i');
 }
 
-export function getFavoriteGenres(items, selectedGenres) {
+export function getCollectionGenres(items, selectedGenres) {
     const names = items.flatMap(({content}) => content?.genres ?? []);
     return [...new Set([...names, ...selectedGenres])]
         .sort(titles.compare)
@@ -26,7 +26,7 @@ function compareReleaseDates(first, second, direction) {
     return direction * firstDate.localeCompare(secondDate);
 }
 
-export function getFavoriteResults(items, {query, genres, sort}) {
+export function getCollectionResults(items, {query, genres, sort}) {
     const search = normalizeSearch(query.trim());
     const results = items.filter(({content}) =>
         (!search || [content?.title, content?.originalTitle].some(

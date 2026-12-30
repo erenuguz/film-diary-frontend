@@ -6,14 +6,14 @@ import SeriesHorizontalCard from '@/components/ui/cards/series-card/horizontal/S
 import SeriesVerticalCard from '@/components/ui/cards/series-card/vertical/SeriesVerticalCard';
 import {getCardCredits} from '@/features/catalog/api/contentApi';
 import {useVisibleCatalogResource} from '@/features/catalog/hooks/useVisibleCatalogResource';
-import './FavoriteCard.css';
+import './CollectionMediaCard.css';
 
 const cards = {
     movie: {grid: MovieVerticalCard, list: MovieHorizontalCard, route: '/movies/'},
     series: {grid: SeriesVerticalCard, list: SeriesHorizontalCard, route: '/series/'},
 };
 
-export default function FavoriteCard({item, view, onRetry}) {
+export default function CollectionMediaCard({item, view, onRetry, renderUnavailableAction}) {
     const {mediaType, tmdbId, content, failed} = item;
     const hasCredits = view === 'list' && Boolean(content);
     const loadCredits = useCallback(
@@ -28,17 +28,18 @@ export default function FavoriteCard({item, view, onRetry}) {
     const Card = card[view];
 
     return (
-        <li ref={ref} className="favorite-card">
+        <li ref={ref} className="collection-media-card">
             {content ? (
                 <Card content={content} href={card.route + tmdbId} credits={credits} failed={creditsFailed} />
             ) : (
-                <div className="favorite-card__status">
+                <div className="collection-media-card__status">
                     <p>{failed ? 'İçerik bilgileri alınamadı.' : 'İçerik yükleniyor…'}</p>
                     {failed && (
                         <Button onClick={() => onRetry(item)} variant="secondary" size="small">
                             Tekrar Dene
                         </Button>
                     )}
+                    {failed && renderUnavailableAction?.(item)}
                 </div>
             )}
         </li>
