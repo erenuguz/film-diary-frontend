@@ -1,17 +1,5 @@
 let resetFrame;
 
-export const themeStorageKey = 'film-diary-theme';
-
-export function readThemePreference() {
-    try {
-        const value = localStorage.getItem(themeStorageKey);
-        if (['light', 'dark', 'system'].includes(value)) return value;
-    } catch {
-        return 'light';
-    }
-    return 'light';
-}
-
 export function applyTheme(preference) {
     let theme = preference;
 

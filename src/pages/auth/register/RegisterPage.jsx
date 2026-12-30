@@ -3,6 +3,7 @@ import '../AuthPage.css';
 import Button from '@/components/ui/button/Button';
 import {useState} from 'react';
 import {registerUser} from '@/features/auth/api/authApi';
+import {displayNameMax, passwordMax, passwordMin, usernameHint, usernamePattern} from '@/features/auth/data/accountRules';
 
 export default function RegisterPage() {
     const [passwordError, setPasswordError] = useState('');
@@ -61,8 +62,8 @@ export default function RegisterPage() {
                         <Input
                             name="username"
                             autoComplete="username"
-                            pattern="[A-Za-z0-9_]{3,30}"
-                            title="3–30 karakter kullan. Yalnızca A–Z, a–z, rakam ve alt çizgi."
+                            pattern={usernamePattern}
+                            title={usernameHint}
                             required
                         />
                     </label>
@@ -72,6 +73,7 @@ export default function RegisterPage() {
                         <Input
                             name="displayName"
                             autoComplete="nickname"
+                            maxLength={displayNameMax}
                             required
                         />
                     </label>
@@ -93,8 +95,8 @@ export default function RegisterPage() {
                             name="password"
                             autoComplete="new-password"
                             required
-                            minLength={15}
-                            maxLength={128}
+                            minLength={passwordMin}
+                            maxLength={passwordMax}
                         />
                     </label>
 

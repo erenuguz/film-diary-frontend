@@ -9,6 +9,7 @@ import AccountSettings from '@/pages/settings/account/AccountSettings';
 import AppearanceSettings from '@/pages/settings/appearance/AppearanceSettings';
 import SessionSettings from '@/pages/settings/session/SessionSettings';
 import SecuritySettings from '@/pages/settings/security/SecuritySettings';
+import DataSettings from '@/pages/settings/data-export/DataSettings';
 import PreviewSettings from '@/pages/settings/PreviewSettings';
 import settingsSections from '@/pages/settings/data/settingsSections';
 import collectionTabs from '@/features/collection/data/collectionTabs';
@@ -33,6 +34,7 @@ export default function AppRoutes() {
                 <Route path="appearance" element={<AppearanceSettings />} />
                 <Route path="security" element={<SecuritySettings />} />
                 <Route path="session" element={<SessionSettings />} />
+                <Route path="data" element={<DataSettings />} />
                 {settingsSections.filter(({groups}) => groups).map(({path, label, groups}) => (
                     <Route key={path} path={path} element={<PreviewSettings title={label} groups={groups} />} />
                 ))}

@@ -1,7 +1,10 @@
-import Button from '@/components/ui/button/Button';
 import Input from '@/components/ui/input/Input';
+import {passwordMax, passwordMin} from '@/features/auth/data/accountRules';
+import {updatePassword} from '@/features/settings/api/settingsApi';
+import SettingsForm from '../components/settings-form/SettingsForm';
 import SettingsOptions from '../components/settings-options/SettingsOptions';
 import SettingsSection from '../components/settings-section/SettingsSection';
+import {useSettingsAction} from '../hooks/useSettingsAction';
 
 const securityOptions = [
     {label: 'İki adımlı doğrulama', description: 'Giriş sırasında şifrene ek bir doğrulama adımı kullan.'},
@@ -9,27 +12,42 @@ const securityOptions = [
 ];
 
 export default function SecuritySettings() {
+    const action = useSettingsAction();
+
+    async function save(fields, form) {
+        const currentPassword = fields.get('currentPassword');
+        const newPassword = fields.get('newPassword');
+
+        if (newPassword !== fields.get('confirmPassword')) {
+            throw new Error('Yeni şifreler eşleşmiyor.');
+        }
+        if (newPassword === currentPassword) {
+            throw new Error('Yeni şifre mevcut şifreden farklı olmalı.');
+        }
+
+        await updatePassword({currentPassword, newPassword});
+        form.reset();
+    }
+
     return (
         <SettingsSection title="Güvenlik">
-            <p className="settings-section__note">Bu güvenlik seçenekleri henüz kullanıma açık değil.</p>
-            <div className="settings-section__password">
-                <h2 id="password-settings-title">Şifreyi güncelle</h2>
-                <fieldset disabled aria-labelledby="password-settings-title">
-                    <label>
-                        Mevcut şifre
-                        <Input type="password" autoComplete="current-password" />
-                    </label>
-                    <label>
-                        Yeni şifre
-                        <Input type="password" autoComplete="new-password" />
-                    </label>
-                    <label>
-                        Yeni şifreyi tekrar gir
-                        <Input type="password" autoComplete="new-password" />
-                    </label>
-                    <Button variant="secondary" disabled>Şifreyi güncelle</Button>
-                </fieldset>
-            </div>
+            <h2>Şifre değişikliği</h2>
+            <SettingsForm onSave={save} action={action} submitLabel="Şifreyi güncelle">
+                <label>
+                    Mevcut şifre
+                    <Input name="currentPassword" type="password" autoComplete="current-password" maxLength={passwordMax} required />
+                </label>
+                <label>
+                    Yeni şifre
+                    <Input name="newPassword" type="password" autoComplete="new-password" minLength={passwordMin} maxLength={passwordMax} required />
+                </label>
+                <label>
+                    Yeni şifreyi tekrar gir
+                    <Input name="confirmPassword" type="password" autoComplete="new-password" maxLength={passwordMax} required />
+                </label>
+                <p className="settings-section__note">En az {passwordMin} karakter kullan.</p>
+            </SettingsForm>
+            <p className="settings-section__note">Ek giriş güvenliği seçenekleri henüz kullanıma açık değil.</p>
             <SettingsOptions title="Giriş güvenliği" options={securityOptions} />
         </SettingsSection>
     );

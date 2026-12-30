@@ -1,3 +1,4 @@
+import {useAppearance} from '@/features/settings/appearance/AppearanceContext';
 import {useState} from 'react';
 import DiscoverControls from './sections/controls/DiscoverControls';
 import DiscoverHeading from './sections/heading/DiscoverHeading';
@@ -18,7 +19,9 @@ export default function DiscoverPage() {
 function DiscoverPageContent({initialCategory}) {
     const filters = useDiscoverFilters(initialCategory);
     const {params} = filters;
-    const [view, setView] = useState('grid');
+    const {settings} = useAppearance();
+    const [viewOverride, setView] = useState(null);
+    const view = viewOverride ?? settings.discoverView;
     const searching = Boolean(params.query.trim());
     const validationError = searching
         ? null

@@ -46,25 +46,7 @@ const settingsSections = [
         ],
     },
     {path: 'session', label: 'Oturum'},
-    {
-        path: 'data',
-        label: 'Veri ve Hesap',
-        groups: [
-            {
-                title: 'Veri yönetimi',
-                options: [
-                    {label: 'Verilerimi indir', description: 'Favorilerini, izleme listeni ve özel listelerini dışa aktar.', action: 'Dışa aktar'},
-                    {label: 'Öneri geçmişini temizle', description: 'Önerileri kişiselleştirmek için kullanılan geçmişi sil.', action: 'Temizle'},
-                ],
-            },
-            {
-                title: 'Hesap işlemleri',
-                options: [
-                    {label: 'Hesabı sil', description: 'Hesabını ve ona bağlı koleksiyon verilerini kalıcı olarak sil.', action: 'Hesabı sil'},
-                ],
-            },
-        ],
-    },
+    {path: 'data', label: 'Veri ve Hesap'},
 ];
 
 export default settingsSections;

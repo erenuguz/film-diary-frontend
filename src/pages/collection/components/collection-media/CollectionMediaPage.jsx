@@ -1,4 +1,6 @@
 import {useState} from 'react';
+import {useAppearance} from '@/features/settings/appearance/AppearanceContext';
+import '@/components/ui/cards/shared/poster-grid.css';
 import Button from '@/components/ui/button/Button';
 import CollectionMediaCard from './components/collection-media-card/CollectionMediaCard';
 import CollectionMediaToolbar from './components/collection-media-toolbar/CollectionMediaToolbar';
@@ -9,6 +11,7 @@ import './CollectionMediaPage.css';
 const initialFilters = {mediaType: 'all', query: '', genres: [], sort: 'added-newest'};
 
 export default function CollectionMediaPage({entries, status, title, description, headingAction, searchLabel, emptyMessage, renderUnavailableAction}) {
+    const {settings} = useAppearance();
     const [filters, setFilters] = useState(initialFilters);
     const [view, setView] = useState('grid');
     const {items, retry} = useCollectionMediaDetails(entries);
@@ -78,7 +81,7 @@ export default function CollectionMediaPage({entries, status, title, description
                 <p role="status">Bazı içeriklerin bilgileri yüklenemedi. Filtreyi temizleyip tekrar deneyebilirsin.</p>
             )}
             {status === 'ready' && results.length > 0 && (
-                <ul className={layoutClass}>
+                <ul className={layoutClass} data-poster-size={view === 'grid' ? settings.posterSize : undefined}>
                     {results.map((item) => (
                         <CollectionMediaCard
                             key={getCollectionItemKey(item)}

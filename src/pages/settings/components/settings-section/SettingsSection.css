@@ -26,51 +26,17 @@
         font-size: var(--font-size-sm);
     }
 
-    .settings-section__password,
-    .settings-section__password fieldset,
-    .settings-section__password label {
+    .settings-section__preferences {
         display: grid;
-        gap: var(--space-2);
-    }
-
-    .settings-section__password fieldset {
-        justify-items: start;
-        gap: var(--space-3);
-        max-inline-size: 28rem;
+        gap: var(--space-4);
         min-inline-size: 0;
         margin: 0;
         padding: 0;
         border: 0;
     }
 
-    .settings-section__password label {
-        inline-size: 100%;
-        color: var(--color-text-secondary);
-        font-size: var(--font-size-sm);
-    }
-
-    .settings-section__rows {
-        display: grid;
-        margin: 0;
-    }
-
-    .settings-section__row {
-        display: grid;
-        grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
-        align-items: start;
-        gap: var(--space-2) var(--space-4);
-        padding-block: var(--space-3);
-        border-block-start: var(--border-width) solid var(--color-border);
-    }
-
-    .settings-section__row dt {
-        color: var(--color-text-secondary);
-        font-size: var(--font-size-sm);
-    }
-
-    .settings-section__row dd {
-        margin: 0;
-        overflow-wrap: anywhere;
+    .settings-section__preferences:disabled {
+        opacity: 0.7;
     }
 
     .settings-section__choice {
@@ -125,10 +91,6 @@
     @media (max-width: 680px) {
         .settings-section {
             padding: var(--space-4);
-        }
-
-        .settings-section__row {
-            grid-template-columns: minmax(0, 1fr);
         }
     }
 }

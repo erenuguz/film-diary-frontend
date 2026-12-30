@@ -47,8 +47,12 @@ export default function AuthProvider({children}) {
         setStatus('ready');
     }
 
+    function syncProfile(profile) {
+        setUser((current) => current?.id === profile.id ? {...current, ...profile} : current);
+    }
+
     return (
-        <AuthContext.Provider value={{user, status, signIn, signOut}}>
+        <AuthContext.Provider value={{user, status, signIn, signOut, syncProfile}}>
             {children}
         </AuthContext.Provider>
     );
