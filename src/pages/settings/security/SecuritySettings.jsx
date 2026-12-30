@@ -1,6 +1,7 @@
 import Button from '@/components/ui/button/Button';
 import Input from '@/components/ui/input/Input';
 import SettingsOptions from '../components/settings-options/SettingsOptions';
+import SettingsSection from '../components/settings-section/SettingsSection';
 
 const securityOptions = [
     {label: 'İki adımlı doğrulama', description: 'Giriş sırasında şifrene ek bir doğrulama adımı kullan.'},
@@ -9,8 +10,7 @@ const securityOptions = [
 
 export default function SecuritySettings() {
     return (
-        <section className="settings-section" aria-labelledby="security-settings-title">
-            <h1 id="security-settings-title">Güvenlik</h1>
+        <SettingsSection title="Güvenlik">
             <p className="settings-section__note">Bu güvenlik seçenekleri henüz kullanıma açık değil.</p>
             <div className="settings-section__password">
                 <h2 id="password-settings-title">Şifreyi güncelle</h2>
@@ -31,6 +31,6 @@ export default function SecuritySettings() {
                 </fieldset>
             </div>
             <SettingsOptions title="Giriş güvenliği" options={securityOptions} />
-        </section>
+        </SettingsSection>
     );
 }

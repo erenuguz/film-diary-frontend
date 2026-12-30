@@ -1,5 +1,7 @@
-import {useOutletContext} from 'react-router';
+import {useContext} from 'react';
+import {AuthContext} from '@/features/auth/AuthContext';
 import SettingsOptions from '../components/settings-options/SettingsOptions';
+import SettingsSection from '../components/settings-section/SettingsSection';
 
 const profileOptions = [
     {label: 'Profil fotoğrafı', description: 'Profilinin yanında görünen fotoğrafı değiştir.', action: 'Değiştir'},
@@ -8,11 +10,10 @@ const profileOptions = [
 ];
 
 export default function AccountSettings() {
-    const {displayName, username, email} = useOutletContext();
+    const {user: {displayName, username, email}} = useContext(AuthContext);
 
     return (
-        <section className="settings-section" aria-labelledby="account-settings-title">
-            <h1 id="account-settings-title">Hesap Ayarları</h1>
+        <SettingsSection title="Hesap Ayarları">
             <dl className="settings-section__rows">
                 <div className="settings-section__row">
                     <dt>Görünen ad</dt>
@@ -29,6 +30,6 @@ export default function AccountSettings() {
             </dl>
             <p className="settings-section__note">Profil bilgilerini düzenleme seçenekleri henüz kullanıma açık değil.</p>
             <SettingsOptions title="Profili düzenle" options={profileOptions} />
-        </section>
+        </SettingsSection>
     );
 }

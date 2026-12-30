@@ -2,6 +2,7 @@ import {useContext, useState} from 'react';
 import Button from '@/components/ui/button/Button';
 import {AuthContext} from '@/features/auth/AuthContext';
 import SettingsOptions from '../components/settings-options/SettingsOptions';
+import SettingsSection from '../components/settings-section/SettingsSection';
 
 const sessionOptions = [
     {label: 'Açık oturumlar', description: 'Hesabının açık olduğu diğer cihazları ve tarayıcıları gör.', action: 'Oturumları gör'},
@@ -26,8 +27,7 @@ export default function SessionSettings() {
     }
 
     return (
-        <section className="settings-section" aria-labelledby="session-settings-title">
-            <h1 id="session-settings-title">Oturum</h1>
+        <SettingsSection title="Oturum">
             <div className="settings-section__session">
                 <p>Bu cihazdaki oturumunu sonlandırabilirsin.</p>
                 <Button variant="secondary" onClick={handleSignOut} disabled={pending}>
@@ -37,6 +37,6 @@ export default function SessionSettings() {
             </div>
             <p className="settings-section__note">Diğer cihazları yönetme seçenekleri henüz kullanıma açık değil.</p>
             <SettingsOptions title="Diğer cihazlar" options={sessionOptions} />
-        </section>
+        </SettingsSection>
     );
 }

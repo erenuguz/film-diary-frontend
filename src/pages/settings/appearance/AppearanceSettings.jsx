@@ -1,5 +1,6 @@
 import {useTheme} from '@/features/theme/useTheme';
 import SettingsOptions from '../components/settings-options/SettingsOptions';
+import SettingsSection from '../components/settings-section/SettingsSection';
 
 const displayOptions = [
     {label: 'Afiş boyutu', description: 'Keşfet ve koleksiyon ekranlarında daha küçük veya daha büyük afişler kullan.', action: 'Seç'},
@@ -17,8 +18,7 @@ export default function AppearanceSettings() {
     const {preference, changePreference} = useTheme();
 
     return (
-        <section className="settings-section" aria-labelledby="appearance-settings-title">
-            <h1 id="appearance-settings-title">Görünüm</h1>
+        <SettingsSection title="Görünüm">
             <fieldset className="settings-section__choice">
                 <legend>Tema</legend>
                 <div className="settings-section__theme-options">
@@ -38,6 +38,6 @@ export default function AppearanceSettings() {
             </fieldset>
             <p className="settings-section__note">Aşağıdaki görünüm seçenekleri henüz kullanıma açık değil.</p>
             <SettingsOptions title="Kartlar ve animasyonlar" options={displayOptions} />
-        </section>
+        </SettingsSection>
     );
 }
