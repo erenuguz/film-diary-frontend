@@ -8,7 +8,7 @@
     }
 
     .collection-layout__content {
-        padding-block-start: var(--discover-toolbar-margin);
+        padding-block-start: var(--space-8);
     }
 
     .collection-layout__guest,
@@ -30,6 +30,10 @@
     @media (max-width: 600px) {
         .collection-layout {
             padding-inline: var(--container-padding-inline-mobile);
+        }
+
+        .collection-layout__content {
+            padding-block-start: var(--space-6);
         }
     }
 }

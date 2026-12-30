@@ -38,7 +38,7 @@ export default function FavoritesPage() {
     }
 
     return (
-        <section className="collection-page favorites-page" aria-labelledby="favorites-page-title">
+        <section className="collection-page" aria-labelledby="favorites-page-title">
             <h1 id="favorites-page-title">Favorilerim</h1>
             {status === 'loading' && <p role="status">Favoriler yükleniyor…</p>}
             {status === 'error' && <p role="alert">Favoriler yüklenemedi.</p>}
