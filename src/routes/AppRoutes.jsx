@@ -4,6 +4,10 @@ import DiscoverPage from '@/pages/discover/DiscoverPage';
 import StatusPage from '@/pages/status/StatusPage';
 import ContentPage from '@/pages/content/ContentPage';
 import RegisterPage from '@/pages/auth/register/RegisterPage';
+import SettingsLayout from '@/pages/settings/SettingsLayout';
+import AccountSettings from '@/pages/settings/account/AccountSettings';
+import AppearanceSettings from '@/pages/settings/appearance/AppearanceSettings';
+import SessionSettings from '@/pages/settings/session/SessionSettings';
 import collectionTabs from '@/features/collection/data/collectionTabs';
 import CollectionLayout from '@/pages/collection/CollectionLayout';
 import FavoritesPage from '@/pages/collection/favorites/FavoritesPage';
@@ -20,6 +24,12 @@ export default function AppRoutes() {
             <Route path="/" element={<HomePage />} />
             <Route path="/discover" element={<DiscoverPage />} />
             <Route path="/register" element={<RegisterPage />} />
+            <Route path="/settings" element={<SettingsLayout />}>
+                <Route index element={<Navigate to="account" replace />} />
+                <Route path="account" element={<AccountSettings />} />
+                <Route path="appearance" element={<AppearanceSettings />} />
+                <Route path="session" element={<SessionSettings />} />
+            </Route>
             <Route path="/my" element={<CollectionLayout />}>
                 <Route index element={<Navigate to="favorites" replace />} />
                 {collectionTabs.map(({id, href}) => {

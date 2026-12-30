@@ -1,0 +1,174 @@
+@layer components {
+    .settings-layout {
+        width: 100%;
+        max-width: var(--container-max-width);
+        min-height: 62vh;
+        margin-inline: auto;
+        padding: var(--app-header-space) var(--container-padding-inline) var(--space-10);
+    }
+
+    .settings-layout__header {
+        display: grid;
+        justify-items: start;
+        gap: var(--space-4);
+        margin-block-end: var(--space-5);
+    }
+
+    .settings-layout__header h1 {
+        color: var(--section-header-title-color);
+        font-family: var(--section-header-title-font-family);
+        font-size: var(--section-header-title-font-size);
+        font-weight: var(--section-header-title-font-weight);
+        line-height: var(--section-header-title-line-height);
+    }
+
+    .settings-layout__profile {
+        --profile-avatar-size: 3rem;
+        --profile-avatar-font-size: var(--font-size-xl);
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        min-width: 0;
+        width: 100%;
+        padding: var(--space-3) var(--space-4);
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--radius-lg);
+        background: var(--color-surface);
+    }
+
+    .settings-layout__profile p {
+        overflow-wrap: anywhere;
+    }
+
+    .settings-layout__profile p:first-child {
+        color: var(--color-text-primary);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .settings-layout__profile p:last-child {
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-sm);
+    }
+
+    .settings-layout__body {
+        display: grid;
+        grid-template-columns: 12rem minmax(0, 1fr);
+        align-items: start;
+        gap: var(--space-5);
+    }
+
+    .settings-layout__guest {
+        display: grid;
+        justify-items: start;
+        gap: var(--space-3);
+        color: var(--color-text-secondary);
+    }
+
+    .settings-section {
+        display: grid;
+        gap: var(--space-4);
+        min-inline-size: 0;
+        padding: var(--space-5);
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--radius-lg);
+        background: var(--color-surface);
+    }
+
+    .settings-section h2 {
+        color: var(--color-text-primary);
+        font-size: var(--font-size-xl);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .settings-section__rows {
+        display: grid;
+        margin: 0;
+    }
+
+    .settings-section__row {
+        display: grid;
+        grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+        align-items: start;
+        gap: var(--space-2) var(--space-4);
+        padding-block: var(--space-3);
+        border-block-start: var(--border-width) solid var(--color-border);
+    }
+
+    .settings-section__row dt {
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-sm);
+    }
+
+    .settings-section__row dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .settings-section__choice {
+        min-inline-size: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .settings-section__choice legend {
+        padding: 0;
+        margin-block-end: var(--space-2);
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-sm);
+    }
+
+    .settings-section__theme-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+        gap: var(--space-2);
+    }
+
+    .settings-section__choice label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-2);
+        min-block-size: 2.75rem;
+        padding: var(--space-2) var(--space-3);
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--radius-md);
+        cursor: pointer;
+    }
+
+    .settings-section__choice label:has(:checked) {
+        border-color: var(--color-accent);
+        background: var(--color-surface-raised);
+    }
+
+    .settings-section__choice input {
+        margin: 0;
+        accent-color: var(--color-accent);
+    }
+
+    .settings-section__session {
+        display: grid;
+        justify-items: start;
+        gap: var(--space-3);
+        color: var(--color-text-secondary);
+    }
+
+    @media (max-width: 680px) {
+        .settings-layout {
+            padding-inline: var(--container-padding-inline-mobile);
+        }
+
+        .settings-layout__body,
+        .settings-section__row {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .settings-layout__body {
+            gap: var(--space-3);
+        }
+
+        .settings-section {
+            padding: var(--space-4);
+        }
+    }
+}

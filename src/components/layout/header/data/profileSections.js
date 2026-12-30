@@ -10,7 +10,7 @@ const profileSections = [
         items: [
             {label: 'Profilim'},
             {label: 'Gruplarım'},
-            {label: 'Hesap Ayarları'},
+            {label: 'Ayarlar', href: '/settings'},
         ],
     },
 ];
