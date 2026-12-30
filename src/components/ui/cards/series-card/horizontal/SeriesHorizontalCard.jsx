@@ -11,7 +11,14 @@ export default function SeriesHorizontalCard({content, href, credits, failed, ..
     ].filter(Boolean).join(' · ');
 
     return (
-        <HorizontalCardLayout content={content} href={href} contentType="series" credits={credits} {...props}>
+        <HorizontalCardLayout
+            content={content}
+            href={href}
+            contentType="series"
+            credits={credits}
+            creditsFailed={failed}
+            {...props}
+        >
             <HorizontalCardInfo
                 content={content}
                 href={href}

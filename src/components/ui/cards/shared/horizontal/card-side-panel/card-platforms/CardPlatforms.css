@@ -1,26 +1,59 @@
 @layer components {
     .card-side-panel__platforms {
         display: grid;
+        grid-template-rows: 1rem minmax(0, 2.5rem) 0.875rem;
         gap: var(--space-1);
+        min-inline-size: 0;
+        min-block-size: 5.5rem;
+        padding-block-start: var(--space-2);
+        border-block-start: var(--border-width) solid var(--color-border);
         color: var(--color-text-secondary);
         font-size: var(--font-size-xs);
+        line-height: 1.25;
+    }
+
+    .card-side-panel__platform-title {
+        color: var(--color-text-primary);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .card-side-panel__platform-status {
+        align-self: center;
     }
 
     .card-side-panel__platforms ul {
         display: flex;
-        flex-wrap: wrap;
-        align-items: center;
+        align-items: flex-start;
         gap: var(--space-2);
+        min-inline-size: 0;
         margin: 0;
         padding: 0;
+        overflow-x: auto;
+        scrollbar-width: thin;
         list-style: none;
     }
 
-    .card-side-panel__platforms img {
+    .card-side-panel__platforms li {
+        flex: none;
+    }
+
+    .card-side-panel__platforms img,
+    .card-side-panel__platforms li span {
         display: block;
-        width: var(--content-card-provider-logo-size);
-        height: var(--content-card-provider-logo-size);
+        inline-size: var(--content-card-provider-logo-size);
+        block-size: var(--content-card-provider-logo-size);
         border-radius: var(--content-card-provider-logo-radius);
         object-fit: contain;
+    }
+
+    .card-side-panel__platforms li span {
+        inline-size: auto;
+        max-inline-size: 8rem;
+        padding: var(--space-1) var(--space-2);
+        overflow: hidden;
+        background: var(--color-surface-raised);
+        line-height: calc(var(--content-card-provider-logo-size) - var(--space-1) * 2);
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 }

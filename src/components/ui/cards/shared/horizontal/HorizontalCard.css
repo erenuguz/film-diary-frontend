@@ -26,7 +26,6 @@
         position: relative;
         isolation: isolate;
         transition:
-            transform 0.3s var(--content-card-horizontal-ease),
             box-shadow 0.3s var(--content-card-horizontal-ease),
             border-color 0.25s var(--content-card-horizontal-ease);
     }

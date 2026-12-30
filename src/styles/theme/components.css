@@ -803,7 +803,7 @@
         --content-card-horizontal-info-gap: 10px;
         --content-card-horizontal-title-font-size: clamp(1.35rem, 3.1vw, 2.4rem);
         --content-card-horizontal-title-line-height: 1.1;
-        --content-card-side-panel-width: 10rem;
+        --content-card-side-panel-width: 13rem;
         --content-card-provider-logo-size: 28px;
         --content-card-provider-logo-radius: 6px;
         --content-card-backdrop-width: 77%;

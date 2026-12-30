@@ -9,7 +9,14 @@ export default function MovieHorizontalCard({content, href, credits, failed, ...
     ].filter(Boolean).join(' · ');
 
     return (
-        <HorizontalCardLayout content={content} href={href} contentType="movie" credits={credits} {...props}>
+        <HorizontalCardLayout
+            content={content}
+            href={href}
+            contentType="movie"
+            credits={credits}
+            creditsFailed={failed}
+            {...props}
+        >
             <HorizontalCardInfo
                 content={content}
                 href={href}

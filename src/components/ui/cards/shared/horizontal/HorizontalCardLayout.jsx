@@ -9,6 +9,7 @@ export default function HorizontalCardLayout({
     contentType,
     cardRef,
     credits,
+    creditsFailed,
     children,
 }) {
     const backdropStyle = content.backdropUrl
@@ -33,7 +34,8 @@ export default function HorizontalCardLayout({
             <CardSidePanel
                 content={content}
                 mediaType={contentType}
-                providers={credits?.providers ?? []}
+                credits={credits}
+                creditsFailed={creditsFailed}
             />
         </article>
     );
