@@ -18,7 +18,7 @@ export default function ContentMain({cast, castLoading, castFailed, collectionId
             {contentId > 0 && (
                 <>
                     <SimilarContentPreview contentType={contentType} contentId={contentId} />
-                    <ContentComments key={`${contentType}:${contentId}`} contentType={contentType} />
+                    <ContentComments key={`${contentType}:${contentId}`} contentType={contentType} contentId={contentId} />
                 </>
             )}
         </div>

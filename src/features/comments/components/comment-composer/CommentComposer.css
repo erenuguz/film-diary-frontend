@@ -43,6 +43,7 @@
         border-color: var(--input-focus-border-color);
     }
 
+    .comment-composer--guest,
     .comment-composer__footer {
         display: flex;
         flex-wrap: wrap;
@@ -51,6 +52,7 @@
         gap: var(--space-3);
     }
 
+    .comment-composer--guest p,
     .comment-composer__footer p {
         color: var(--color-text-secondary);
         font-size: var(--font-size-sm);
