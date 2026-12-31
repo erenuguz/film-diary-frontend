@@ -1,0 +1,15 @@
+@layer components {
+    .content-comments {
+        display: grid;
+        gap: var(--space-3);
+        min-inline-size: 0;
+    }
+
+    .content-comments > h2 {
+        color: var(--color-text-primary);
+        font-family: var(--font-family-serif);
+        font-size: var(--detail-section-heading-size);
+        font-weight: var(--font-weight-bold);
+        line-height: var(--line-height-tight);
+    }
+}

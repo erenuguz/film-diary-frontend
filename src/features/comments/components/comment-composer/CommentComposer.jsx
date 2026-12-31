@@ -3,7 +3,7 @@ import Button from '@/components/ui/button/Button';
 import ProfileAvatar from '@/features/auth/components/profile-avatar/ProfileAvatar';
 import './CommentComposer.css';
 
-export default function CommentComposer({authorName}) {
+export default function CommentComposer({authorName, placeholder}) {
     const inputId = useId();
     const hintId = useId();
 
@@ -17,7 +17,7 @@ export default function CommentComposer({authorName}) {
                 id={inputId}
                 className="comment-composer__field"
                 aria-describedby={hintId}
-                placeholder="Film veya dizi önerini paylaş…"
+                placeholder={placeholder}
                 rows={4}
                 maxLength={1000}
             />
