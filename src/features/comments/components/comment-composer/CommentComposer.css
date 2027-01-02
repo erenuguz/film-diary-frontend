@@ -57,4 +57,23 @@
         color: var(--color-text-secondary);
         font-size: var(--font-size-sm);
     }
+
+    .comment-composer--inline {
+        padding: 0;
+        border: 0;
+    }
+
+    .comment-composer__spoiler,
+    .comment-composer__buttons {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-2);
+    }
+
+    .comment-composer__spoiler {
+        justify-self: start;
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-sm);
+    }
 }

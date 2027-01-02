@@ -1,10 +1,13 @@
 import {useEffect, useRef, useState} from 'react';
 
-export function useCommentPages(loadPage) {
+export function useCommentPages(loadPage, viewerId) {
     const [attempt, setAttempt] = useState(0);
     const [snapshot, setSnapshot] = useState(null);
     const pending = useRef(new WeakSet());
-    const current = snapshot?.loadPage === loadPage && snapshot.attempt === attempt ? snapshot : null;
+    const current = snapshot?.loadPage === loadPage
+        && snapshot.attempt === attempt
+        && snapshot.viewerId === viewerId
+        ? snapshot : null;
 
     useEffect(() => {
         const controller = new AbortController();
@@ -13,16 +16,16 @@ export function useCommentPages(loadPage) {
         loadPage({signal}).then(
             (page) => {
                 if (!signal.aborted) {
-                    setSnapshot({...page, loadPage, attempt, signal, status: 'ready'});
+                    setSnapshot({...page, loadPage, attempt, viewerId, signal, status: 'ready'});
                 }
             },
             () => {
-                if (!signal.aborted) setSnapshot({loadPage, attempt, status: 'error'});
+                if (!signal.aborted) setSnapshot({loadPage, attempt, viewerId, status: 'error'});
             },
         );
 
         return () => controller.abort();
-    }, [loadPage, attempt]);
+    }, [loadPage, attempt, viewerId]);
 
     function reload() {
         setAttempt((value) => value + 1);
@@ -43,7 +46,9 @@ export function useCommentPages(loadPage) {
         try {
             const page = await loadPage({before: nextCursor, signal});
             setSnapshot((previous) => previous?.signal === signal && !signal.aborted
-                ? {...previous, items: [...previous.items, ...page.items], nextCursor: page.nextCursor}
+                ? {...previous, items: [...previous.items, ...page.items.filter(
+                    ({id}) => !previous.items.some((item) => item.id === id),
+                )], nextCursor: page.nextCursor}
                 : previous);
         } catch {
             update({moreError: true});
@@ -53,15 +58,19 @@ export function useCommentPages(loadPage) {
         }
     }
 
-    function prepend(comment) {
-        if (current?.status !== 'ready') {
-            reload();
-            return;
-        }
+    function replaceComment(id, comment) {
+        setSnapshot((previous) => {
+            if (!current?.signal || previous?.signal !== current.signal || current.signal.aborted) return previous;
 
-        setSnapshot((previous) => previous?.signal === current.signal && !current.signal.aborted
-            ? {...previous, items: [comment, ...previous.items.filter(({id}) => id !== comment.id)]}
-            : previous);
+            return {
+                ...previous,
+                items: previous.items.flatMap((item) => item.id !== id ? [item] : comment ? [comment] : []),
+                target: previous.target?.id === id ? comment : previous.target,
+                totalCount: !comment && previous.totalCount != null
+                    ? Math.max(0, previous.totalCount - 1)
+                    : previous.totalCount,
+            };
+        });
     }
 
     return {
@@ -73,6 +82,7 @@ export function useCommentPages(loadPage) {
         moreError: current?.moreError ?? false,
         reload,
         loadMore,
-        prepend,
+        totalCount: current?.totalCount ?? null,
+        replaceComment,
     };
 }

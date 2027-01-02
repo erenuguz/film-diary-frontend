@@ -3,10 +3,11 @@ import {getCsrfHeaders} from '@/features/auth/api/authApi';
 
 const root = '/api/comments';
 
-function getPage(path, {before, focus, signal}) {
+function getPage(path, {before, focus, sort, signal}) {
     const query = new URLSearchParams();
     if (before) query.set('before', before);
     if (focus) query.set('focus', focus);
+    if (sort) query.set('sort', sort);
     return getJson(query.size ? `${path}?${query}` : path, {signal});
 }
 
@@ -18,23 +19,39 @@ export function getMyComments(page) {
     return getPage(root + '/mine', page);
 }
 
-export async function postComment(mediaType, tmdbId, body, signal) {
+async function writeComment(path, method, payload, signal, failureMessage) {
     const requestSignal = AbortSignal.any([signal, AbortSignal.timeout(25_000)]);
-    const response = await fetch(`${root}/${mediaType}/${tmdbId}`, {
-        method: 'POST',
+    const response = await fetch(path, {
+        method,
         signal: requestSignal,
         headers: {
-            'Content-Type': 'application/json',
+            ...(payload && {'Content-Type': 'application/json'}),
             ...(await getCsrfHeaders({signal: requestSignal})),
         },
-        body: JSON.stringify({body}),
+        body: payload && JSON.stringify(payload),
     });
 
     if (!response.ok) {
-        throw new Error(response.status === 401
-            ? 'Yorum göndermek için tekrar giriş yap.'
-            : 'Yorum gönderilemedi. Tekrar dene.');
+        if (response.status === 401) throw new Error('Devam etmek için tekrar giriş yap.');
+        if (response.status === 404) throw new Error('Yorum artık erişilebilir değil.');
+        throw new Error(failureMessage);
     }
 
-    return response.json();
+    if (response.status !== 204) return response.json();
+}
+
+export function postComment(mediaType, tmdbId, fields, signal) {
+    return writeComment(`${root}/${mediaType}/${tmdbId}`, 'POST', fields, signal, 'Yorum gönderilemedi.');
+}
+
+export function updateComment(id, fields, signal) {
+    return writeComment(`${root}/${id}`, 'PATCH', fields, signal, 'Yorum güncellenemedi.');
+}
+
+export function deleteComment(id, signal) {
+    return writeComment(`${root}/${id}`, 'DELETE', null, signal, 'Yorum silinemedi.');
+}
+
+export function voteOnComment(id, value, signal) {
+    return writeComment(`${root}/${id}/vote`, 'PUT', {value}, signal, 'Oy kaydedilemedi.');
 }
