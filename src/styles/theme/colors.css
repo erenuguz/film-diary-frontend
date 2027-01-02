@@ -76,8 +76,8 @@
         --color-surface-raised: #f1f2f0;
         --color-surface-hover: #e6eceb;
         --color-text-primary: #1a1d1c;
-        --color-text-secondary: #6b7280;
-        --color-text-muted: #8c9493;
+        --color-text-secondary: #606967;
+        --color-text-muted: #66706e;
         --color-text-on-accent: #ffffff;
 
         --color-accent: #2a3a35;
@@ -86,7 +86,7 @@
         --color-accent-soft: #e6eceb;
 
         --color-border: #eaeae8;
-        --color-border-strong: #d6dcd9;
+        --color-border-strong: #7a8580;
         --color-divider: #eaeae8;
 
         --color-header-surface: rgba(246, 246, 244, 0.94);
@@ -96,19 +96,19 @@
         --color-footer-surface: #ffffff;
         --color-backdrop: rgba(28, 31, 26, 0.35);
 
-        --color-rating: #f5a623;
+        --color-rating: #865600;
         --color-card-title-hover: #2a3a35;
-        --color-search-focus: #627c73;
+        --color-search-focus: #516d62;
         --color-pagination-text: #2a3a35;
         --color-error: #9b3328;
         --color-disabled-text: #b0b4a7;
 
-        --color-discover-tab-inactive: #8c9493;
-        --color-discover-tab-hover: #6b7280;
+        --color-discover-tab-inactive: var(--color-text-muted);
+        --color-discover-tab-hover: var(--color-text-secondary);
         --color-discover-tab-hover-line: #d6dcd9;
         --color-discover-count: #2a3a35;
-        --color-discover-year: #8c9493;
-        --color-discover-group-title: #8c9493;
+        --color-discover-year: var(--color-text-muted);
+        --color-discover-group-title: var(--color-text-muted);
 
         --color-on-image: #ffffff;
         --color-image-control: rgba(0, 0, 0, 0.25);

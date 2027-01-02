@@ -53,7 +53,7 @@
 
         .discover-filter-bar__groups .discover-filter-popover__panel .discover-genre-option,
         .discover-filter-bar__groups .discover-filter-popover__panel .discover-choice-options button {
-            min-height: 32px;
+            min-height: var(--touch-target-size);
         }
     }
 }

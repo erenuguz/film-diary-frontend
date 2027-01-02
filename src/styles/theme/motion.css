@@ -2,6 +2,9 @@
     :root {
         --duration-fast: 150ms;
         --duration-normal: 250ms;
+        --duration-card: 200ms;
+        --duration-popover: 180ms;
+        --duration-panel: 280ms;
         --duration-slow: 500ms;
         --duration-enter: 400ms;
         --motion-stagger: 80ms;

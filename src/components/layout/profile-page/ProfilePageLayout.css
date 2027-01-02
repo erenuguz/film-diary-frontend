@@ -4,7 +4,7 @@
         max-width: var(--container-max-width);
         min-height: 52vh;
         margin-inline: auto;
-        padding: var(--app-header-space) var(--container-padding-inline) var(--space-10);
+        padding: var(--app-header-space) var(--container-gutter) var(--space-10);
     }
 
     .profile-page__content,
@@ -24,7 +24,7 @@
 
     @media (max-width: 600px) {
         .profile-page {
-            padding-inline: var(--container-padding-inline-mobile);
+            padding-inline: var(--container-gutter);
         }
 
         .profile-page__content {

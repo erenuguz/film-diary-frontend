@@ -87,3 +87,9 @@
         outline-offset: var(--discover-filter-focus-offset);
     }
 }
+
+@layer responsive {
+    @media (pointer: coarse) {
+        .discover-genre-option { min-height: var(--touch-target-size); }
+    }
+}

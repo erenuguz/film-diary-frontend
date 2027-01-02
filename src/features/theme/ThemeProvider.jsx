@@ -1,19 +1,22 @@
-import {useEffect, useState} from 'react';
+import {useLayoutEffect, useState} from 'react';
 import {useAppearance} from '@/features/settings/appearance/AppearanceContext';
 import {ThemeContext} from './ThemeContext';
-import {applyTheme} from './themePreference';
+import {applyTheme, readStoredTheme, storeTheme} from './themePreference';
 
 export default function ThemeProvider({children}) {
     const appearance = useAppearance();
-    const [guestTheme, setGuestTheme] = useState('light');
-    const preference = appearance.status === 'guest' ? guestTheme : appearance.settings.theme;
+    const [guestTheme, setGuestTheme] = useState(readStoredTheme);
+    const preference = appearance.status === 'ready' ? appearance.settings.theme : guestTheme;
 
     function changePreference(value) {
-        if (appearance.status === 'guest') setGuestTheme(value);
+        if (appearance.status === 'guest') {
+            setGuestTheme(value);
+            storeTheme(value);
+        }
         else appearance.save({theme: value});
     }
 
-    useEffect(() => {
+    useLayoutEffect(() => {
         applyTheme(preference);
 
         const media = window.matchMedia('(prefers-color-scheme: dark)');

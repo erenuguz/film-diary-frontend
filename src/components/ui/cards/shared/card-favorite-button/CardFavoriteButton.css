@@ -17,8 +17,8 @@
     }
 
     .card-favorite-button[aria-pressed='true'] svg {
-        fill: var(--color-imdb-yellow);
-        stroke: var(--color-imdb-yellow);
+        fill: var(--color-accent);
+        stroke: var(--color-accent);
     }
 
     .card-favorite-feedback {
@@ -30,5 +30,21 @@
         background: var(--color-background);
         color: var(--color-text-primary);
         font-size: 0.75rem;
+    }
+}
+
+@layer responsive {
+    @media (pointer: coarse) {
+        .button.card-favorite-button {
+            position: relative;
+        }
+        .button.card-favorite-button::before {
+            content: '';
+            position: absolute;
+            inset: 50% auto auto 50%;
+            width: var(--touch-target-size);
+            height: var(--touch-target-size);
+            transform: translate(-50%, -50%);
+        }
     }
 }

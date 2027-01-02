@@ -36,6 +36,11 @@
         --focus-ring-offset: 2px;
         --focus-ring-color: var(--color-accent);
         --container-max-width: 1200px;
+        --container-wide-max-width: 1360px;
+        --container-gutter: var(--space-4);
+        --touch-target-size: 44px;
+        --radius-panel: 1rem;
+        --space-16: 4rem;
         --container-padding-inline: var(--space-8);
         --container-padding-inline-mobile: var(--space-4);
         --z-header: 100;

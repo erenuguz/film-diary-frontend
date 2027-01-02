@@ -22,12 +22,12 @@
         border: var(--border-width) solid var(--color-border);
         border-radius: var(--content-card-horizontal-radius);
         background: var(--color-surface);
-        box-shadow: 0 12px 32px #0005;
+        box-shadow: none;
         position: relative;
         isolation: isolate;
         transition:
-            box-shadow 0.3s var(--content-card-horizontal-ease),
-            border-color 0.25s var(--content-card-horizontal-ease);
+            box-shadow var(--duration-card) var(--ease-standard),
+            border-color var(--duration-card) var(--ease-standard);
     }
 
     .content-card--horizontal[data-content-type='series'] {
@@ -56,11 +56,11 @@
             var(--content-card-backdrop-image, none) center top / cover no-repeat;
         opacity: var(--content-card-backdrop-opacity);
         pointer-events: none;
-        transition: opacity 0.38s var(--content-card-horizontal-ease);
+        transition: opacity var(--duration-card) var(--ease-standard);
     }
 
     .content-card--horizontal .content-card-info__title {
-        font-family: var(--font-family-serif);
+        font-family: var(--font-family-heading);
         font-weight: var(--font-weight-medium);
     }
 
@@ -82,7 +82,7 @@
     }
 
     .content-card--horizontal .content-card-poster__image {
-        transition: transform 0.62s var(--content-card-horizontal-ease);
+        transition: transform var(--duration-card) var(--ease-standard);
     }
 
     @media (min-width: 1024px) {
@@ -98,7 +98,7 @@
     @media (hover: hover) and (pointer: fine) {
         .content-card--horizontal:hover {
             border-color: rgb(var(--content-card-horizontal-tint) / 34%);
-            box-shadow: 0 16px 36px #0009, 0 0 25px rgb(var(--content-card-horizontal-tint) / 6%);
+            box-shadow: none;
         }
 
         .content-card--horizontal:hover::before {

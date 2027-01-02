@@ -13,6 +13,6 @@
         min-height: var(--footer-min-height);
         border-top: var(--footer-border-width) solid var(--footer-border-color);
         margin-inline: auto;
-        padding: var(--footer-padding-block) var(--footer-padding-inline);
+        padding: var(--footer-padding-block) var(--container-gutter);
     }
 }

@@ -1,3 +1,24 @@
+const storageKey = 'film-diary-theme';
+const validPreferences = ['light', 'dark', 'system'];
+
+export function readStoredTheme() {
+    try {
+        const value = localStorage.getItem(storageKey);
+        return validPreferences.includes(value) ? value : 'system';
+    } catch {
+        return 'system';
+    }
+}
+
+export function storeTheme(preference) {
+    if (!validPreferences.includes(preference)) return;
+    try {
+        localStorage.setItem(storageKey, preference);
+    } catch {
+        // Theme remains usable when browser storage is unavailable.
+    }
+}
+
 let resetFrame;
 
 export function applyTheme(preference) {

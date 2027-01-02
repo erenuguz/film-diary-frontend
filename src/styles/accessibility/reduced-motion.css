@@ -3,6 +3,9 @@
         :root {
             --duration-fast: 0ms;
             --duration-normal: 0ms;
+            --duration-card: 0ms;
+            --duration-popover: 0ms;
+            --duration-panel: 0ms;
             --duration-slow: 0ms;
             --duration-enter: 0ms;
             --motion-stagger: 0ms;

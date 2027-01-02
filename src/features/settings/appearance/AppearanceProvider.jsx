@@ -3,7 +3,7 @@ import {AuthContext} from '@/features/auth/AuthContext';
 import {getAppearance, updateAppearance} from '../api/settingsApi';
 import {AppearanceContext} from './AppearanceContext';
 
-const defaults = {theme: 'light', posterSize: 'medium', discoverView: 'grid'};
+const defaults = {theme: 'system', posterSize: 'medium', discoverView: 'grid'};
 
 export default function AppearanceProvider({children}) {
     const {user, status: authStatus} = useContext(AuthContext);

@@ -36,3 +36,9 @@
         cursor: default;
     }
 }
+
+@layer responsive {
+    @media (pointer: coarse) {
+        .discover-pagination button { min-height: var(--touch-target-size); }
+    }
+}

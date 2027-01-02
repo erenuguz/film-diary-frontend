@@ -5,3 +5,12 @@
     .view-toggle button:focus-visible { outline: var(--discover-filter-focus-outline); outline-offset: var(--discover-filter-focus-offset); }
     .view-toggle svg { width: var(--discover-view-icon-size); height: var(--discover-view-icon-size); }
 }
+
+@layer responsive {
+    @media (pointer: coarse) {
+        .view-toggle button {
+            min-width: var(--touch-target-size);
+            min-height: var(--touch-target-size);
+        }
+    }
+}

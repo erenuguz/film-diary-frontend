@@ -48,3 +48,15 @@
         pointer-events: none;
     }
 }
+
+@layer responsive {
+    @media (pointer: coarse) {
+        .card-actions { gap: var(--space-2); }
+        .card-actions .button.card-actions__button,
+        .card-actions .button.card-favorite-button {
+            min-width: var(--touch-target-size);
+            min-height: var(--touch-target-size);
+        }
+        .card-actions .button.card-favorite-button::before { content: none; }
+    }
+}

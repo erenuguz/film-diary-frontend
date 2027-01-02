@@ -89,7 +89,7 @@
             min-height: var(--hero-desktop-height);
             padding-block: var(--hero-desktop-copy-top)
                 var(--hero-desktop-copy-bottom);
-            padding-inline: var(--hero-desktop-copy-inset);
+            padding-inline: var(--container-gutter);
         }
 
         .hero::after {
