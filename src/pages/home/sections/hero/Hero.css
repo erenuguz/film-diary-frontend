@@ -121,3 +121,8 @@
         }
     }
 }
+
+@layer components {
+    @media(max-width:1024px) { .hero__inner {min-height: min(680px, 92svh);} }
+    :root[data-theme="light"] .hero::after {background:linear-gradient(transparent,var(--color-background));}
+}

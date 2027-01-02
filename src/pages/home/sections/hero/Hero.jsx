@@ -1,59 +1,37 @@
-import {useEffect, useState} from 'react';
-import {getMovieDetails} from '@/features/catalog/api/movieApi';
+import {useEffect,useState} from 'react';
+import {getMovieDetails,getPopularMovies} from '@/features/catalog/api/movieApi';
 import HeroBackground from './components/hero-background/HeroBackground';
 import HeroContent from './components/hero-content/HeroContent';
 import HeroFilmLabel from './components/hero-film-label/HeroFilmLabel';
 import './Hero.css';
 
-export default function Hero({movieId}) {
-    const [result, setResult] = useState(null);
+const curatedIds = (import.meta.env.VITE_HERO_MOVIE_IDS || '1423191').split(',').map(Number).filter(id=>Number.isInteger(id)&&id>0).slice(0,5);
 
-    useEffect(() => {
-        const controller = new AbortController();
-
-        async function loadMovie() {
-            try {
-                const movie = await getMovieDetails(movieId, controller.signal);
-
-                if (!controller.signal.aborted) {
-                    setResult({movieId, movie});
-                }
-            } catch {
-                if (!controller.signal.aborted) {
-                    setResult({movieId, movie: null});
-                }
+export default function Hero() {
+    const [movie,setMovie]=useState(null);
+    useEffect(()=>{
+        const controller=new AbortController();
+        async function load(){
+            for(const id of curatedIds){
+                try {
+                    const candidate=await getMovieDetails(id,controller.signal);
+                    if(controller.signal.aborted)return;
+                    if(candidate.backdropUrl){setMovie(candidate);return;}
+                } catch {if(controller.signal.aborted)return;}
             }
+            try{
+                const movies=await getPopularMovies(controller.signal);
+                if(!controller.signal.aborted)setMovie(movies.find(item=>item.backdropUrl)||null);
+            } catch { /* The static hero remains available. */ }
         }
-
-        loadMovie();
-        return () => controller.abort();
-    }, [movieId]);
-
-    const current = result?.movieId === movieId ? result : null;
-    const movie = current?.movie;
-
-    let message = '';
-    if (!current) {
-        message = 'Arka plan görseli yükleniyor...';
-    } else if (!movie?.backdropUrl) {
-        message = 'Arka plan görseli şu anda gösterilemiyor.';
-    }
-
-    return (
-        <section className="hero" aria-labelledby="hero-title">
-            <HeroBackground imageUrl={movie?.backdropUrl} />
-
-            <div className="hero__inner">
-                <HeroContent />
-
-                {message && (
-                    <p className="hero__status" role="status">
-                        {message}
-                    </p>
-                )}
-
-                <HeroFilmLabel title={movie?.title} movieId={movie?.id} />
-            </div>
-        </section>
-    );
+        load();
+        return()=>controller.abort();
+    },[]);
+    return <section className="hero" aria-labelledby="hero-title">
+        <HeroBackground imageUrl={movie?.backdropUrl}/>
+        <div className="hero__inner">
+            <HeroContent/>
+            <HeroFilmLabel title={movie?.title} movieId={movie?.id}/>
+        </div>
+    </section>;
 }

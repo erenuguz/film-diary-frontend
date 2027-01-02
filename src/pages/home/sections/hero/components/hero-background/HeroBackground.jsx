@@ -1,10 +1,12 @@
+import {useState} from 'react';
 import HeroAtmosphere from './components/hero-atmosphere/HeroAtmosphere';
 import './HeroBackground.css';
 
 export default function HeroBackground({imageUrl}) {
+    const [failed,setFailed]=useState(null);
     return (
         <div className="hero-background" aria-hidden="true">
-            {imageUrl && (
+            {imageUrl && imageUrl !== failed && (
                 <>
                     <img className="hero-background__extension" src={imageUrl} alt="" decoding="async" />
                     <img
@@ -12,6 +14,7 @@ export default function HeroBackground({imageUrl}) {
                         src={imageUrl}
                         alt=""
                         fetchPriority="high"
+                        onError={()=>setFailed(imageUrl)}
                         decoding="async"
                     />
                     <HeroAtmosphere />
