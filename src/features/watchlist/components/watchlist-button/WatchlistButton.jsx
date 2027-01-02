@@ -40,7 +40,8 @@ export default function WatchlistButton({
                 aria-describedby={error ? errorId : undefined}
                 aria-busy={pending || undefined}
                 onClick={toggle}
-                disabled={!canToggle}
+                popoverTarget={watchlist.status === 'guest' ? 'header-login-popover' : undefined}
+                disabled={!canToggle && watchlist.status !== 'guest'}
             >
                 {listed ? removeLabel : addLabel}
             </Button>

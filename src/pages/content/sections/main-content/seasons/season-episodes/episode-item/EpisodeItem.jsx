@@ -1,4 +1,6 @@
 import Button from '@/components/ui/button/Button';
+import IconButton from '@/components/ui/icon-button/IconButton';
+import {useState} from 'react';
 import {episodeAnchor} from '@/features/episodes/utils/episodeLinks';
 import './EpisodeItem.css';
 
@@ -15,8 +17,9 @@ function formatAirDate(airDate) {
     return Number.isNaN(date.getTime()) ? '' : dateFormat.format(date);
 }
 
-export default function EpisodeItem({episode, season, watched, status, pending, onWatched}) {
+export default function EpisodeItem({episode, season, watched, status, pending, onWatched, onThrough}) {
     const {number, title, runtime, airDate, stillUrl} = episode;
+    const [confirmed, setConfirmed] = useState(false);
     const metadata = [
         `${number}. Bölüm`,
         runtime > 0 ? `${runtime} dk` : '',
@@ -24,7 +27,8 @@ export default function EpisodeItem({episode, season, watched, status, pending, 
     ].filter(Boolean).join(' · ');
 
     const upcoming = /^\d{4}-\d{2}-\d{2}$/.test(airDate ?? '') && airDate > turkeyDate.format();
-    const watchedLabel = watched ? 'İzledim' : 'İzlendi olarak işaretle';
+    const unknown = !formatAirDate(airDate);
+    const watchedLabel = watched ? 'İzlendi işaretini kaldır' : 'İzlendi olarak işaretle';
 
     return (
         <li id={episodeAnchor(season, number)} tabIndex={-1}>
@@ -45,14 +49,20 @@ export default function EpisodeItem({episode, season, watched, status, pending, 
                 <strong>{title?.trim() || `${number}. Bölüm`}</strong>
                 <span>{metadata}</span>
                 {upcoming ? <span>Henüz yayınlanmadı</span> : (
-                    <Button className="season-episodes__mark" size="small" variant="secondary"
-                        aria-label={`${number}. bölüm · ${watchedLabel}`}
-                        aria-pressed={watched} disabled={status === 'loading' || status === 'error' || pending}
-                        popoverTarget={status === 'guest' ? 'header-login-popover' : undefined}
-                        onClick={status === 'ready' ? () => onWatched(season, number, !watched) : undefined}>
-                        {watched ? '✓ İzledim' : watchedLabel}
-                    </Button>
+                    <div className="season-episodes__actions">
+                        <IconButton icon="check" label={`${number}. bölüm · ${watchedLabel}`} pressed={watched}
+                            variant="secondary" size="small" disabled={status === 'loading' || status === 'error' || pending}
+                            popoverTarget={status === 'guest' ? 'header-login-popover' : undefined}
+                            onClick={status === 'ready' ? () => {
+                                if (unknown && !watched && !confirmed) setConfirmed(true);
+                                else { onWatched(season, number, !watched, unknown); setConfirmed(false); }
+                            } : undefined} />
+                        {watched && <span>İzlendi</span>}
+                        {status === 'ready' && !unknown && <Button size="small" variant="ghost" disabled={pending} onClick={() => onThrough?.(number)}>Buraya kadar izledim</Button>}
+                    </div>
                 )}
+                {unknown && <span>Yayın tarihi bilinmiyor</span>}
+                {confirmed && <div><span>Bu bölümün yayınlandığından emin misin?</span> <Button size="small" onClick={() => {onWatched(season, number, true, true); setConfirmed(false);}}>Evet, izledim</Button> <Button size="small" variant="ghost" onClick={() => setConfirmed(false)}>Vazgeç</Button></div>}
             </div>
         </li>
     );

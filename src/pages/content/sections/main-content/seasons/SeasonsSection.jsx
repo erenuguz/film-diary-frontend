@@ -5,6 +5,8 @@ import {getSeriesSeason} from '@/features/catalog/api/seriesApi';
 import {useVisibleCatalogResource} from '@/features/catalog/hooks/useVisibleCatalogResource';
 import {useEpisodeProgress} from '@/features/episodes/hooks/useEpisodeProgress';
 import {episodeHref} from '@/features/episodes/utils/episodeLinks';
+import SeriesTrackingPanel from '@/features/episodes/components/SeriesTrackingPanel';
+import InlineConfirmation from '@/components/ui/inline-confirmation/InlineConfirmation';
 import SeasonEpisodes from './season-episodes/SeasonEpisodes';
 import './SeasonsSection.css';
 
@@ -12,6 +14,7 @@ export default function SeasonsSection({seriesId, seasons = []}) {
     const [params, setParams] = useSearchParams();
     const {hash} = useLocation();
     const [attempt, setAttempt] = useState(0);
+    const [confirmation, setConfirmation] = useState(null);
     const defaultSeason = seasons.find(({number}) => number > 0) ?? seasons[0];
     const requested = params.get('season');
     const selectedNumber = requested !== null && seasons.some(({number}) => String(number) === requested)
@@ -57,12 +60,17 @@ export default function SeasonsSection({seriesId, seasons = []}) {
                     </Link>
                 )}
             </header>
+            <SeriesTrackingPanel seriesId={seriesId} progress={progress} />
             {selectedNumber === undefined ? (
                 <p className="detail-seasons__message">Sezon bilgisi bulunamadı.</p>
             ) : (
                 <div className="detail-seasons">
                     <div className="detail-seasons__tabs" role="group" aria-label="Sezon seçimi">
-                        {seasons.map(({number, title}) => (
+                        {seasons.length > 8 ? (
+                            <select aria-label="Sezon seç" value={selectedNumber} onChange={event => selectSeason(Number(event.target.value))}>
+                                {seasons.map(({number, title}) => <option key={number} value={number}>{number === 0 ? title || 'Özel bölümler' : number + '. Sezon'}</option>)}
+                            </select>
+                        ) : seasons.map(({number, title}) => (
                             <Button size="small" variant="ghost" key={number}
                                 aria-pressed={number === selectedNumber} onClick={() => selectSeason(number)}>
                                 {number === 0 ? title || 'Özel bölümler' : `${number}. Sezon`}
@@ -70,7 +78,7 @@ export default function SeasonsSection({seriesId, seasons = []}) {
                         ))}
                     </div>
                     {progress.status === 'ready' && episodes?.length > 0 && (
-                        <p className="detail-seasons__message" role="status">{count} / {episodes.length} bölüm izlendi</p>
+                        <p className="detail-seasons__message" role="status">{progress.data?.seasons?.find(item => item.season === selectedNumber)?.watched ?? count} / {progress.data?.seasons?.find(item => item.season === selectedNumber)?.total ?? episodes.length} bölüm izlendi</p>
                     )}
                     {(progress.status === 'error' || progress.data?.incomplete) && (
                         <div className="season-episodes__retry">
@@ -79,9 +87,18 @@ export default function SeasonsSection({seriesId, seasons = []}) {
                         </div>
                     )}
                     {progress.error && <p role="alert">{progress.error}</p>}
+                    {progress.status === 'ready' && <div className="season-batch-actions">
+                        <Button size="small" variant="secondary" disabled={progress.pending} onClick={() => setConfirmation({scope:'season', season:selectedNumber, watched:true})}>Sezonu izlendi işaretle</Button>
+                        <Button size="small" variant="ghost" disabled={progress.pending} onClick={() => setConfirmation({scope:'season', season:selectedNumber, watched:false})}>Sezon işaretlerini kaldır</Button>
+                        <Button size="small" variant="secondary" disabled={progress.pending} onClick={() => setConfirmation({scope:'all', watched:true})}>Tüm yayınlanmış bölümleri işaretle</Button>
+                    </div>}
+                    {confirmation && <InlineConfirmation danger={!confirmation.watched} confirmLabel="Onayla" pending={progress.pending}
+                        onCancel={() => setConfirmation(null)} onConfirm={async () => { const result = await progress.batch(confirmation); if (result) setConfirmation(null); }}>
+                        {confirmation.watched ? 'Seçilen yayınlanmış bölümler izlendi olarak işaretlensin mi?' : 'Seçilen bölüm işaretleri kaldırılsın mı?'}
+                    </InlineConfirmation>}
                     <SeasonEpisodes episodes={episodes ?? []} loading={loading} failed={failed}
                         retry={() => setAttempt((current) => current + 1)} season={selectedNumber} watched={watched}
-                        status={progress.status} pending={progress.pending} onWatched={progress.setWatched} />
+                        status={progress.status} pending={progress.pending} onWatched={progress.setWatched} onThrough={episode => setConfirmation({scope:'through', season:selectedNumber, episode, watched:true})} />
                 </div>
             )}
         </section>

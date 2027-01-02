@@ -17,6 +17,7 @@ import CollectionLayout from '@/pages/collection/CollectionLayout';
 import MyCommentsPage from '@/pages/collection/comments/MyCommentsPage';
 import FavoritesPage from '@/pages/collection/favorites/FavoritesPage';
 import WatchedPage from '@/pages/collection/watched/WatchedPage';
+import MySeriesPage from '@/pages/collection/series/MySeriesPage';
 import WatchlistPage from '@/pages/collection/watchlist/WatchlistPage';
 
 import ModerationPage from '@/pages/moderation/ModerationPage';
@@ -24,7 +25,7 @@ import SharedListPage from '@/pages/collection/shared-list/SharedListPage';
 import ListsPage from '@/pages/collection/lists/ListsPage';
 import ListDetailPage from '@/pages/collection/lists/detail/ListDetailPage';
 
-const collectionPages = {favorites: FavoritesPage, watchlist: WatchlistPage, watched: WatchedPage, lists: ListsPage, comments: MyCommentsPage};
+const collectionPages = {series: MySeriesPage, favorites: FavoritesPage, watchlist: WatchlistPage, watched: WatchedPage, lists: ListsPage, comments: MyCommentsPage};
 
 export default function AppRoutes() {
     return (
@@ -44,7 +45,7 @@ export default function AppRoutes() {
                 <Route path="notifications" element={<Navigate to="../account" replace />} />
             </Route>
             <Route path="/my" element={<CollectionLayout />}>
-                <Route index element={<Navigate to="favorites" replace />} />
+                <Route index element={<Navigate to="watchlist" replace />} />
                 {collectionTabs.map(({id, href}) => {
                     const Page = collectionPages[id];
 

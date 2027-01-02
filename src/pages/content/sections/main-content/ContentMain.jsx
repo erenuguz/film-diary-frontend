@@ -8,10 +8,10 @@ import './ContentMain.css';
 export default function ContentMain({cast, castLoading, castFailed, collectionId, contentType, contentId, seasons}) {
     return (
         <div className="content-details__sections">
-            <CastSection cast={cast} loading={castLoading} failed={castFailed} />
             {contentType === 'series' && contentId > 0 && (
                 <SeasonsSection key={contentId} seriesId={contentId} seasons={seasons} />
             )}
+            <CastSection cast={cast} loading={castLoading} failed={castFailed} />
             {collectionId > 0 && (
                 <MovieCollectionSection collectionId={collectionId} movieId={contentId} />
             )}

@@ -9,6 +9,8 @@ export default function ContentHeroInfo({content, contentType, leadNames}) {
     return (
         <div className="content-summary__details">
             <ContentHeading title={content.title} />
+            {content.originalTitle && content.originalTitle !== content.title && <p className="content-original-title">{content.originalTitle}</p>}
+            {content.rating > 0 && <p className="content-overview">★ {content.rating.toFixed(1)} · TMDB</p>}
             <ContentMetadata items={content.metadata} genres={content.genres} />
             <ContentLeadCredits leadNames={leadNames} contentType={contentType} />
             <ContentOverview overview={content.overview} />

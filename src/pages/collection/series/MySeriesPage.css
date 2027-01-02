@@ -1,0 +1,8 @@
+@layer components {
+    .my-series { display: grid; gap: var(--space-4); }
+    .my-series__filters { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    .my-series__filters [aria-pressed="true"] { color: var(--color-accent); border-color: var(--color-accent); }
+    .my-series__item { display: grid; gap: var(--space-3); }
+    .my-series__identity { display: flex; align-items: center; gap: var(--space-3); }
+    .my-series__identity img, .my-series__identity > span { width: 3rem; aspect-ratio: 2 / 3; object-fit: cover; border-radius: var(--radius-sm); }
+}

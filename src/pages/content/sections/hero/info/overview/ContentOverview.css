@@ -12,3 +12,5 @@
         line-height: var(--content-overview-text-line-height);
     }
 }
+
+@layer components { .content-overview[data-expanded="true"] { display: block; overflow: visible; } .content-overview-wrap { display: grid; justify-items: start; gap: var(--space-1); } }

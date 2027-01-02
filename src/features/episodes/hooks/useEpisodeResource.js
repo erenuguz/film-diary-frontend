@@ -24,6 +24,13 @@ export function useEpisodeResource(load) {
         return () => controller.abort();
     }, [userId, load, attempt]);
 
+    useEffect(() => {
+        if (!userId) return;
+        const refresh = () => setAttempt(value => value + 1);
+        window.addEventListener('film-diary:episode-progress', refresh);
+        return () => window.removeEventListener('film-diary:episode-progress', refresh);
+    }, [userId]);
+
     return {
         data: current?.data,
         signal: current?.signal,
