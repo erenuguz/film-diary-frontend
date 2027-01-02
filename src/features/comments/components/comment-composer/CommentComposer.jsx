@@ -5,10 +5,11 @@ import './CommentComposer.css';
 
 const maximumLength = 1000;
 
-export default function CommentComposer({user, placeholder, submit, onPosted}) {
+export default function CommentComposer({user, placeholder, submit, onPosted, initialComment, onCancel}) {
     const inputId = useId();
     const request = useRef(null);
-    const [body, setBody] = useState('');
+    const [body, setBody] = useState(initialComment?.body ?? '');
+    const [spoiler, setSpoiler] = useState(Boolean(initialComment?.spoiler));
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState('');
 
@@ -24,9 +25,10 @@ export default function CommentComposer({user, placeholder, submit, onPosted}) {
         setError('');
 
         try {
-            const comment = await submit(body.trim(), controller.signal);
+            const comment = await submit({body: body.trim(), spoiler}, controller.signal);
             if (controller.signal.aborted) return;
             setBody('');
+            setSpoiler(false);
             onPosted(comment);
         } catch (failure) {
             if (!controller.signal.aborted) setError(failure.message || 'Yorum gönderilemedi.');
@@ -46,10 +48,10 @@ export default function CommentComposer({user, placeholder, submit, onPosted}) {
     }
 
     return (
-        <form className="comment-composer" onSubmit={send}>
+        <form className={initialComment ? "comment-composer comment-composer--inline" : "comment-composer"} onSubmit={send}>
             <label className="comment-composer__label" htmlFor={inputId}>
-                <ProfileAvatar displayName={user.displayName} />
-                Yorum yaz
+                {!initialComment && <ProfileAvatar displayName={user.displayName} />}
+                {initialComment ? 'Yorumu düzenle' : 'Yorum yaz'}
             </label>
             <textarea
                 id={inputId}
@@ -62,12 +64,20 @@ export default function CommentComposer({user, placeholder, submit, onPosted}) {
                 disabled={saving}
                 required
             />
+            <label className="comment-composer__spoiler">
+                <input type="checkbox" checked={spoiler} disabled={saving}
+                    onChange={(event) => setSpoiler(event.target.checked)} />
+                Spoiler içeriyor
+            </label>
             {error && <p role="alert">{error}</p>}
             <div className="comment-composer__footer">
                 <p>{body.length} / {maximumLength}</p>
-                <Button type="submit" size="small" disabled={saving || !body.trim()}>
-                    {saving ? 'Gönderiliyor…' : 'Yorumu gönder'}
-                </Button>
+                <div className="comment-composer__buttons">
+                    {onCancel && <Button size="small" variant="secondary" onClick={onCancel} disabled={saving}>Vazgeç</Button>}
+                    <Button type="submit" size="small" disabled={saving || !body.trim()}>
+                        {saving ? 'Kaydediliyor…' : initialComment ? 'Değişiklikleri kaydet' : 'Yorumu gönder'}
+                    </Button>
+                </div>
             </div>
         </form>
     );

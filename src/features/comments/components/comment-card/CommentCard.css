@@ -59,4 +59,36 @@
         color: var(--color-accent);
         font-size: var(--font-size-sm);
     }
+
+    .comment-card__dates {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        margin-inline-start: auto;
+    }
+
+    .comment-card__footer,
+    .comment-card__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-2);
+    }
+
+    .comment-card__footer {
+        justify-content: space-between;
+    }
+
+    .comment-card__actions > span {
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-sm);
+    }
+
+    .comment-card__actions .button > span {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .comment-card__link-label {
+        justify-self: start;
+    }
 }
