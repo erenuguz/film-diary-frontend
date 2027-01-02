@@ -2,11 +2,11 @@ import {useContext, useEffect, useState} from 'react';
 import {AuthContext} from '@/features/auth/AuthContext';
 
 export function useEpisodeResource(load) {
-    const {user, status: authStatus} = useContext(AuthContext);
+    const {user, sessionKey, status: authStatus} = useContext(AuthContext);
     const userId = user?.id;
     const [attempt, setAttempt] = useState(0);
     const [snapshot, setSnapshot] = useState(null);
-    const current = snapshot?.userId === userId && snapshot?.load === load && snapshot?.attempt === attempt
+    const current = sessionKey && snapshot?.sessionKey === sessionKey && snapshot?.userId === userId && snapshot?.load === load && snapshot?.attempt === attempt
         ? snapshot : null;
 
     useEffect(() => {
@@ -15,14 +15,14 @@ export function useEpisodeResource(load) {
         const {signal} = controller;
         load(signal).then(
             (data) => {
-                if (!signal.aborted) setSnapshot({userId, load, attempt, signal, data, status: 'ready'});
+                if (!signal.aborted) setSnapshot({userId, sessionKey, load, attempt, signal, data, status: 'ready'});
             },
             () => {
-                if (!signal.aborted) setSnapshot({userId, load, attempt, signal, status: 'error'});
+                if (!signal.aborted) setSnapshot({userId, sessionKey, load, attempt, signal, status: 'error'});
             },
         );
         return () => controller.abort();
-    }, [userId, load, attempt]);
+    }, [userId, sessionKey, load, attempt]);
 
     useEffect(() => {
         if (!userId) return;

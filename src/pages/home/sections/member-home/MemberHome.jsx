@@ -16,7 +16,7 @@ export default function MemberHome() {
         {href:'/my/watchlist',label:'İzleme listem',icon:'bookmark',count:watchlist.status==='ready'?watchlist.items.length:null},
         {href:'/my/series',label:'Dizilerim',icon:'tv',count:null},
         {href:'/my/favorites',label:'Favorilerim',icon:'heart',count:favorites.status==='ready'?favorites.favorites.length:null},
-        {href:'/my/watched',label:'İzlediklerim',icon:'check',count:watched.status==='ready'?watched.items.filter(item=>item.mediaType==='movie').length:null},
+        {href:'/my/watched',label:'İzlediklerim',icon:'check',count:watched.status==='ready'?watched.items.length:null},
     ];
     return <section className="member-home" aria-labelledby="member-home-title">
         <div className="member-home__heading">

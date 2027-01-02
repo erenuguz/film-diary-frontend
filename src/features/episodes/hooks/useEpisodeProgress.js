@@ -1,6 +1,6 @@
 import {useCallback, useContext, useState} from 'react';
 import {WatchlistContext} from '@/features/watchlist/WatchlistContext';
-import {getEpisodeProgress, updateEpisodeProgress, updateEpisodeBatch, updateTracking} from '../api/episodeProgressApi';
+import {getEpisodeProgress, updateEpisodeProgress, updateEpisodeBatch, updateTracking, undoEpisodeBatch} from '../api/episodeProgressApi';
 import {useEpisodeResource} from './useEpisodeResource';
 
 export function useEpisodeProgress(seriesId) {
@@ -17,10 +17,10 @@ export function useEpisodeProgress(seriesId) {
         try {
             const result = await action(signal);
             if (!signal.aborted) {
-                if (removeFromWatchlist) watchlist.removeFromCache('series', seriesId);
+                if (removeFromWatchlist) watchlist.retry();
                 window.dispatchEvent(new Event('film-diary:episode-progress'));
             }
-            return result;
+            return signal.aborted ? undefined : (result ?? true);
         } catch (error) {
             if (!signal.aborted) setOperation({signal, pending: false, error: error.message || 'İşlem tamamlanamadı.'});
         }
@@ -29,6 +29,7 @@ export function useEpisodeProgress(seriesId) {
     return {...progress, pending: current?.pending, error: current?.error,
         setWatched: (season, episode, watched, confirmUnknown = false) => run(signal => updateEpisodeProgress(seriesId, season, episode, watched, signal, confirmUnknown), watched && season > 0),
         setTracking: preference => run(signal => updateTracking(seriesId, preference, signal), preference === 'active'),
+        undoBatch: token => run(signal=>undoEpisodeBatch(seriesId,token,signal)),
         batch: fields => run(signal => updateEpisodeBatch(seriesId, fields, signal), fields.watched && (fields.scope === 'all' || fields.season > 0)),
     };
 }

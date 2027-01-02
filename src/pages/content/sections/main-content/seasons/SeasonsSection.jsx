@@ -1,5 +1,6 @@
-import {useCallback, useEffect, useState} from 'react';
+import {useCallback, useContext, useEffect, useState} from 'react';
 import {Link, useLocation, useSearchParams} from 'react-router';
+import {AuthContext} from '@/features/auth/AuthContext';
 import Button from '@/components/ui/button/Button';
 import {getSeriesSeason} from '@/features/catalog/api/seriesApi';
 import {useVisibleCatalogResource} from '@/features/catalog/hooks/useVisibleCatalogResource';
@@ -15,6 +16,10 @@ export default function SeasonsSection({seriesId, seasons = []}) {
     const {hash} = useLocation();
     const [attempt, setAttempt] = useState(0);
     const [confirmation, setConfirmation] = useState(null);
+    const [undo,setUndo] = useState(null);
+    const {sessionKey}=useContext(AuthContext);
+    const activeUndo = undo?.sessionKey === sessionKey ? undo : null;
+    useEffect(()=>{if(!activeUndo)return;const timer=setTimeout(()=>setUndo(null),120000);return()=>clearTimeout(timer);},[activeUndo]);
     const defaultSeason = seasons.find(({number}) => number > 0) ?? seasons[0];
     const requested = params.get('season');
     const selectedNumber = requested !== null && seasons.some(({number}) => String(number) === requested)
@@ -45,6 +50,7 @@ export default function SeasonsSection({seriesId, seasons = []}) {
 
     function selectSeason(number) {
         const next = new URLSearchParams(params);
+        setConfirmation(null);
         next.set('season', String(number));
         setParams(next, {replace: true, preventScrollReset: true});
     }
@@ -53,7 +59,7 @@ export default function SeasonsSection({seriesId, seasons = []}) {
         <section ref={ref} className="detail-seasons-section" id="detail-seasons" aria-labelledby="detail-seasons-title">
             <header>
                 <h2 id="detail-seasons-title">Sezonlar ve Bölümler</h2>
-                {progress.data?.next && (
+                {progress.data?.next && !['paused','dropped'].includes(progress.data.status) && (
                     <Link className="button button--secondary button--small" to={episodeHref(seriesId, progress.data.next)}
                         preventScrollReset>
                         Sıradaki bölüm · S{progress.data.next.season} B{progress.data.next.episode}
@@ -82,7 +88,7 @@ export default function SeasonsSection({seriesId, seasons = []}) {
                     )}
                     {(progress.status === 'error' || progress.data?.incomplete) && (
                         <div className="season-episodes__retry">
-                            <p role="alert">{progress.status === 'error' ? 'İzleme durumu yüklenemedi.' : 'Sıradaki bölüm yüklenemedi.'}</p>
+                            <p role="alert">{progress.status === 'error' ? 'İzleme durumu yüklenemedi.' : 'Bazı bölüm verileri doğrulanamadı.'}</p>
                             <Button onClick={progress.reload} variant="secondary" size="small">Tekrar dene</Button>
                         </div>
                     )}
@@ -92,13 +98,17 @@ export default function SeasonsSection({seriesId, seasons = []}) {
                         <Button size="small" variant="ghost" disabled={progress.pending} onClick={() => setConfirmation({scope:'season', season:selectedNumber, watched:false})}>Sezon işaretlerini kaldır</Button>
                         <Button size="small" variant="secondary" disabled={progress.pending} onClick={() => setConfirmation({scope:'all', watched:true})}>Tüm yayınlanmış bölümleri işaretle</Button>
                     </div>}
+                    {activeUndo && <div role="status" className="season-batch-actions">
+                        <span>{activeUndo.count} bölüm kaydı değiştirildi.</span>
+                        <Button size="small" variant="secondary" disabled={progress.status!=='ready'||progress.pending} onClick={async()=>{if(await progress.undoBatch(activeUndo.token))setUndo(null);}}>Geri al</Button>
+                    </div>}
                     {confirmation && <InlineConfirmation danger={!confirmation.watched} confirmLabel="Onayla" pending={progress.pending}
-                        onCancel={() => setConfirmation(null)} onConfirm={async () => { const result = await progress.batch(confirmation); if (result) setConfirmation(null); }}>
+                        onCancel={() => setConfirmation(null)} onConfirm={async () => { const result = await progress.batch(confirmation); if (result) {setConfirmation(null);setUndo(result.undoToken?{token:result.undoToken,count:result.changed.length,sessionKey}:null);} }}>
                         {confirmation.watched ? 'Seçilen yayınlanmış bölümler izlendi olarak işaretlensin mi?' : 'Seçilen bölüm işaretleri kaldırılsın mı?'}
                     </InlineConfirmation>}
                     <SeasonEpisodes episodes={episodes ?? []} loading={loading} failed={failed}
                         retry={() => setAttempt((current) => current + 1)} season={selectedNumber} watched={watched}
-                        status={progress.status} pending={progress.pending} onWatched={progress.setWatched} onThrough={episode => setConfirmation({scope:'through', season:selectedNumber, episode, watched:true})} />
+                        status={progress.status} pending={progress.pending} onWatched={(...args)=>{setUndo(null);return progress.setWatched(...args);}} onThrough={episode => setConfirmation({scope:'through', season:selectedNumber, episode, watched:true})} />
                 </div>
             )}
         </section>

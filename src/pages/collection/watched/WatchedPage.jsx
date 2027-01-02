@@ -6,14 +6,14 @@ import CollectionMediaPage from '../components/collection-media/CollectionMediaP
 import WatchedRating from './components/watched-rating/WatchedRating';
 import watchedSortGroups from './data/watchedSortGroups';
 
-function renderRating({personalScore}) {
-    return <WatchedRating score={personalScore} />;
+function renderRating({personalScore,mediaType}) {
+    return <><WatchedRating score={personalScore}/>{mediaType==='series'&&<small>Önceki dizi izleme kaydı · Bölüm ilerlemesi değildir.</small>}</>;
 }
 
 export default function WatchedPage() {
     const watched = useContext(WatchedContext);
     const {scores, status, retry} = useContext(RatingsContext);
-    const entries = useMemo(() => watched.items.filter(item=>item.mediaType==="movie").map((item) => ({
+    const entries = useMemo(() => watched.items.map((item) => ({
         ...item,
         personalScore: scores?.get(ratingKey(item.mediaType, item.tmdbId)),
     })), [watched.items, scores]);
@@ -23,9 +23,9 @@ export default function WatchedPage() {
             entries={entries}
             status={watched.status}
             retryLoad={watched.retry}
-            title="İzlediğim filmler"
+            title="İzlediklerim"
             searchLabel="İzlediklerinde ara"
-            emptyMessage="Henüz izlediğin bir filmi işaretlemedin."
+            emptyMessage="Henüz izlediğin bir içeriği işaretlemedin."
             sortGroups={watchedSortGroups}
             showWatchStatus={false}
             renderItemDetails={status === 'ready' ? renderRating : undefined}

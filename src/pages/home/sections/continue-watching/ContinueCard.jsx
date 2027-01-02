@@ -17,7 +17,7 @@ export default function ContinueCard({item,signal}) {
         try {
             await updateEpisodeProgress(seriesId,next.season,next.episode,true,signal);
             if(!signal?.aborted){
-                watchlist.removeFromCache('series',seriesId);
+                watchlist.retry();
                 window.dispatchEvent(new Event('film-diary:episode-progress'));
             }
         } catch(failure) {

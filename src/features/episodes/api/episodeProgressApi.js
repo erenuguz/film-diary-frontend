@@ -31,3 +31,8 @@ export function updateTracking(seriesId, preference, signal) {
 export function updateEpisodeBatch(seriesId, fields, signal) {
     return requestJson(`${root}/${seriesId}/batch`, {method: 'POST', json: fields, csrf: true, signal});
 }
+
+export function undoEpisodeBatch(seriesId,token,signal) {
+    return requestJson(`${root}/${seriesId}/batch/undo`, {method:'POST',json:{token},csrf:true,signal,
+        messages:{409:'Geri alma süresi doldu veya kayıtların değişti.'}});
+}
