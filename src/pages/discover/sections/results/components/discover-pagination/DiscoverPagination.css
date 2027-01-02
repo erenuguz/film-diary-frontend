@@ -42,3 +42,5 @@
         .discover-pagination button { min-height: var(--touch-target-size); }
     }
 }
+
+@layer components { .discover-pagination__actions {flex-wrap:wrap;justify-content:center;} .discover-pagination__number[aria-current="page"] {background:var(--color-accent);color:var(--color-text-on-accent);opacity:1;} @media(max-width:540px){.discover-pagination__number{display:none;}} }

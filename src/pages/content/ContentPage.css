@@ -20,3 +20,5 @@
         }
     }
 }
+
+@layer components { @media(max-width:899px) { .content-sidebar {grid-row:1;} } }

@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import Icon from '@/components/ui/icon/Icon';
 import Button from '@/components/ui/button/Button';
 
 export default function ShareButton() {
@@ -17,7 +18,7 @@ export default function ShareButton() {
         <>
             <Button size="small" variant="secondary" className="content-actions__icon"
                 aria-label="Bağlantıyı kopyala" onClick={copyLink}>
-                <span aria-hidden="true">↗</span>
+                <Icon name="share" />
             </Button>
             {status && <span role="status" className="content-actions__feedback">{status}</span>}
         </>

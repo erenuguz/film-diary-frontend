@@ -30,3 +30,13 @@
         justify-self: start;
     }
 }
+
+@layer components {
+    .personal-rating__stars { display:flex; gap:var(--space-1); max-width:18rem; }
+    .personal-rating__star { position:relative; width:44px; height:44px; display:flex; color:var(--color-text-muted); }
+    .personal-rating__star svg { position:absolute; inset:4px; width:calc(100% - 8px); height:calc(100% - 8px); pointer-events:none; }
+    .personal-rating__star .personal-rating__fill { color:var(--color-accent); }
+    .personal-rating__star button { width:50%; position:relative; background:transparent; border:0; cursor:pointer; padding:0; }
+    .personal-rating__star button:disabled { cursor:wait; }
+    .personal-rating__value strong { color:var(--color-accent); }
+}

@@ -121,3 +121,5 @@
         }
     }
 }
+
+@layer components { .vertical-poster__watched {position:absolute;inset:auto auto var(--space-2) var(--space-2);display:flex;align-items:center;gap:var(--space-1);background:var(--color-card-rating-background);color:#b3d9b7;padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);font-size:var(--font-size-xs);pointer-events:none;} }

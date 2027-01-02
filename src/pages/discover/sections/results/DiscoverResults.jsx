@@ -1,4 +1,5 @@
-import Button from '@/components/ui/button/Button';
+import Skeleton from '@/components/ui/skeleton/Skeleton';
+import ErrorState from '@/components/ui/error-state/ErrorState';
 import DiscoverEmptyState from './components/discover-empty-state/DiscoverEmptyState';
 import DiscoverPagination from './components/discover-pagination/DiscoverPagination';
 import DiscoverCardGrid from './components/DiscoverCardGrid';
@@ -25,15 +26,10 @@ export default function DiscoverResults({
                 </p>
             )}
             {loading && (
-                <p className="discover-results__status" role="status">
-                    İçerikler yükleniyor...
-                </p>
+                <Skeleton variant={view === "list" ? "landscape" : "poster"} count={6}/>
             )}
             {error && (
-                <div className="discover-results__status discover-results__status--error">
-                    <p role="alert">İçerikler getirilemedi. {error}</p>
-                    <Button size="small" variant="secondary" onClick={retry}>Tekrar dene</Button>
-                </div>
+                <ErrorState onRetry={retry}/>
             )}
             {!loading && !hasError && (
                 items.length === 0 ? (
