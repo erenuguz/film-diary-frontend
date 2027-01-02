@@ -112,3 +112,5 @@
         }
     }
 }
+
+@layer components { .discover-filter-trigger[data-active="true"] {background:var(--color-accent-soft);border-color:var(--color-accent);color:var(--color-accent);} @media(min-width:768px){.discover-filter-popover__panel {inset-inline-start:var(--filter-shift,0px);inset-block-start:var(--filter-top,calc(100% + var(--space-2)));}} }

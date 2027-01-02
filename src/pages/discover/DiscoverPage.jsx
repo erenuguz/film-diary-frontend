@@ -38,6 +38,7 @@ export default function DiscoverPage() {
     function paginate(page) {
         setTarget({page, direction: Math.sign(page - currentPage)});
         changePage(page);
+        document.querySelector('.discover-results')?.scrollIntoView({block:'start'});
     }
 
     return (

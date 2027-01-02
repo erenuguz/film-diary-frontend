@@ -22,6 +22,7 @@ export default function DiscoverControls({filters, searching, watchedStatus, vie
             {searching && (
                 <p className="discover__search-note">Arama sırasında katalog filtreleri duraklatılır. Aramayı temizleyince önceki seçimlerin tekrar uygulanır.</p>
             )}
+            {filters.sortAdjusted && !searching && <p className="discover__search-note">Bu filtrelerle tüm zamanların popülerlik sıralaması kullanılıyor.</p>}
             {filters.canClear && (
                 <ActiveFilters filters={filters.activeFilters} onClear={filters.clearFilters} />
             )}

@@ -1,3 +1,4 @@
+import {useRef} from 'react';
 import {useSearchParams} from 'react-router';
 import {readDiscoverLocation, writeDiscoverLocation} from '../utils/discoverLocation';
 import {useDiscoverGenres} from './useDiscoverGenres';
@@ -25,6 +26,7 @@ function getRatingLabel({from, to}) {
 export function useDiscoverFilters(canHideWatched = false) {
     const [location, setLocation] = useSearchParams();
     const state = readDiscoverLocation(location);
+    const previousCategories = useRef(new Map());
     const genreOptions = useDiscoverGenres(state.category);
 
     function setState(update, replace = true) {
@@ -73,17 +75,10 @@ export function useDiscoverFilters(canHideWatched = false) {
     };
 
     function changeCategory(nextCategory) {
-        setState((current) =>
-            current.category === nextCategory
-                ? current
-                : {
-                      ...current,
-                      category: nextCategory,
-                      genreIds: [],
-                      duration: 'all',
-                      page: 1,
-                  }, false
-        );
+        if (state.category === nextCategory) return;
+        previousCategories.current.set(state.category,state);
+        const saved=previousCategories.current.get(nextCategory);
+        setState(current=>saved ? {...saved,query:current.query,view:current.view,page:1} : {...current,category:nextCategory,genreIds:[],duration:'all',page:1},false);
     }
 
     function changeQuery(value) {
@@ -216,6 +211,7 @@ export function useDiscoverFilters(canHideWatched = false) {
         ratingLabel,
         canClear: hasCatalogFilters || hideWatched,
         weeklyAvailable: !hasCatalogFilters,
+        sortAdjusted: sort === 'popular-week' && hasCatalogFilters,
         hideWatched,
         changeHideWatched,
         changeCategory,

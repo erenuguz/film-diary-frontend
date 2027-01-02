@@ -1,4 +1,4 @@
-import {useEffect, useId, useRef} from 'react';
+import {useEffect, useId, useLayoutEffect, useRef} from 'react';
 import './FilterPopover.css';
 
 export default function FilterPopover({
@@ -9,10 +9,12 @@ export default function FilterPopover({
     onClose,
     children,
     disabled = false,
+    active = false,
     triggerRef: triggerRefProp,
 }) {
     const id = useId();
     const wrapperRef = useRef(null);
+    const panelRef = useRef(null);
     const localTriggerRef = useRef(null);
     const triggerRef = triggerRefProp ?? localTriggerRef;
 
@@ -39,6 +41,25 @@ export default function FilterPopover({
         };
     }, [open, onClose, triggerRef]);
 
+    useLayoutEffect(() => {
+        if (!open || !panelRef.current) return;
+        const panel = panelRef.current;
+        function position() {
+            panel.style.removeProperty('--filter-shift');
+            panel.style.removeProperty('--filter-top');
+            if (window.innerWidth < 768) return;
+            const rect = panel.getBoundingClientRect();
+            panel.style.setProperty('--filter-shift', Math.min(0, window.innerWidth - 12 - rect.right) + 'px');
+            const anchor = triggerRef.current?.getBoundingClientRect();
+            if (anchor && rect.bottom > window.innerHeight - 12 && anchor.top > rect.height + 12) {
+                panel.style.setProperty('--filter-top', (-rect.height - 8) + 'px');
+            }
+        }
+        position();
+        window.addEventListener('resize', position);
+        return () => window.removeEventListener('resize', position);
+    }, [open, triggerRef]);
+
     return (
         <div
             className="discover-filter-popover"
@@ -54,6 +75,7 @@ export default function FilterPopover({
                 className="discover-filter-trigger"
                 disabled={disabled}
                 aria-expanded={open}
+                data-active={active}
                 aria-controls={id}
                 onClick={onToggle}
                 ref={triggerRef}
@@ -66,6 +88,7 @@ export default function FilterPopover({
             </button>
             <div
                 className="discover-filter-popover__panel"
+                ref={panelRef}
                 data-size={size}
                 id={id}
                 hidden={!open}

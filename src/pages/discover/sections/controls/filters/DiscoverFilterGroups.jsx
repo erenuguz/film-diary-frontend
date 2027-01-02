@@ -17,6 +17,7 @@ export default function DiscoverFilterGroups({filters, openFilter, onToggle, onC
         Dil: 'wide',
     };
 
+    const activeCounts = {'Tür':params.genreIds.length,'Yapım yılı':Number(Boolean(params.yearFrom||params.yearTo)),'Puan':Number(Boolean(params.minRating||params.maxRating)),'Süre':Number(params.duration!=='all'),'Bölüm süresi':Number(params.duration!=='all'),'Dil':Number(Boolean(params.originalLanguage)),'Platform':params.providerIds.length};
     const groups = [
         [
             'Tür',
@@ -72,7 +73,8 @@ export default function DiscoverFilterGroups({filters, openFilter, onToggle, onC
             {groups.map(([label, content]) => (
                 <FilterPopover
                     key={label}
-                    label={label}
+                    label={label+(activeCounts[label]>0?' ('+activeCounts[label]+')':'')}
+                    active={activeCounts[label]>0}
                     size={filterSizes[label] ?? 'compact'}
                     disabled={searching}
                     open={!searching && openFilter === label}
