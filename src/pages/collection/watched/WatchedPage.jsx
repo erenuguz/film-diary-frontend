@@ -13,7 +13,7 @@ function renderRating({personalScore}) {
 export default function WatchedPage() {
     const watched = useContext(WatchedContext);
     const {scores, status, retry} = useContext(RatingsContext);
-    const entries = useMemo(() => watched.items.map((item) => ({
+    const entries = useMemo(() => watched.items.filter(item=>item.mediaType==="movie").map((item) => ({
         ...item,
         personalScore: scores?.get(ratingKey(item.mediaType, item.tmdbId)),
     })), [watched.items, scores]);
@@ -23,9 +23,9 @@ export default function WatchedPage() {
             entries={entries}
             status={watched.status}
             retryLoad={watched.retry}
-            title="İzlediklerim"
+            title="İzlediğim filmler"
             searchLabel="İzlediklerinde ara"
-            emptyMessage="Henüz izlediklerini işaretlemedin."
+            emptyMessage="Henüz izlediğin bir filmi işaretlemedin."
             sortGroups={watchedSortGroups}
             showWatchStatus={false}
             renderItemDetails={status === 'ready' ? renderRating : undefined}

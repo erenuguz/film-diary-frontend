@@ -1,4 +1,7 @@
-import {useCallback} from 'react';
+import {useCallback,useContext} from 'react';
+import {RatingsContext,ratingKey} from '@/features/ratings/RatingsContext';
+import Badge from '@/components/ui/badge/Badge';
+import Skeleton from '@/components/ui/skeleton/Skeleton';
 import Button from '@/components/ui/button/Button';
 import MovieHorizontalCard from '@/components/ui/cards/movie-card/horizontal/MovieHorizontalCard';
 import MovieVerticalCard from '@/components/ui/cards/movie-card/vertical/MovieVerticalCard';
@@ -14,6 +17,7 @@ const cards = {
 };
 
 export default function CollectionMediaCard({item, view, onRetry, renderUnavailableAction, renderItemDetails}) {
+    const ratings = useContext(RatingsContext);
     const {mediaType, tmdbId, content, failed} = item;
     const hasCredits = view === 'list' && Boolean(content);
     const loadCredits = useCallback(
@@ -33,7 +37,7 @@ export default function CollectionMediaCard({item, view, onRetry, renderUnavaila
                 <Card content={content} href={card.route + tmdbId} credits={credits} failed={creditsFailed} />
             ) : (
                 <div className="collection-media-card__status">
-                    <p>{failed ? 'İçerik bilgileri alınamadı.' : 'İçerik yükleniyor…'}</p>
+                    {failed ? <p>İçerik bilgileri alınamadı.</p> : <Skeleton variant={view==='list'?'landscape':'poster'}/>}
                     {failed && (
                         <Button onClick={() => onRetry(item)} variant="secondary" size="small">
                             Tekrar Dene
@@ -42,7 +46,7 @@ export default function CollectionMediaCard({item, view, onRetry, renderUnavaila
                     {failed && renderUnavailableAction?.(item)}
                 </div>
             )}
-            {renderItemDetails?.(item)}
+            {renderItemDetails ? renderItemDetails(item) : ratings.status === 'ready' && ratings.scores?.has(ratingKey(mediaType,tmdbId)) && <Badge tone="accent">Puanın: {ratings.scores.get(ratingKey(mediaType,tmdbId))}/10</Badge>}
         </li>
     );
 }

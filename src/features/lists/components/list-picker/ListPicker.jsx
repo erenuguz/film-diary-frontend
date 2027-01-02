@@ -39,7 +39,7 @@ export default function ListPicker({mediaType, tmdbId, posterUrl, variant, class
         list.items.some((entry) => isSameListItem(entry, item)),
     ).map((list) => list.id));
 
-    const isListed = inWatchlist || memberships.size > 0;
+    const isListed = memberships.size > 0;
 
     async function toggleWatchlist(included) {
         setError('');
@@ -127,28 +127,10 @@ export default function ListPicker({mediaType, tmdbId, posterUrl, variant, class
                 className="list-picker"
                 popover="auto"
                 role="group"
-                aria-label="İçeriğin listeleri"
+                aria-label="İçerik işlemleri"
             >
-                {menuTrigger ? (
-                    <button
-                        type="button"
-                        className="list-picker__menu-row"
-                        disabled={!canToggleWatchlist}
-                        onClick={() => toggleWatchlist(!inWatchlist)}
-                    >
-                        {inWatchlist ? 'İzleme listesinden çıkar' : 'İzleme listesine ekle'}
-                    </button>
-                ) : (
-                    <label className="list-picker__option">
-                        <input
-                            type="checkbox"
-                            checked={inWatchlist}
-                            disabled={!canToggleWatchlist}
-                            onChange={(event) => toggleWatchlist(event.target.checked)}
-                        />
-                        İzleme Listem
-                    </label>
-                )}
+                {menuTrigger && <button type="button" className="list-picker__menu-row" disabled={!canToggleWatchlist}
+                    onClick={()=>toggleWatchlist(!inWatchlist)}>{inWatchlist ? 'İzleme listesinden çıkar' : 'İzleme listesine ekle'}</button>}
                 {watchlist.status === 'error' && <p role="status">İzleme listesi yüklenemedi.</p>}
                 {menuTrigger ? (
                     <details className="list-picker__details">

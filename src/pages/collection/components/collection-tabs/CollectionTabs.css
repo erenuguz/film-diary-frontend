@@ -45,3 +45,5 @@
         outline-offset: calc(-1 * var(--focus-ring-width));
     }
 }
+
+@layer components { @media(max-width:768px){ .collection-tabs__list{justify-content:flex-start;} .collection-tabs__link{padding-inline:var(--space-2);} } }
