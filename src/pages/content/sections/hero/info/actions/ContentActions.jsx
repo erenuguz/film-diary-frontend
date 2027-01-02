@@ -11,8 +11,7 @@ export default function ContentActions({mediaType, tmdbId, posterUrl, title}) {
             <TrailerLink mediaType={mediaType} tmdbId={tmdbId} />
             <ListPicker mediaType={mediaType} tmdbId={tmdbId} posterUrl={posterUrl} variant="secondary" />
             <WatchedButton mediaType={mediaType} tmdbId={tmdbId} />
-            <CardFavoriteButton mediaType={mediaType} tmdbId={tmdbId} title={title}
-                className="content-actions__icon" variant="secondary" size="small" />
+            <CardFavoriteButton mediaType={mediaType} tmdbId={tmdbId} title={title} variant="secondary" />
             <ShareButton />
         </div>
     );

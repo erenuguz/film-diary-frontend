@@ -24,6 +24,7 @@ export default function EpisodeItem({episode, season, watched, status, pending, 
     ].filter(Boolean).join(' · ');
 
     const upcoming = /^\d{4}-\d{2}-\d{2}$/.test(airDate ?? '') && airDate > turkeyDate.format();
+    const watchedLabel = watched ? 'İzledim' : 'İzlendi olarak işaretle';
 
     return (
         <li id={episodeAnchor(season, number)} tabIndex={-1}>
@@ -43,13 +44,13 @@ export default function EpisodeItem({episode, season, watched, status, pending, 
             <div className="season-episodes__description">
                 <strong>{title?.trim() || `${number}. Bölüm`}</strong>
                 <span>{metadata}</span>
-                {!upcoming && status !== 'error' && (
+                {upcoming ? <span>Henüz yayınlanmadı</span> : (
                     <Button className="season-episodes__mark" size="small" variant="secondary"
-                        aria-label={`${number}. bölüm · ${watched ? 'İzledim' : 'İzlendi olarak işaretle'}`}
-                        aria-pressed={watched} disabled={status === 'loading' || pending}
+                        aria-label={`${number}. bölüm · ${watchedLabel}`}
+                        aria-pressed={watched} disabled={status === 'loading' || status === 'error' || pending}
                         popoverTarget={status === 'guest' ? 'header-login-popover' : undefined}
                         onClick={status === 'ready' ? () => onWatched(season, number, !watched) : undefined}>
-                        {watched ? '✓ İzledim' : 'İzledim'}
+                        {watched ? '✓ İzledim' : watchedLabel}
                     </Button>
                 )}
             </div>
