@@ -18,6 +18,18 @@ const catalogSorts = new Set(['oldest', 'newest', 'rating', 'rating-asc']);
 
 const initialFilters = {mediaType: 'all', query: '', genres: [], sort: 'added-newest', watchStatus: 'all'};
 
+function useCollectionRequest(entries, mediaType, watchStatus, watchedKeys, needsAllDetails, sort, visibleCount) {
+    const eligible = useMemo(() => entries.filter(entry =>
+        (mediaType === 'all' || entry.mediaType === mediaType)
+        && (watchStatus === 'all' || watchedKeys.has(getCollectionItemKey(entry)) === (watchStatus === 'watched'))
+    ), [entries, mediaType, watchStatus, watchedKeys]);
+    const requested = useMemo(() => needsAllDetails
+        ? eligible
+        : getCollectionResults(eligible, {query: '', genres: [], sort}).slice(0, visibleCount),
+    [eligible, needsAllDetails, sort, visibleCount]);
+    return {eligible, requested};
+}
+
 export default function CollectionMediaPage({
     entries, status, title, description, headingAction, headingDetails, retryLoad, searchLabel, emptyMessage,
     renderUnavailableAction, renderItemDetails, sortGroups, showWatchStatus, listNotice,
@@ -43,14 +55,7 @@ export default function CollectionMediaPage({
     const watchStatus = showWatchStatus === false || watched.status !== 'ready' ? 'all' : filters.watchStatus;
     const {mediaType, sort} = filters;
     const needsAllDetails = genresOpen || Boolean(filters.query.trim() || filters.genres.length) || catalogSorts.has(sort);
-    const eligible = useMemo(() => entries.filter((entry) =>
-        (mediaType === 'all' || entry.mediaType === mediaType)
-        && (watchStatus === 'all' || watchedKeys.has(getCollectionItemKey(entry)) === (watchStatus === 'watched')),
-    ), [entries, mediaType, watchStatus, watchedKeys]);
-    const requested = useMemo(() => needsAllDetails
-        ? eligible
-        : getCollectionResults(eligible, {query: '', genres: [], sort}).slice(0, visibleCount),
-    [eligible, needsAllDetails, sort, visibleCount]);
+    const {eligible, requested} = useCollectionRequest(entries, mediaType, watchStatus, watchedKeys, needsAllDetails, sort, visibleCount);
     const {items, retry} = useCollectionMediaDetails(eligible, requested);
     const counts = entries.reduce((result, {mediaType}) => {
         result[mediaType] += 1;
