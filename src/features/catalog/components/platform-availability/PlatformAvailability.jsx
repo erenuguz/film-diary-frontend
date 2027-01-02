@@ -1,13 +1,13 @@
-import './CardPlatforms.css';
+import './PlatformAvailability.css';
 
-export default function CardPlatforms({credits, failed, showTitle = true}) {
+export default function PlatformAvailability({credits, failed, showTitle = true}) {
     const providers = credits?.providers ?? [];
     const status = failed ? 'Platform bilgisi alınamadı.'
         : credits ? 'Türkiye için abonelik kaydı yok.' : 'Platformlar yükleniyor…';
 
     return (
-        <div className="card-side-panel__platforms" data-show-title={showTitle}>
-            {showTitle && <p className="card-side-panel__platform-title">Nerede izlenir?</p>}
+        <div className="platform-availability" data-show-title={showTitle}>
+            {showTitle && <p className="platform-availability__title">Nerede izlenir?</p>}
             {providers.length > 0 ? (
                 <ul aria-label="Türkiye’de abonelikle izlenebilen platformlar" tabIndex={0}>
                     {providers.map(({id, name, logoUrl}) => (
@@ -21,7 +21,7 @@ export default function CardPlatforms({credits, failed, showTitle = true}) {
                     ))}
                 </ul>
             ) : (
-                <p className="card-side-panel__platform-status">{status}</p>
+                <p className="platform-availability__status">{status}</p>
             )}
             {providers.length > 0 && <small>Kaynak: JustWatch</small>}
         </div>

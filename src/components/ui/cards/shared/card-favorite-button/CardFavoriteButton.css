@@ -1,4 +1,21 @@
 @layer components {
+    .button.card-favorite-button {
+        flex: none;
+        align-self: center;
+        inline-size: var(--content-card-favorite-size);
+        min-block-size: var(--content-card-favorite-size);
+        padding: 0;
+        border-radius: var(--radius-pill);
+    }
+
+    .card-favorite-button svg {
+        inline-size: var(--content-card-favorite-icon-size);
+        block-size: var(--content-card-favorite-icon-size);
+        stroke-width: var(--content-card-icon-stroke);
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
     .card-favorite-button[aria-pressed='true'] svg {
         fill: var(--color-imdb-yellow);
         stroke: var(--color-imdb-yellow);

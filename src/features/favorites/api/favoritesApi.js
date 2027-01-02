@@ -1,22 +1,15 @@
-import {getCsrfHeaders} from '@/features/auth/api/authApi';
+import {getJson, requestJson} from '@/api/httpClient';
 
-export async function getFavorites({signal} = {}) {
-    const response = await fetch('/api/favorites', {signal});
+const root = '/api/favorites';
 
-    if (!response.ok) {
-        throw new Error('Favoriler yüklenemedi.');
-    }
-
-    return response.json();
+export function getFavorites({signal} = {}) {
+    return getJson(root, {signal});
 }
 
-export async function updateFavorite(mediaType, tmdbId, favorite) {
-    const response = await fetch(`/api/favorites/${mediaType}/${tmdbId}`, {
-        method: favorite ? 'PUT' : 'DELETE',
-        headers: await getCsrfHeaders(),
+export function updateFavorite(mediaType, tmdbId, saved, signal) {
+    return requestJson(`${root}/${mediaType}/${tmdbId}`, {
+        method: saved ? 'PUT' : 'DELETE', signal, csrf: true,
+        messages: {401: 'Devam etmek için tekrar giriş yap.'},
+        fallback: 'Favori güncellenemedi. Tekrar dene.',
     });
-
-    if (response.status !== 204) {
-        throw new Error('Favori güncellenemedi.');
-    }
 }

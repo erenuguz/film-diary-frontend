@@ -1,24 +1,14 @@
-import {getJson} from '@/api/httpClient';
-import {getCsrfHeaders} from '@/features/auth/api/authApi';
+import {getJson, requestJson} from '@/api/httpClient';
 
 export function getRatings({signal}) {
     return getJson('/api/ratings', {signal});
 }
 
-export async function updateRating(mediaType, tmdbId, score) {
-    const removing = score === null;
-    const response = await fetch(`/api/ratings/${mediaType}/${tmdbId}`, {
-        method: removing ? 'DELETE' : 'PUT',
-        headers: {
-            ...(await getCsrfHeaders()),
-            ...(!removing && {'Content-Type': 'application/json'}),
-        },
-        body: removing ? undefined : JSON.stringify({score}),
+export function updateRating(mediaType, tmdbId, score, signal) {
+    return requestJson(`/api/ratings/${mediaType}/${tmdbId}`, {
+        method: score === null ? 'DELETE' : 'PUT',
+        json: score === null ? undefined : {score}, signal, csrf: true,
+        messages: {401: 'Devam etmek için tekrar giriş yap.'},
+        fallback: 'Puan güncellenemedi. Tekrar dene.',
     });
-
-    if (response.status !== 204) {
-        throw new Error(response.status === 401
-            ? 'Devam etmek için tekrar giriş yap.'
-            : 'Puan güncellenemedi. Tekrar dene.');
-    }
 }

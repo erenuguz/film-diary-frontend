@@ -83,7 +83,7 @@ export default function PreviewTiles({items, contentType}) {
                     href={`/${route}/${id}`}
                     title={title}
                     image={backdropUrl || posterUrl}
-                    year={premiereDate?.slice(0, 4)}
+                    subtitle={premiereDate?.slice(0, 4)}
                     rating={rating}
                 />
             </li>

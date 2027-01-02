@@ -13,6 +13,7 @@ export default function FeaturedContent({
     loadingMessage,
     emptyMessage,
     renderCard,
+    itemKey = (item) => item.id,
 }) {
     return (
         <section className="featured-content" aria-labelledby={titleId}>
@@ -21,9 +22,11 @@ export default function FeaturedContent({
                     <h2 id={titleId} className="featured-content__title">
                         {title}
                     </h2>
-                    <Link className="featured-content__link" to={discoverHref}>
-                        Tümünü Gör <span aria-hidden="true">→</span>
-                    </Link>
+                    {discoverHref && (
+                        <Link className="featured-content__link" to={discoverHref}>
+                            Tümünü Gör <span aria-hidden="true">→</span>
+                        </Link>
+                    )}
                 </div>
 
                 {loading && (
@@ -46,7 +49,7 @@ export default function FeaturedContent({
                 {items.length > 0 && (
                     <ul className="featured-content__grid">
                         {items.map((item) => (
-                            <li key={item.id}>{renderCard(item)}</li>
+                            <li key={itemKey(item)}>{renderCard(item)}</li>
                         ))}
                     </ul>
                 )}

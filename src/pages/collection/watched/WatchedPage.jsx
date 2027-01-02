@@ -22,6 +22,7 @@ export default function WatchedPage() {
         <CollectionMediaPage
             entries={entries}
             status={watched.status}
+            retryLoad={watched.retry}
             title="İzlediklerim"
             searchLabel="İzlediklerinde ara"
             emptyMessage="Henüz izlediklerini işaretlemedin."

@@ -3,49 +3,28 @@ import {isThemeLayoutMobile} from '@/styles/theme';
 
 export default function useHeaderMenu() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [isSearchOpen, setIsSearchOpen] = useState(false);
-    const searchToggleRef = useRef(null);
     const headerRef = useRef(null);
     const toggleRef = useRef(null);
-
-    const toggleMenu = () => {
-        setIsSearchOpen(false);
-        setIsMenuOpen((current) => !current);
-    };
-
-    const toggleSearch = () => {
-        setIsMenuOpen(false);
-        setIsSearchOpen((current) => !current);
-    };
+    const toggleMenu = () => setIsMenuOpen((current) => !current);
 
     const closeMenu = () => {
         setIsMenuOpen(false);
     };
 
-    const closeSearch = () => {
-        setIsSearchOpen(false);
-    };
-
     useEffect(() => {
-        if (!isMenuOpen && !isSearchOpen) return;
+        if (!isMenuOpen) return;
 
         const handleOutsideClick = (event) => {
             if (!headerRef.current?.contains(event.target)) {
                 setIsMenuOpen(false);
-                setIsSearchOpen(false);
             }
         };
 
         const handleEscape = (event) => {
             if (event.key === 'Escape') {
                 setIsMenuOpen(false);
-                setIsSearchOpen(false);
 
-                if (isSearchOpen) {
-                    searchToggleRef.current?.focus();
-                } else {
-                    toggleRef.current?.focus();
-                }
+                toggleRef.current?.focus();
             }
         };
 
@@ -56,13 +35,12 @@ export default function useHeaderMenu() {
             document.removeEventListener('pointerdown', handleOutsideClick);
             document.removeEventListener('keydown', handleEscape);
         };
-    }, [isMenuOpen, isSearchOpen]);
+    }, [isMenuOpen]);
 
     useEffect(() => {
         const handleDesktopChange = () => {
             if (!isThemeLayoutMobile('--header-is-mobile')) {
                 setIsMenuOpen(false);
-                setIsSearchOpen(false);
             }
         };
 
@@ -75,13 +53,9 @@ export default function useHeaderMenu() {
 
     return {
         isMenuOpen,
-        isSearchOpen,
         headerRef,
         toggleRef,
-        searchToggleRef,
         toggleMenu,
-        toggleSearch,
         closeMenu,
-        closeSearch,
     };
 }

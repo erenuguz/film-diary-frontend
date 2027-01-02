@@ -1,4 +1,5 @@
 import Button from '@/components/ui/button/Button';
+import {useModerationAccess} from '@/features/comments/hooks/useModerationAccess';
 import profileSections from '@/components/layout/header/data/profileSections';
 import './ProfileMenu.css';
 
@@ -7,9 +8,13 @@ function closeProfileMenu(event) {
 }
 
 export default function ProfileMenu() {
+    const canModerate = useModerationAccess();
+    const sections = canModerate
+        ? [...profileSections, {title: 'Yönetim', items: [{label: 'Yorum bildirimleri', href: '/moderasyon'}]}]
+        : profileSections;
     return (
         <>
-            {profileSections.map(({title, items}) => (
+            {sections.map(({title, items}) => (
                 <div key={title} className="profile-popover__group">
                     <h3 className="profile-popover__group-title">{title}</h3>
 

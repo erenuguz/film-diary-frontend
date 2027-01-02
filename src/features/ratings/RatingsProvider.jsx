@@ -4,17 +4,15 @@ import {getRatings, updateRating} from './api/ratingsApi';
 import {ratingKey, RatingsContext} from './RatingsContext';
 
 export default function RatingsProvider({children}) {
-    const {user} = useContext(AuthContext);
+    const {sessionKey} = useContext(AuthContext);
     const [snapshot, setSnapshot] = useState(null);
     const [attempt, setAttempt] = useState(0);
-    const requests = useRef(new Set());
-    const current = user && snapshot?.userId === user.id && snapshot.attempt === attempt ? snapshot : null;
-    const status = user ? current?.status ?? 'loading' : 'guest';
+    const requests = useRef(new WeakMap());
+    const current = sessionKey && snapshot?.sessionKey === sessionKey && snapshot.attempt === attempt ? snapshot : null;
+    const status = sessionKey ? current?.status ?? 'loading' : 'guest';
 
     useEffect(() => {
-        if (!user?.id) return;
-
-        const userId = user.id;
+        if (!sessionKey) return;
         const controller = new AbortController();
         const {signal} = controller;
 
@@ -22,26 +20,32 @@ export default function RatingsProvider({children}) {
             (items) => {
                 if (signal.aborted) return;
                 const scores = new Map(items.map(({mediaType, tmdbId, score}) => [ratingKey(mediaType, tmdbId), score]));
-                setSnapshot({userId, attempt, status: 'ready', scores});
+                setSnapshot({sessionKey, signal, attempt, status: 'ready', scores});
             },
             () => {
-                if (!signal.aborted) setSnapshot({userId, attempt, status: 'error'});
+                if (!signal.aborted) setSnapshot({sessionKey, signal, attempt, status: 'error'});
             },
         );
         return () => controller.abort();
-    }, [user?.id, attempt]);
+    }, [sessionKey, attempt]);
 
     async function save(mediaType, tmdbId, score) {
         if (status !== 'ready') return false;
         const key = ratingKey(mediaType, tmdbId);
-        const requestKey = `${current.userId}:${key}`;
-        if (requests.current.has(requestKey)) return false;
-        requests.current.add(requestKey);
+        const {signal} = current;
+        let pending = requests.current.get(signal);
+        if (!pending) {
+            pending = new Set();
+            requests.current.set(signal, pending);
+        }
+        if (pending.has(key)) return false;
+        pending.add(key);
 
         try {
-            await updateRating(mediaType, tmdbId, score);
+            await updateRating(mediaType, tmdbId, score, signal);
+            if (signal.aborted) return false;
             setSnapshot((previous) => {
-                if (previous?.userId !== current.userId || previous.attempt !== current.attempt || previous.status !== 'ready') {
+                if (previous?.signal !== signal || signal.aborted) {
                     return previous;
                 }
 
@@ -52,7 +56,7 @@ export default function RatingsProvider({children}) {
             });
             return true;
         } finally {
-            requests.current.delete(requestKey);
+            pending.delete(key);
         }
     }
 

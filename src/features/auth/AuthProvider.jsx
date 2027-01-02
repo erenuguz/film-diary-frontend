@@ -3,7 +3,8 @@ import {AuthContext} from './AuthContext';
 import {getCurrentUser, loginUser, logoutUser} from './api/authApi';
 
 export default function AuthProvider({children}) {
-    const [user, setUser] = useState(null);
+    const [session, setSession] = useState(null);
+    const user = session?.user ?? null;
     const [status, setStatus] = useState('loading');
 
     useEffect(() => {
@@ -16,7 +17,7 @@ export default function AuthProvider({children}) {
                 });
                 if (controller.signal.aborted) return;
 
-                setUser(account);
+                setSession(account ? {user: account, key: {}} : null);
                 setStatus('ready');
             } catch {
                 if (!controller.signal.aborted) {
@@ -38,7 +39,7 @@ export default function AuthProvider({children}) {
             throw new Error('Oturum açılamadı. Lütfen tekrar dene.');
         }
 
-        setUser(account);
+        setSession(account ? {user: account, key: {}} : null);
         setStatus('ready');
     }
     async function signOut() {
@@ -47,16 +48,18 @@ export default function AuthProvider({children}) {
     }
 
     function clearSession() {
-        setUser(null);
+        setSession(null);
         setStatus('ready');
     }
 
     function syncProfile(profile) {
-        setUser((current) => current?.id === profile.id ? {...current, ...profile} : current);
+        setSession((current) => current?.user.id === profile.id
+            ? {...current, user: {...current.user, ...profile}}
+            : current);
     }
 
     return (
-        <AuthContext.Provider value={{user, status, signIn, signOut, clearSession, syncProfile}}>
+        <AuthContext.Provider value={{user, sessionKey: session?.key, status, signIn, signOut, clearSession, syncProfile}}>
             {children}
         </AuthContext.Provider>
     );

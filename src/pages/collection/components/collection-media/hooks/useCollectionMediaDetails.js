@@ -5,7 +5,7 @@ import {getCollectionItemKey} from '../utils/collectionMediaResults';
 
 const MAX_CONCURRENT_REQUESTS = 4;
 
-export function useCollectionMediaDetails(entries) {
+export function useCollectionMediaDetails(entries, requested = entries) {
     const cache = useRef(new Map());
     const [records, setRecords] = useState(new Map());
     const [attempt, setAttempt] = useState(0);
@@ -13,7 +13,7 @@ export function useCollectionMediaDetails(entries) {
     useEffect(() => {
         const controller = new AbortController();
         const {signal} = controller;
-        const pending = entries.filter((entry) => !cache.current.has(getCollectionItemKey(entry)));
+        const pending = requested.filter((entry) => !cache.current.has(getCollectionItemKey(entry)));
         let index = 0;
 
         async function loadPending() {
@@ -36,7 +36,7 @@ export function useCollectionMediaDetails(entries) {
 
         Array.from({length: Math.min(pending.length, MAX_CONCURRENT_REQUESTS)}, loadPending);
         return () => controller.abort();
-    }, [entries, attempt]);
+    }, [requested, attempt]);
 
     function retry(entry) {
         cache.current.delete(getCollectionItemKey(entry));

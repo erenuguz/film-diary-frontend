@@ -1,0 +1,47 @@
+@layer components {
+    .moderation-page,
+    .moderation-page__queue,
+    .moderation-page__report {
+        display: grid;
+        gap: var(--space-3);
+        min-inline-size: 0;
+    }
+
+    .moderation-page__queue {
+        padding: 0;
+        margin: 0;
+        list-style: none;
+    }
+
+    .moderation-page__report {
+        padding: var(--space-4);
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--radius-md);
+        overflow-wrap: anywhere;
+    }
+
+    .moderation-page__text p {
+        white-space: pre-wrap;
+    }
+
+    .moderation-page__note {
+        display: grid;
+        gap: var(--space-2);
+    }
+
+    .moderation-page__note textarea {
+        padding: var(--space-2);
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--radius-sm);
+        background: var(--color-surface-raised);
+        color: var(--color-text-primary);
+        font: inherit;
+        resize: vertical;
+    }
+
+    .moderation-page__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+    }
+}

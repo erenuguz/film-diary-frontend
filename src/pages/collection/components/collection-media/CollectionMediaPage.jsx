@@ -1,4 +1,4 @@
-import {useContext, useState} from 'react';
+import {useContext, useMemo, useState} from 'react';
 import {WatchedContext} from '@/features/watched/WatchedContext';
 import {useAppearance} from '@/features/settings/appearance/AppearanceContext';
 import '@/components/ui/cards/shared/poster-grid.css';
@@ -9,38 +9,46 @@ import {useCollectionMediaDetails} from './hooks/useCollectionMediaDetails';
 import {getCollectionGenres, getCollectionItemKey, getCollectionResults} from './utils/collectionMediaResults';
 import './CollectionMediaPage.css';
 
+const PAGE_SIZE = 24;
+const catalogSorts = new Set(['oldest', 'newest', 'rating', 'rating-asc']);
+
 const initialFilters = {mediaType: 'all', query: '', genres: [], sort: 'added-newest', watchStatus: 'all'};
 
 export default function CollectionMediaPage({
-    entries, status, title, description, headingAction, searchLabel, emptyMessage,
+    entries, status, title, description, headingAction, headingDetails, retryLoad, searchLabel, emptyMessage,
     renderUnavailableAction, renderItemDetails, sortGroups, showWatchStatus, listNotice,
 }) {
     const watched = useContext(WatchedContext);
     const {settings} = useAppearance();
     const [filters, setFilters] = useState(initialFilters);
     const [view, setView] = useState('grid');
-    const {items, retry} = useCollectionMediaDetails(entries);
-    const counts = items.reduce((result, {mediaType}) => {
+    const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+    const [genresOpen, setGenresOpen] = useState(false);
+    const watchedKeys = useMemo(() => new Set(watched.items.map(getCollectionItemKey)), [watched.items]);
+    const watchStatus = showWatchStatus === false || watched.status !== 'ready' ? 'all' : filters.watchStatus;
+    const {mediaType, sort} = filters;
+    const needsAllDetails = genresOpen || Boolean(filters.query.trim() || filters.genres.length) || catalogSorts.has(sort);
+    const eligible = useMemo(() => entries.filter((entry) =>
+        (mediaType === 'all' || entry.mediaType === mediaType)
+        && (watchStatus === 'all' || watchedKeys.has(getCollectionItemKey(entry)) === (watchStatus === 'watched')),
+    ), [entries, mediaType, watchStatus, watchedKeys]);
+    const requested = useMemo(() => needsAllDetails
+        ? eligible
+        : getCollectionResults(eligible, {query: '', genres: [], sort}).slice(0, visibleCount),
+    [eligible, needsAllDetails, sort, visibleCount]);
+    const {items, retry} = useCollectionMediaDetails(eligible, requested);
+    const counts = entries.reduce((result, {mediaType}) => {
         result[mediaType] += 1;
         return result;
-    }, {all: items.length, movie: 0, series: 0});
-    const mediaItems = items.filter(({mediaType}) =>
-        filters.mediaType === 'all' || mediaType === filters.mediaType,
-    );
-    const filteredItems = showWatchStatus === false
-        || watched.status !== 'ready' || filters.watchStatus === 'all'
-        ? mediaItems
-        : mediaItems.filter(({mediaType, tmdbId}) =>
-            watched.hasItem(mediaType, tmdbId) === (filters.watchStatus === 'watched'),
-        );
-    const genres = getCollectionGenres(filteredItems, filters.genres);
-    const results = getCollectionResults(filteredItems, filters);
-    const waitingForDetails = mediaItems.some(({content, failed}) => !content && !failed);
-    const hasFailedDetails = mediaItems.some(({failed}) => failed);
-    const isFilteringDetails = Boolean(filters.query.trim() || filters.genres.length);
+    }, {all: entries.length, movie: 0, series: 0});
+    const genres = getCollectionGenres(items, filters.genres);
+    const results = getCollectionResults(items, filters);
+    const waitingForDetails = needsAllDetails && items.some(({content, failed}) => !content && !failed);
+    const hasFailedDetails = items.some(({failed}) => failed);
     const layoutClass = view === 'list' ? 'collection-media-page__list' : 'collection-media-page__grid';
 
     function changeFilter(name, value) {
+        setVisibleCount(PAGE_SIZE);
         setFilters((previous) => ({
             ...previous,
             [name]: value,
@@ -49,6 +57,7 @@ export default function CollectionMediaPage({
     }
 
     function toggleGenre(genre) {
+        setVisibleCount(PAGE_SIZE);
         setFilters((previous) => ({
             ...previous,
             genres: previous.genres.includes(genre)
@@ -62,8 +71,14 @@ export default function CollectionMediaPage({
             {headingAction}
             <h1 id="collection-media-page-title">{title}</h1>
             {description && <p>{description}</p>}
+            {headingDetails}
             {status === 'loading' && <p role="status">Liste yükleniyor…</p>}
-            {status === 'error' && <p role="alert">Liste yüklenemedi.</p>}
+            {status === 'error' && (
+                <div>
+                    <p role="alert">Liste yüklenemedi.</p>
+                    {retryLoad && <Button size="small" variant="secondary" onClick={retryLoad}>Tekrar dene</Button>}
+                </div>
+            )}
             {status === 'ready' && (
                 <CollectionMediaToolbar
                     counts={counts}
@@ -73,6 +88,7 @@ export default function CollectionMediaPage({
                     searchLabel={searchLabel}
                     onChange={changeFilter}
                     onGenreToggle={toggleGenre}
+                    onGenresOpenChange={setGenresOpen}
                     view={view}
                     onViewChange={setView}
                     sortGroups={sortGroups}
@@ -80,24 +96,24 @@ export default function CollectionMediaPage({
                     watchedStatus={watched.status}
                 />
             )}
-            {status === 'ready' && items.length > 0 && listNotice}
-            {status === 'ready' && items.length === 0 && (
+            {status === 'ready' && entries.length > 0 && listNotice}
+            {status === 'ready' && entries.length === 0 && (
                 <>
                     <p>{emptyMessage}</p>
                     <Button href="/discover" variant="secondary">İçerikleri Keşfet</Button>
                 </>
             )}
-            {status === 'ready' && items.length > 0 && results.length === 0 && (
+            {status === 'ready' && entries.length > 0 && results.length === 0 && (
                 <p role="status">
                     {waitingForDetails ? 'İçerikler yükleniyor…' : 'Bu seçime uygun içerik bulunamadı.'}
                 </p>
             )}
-            {isFilteringDetails && hasFailedDetails && (
+            {needsAllDetails && hasFailedDetails && (
                 <p role="status">Bazı içeriklerin bilgileri yüklenemedi. Filtreyi temizleyip tekrar deneyebilirsin.</p>
             )}
             {status === 'ready' && results.length > 0 && (
                 <ul className={layoutClass} data-poster-size={view === 'grid' ? settings.posterSize : undefined}>
-                    {results.map((item) => (
+                    {results.slice(0, visibleCount).map((item) => (
                         <CollectionMediaCard
                             key={getCollectionItemKey(item)}
                             item={item}
@@ -108,6 +124,11 @@ export default function CollectionMediaPage({
                         />
                     ))}
                 </ul>
+            )}
+            {status === 'ready' && results.length > visibleCount && (
+                <Button variant="secondary" onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}>
+                    Daha fazla göster
+                </Button>
             )}
         </section>
     );

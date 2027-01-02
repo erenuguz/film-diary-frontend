@@ -2,6 +2,7 @@ import {useContext} from 'react';
 import {useParams} from 'react-router';
 import Button from '@/components/ui/button/Button';
 import {ListsContext} from '@/features/lists/ListsContext';
+import ShareListControls from '@/features/lists/components/share-list-controls/ShareListControls';
 import ListPicker from '@/features/lists/components/list-picker/ListPicker';
 import CollectionMediaPage from '../../components/collection-media/CollectionMediaPage';
 
@@ -39,6 +40,7 @@ export default function ListDetailPage() {
             title={list.name}
             description={list.description}
             headingAction={backButton}
+            headingDetails={<ShareListControls key={listId} listId={listId} />}
             searchLabel="Listede ara"
             emptyMessage="Bu listede henüz içerik yok."
             renderUnavailableAction={renderUnavailableAction}

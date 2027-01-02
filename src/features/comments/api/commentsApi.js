@@ -1,5 +1,4 @@
-import {getJson} from '@/api/httpClient';
-import {getCsrfHeaders} from '@/features/auth/api/authApi';
+import {getJson, requestJson} from '@/api/httpClient';
 
 const root = '/api/comments';
 
@@ -19,25 +18,14 @@ export function getMyComments(page) {
     return getPage(root + '/mine', page);
 }
 
-async function writeComment(path, method, payload, signal, failureMessage) {
-    const requestSignal = AbortSignal.any([signal, AbortSignal.timeout(25_000)]);
-    const response = await fetch(path, {
-        method,
-        signal: requestSignal,
-        headers: {
-            ...(payload && {'Content-Type': 'application/json'}),
-            ...(await getCsrfHeaders({signal: requestSignal})),
+function writeComment(path, method, payload, signal, fallback) {
+    return requestJson(path, {
+        method, json: payload ?? undefined, signal, csrf: true, fallback,
+        messages: {
+            401: 'Devam etmek için tekrar giriş yap.',
+            404: 'Yorum artık erişilebilir değil.',
         },
-        body: payload && JSON.stringify(payload),
     });
-
-    if (!response.ok) {
-        if (response.status === 401) throw new Error('Devam etmek için tekrar giriş yap.');
-        if (response.status === 404) throw new Error('Yorum artık erişilebilir değil.');
-        throw new Error(failureMessage);
-    }
-
-    if (response.status !== 204) return response.json();
 }
 
 export function postComment(mediaType, tmdbId, fields, signal) {
@@ -54,4 +42,26 @@ export function deleteComment(id, signal) {
 
 export function voteOnComment(id, value, signal) {
     return writeComment(`${root}/${id}/vote`, 'PUT', {value}, signal, 'Oy kaydedilemedi.');
+}
+
+export function reportComment(id, reason, signal) {
+    return writeComment(`${root}/${id}/reports`, 'POST', {reason}, signal, 'Bildirim gönderilemedi.');
+}
+
+export function getModerationAccess(signal) {
+    return getJson('/api/moderation/access', {signal});
+}
+
+export function getOpenReports(signal) {
+    return getJson('/api/moderation/reports', {signal});
+}
+
+export function getModerationHistory(before, signal) {
+    return getPage('/api/moderation/history', {before, signal});
+}
+
+export function resolveReport(id, remove, signal, note) {
+    const route = `/api/moderation/reports/${id}`;
+    return writeComment(remove ? route : route + '/dismiss', remove ? 'DELETE' : 'POST', note ? {note} : null, signal,
+        'Bildirim işlenemedi. Tekrar dene.');
 }
