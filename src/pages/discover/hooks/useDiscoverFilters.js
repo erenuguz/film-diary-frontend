@@ -20,7 +20,7 @@ function getRatingLabel({from, to}) {
     return `Puan: ${format(from || '0')}–${format(to || '10')}`;
 }
 
-export function useDiscoverFilters(initialCategory = 'movie') {
+export function useDiscoverFilters(initialCategory = 'movie', canHideWatched = false) {
     const [state, setState] = useState({
         category: initialCategory,
         query: '',
@@ -29,6 +29,7 @@ export function useDiscoverFilters(initialCategory = 'movie') {
         ratingRange: emptyRange(),
         duration: 'all',
         originalLanguage: '',
+        hideWatched: false,
         providerIds: [],
         sort: 'popular',
         page: 1,
@@ -51,7 +52,8 @@ export function useDiscoverFilters(initialCategory = 'movie') {
     const ratingError = getRatingRangeError(ratingRange.from, ratingRange.to);
     const yearLabel = yearError ? '' : getYearLabel(yearRange);
     const ratingLabel = ratingError ? '' : getRatingLabel(ratingRange);
-    const canClear = Boolean(
+    const hideWatched = canHideWatched && !query.trim() && state.hideWatched;
+    const hasCatalogFilters = Boolean(
         query.trim() ||
         selectedGenres.length ||
         yearRange.from ||
@@ -70,7 +72,7 @@ export function useDiscoverFilters(initialCategory = 'movie') {
         duration,
         originalLanguage,
         providerIds,
-        sort: sort === 'popular-week' && canClear ? 'popular' : sort,
+        sort: sort === 'popular-week' && hasCatalogFilters ? 'popular' : sort,
         yearFrom: yearRange.from,
         yearTo: yearRange.to,
         minRating: ratingRange.from,
@@ -186,6 +188,10 @@ export function useDiscoverFilters(initialCategory = 'movie') {
         setState((current) => ({...current, sort: value, page: 1}));
     }
 
+    function changeHideWatched(value) {
+        setState((current) => ({...current, hideWatched: value, page: 1}));
+    }
+
     function changePage(value) {
         setState((current) => ({...current, page: value}));
     }
@@ -199,14 +205,15 @@ export function useDiscoverFilters(initialCategory = 'movie') {
             ratingRange: emptyRange(),
             duration: 'all',
             originalLanguage: '',
+            hideWatched: false,
             providerIds: [],
             page: 1,
         }));
     }
 
     const activeFilters = getActiveFilters(
-        {query, selectedGenres, yearLabel, ratingLabel, duration, originalLanguage, providerIds},
-        {changeQuery, removeGenre, clearYears, clearRatings, changeDuration, changeLanguage, toggleProvider},
+        {query, selectedGenres, yearLabel, ratingLabel, duration, originalLanguage, providerIds, hideWatched},
+        {changeQuery, removeGenre, clearYears, clearRatings, changeDuration, changeLanguage, toggleProvider, changeHideWatched},
     );
 
     return {
@@ -217,7 +224,10 @@ export function useDiscoverFilters(initialCategory = 'movie') {
         ratingError,
         yearLabel,
         ratingLabel,
-        canClear,
+        canClear: hasCatalogFilters || hideWatched,
+        weeklyAvailable: !hasCatalogFilters,
+        hideWatched,
+        changeHideWatched,
         changeCategory,
         changeQuery,
         toggleGenre,

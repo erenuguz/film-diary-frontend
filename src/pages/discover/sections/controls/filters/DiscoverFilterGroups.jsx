@@ -7,7 +7,7 @@ import PlatformFilter from './options/platform-filter/PlatformFilter';
 import RatingFilter from './options/RatingFilter';
 import YearFilter from './options/YearFilter';
 
-export default function DiscoverFilterGroups({filters, openFilter, onToggle, onClose}) {
+export default function DiscoverFilterGroups({filters, openFilter, onToggle, onClose, searching, watchedStatus}) {
     const {params} = filters;
 
     const filterSizes = {
@@ -81,7 +81,12 @@ export default function DiscoverFilterGroups({filters, openFilter, onToggle, onC
                     {content}
                 </FilterPopover>
             ))}
-            <HideWatchedFilter />
+            <HideWatchedFilter
+                checked={filters.hideWatched}
+                onChange={filters.changeHideWatched}
+                searching={searching}
+                watchedStatus={watchedStatus}
+            />
         </>
     );
 }

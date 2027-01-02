@@ -51,8 +51,23 @@ export function useMediaCollection(loadItems, updateItem) {
         return current?.pending.has(itemKey(mediaType, tmdbId)) ?? false;
     }
 
+    function updateCache(key, saved) {
+        setSnapshot((previous) => {
+            if (previous?.user !== user || saved === previous.keys.has(key)) return previous;
+
+            const next = saved ? new Set([key, ...previous.keys]) : new Set(previous.keys);
+            if (!saved) next.delete(key);
+
+            return {...previous, keys: next};
+        });
+    }
+
+    function removeFromCache(mediaType, tmdbId) {
+        updateCache(itemKey(mediaType, tmdbId), false);
+    }
+
     async function setItem(mediaType, tmdbId, saved) {
-        if (status !== 'ready') return;
+        if (status !== 'ready') return false;
 
         const key = itemKey(mediaType, tmdbId);
         let requests = requestsByUser.current.get(user);
@@ -60,7 +75,7 @@ export function useMediaCollection(loadItems, updateItem) {
             requests = new Set();
             requestsByUser.current.set(user, requests);
         }
-        if (requests.has(key)) return;
+        if (requests.has(key)) return false;
         requests.add(key);
 
         setSnapshot((previous) =>
@@ -72,14 +87,8 @@ export function useMediaCollection(loadItems, updateItem) {
         try {
             await updateItem(mediaType, tmdbId, saved);
 
-            setSnapshot((previous) => {
-                if (previous?.user !== user || saved === previous.keys.has(key)) return previous;
-
-                const next = saved ? new Set([key, ...previous.keys]) : new Set(previous.keys);
-                if (!saved) next.delete(key);
-
-                return {...previous, keys: next};
-            });
+            updateCache(key, saved);
+            return true;
         } finally {
             requests.delete(key);
             setSnapshot((previous) => {
@@ -92,5 +101,5 @@ export function useMediaCollection(loadItems, updateItem) {
         }
     }
 
-    return {items, status, hasItem, isPending, setItem};
+    return {items, status, hasItem, isPending, setItem, removeFromCache};
 }

@@ -1,11 +1,13 @@
 import Button from '@/components/ui/button/Button';
 import EmptyState from '@/components/ui/empty-state/EmptyState';
 
-export default function DiscoverEmptyState({onClear, canClear}) {
+export default function DiscoverEmptyState({onClear, canClear, watchedPage, hasNextPage}) {
     return (
         <EmptyState
-            title="Sonuç bulunamadı"
-            description="Aramanı veya filtrelerini değiştirerek tekrar deneyebilirsin."
+            title={watchedPage ? "Bu sayfada izlenmemiş içerik yok" : "Sonuç bulunamadı"}
+            description={watchedPage && hasNextPage
+                ? 'Sonraki sayfaya geçebilir veya izlenenleri tekrar gösterebilirsin.'
+                : 'Aramanı veya filtrelerini değiştirerek tekrar deneyebilirsin.'}
             icon={
                 <svg
                     viewBox="0 0 24 24"

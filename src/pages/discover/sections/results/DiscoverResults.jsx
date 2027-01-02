@@ -12,6 +12,7 @@ export default function DiscoverResults({
     canClear,
     onClear,
     onPageChange,
+    hideWatched,
 }) {
     const {items, totalPages, loading, error, retry} = contents;
     const hasError = validationError || error;
@@ -36,7 +37,8 @@ export default function DiscoverResults({
             )}
             {!loading && !hasError && (
                 items.length === 0 ? (
-                    <DiscoverEmptyState onClear={onClear} canClear={canClear} />
+                    <DiscoverEmptyState onClear={onClear} canClear={canClear}
+                        watchedPage={hideWatched && contents.totalResults > 0} hasNextPage={filters.page < totalPages} />
                 ) : (
                     <DiscoverCardGrid items={items} contentType={filters.category} view={view} />
                 )

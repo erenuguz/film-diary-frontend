@@ -9,6 +9,7 @@ export default function DiscoverHeading({
     category,
     onCategoryChange,
     totalResults,
+    countOnPage,
     contentLabel,
     loading,
     error,
@@ -23,6 +24,7 @@ export default function DiscoverHeading({
                 <DiscoverSearch value={query} onChange={onQueryChange} />
                 <ResultsSummary
                     count={totalResults}
+                    onPage={countOnPage}
                     contentLabel={contentLabel}
                     loading={loading}
                     error={error}

@@ -4,17 +4,17 @@ import DiscoverSort from './discover-sort/DiscoverSort';
 import ViewToggle from '@/components/ui/view-toggle/ViewToggle';
 import './DiscoverControls.css';
 
-export default function DiscoverControls({filters, searching, view, onViewChange}) {
+export default function DiscoverControls({filters, searching, watchedStatus, view, onViewChange}) {
     return (
         <>
             <div className="discover__toolbar">
-                <DiscoverFilterBar filters={filters} />
+                <DiscoverFilterBar filters={filters} searching={searching} watchedStatus={watchedStatus} />
                 <div className="discover__view-controls">
                     <DiscoverSort
                         value={filters.params.sort}
                         onChange={filters.changeSort}
                         disabled={searching}
-                        weeklyAvailable={!filters.canClear}
+                        weeklyAvailable={filters.weeklyAvailable}
                     />
                     <ViewToggle value={view} onChange={onViewChange} />
                 </div>

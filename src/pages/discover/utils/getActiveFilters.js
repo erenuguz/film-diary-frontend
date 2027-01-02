@@ -6,8 +6,8 @@ import {
 } from '../data/discoverOptions.js';
 
 export function getActiveFilters(
-    {query, selectedGenres, yearLabel, ratingLabel, duration, originalLanguage, providerIds},
-    {changeQuery, removeGenre, clearYears, clearRatings, changeDuration, changeLanguage, toggleProvider},
+    {query, selectedGenres, yearLabel, ratingLabel, duration, originalLanguage, providerIds, hideWatched},
+    {changeQuery, removeGenre, clearYears, clearRatings, changeDuration, changeLanguage, toggleProvider, changeHideWatched},
 ) {
     const search = query.trim();
     if (search) {
@@ -15,6 +15,11 @@ export function getActiveFilters(
     }
 
     return [
+        ...(hideWatched ? [{
+            id: 'hide-watched',
+            label: 'İzlediklerimi gizle',
+            onRemove: () => changeHideWatched(false),
+        }] : []),
         ...selectedGenres.map(({id, name}) => ({
             id: `genre-${id}`,
             label: name,

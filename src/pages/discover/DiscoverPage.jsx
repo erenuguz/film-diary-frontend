@@ -1,5 +1,6 @@
 import {useAppearance} from '@/features/settings/appearance/AppearanceContext';
-import {useState} from 'react';
+import {useContext, useState} from 'react';
+import {WatchedContext} from '@/features/watched/WatchedContext';
 import DiscoverControls from './sections/controls/DiscoverControls';
 import DiscoverHeading from './sections/heading/DiscoverHeading';
 import DiscoverResults from './sections/results/DiscoverResults';
@@ -17,7 +18,8 @@ export default function DiscoverPage() {
 }
 
 function DiscoverPageContent({initialCategory}) {
-    const filters = useDiscoverFilters(initialCategory);
+    const watched = useContext(WatchedContext);
+    const filters = useDiscoverFilters(initialCategory, watched.status === 'ready');
     const {params} = filters;
     const {settings} = useAppearance();
     const [viewOverride, setView] = useState(null);
@@ -27,6 +29,9 @@ function DiscoverPageContent({initialCategory}) {
         ? null
         : filters.yearError || filters.ratingError;
     const contents = useDiscoverContents(params, {enabled: !validationError});
+    const visibleItems = filters.hideWatched
+        ? contents.items.filter(({id}) => !watched.hasItem(params.category, id))
+        : contents.items;
 
     return (
         <section className="discover" aria-labelledby="discover-title">
@@ -36,7 +41,8 @@ function DiscoverPageContent({initialCategory}) {
                     onQueryChange={filters.changeQuery}
                     category={params.category}
                     onCategoryChange={filters.changeCategory}
-                    totalResults={contents.totalResults}
+                    totalResults={filters.hideWatched ? visibleItems.length : contents.totalResults}
+                    countOnPage={filters.hideWatched}
                     contentLabel={
                         params.category === 'series' ? 'dizi' : 'film'
                     }
@@ -46,12 +52,14 @@ function DiscoverPageContent({initialCategory}) {
                 <DiscoverControls
                     filters={filters}
                     searching={searching}
+                    watchedStatus={watched.status}
                     view={view}
                     onViewChange={setView}
                 />
                 <DiscoverResults
                     filters={params}
-                    contents={contents}
+                    contents={{...contents, items: visibleItems}}
+                    hideWatched={filters.hideWatched}
                     view={view}
                     validationError={validationError}
                     canClear={filters.canClear}
