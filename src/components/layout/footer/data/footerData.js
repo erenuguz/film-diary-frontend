@@ -8,6 +8,8 @@ const footerData = {
     socials: [],
     copyright: 'Tüm hakları saklıdır.',
     links: [
+        {id:'privacy', label:'Gizlilik', href:'/privacy'},
+        {id:'terms', label:'Kullanım koşulları', href:'/terms'},
         {
             id: 'discover',
             label: 'Keşfet',

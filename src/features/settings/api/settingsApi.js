@@ -35,3 +35,13 @@ export function updatePassword(fields) {
 export function getAccountExport() {
     return getJson(root + '/export');
 }
+
+export function deleteAccount(password) {
+    return update('/account/delete', 'POST', {password, confirmed:true}, {
+        422:'Mevcut parola hatalı.', 409:'Hesap bilgileri değişti. Tekrar dene.',
+    });
+}
+
+export function revokeOtherSessions() {
+    return update('/sessions/revoke-others', 'POST');
+}

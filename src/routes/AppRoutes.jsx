@@ -5,6 +5,8 @@ import ProfileSettings from '@/pages/settings/profile/ProfileSettings';
 import PrivacySettings from '@/pages/settings/privacy/PrivacySettings';
 import HomePage from '@/pages/home/HomePage';
 import DiscoverPage from '@/pages/discover/DiscoverPage';
+import PrivacyPage from '@/pages/legal/PrivacyPage';
+import TermsPage from '@/pages/legal/TermsPage';
 import AboutPage from '@/pages/about/AboutPage';
 import StatusPage from '@/pages/status/StatusPage';
 import ContentPage from '@/pages/content/ContentPage';
@@ -68,6 +70,8 @@ export default function AppRoutes() {
             </Route>
             <Route path="/moderasyon" element={<ModerationPage />} />
             <Route path="/listeler/:shareId" element={<SharedListPage />} />
+            <Route path="/privacy" element={<PrivacyPage/>} />
+            <Route path="/terms" element={<TermsPage/>} />
             <Route path="/about" element={<AboutPage />} />
             <Route
                 path="/movies/:movieId"

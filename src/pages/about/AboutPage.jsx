@@ -7,11 +7,13 @@ export default function AboutPage() {
     return (
         <article className="about-page">
             <h1>Film Diary hakkında</h1>
-            <p>Film Diary, keşfettiğin film ve dizileri düzenlemek için geliştirilmiş bir bitirme projesi.</p>
+            <p>Film Diary; film ve dizi keşfetmek, izleme ilerlemeni takip etmek ve kendi koleksiyonunu oluşturmak için tasarlanmış kişisel bir platform.</p>
             <section>
                 <h2>Film ve dizi koleksiyonun</h2>
                 <p>İzlemek istediklerini kaydedebilir, özel listeler oluşturabilir ve izlediklerini puanlayabilirsin. Film ve dizilerin detay sayfalarında yorumlarını paylaşabilirsin.</p>
             </section>
+            <section><h2>Dizilerini takip et</h2><p>İzlediğin bölümleri işaretle, sezon ilerlemeni gör ve sıradaki bölümden devam et.</p></section>
+            <section><h2>Projenin kökeni</h2><p>Film Diary bir üniversite bitirme projesi olarak geliştirilmeye başlandı.</p></section>
             <section>
                 <h2>Veri kaynakları</h2>
                 <p>Film ve dizi bilgileri ile görseller <a href="https://www.themoviedb.org/">TMDB</a> üzerinden sağlanır. Türkiye’deki abonelik platformu bilgileri <a href="https://www.justwatch.com/tr">JustWatch</a> kaynaklıdır.</p>
