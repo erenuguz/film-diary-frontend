@@ -1,8 +1,9 @@
+import InlineConfirmation from '@/components/ui/inline-confirmation/InlineConfirmation';
 import {Link} from 'react-router';
 import Button from '@/components/ui/button/Button';
 import './ListCard.css';
 
-export default function ListCard({list, onEdit, onDelete, deleting}) {
+export default function ListCard({list, onEdit, onDelete, confirming, onConfirm, onCancel, deleting}) {
     const posters = list.items.filter(({posterUrl}) => posterUrl).slice(0, 4);
 
     return (
@@ -23,16 +24,22 @@ export default function ListCard({list, onEdit, onDelete, deleting}) {
                     {list.description && <p>{list.description}</p>}
                 </div>
             </Link>
-            <details className="list-card__actions">
+            {confirming ? (
+                <div className="list-card__confirmation">
+                    <InlineConfirmation confirmLabel="Listeyi sil" onConfirm={onConfirm} onCancel={onCancel} pending={deleting}>
+                        “{list.name}” listesi silinsin mi?
+                    </InlineConfirmation>
+                </div>
+            ) : <details className="list-card__actions">
                 <summary aria-label={list.name + ' liste işlemleri'}>⋯</summary>
                 <div>
                     <Button size="small" variant="secondary" onClick={(event) => {
                         event.currentTarget.closest('details').open = false;
                         onEdit(list);
                     }}>Düzenle</Button>
-                    <Button size="small" variant="secondary" onClick={() => onDelete(list)} disabled={deleting}>Sil</Button>
+                    <Button size="small" variant="secondary" onClick={onDelete} disabled={deleting}>Sil</Button>
                 </div>
-            </details>
+            </details>}
         </li>
     );
 }

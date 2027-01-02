@@ -1,4 +1,6 @@
-import {useState} from 'react';
+import {useSearchParams} from 'react-router';
+import {readDiscoverLocation, writeDiscoverLocation} from '../utils/discoverLocation';
+import {useDiscoverGenres} from './useDiscoverGenres';
 import {getActiveFilters} from '../utils/getActiveFilters';
 import {getRatingRangeError} from '../utils/getRatingRangeError';
 import {getYearRangeError} from '../utils/getYearRangeError';
@@ -20,39 +22,30 @@ function getRatingLabel({from, to}) {
     return `Puan: ${format(from || '0')}–${format(to || '10')}`;
 }
 
-export function useDiscoverFilters(initialCategory = 'movie', canHideWatched = false) {
-    const [state, setState] = useState({
-        category: initialCategory,
-        query: '',
-        selectedGenres: [],
-        yearRange: emptyRange(),
-        ratingRange: emptyRange(),
-        duration: 'all',
-        originalLanguage: '',
-        hideWatched: false,
-        providerIds: [],
-        sort: 'popular',
-        page: 1,
-    });
+export function useDiscoverFilters(canHideWatched = false) {
+    const [location, setLocation] = useSearchParams();
+    const state = readDiscoverLocation(location);
+    const genreOptions = useDiscoverGenres(state.category);
+
+    function setState(update, replace = true) {
+        const next = writeDiscoverLocation(update(state));
+        if (next.toString() !== location.toString()) {
+            setLocation(next, {replace, preventScrollReset: true});
+        }
+    }
 
     const {
-        category,
-        query,
-        selectedGenres,
-        yearRange,
-        ratingRange,
-        sort,
-        page,
-        duration,
-        originalLanguage,
-        providerIds,
+        category, query, genreIds, yearRange, ratingRange, sort, page,
+        duration, originalLanguage, providerIds,
     } = state;
-    const genreIds = selectedGenres.map((genre) => genre.id);
+    const selectedGenres = genreIds.map((id) =>
+        genreOptions.genres.find((genre) => genre.id === id) ?? {id, name: `Tür #${id}`},
+    );
     const yearError = getYearRangeError(yearRange.from, yearRange.to);
     const ratingError = getRatingRangeError(ratingRange.from, ratingRange.to);
     const yearLabel = yearError ? '' : getYearLabel(yearRange);
     const ratingLabel = ratingError ? '' : getRatingLabel(ratingRange);
-    const hideWatched = canHideWatched && !query.trim() && state.hideWatched;
+    const hideWatched = canHideWatched && state.hideWatched;
     const hasCatalogFilters = Boolean(
         query.trim() ||
         selectedGenres.length ||
@@ -86,9 +79,10 @@ export function useDiscoverFilters(initialCategory = 'movie', canHideWatched = f
                 : {
                       ...current,
                       category: nextCategory,
-                      selectedGenres: [],
+                      genreIds: [],
+                      duration: 'all',
                       page: 1,
-                  }
+                  }, false
         );
     }
 
@@ -103,15 +97,10 @@ export function useDiscoverFilters(initialCategory = 'movie', canHideWatched = f
     function toggleGenre(genre) {
         setState((current) => ({
             ...current,
-            query: '',
             page: 1,
-            selectedGenres: current.selectedGenres.some(
-                (item) => item.id === genre.id
-            )
-                ? current.selectedGenres.filter((item) => item.id !== genre.id)
-                : [...current.selectedGenres, genre].sort(
-                      (a, b) => a.id - b.id
-                  ),
+            genreIds: current.genreIds.includes(genre.id)
+                ? current.genreIds.filter((id) => id !== genre.id)
+                : [...current.genreIds, genre.id].sort((a, b) => a - b),
         }));
     }
 
@@ -119,16 +108,13 @@ export function useDiscoverFilters(initialCategory = 'movie', canHideWatched = f
         setState((current) => ({
             ...current,
             page: 1,
-            selectedGenres: current.selectedGenres.filter(
-                (genre) => genre.id !== genreId
-            ),
+            genreIds: current.genreIds.filter((id) => id !== genreId),
         }));
     }
 
     function changeYear(field, value) {
         setState((current) => ({
             ...current,
-            query: '',
             page: 1,
             yearRange: {...current.yearRange, [field]: value},
         }));
@@ -141,7 +127,6 @@ export function useDiscoverFilters(initialCategory = 'movie', canHideWatched = f
     function changeRating(field, value) {
         setState((current) => ({
             ...current,
-            query: '',
             page: 1,
             ratingRange: {...current.ratingRange, [field]: value},
         }));
@@ -159,7 +144,6 @@ export function useDiscoverFilters(initialCategory = 'movie', canHideWatched = f
         setState((current) => ({
             ...current,
             duration: value,
-            query: '',
             page: 1,
         }));
     }
@@ -168,7 +152,6 @@ export function useDiscoverFilters(initialCategory = 'movie', canHideWatched = f
         setState((current) => ({
             ...current,
             originalLanguage: value,
-            query: '',
             page: 1,
         }));
     }
@@ -176,7 +159,6 @@ export function useDiscoverFilters(initialCategory = 'movie', canHideWatched = f
     function toggleProvider(id) {
         setState((current) => ({
             ...current,
-            query: '',
             page: 1,
             providerIds: current.providerIds.includes(id)
                 ? current.providerIds.filter((value) => value !== id)
@@ -193,14 +175,19 @@ export function useDiscoverFilters(initialCategory = 'movie', canHideWatched = f
     }
 
     function changePage(value) {
-        setState((current) => ({...current, page: value}));
+        setState((current) => ({...current, page: value}), false);
+    }
+
+    function changeView(view) {
+        setState((current) => ({...current, view}));
     }
 
     function clearFilters() {
         setState((current) => ({
             ...current,
             query: '',
-            selectedGenres: [],
+            genreIds: [],
+            sort: 'popular',
             yearRange: emptyRange(),
             ratingRange: emptyRange(),
             duration: 'all',
@@ -218,6 +205,9 @@ export function useDiscoverFilters(initialCategory = 'movie', canHideWatched = f
 
     return {
         params,
+        genreOptions,
+        view: state.view,
+        changeView,
         activeFilters,
         selectedGenres,
         yearError,

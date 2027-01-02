@@ -5,7 +5,7 @@ const footerData = {
         description:
             'Filmler, diziler ve senin hikâyen.',
     },
-    socials: ['Instagram', 'X', 'YouTube'],
+    socials: [],
     copyright: 'Tüm hakları saklıdır.',
     links: [
         {

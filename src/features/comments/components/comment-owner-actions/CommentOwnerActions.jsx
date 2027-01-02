@@ -1,13 +1,13 @@
+import InlineConfirmation from '@/components/ui/inline-confirmation/InlineConfirmation';
 import Button from '@/components/ui/button/Button';
 
 export default function CommentOwnerActions({confirming, disabled, onEdit, onDelete, onConfirm, onCancel}) {
     if (confirming) {
         return (
-            <div className="comment-card__actions" role="group" aria-label="Yorumu silme onayı">
-                <span>Bu yorum silinsin mi?</span>
-                <Button size="small" variant="secondary" onClick={onCancel} disabled={disabled}>Vazgeç</Button>
-                <Button size="small" onClick={onConfirm} disabled={disabled}>Yorumu sil</Button>
-            </div>
+            <InlineConfirmation pending={disabled} onConfirm={onConfirm} onCancel={onCancel}
+                confirmLabel="Yorumu sil">
+                Bu yorum silinsin mi?
+            </InlineConfirmation>
         );
     }
 

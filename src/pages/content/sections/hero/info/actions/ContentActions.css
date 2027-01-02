@@ -17,4 +17,17 @@
         padding: 0;
         font-size: var(--font-size-md);
     }
+
+    .content-actions__trailer:empty {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+    }
+
+    .content-actions__feedback,
+    .content-actions .card-favorite-feedback {
+        position: static;
+        flex-basis: 100%;
+        font-size: var(--font-size-xs);
+    }
 }

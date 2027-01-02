@@ -1,6 +1,5 @@
 import Button from '@/components/ui/button/Button';
 import {useAppearance} from '@/features/settings/appearance/AppearanceContext';
-import SettingsOptions from '../components/settings-options/SettingsOptions';
 import SettingsSection from '../components/settings-section/SettingsSection';
 import AppearanceChoices from './components/AppearanceChoices';
 
@@ -33,10 +32,6 @@ const groups = [
     },
 ];
 
-const motionOptions = [
-    {label: 'Azaltılmış hareket', description: 'Afiş büyümesi ve sayfa geçişleri gibi animasyonları azalt.'},
-];
-
 export default function AppearanceSettings() {
     const {settings, status, saving, error, save, retry} = useAppearance();
 
@@ -66,7 +61,6 @@ export default function AppearanceSettings() {
                     {error && <p role="alert">{error}</p>}
                 </>
             )}
-            <SettingsOptions title="Animasyonlar" options={motionOptions} />
         </SettingsSection>
     );
 }

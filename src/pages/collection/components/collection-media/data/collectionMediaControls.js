@@ -7,15 +7,7 @@ export const collectionMediaTypes = [
 ];
 
 export const collectionSortGroups = [
-    ...catalogSortGroups.map((group) =>
-        group.title === 'Popülerlik'
-            ? {
-                ...group,
-                note: 'Bu liste için popülerlik verisi kullanılmıyor.',
-                options: group.options.map((option) => ({...option, disabled: true})),
-            }
-            : group,
-    ),
+    ...catalogSortGroups.filter(({title}) => title !== 'Popülerlik'),
     {
         title: 'Eklenme Tarihi',
         options: [

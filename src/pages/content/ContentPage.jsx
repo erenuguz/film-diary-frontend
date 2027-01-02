@@ -1,3 +1,4 @@
+import {useDocumentTitle} from '@/hooks/useDocumentTitle';
 import {useCallback} from 'react';
 import {useParams} from 'react-router';
 import {getCardCredits} from '@/features/catalog/api/contentApi';
@@ -19,7 +20,7 @@ export default function ContentPage({contentType}) {
     const isMovie = contentType === 'movie';
     const id = parseContentId(isMovie ? movieId : seriesId);
     const contentLabel = isMovie ? 'Film' : 'Dizi';
-    const {content, error} = useContentDetails(contentType, id);
+    const {content, error, retry} = useContentDetails(contentType, id);
 
     const loadCredits = useCallback(
         (signal) => getCardCredits(contentType, id, signal),
@@ -30,7 +31,10 @@ export default function ContentPage({contentType}) {
         loadCredits,
     );
 
-    const failureMessage = !id || error?.status === 404
+    const notFound = !id || error?.status === 404;
+    useDocumentTitle(content?.title);
+
+    const failureMessage = notFound
         ? `${contentLabel} bulunamadı.`
         : error
           ? `${contentLabel} bilgileri getirilemedi.`
@@ -45,6 +49,8 @@ export default function ContentPage({contentType}) {
                 leadNames={credits?.leadNames}
                 message={failureMessage ?? `${contentLabel} yükleniyor...`}
                 failed={Boolean(failureMessage)}
+                retry={error && !notFound ? retry : undefined}
+                notFound={notFound}
             />
             {content && (
                 <div className="content-details">
@@ -58,7 +64,7 @@ export default function ContentPage({contentType}) {
                         castFailed={creditsFailed}
                     />
                     <ContentSidebar mediaType={contentType} tmdbId={content.id}
-                        rating={content.rating} voteCount={content.voteCount} />
+                        rating={content.rating} voteCount={content.voteCount} credits={credits} creditsFailed={creditsFailed} />
                 </div>
             )}
         </div>

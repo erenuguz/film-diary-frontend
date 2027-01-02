@@ -10,6 +10,8 @@ export default function ListsPage() {
     const {lists, status, retry, createList, editList, deleteList} = useContext(ListsContext);
     const [editing, setEditing] = useState(null);
     const [error, setError] = useState('');
+    const [confirming, setConfirming] = useState(null);
+    const [notice, setNotice] = useState('');
     const [deleting, setDeleting] = useState(null);
     const navigate = useNavigate();
 
@@ -17,6 +19,7 @@ export default function ListsPage() {
         if (editing.list) {
             await editList(editing.list.id, fields);
             setEditing(null);
+            setNotice('Liste güncellendi.');
             return;
         }
 
@@ -26,12 +29,15 @@ export default function ListsPage() {
     }
 
     async function removeList(list) {
-        if (deleting || !window.confirm(`“${list.name}” listesini silmek istiyor musun?`)) return;
+        if (deleting) return;
 
         setError('');
+        setNotice('');
         setDeleting(list.id);
         try {
             await deleteList(list.id);
+            setConfirming(null);
+            setNotice('Liste silindi.');
         } catch (failure) {
             setError(failure.message);
         } finally {
@@ -45,6 +51,7 @@ export default function ListsPage() {
                 <h1 id="lists-page-title">Listelerim</h1>
                 {lists.length > 0 && <Button onClick={() => setEditing({})}>+ Yeni liste</Button>}
             </div>
+            {notice && <p role="status">{notice}</p>}
             {error && <p role="alert">{error}</p>}
             {status === 'loading' && <p role="status">Listeler yükleniyor…</p>}
             {status === 'error' && (
@@ -56,7 +63,16 @@ export default function ListsPage() {
             {status === 'ready' && lists.length > 0 && (
                 <ul className="lists-page__grid">
                     {lists.map((list) => (
-                        <ListCard key={list.id} list={list} onEdit={(list) => setEditing({list})} onDelete={removeList} deleting={deleting === list.id} />
+                        <ListCard key={list.id} list={list} onEdit={(list) => setEditing({list})}
+                            onDelete={() => {
+                                setNotice('');
+                                setError('');
+                                setConfirming(list.id);
+                            }}
+                            confirming={confirming === list.id}
+                            onCancel={() => setConfirming(null)}
+                            onConfirm={() => removeList(list)}
+                            deleting={deleting !== null} />
                     ))}
                 </ul>
             )}

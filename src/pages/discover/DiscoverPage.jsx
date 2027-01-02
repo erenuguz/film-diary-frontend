@@ -1,5 +1,6 @@
+import {useDocumentTitle} from '@/hooks/useDocumentTitle';
 import {useAppearance} from '@/features/settings/appearance/AppearanceContext';
-import {useContext, useState} from 'react';
+import {useContext} from 'react';
 import {WatchedContext} from '@/features/watched/WatchedContext';
 import DiscoverControls from './sections/controls/DiscoverControls';
 import DiscoverHeading from './sections/heading/DiscoverHeading';
@@ -7,23 +8,14 @@ import DiscoverResults from './sections/results/DiscoverResults';
 import {useDiscoverContents} from './hooks/useDiscoverContents';
 import {useDiscoverFilters} from './hooks/useDiscoverFilters';
 import './DiscoverPage.css';
-import {useSearchParams} from 'react-router';
 
 export default function DiscoverPage() {
-    const [searchParams] = useSearchParams();
-    const category =
-        searchParams.get('category') === 'series' ? 'series' : 'movie';
-
-    return <DiscoverPageContent key={category} initialCategory={category} />;
-}
-
-function DiscoverPageContent({initialCategory}) {
+    useDocumentTitle('Keşfet');
     const watched = useContext(WatchedContext);
-    const filters = useDiscoverFilters(initialCategory, watched.status === 'ready');
+    const filters = useDiscoverFilters(watched.status === 'ready');
     const {params} = filters;
     const {settings} = useAppearance();
-    const [viewOverride, setView] = useState(null);
-    const view = viewOverride ?? settings.discoverView;
+    const view = filters.view ?? settings.discoverView;
     const searching = Boolean(params.query.trim());
     const validationError = searching
         ? null
@@ -54,7 +46,7 @@ function DiscoverPageContent({initialCategory}) {
                     searching={searching}
                     watchedStatus={watched.status}
                     view={view}
-                    onViewChange={setView}
+                    onViewChange={filters.changeView}
                 />
                 <DiscoverResults
                     filters={params}

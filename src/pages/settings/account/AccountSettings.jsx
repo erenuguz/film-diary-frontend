@@ -4,14 +4,8 @@ import {AuthContext} from '@/features/auth/AuthContext';
 import {displayNameMax, usernameHint, usernamePattern} from '@/features/auth/data/accountRules';
 import {updateProfile} from '@/features/settings/api/settingsApi';
 import SettingsForm from '../components/settings-form/SettingsForm';
-import SettingsOptions from '../components/settings-options/SettingsOptions';
 import SettingsSection from '../components/settings-section/SettingsSection';
 import {useSettingsAction} from '../hooks/useSettingsAction';
-
-const profileOptions = [
-    {label: 'Profil fotoğrafı', description: 'Profilinin yanında görünen fotoğrafı değiştir.', action: 'Değiştir'},
-    {label: 'E-posta adresi', description: 'Hesabına bağlı e-posta adresini güncelle.', action: 'Güncelle'},
-];
 
 export default function AccountSettings() {
     const {user: {displayName, username, email}, syncProfile} = useContext(AuthContext);
@@ -41,8 +35,6 @@ export default function AccountSettings() {
                     <Input type="email" value={email} readOnly />
                 </label>
             </SettingsForm>
-            <p className="settings-section__note">Fotoğraf ve e-posta değişikliği henüz kullanıma açık değil.</p>
-            <SettingsOptions title="Diğer profil seçenekleri" options={profileOptions} />
         </SettingsSection>
     );
 }

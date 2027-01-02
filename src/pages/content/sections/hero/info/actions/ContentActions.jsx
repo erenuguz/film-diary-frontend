@@ -1,22 +1,19 @@
-import Button from '@/components/ui/button/Button';
+import CardFavoriteButton from '@/components/ui/cards/shared/card-favorite-button/CardFavoriteButton';
 import ListPicker from '@/features/lists/components/list-picker/ListPicker';
 import WatchedButton from '@/features/watched/components/watched-button/WatchedButton';
+import ShareButton from './components/share-button/ShareButton';
+import TrailerLink from './components/trailer-link/TrailerLink';
 import './ContentActions.css';
 
-export default function ContentActions({mediaType, tmdbId, posterUrl}) {
+export default function ContentActions({mediaType, tmdbId, posterUrl, title}) {
     return (
         <div className="content-actions">
-            <Button size="small" disabled>
-                <span aria-hidden="true">▶</span> Fragmanı izle
-            </Button>
+            <TrailerLink mediaType={mediaType} tmdbId={tmdbId} />
             <ListPicker mediaType={mediaType} tmdbId={tmdbId} posterUrl={posterUrl} variant="secondary" />
-            <WatchedButton key={`${mediaType}:${tmdbId}`} mediaType={mediaType} tmdbId={tmdbId} />
-            <Button size="small" variant="secondary" className="content-actions__icon" aria-label="Favorilere ekle" disabled>
-                <span aria-hidden="true">♡</span>
-            </Button>
-            <Button size="small" variant="secondary" className="content-actions__icon" aria-label="Paylaş" disabled>
-                <span aria-hidden="true">↗</span>
-            </Button>
+            <WatchedButton mediaType={mediaType} tmdbId={tmdbId} />
+            <CardFavoriteButton mediaType={mediaType} tmdbId={tmdbId} title={title}
+                className="content-actions__icon" variant="secondary" size="small" />
+            <ShareButton />
         </div>
     );
 }

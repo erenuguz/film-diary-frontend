@@ -18,3 +18,8 @@ export async function getSimilarContent(contentType, id, signal) {
         Number.isInteger(item?.id) && item.id > 0 && item.id !== id && typeof item.title === 'string',
     );
 }
+
+export function getContentTrailer(contentType, id, signal) {
+    const resource = getCatalogResource(contentType);
+    return getJson(`/api/catalog/tmdb/${resource}/${id}/trailer`, {signal});
+}

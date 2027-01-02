@@ -7,7 +7,7 @@ import './CollectionMediaToolbar.css';
 
 export default function CollectionMediaToolbar({
     counts, genres, genresLoading, filters, searchLabel, onChange, onGenreToggle, view, onViewChange,
-    sortGroups = collectionSortGroups, showWatchStatus = true,
+    sortGroups = collectionSortGroups, showWatchStatus = true, watchedStatus,
 }) {
     return (
         <div className="collection-media-toolbar">
@@ -50,10 +50,14 @@ export default function CollectionMediaToolbar({
                     <select
                         className="collection-media-toolbar__select"
                         aria-label="İzleme durumu"
-                        title="İzleme durumu henüz kullanılmıyor"
-                        disabled
+                        title={watchedStatus === 'error' ? 'İzleme durumu yüklenemedi.' : undefined}
+                        disabled={watchedStatus !== 'ready'}
+                        value={filters.watchStatus}
+                        onChange={(event) => onChange('watchStatus', event.target.value)}
                     >
-                        <option>İzleme durumu</option>
+                        <option value="all">İzleme durumu</option>
+                        <option value="watched">İzlediklerim</option>
+                        <option value="unwatched">İzlemediklerim</option>
                     </select>
                 </span>
             )}

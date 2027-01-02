@@ -43,6 +43,10 @@ export default function AuthProvider({children}) {
     }
     async function signOut() {
         await logoutUser();
+        clearSession();
+    }
+
+    function clearSession() {
         setUser(null);
         setStatus('ready');
     }
@@ -52,7 +56,7 @@ export default function AuthProvider({children}) {
     }
 
     return (
-        <AuthContext.Provider value={{user, status, signIn, signOut, syncProfile}}>
+        <AuthContext.Provider value={{user, status, signIn, signOut, clearSession, syncProfile}}>
             {children}
         </AuthContext.Provider>
     );
