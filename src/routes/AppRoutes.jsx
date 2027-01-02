@@ -10,6 +10,7 @@ import TermsPage from '@/pages/legal/TermsPage';
 import AboutPage from '@/pages/about/AboutPage';
 import StatusPage from '@/pages/status/StatusPage';
 import ContentPage from '@/pages/content/ContentPage';
+import EmailConfirmPage from '@/pages/auth/email-confirm/EmailConfirmPage';
 import PasswordResetPage from '@/pages/auth/password-reset/PasswordResetPage';
 import RegisterPage from '@/pages/auth/register/RegisterPage';
 import SettingsLayout from '@/pages/settings/SettingsLayout';
@@ -40,6 +41,7 @@ export default function AppRoutes() {
             <Route path="/search" element={<SearchPage />} />
             <Route path="/users/:username" element={<ProfilePage />} />
             <Route path="/discover" element={<DiscoverPage />} />
+            <Route path="/email-onayla" element={<EmailConfirmPage/>} />
             <Route path="/parola-sifirla" element={<PasswordResetPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/settings" element={<SettingsLayout />}>

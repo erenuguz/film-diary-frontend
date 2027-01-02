@@ -45,3 +45,11 @@ export function deleteAccount(password) {
 export function revokeOtherSessions() {
     return update('/sessions/revoke-others', 'POST');
 }
+
+export function getEmailStatus(signal) {return getJson(root+'/email',{signal});}
+export function requestEmailVerification(fields) {
+    return update('/email/request','POST',fields,{422:'Mevcut parola hatalı.',429:'Yeni bağlantı istemek için bir dakika bekle.',503:'E-posta doğrulama şu anda kullanılamıyor.'});
+}
+export function confirmEmailVerification(token) {
+    return update('/email/confirm','POST',{token},{400:'Bağlantı geçersiz veya süresi dolmuş.',409:'Bu e-posta adresi kullanılıyor.',401:'Bağlantıyı isteyen hesabınla giriş yap.'});
+}
