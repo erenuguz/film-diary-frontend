@@ -6,6 +6,7 @@ import {deleteComment, updateComment, voteOnComment} from '../../api/commentsApi
 import {commentAnchor} from '../../utils/commentLinks';
 import CommentComposer from '../comment-composer/CommentComposer';
 import CommentOwnerActions from '../comment-owner-actions/CommentOwnerActions';
+import CommentReport from '../comment-report/CommentReport';
 import CommentVotes from '../comment-votes/CommentVotes';
 import './CommentCard.css';
 
@@ -90,6 +91,7 @@ export default function CommentCard({comment, href, highlighted, user, onChange,
                     <footer className="comment-card__footer">
                         <CommentVotes comment={comment} canVote={Boolean(user)} disabled={pending || confirming}
                             onVote={(value) => run((signal) => voteOnComment(comment.id, value, signal), onVote)} />
+                        {user && !owner && <CommentReport key={user.id} id={comment.id} />}
                         {owner && (
                             <CommentOwnerActions confirming={confirming} disabled={pending}
                                 onEdit={openEditor}

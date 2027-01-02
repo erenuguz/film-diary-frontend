@@ -19,6 +19,8 @@ import FavoritesPage from '@/pages/collection/favorites/FavoritesPage';
 import WatchedPage from '@/pages/collection/watched/WatchedPage';
 import WatchlistPage from '@/pages/collection/watchlist/WatchlistPage';
 
+import ModerationPage from '@/pages/moderation/ModerationPage';
+import SharedListPage from '@/pages/collection/shared-list/SharedListPage';
 import ListsPage from '@/pages/collection/lists/ListsPage';
 import ListDetailPage from '@/pages/collection/lists/detail/ListDetailPage';
 
@@ -56,6 +58,8 @@ export default function AppRoutes() {
                 })}
                 <Route path="lists/:listId" element={<ListDetailPage />} />
             </Route>
+            <Route path="/moderasyon" element={<ModerationPage />} />
+            <Route path="/listeler/:shareId" element={<SharedListPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route
                 path="/movies/:movieId"

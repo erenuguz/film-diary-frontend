@@ -2,7 +2,7 @@ import Button from '@/components/ui/button/Button';
 import EpisodeItem from './episode-item/EpisodeItem';
 import './SeasonEpisodes.css';
 
-export default function SeasonEpisodes({episodes, loading, failed, retry}) {
+export default function SeasonEpisodes({episodes, loading, failed, retry, season, watched, status, pending, onWatched}) {
     if (loading) return <p className="detail-seasons__message" role="status">Bölümler yükleniyor…</p>;
 
     if (failed) {
@@ -19,7 +19,8 @@ export default function SeasonEpisodes({episodes, loading, failed, retry}) {
     return (
         <ol className="season-episodes" aria-label="Sezonun bölümleri">
             {episodes.map((episode) => (
-                <EpisodeItem key={episode.id} episode={episode} />
+                <EpisodeItem key={episode.id} episode={episode} season={season} watched={watched.has(episode.number)}
+                    status={status} pending={pending} onWatched={onWatched} />
             ))}
         </ol>
     );

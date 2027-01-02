@@ -36,4 +36,11 @@
         color: var(--color-text-secondary);
         font-size: var(--font-size-xs);
     }
+    .season-episodes__mark {
+        justify-self: start;
+    }
+
+    .season-episodes li {
+        scroll-margin-block-start: calc(var(--app-header-space) + var(--space-3));
+    }
 }

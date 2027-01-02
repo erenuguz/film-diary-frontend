@@ -1,0 +1,5 @@
+@layer components {
+    .continue-watching .small-card {
+        width: 100%;
+    }
+}

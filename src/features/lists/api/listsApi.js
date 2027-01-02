@@ -49,3 +49,16 @@ export function setListItem(id, item, included, signal) {
     const body = included ? {posterUrl: item.posterUrl} : undefined;
     return mutate(path, included ? 'PUT' : 'DELETE', body, signal);
 }
+
+export function getListShare(id, signal) {
+    return getJson(`${listsUrl}/${id}/share`, {signal});
+}
+
+export async function setListShare(id, enabled, signal) {
+    const response = await mutate(`${listsUrl}/${id}/share`, enabled ? 'PUT' : 'DELETE', undefined, signal);
+    return response?.shareId ?? null;
+}
+
+export function getSharedList(id, signal) {
+    return getJson(`/api/shared-lists/${id}`, {signal});
+}

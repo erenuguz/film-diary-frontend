@@ -55,3 +55,21 @@ export function deleteComment(id, signal) {
 export function voteOnComment(id, value, signal) {
     return writeComment(`${root}/${id}/vote`, 'PUT', {value}, signal, 'Oy kaydedilemedi.');
 }
+
+export function reportComment(id, reason, signal) {
+    return writeComment(`${root}/${id}/reports`, 'POST', {reason}, signal, 'Bildirim gönderilemedi.');
+}
+
+export function getModerationAccess(signal) {
+    return getJson('/api/moderation/access', {signal});
+}
+
+export function getOpenReports(signal) {
+    return getJson('/api/moderation/reports', {signal});
+}
+
+export function resolveReport(id, remove, signal) {
+    const route = `/api/moderation/reports/${id}`;
+    return writeComment(remove ? route : route + '/dismiss', remove ? 'DELETE' : 'POST', null, signal,
+        'Bildirim işlenemedi. Tekrar dene.');
+}

@@ -1,0 +1,32 @@
+@layer components {
+    .moderation-page,
+    .moderation-page__queue,
+    .moderation-page__report {
+        display: grid;
+        gap: var(--space-3);
+        min-inline-size: 0;
+    }
+
+    .moderation-page__queue {
+        padding: 0;
+        margin: 0;
+        list-style: none;
+    }
+
+    .moderation-page__report {
+        padding: var(--space-4);
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--radius-md);
+        overflow-wrap: anywhere;
+    }
+
+    .moderation-page__report > p:first-of-type {
+        white-space: pre-wrap;
+    }
+
+    .moderation-page__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+    }
+}
