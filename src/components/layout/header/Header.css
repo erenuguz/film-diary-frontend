@@ -80,7 +80,7 @@
             --button-medium-padding: 0 7px;
         }
     }
-    .header:not(:has(:focus-visible)) {
+    .header:not(:focus-within):not(:has(:popover-open)) {
         transform: translateY(
             calc(
                 (-100% - var(--header-floating-top)) *
@@ -93,7 +93,7 @@
             opacity var(--duration-fast) ease-out;
     }
 
-    .header[data-hidden='true']:not(:has(:focus-visible)) {
+    .header[data-hidden='true']:not(:focus-within):not(:has(:popover-open)) {
         pointer-events: none;
     }
 }

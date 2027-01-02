@@ -9,7 +9,7 @@ const profileSections = [
         title: 'Hesabım',
         items: [
             {label: 'Profilim', href: '/settings/account'},
-            {label: 'Ayarlar', href: '/settings/appearance'},
+            {label: 'Ayarlar', href: '/settings/account'},
         ],
     },
 ];

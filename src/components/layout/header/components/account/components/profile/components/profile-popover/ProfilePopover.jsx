@@ -29,7 +29,7 @@ export default function ProfilePopover({user}) {
         >
             <h2 id="header-profile-name">{user.displayName}</h2>
             <p>@{user.username}</p>
-            <ProfileMenu />
+            <ProfileMenu user={user} />
             {error && <p role="alert">{error}</p>}
 
             <Button

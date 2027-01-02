@@ -1,3 +1,4 @@
+import {profileHref} from '@/features/profiles/api/profilesApi';
 import Button from '@/components/ui/button/Button';
 import {useModerationAccess} from '@/features/comments/hooks/useModerationAccess';
 import profileSections from '@/components/layout/header/data/profileSections';
@@ -7,11 +8,12 @@ function closeProfileMenu(event) {
     event.currentTarget.closest('[popover]')?.hidePopover();
 }
 
-export default function ProfileMenu() {
+export default function ProfileMenu({user}) {
     const canModerate = useModerationAccess();
+    const updatedSections = profileSections.map(section => ({...section,items:section.items.map(item => item.label === 'Profilim' ? {...item,href:profileHref(user.username)} : item)}));
     const sections = canModerate
-        ? [...profileSections, {title: 'Yönetim', items: [{label: 'Yorum bildirimleri', href: '/moderasyon'}]}]
-        : profileSections;
+        ? [...updatedSections, {title: 'Yönetim', items: [{label: 'Yorum bildirimleri', href: '/moderasyon'}]}]
+        : updatedSections;
     return (
         <>
             {sections.map(({title, items}) => (
