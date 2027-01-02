@@ -1,4 +1,5 @@
-import {useState} from 'react';
+import {useContext, useState} from 'react';
+import {WatchedContext} from '@/features/watched/WatchedContext';
 import {useAppearance} from '@/features/settings/appearance/AppearanceContext';
 import '@/components/ui/cards/shared/poster-grid.css';
 import Button from '@/components/ui/button/Button';
@@ -8,12 +9,13 @@ import {useCollectionMediaDetails} from './hooks/useCollectionMediaDetails';
 import {getCollectionGenres, getCollectionItemKey, getCollectionResults} from './utils/collectionMediaResults';
 import './CollectionMediaPage.css';
 
-const initialFilters = {mediaType: 'all', query: '', genres: [], sort: 'added-newest'};
+const initialFilters = {mediaType: 'all', query: '', genres: [], sort: 'added-newest', watchStatus: 'all'};
 
 export default function CollectionMediaPage({
     entries, status, title, description, headingAction, searchLabel, emptyMessage,
     renderUnavailableAction, renderItemDetails, sortGroups, showWatchStatus, listNotice,
 }) {
+    const watched = useContext(WatchedContext);
     const {settings} = useAppearance();
     const [filters, setFilters] = useState(initialFilters);
     const [view, setView] = useState('grid');
@@ -25,8 +27,14 @@ export default function CollectionMediaPage({
     const mediaItems = items.filter(({mediaType}) =>
         filters.mediaType === 'all' || mediaType === filters.mediaType,
     );
-    const genres = getCollectionGenres(mediaItems, filters.genres);
-    const results = getCollectionResults(mediaItems, filters);
+    const filteredItems = showWatchStatus === false
+        || watched.status !== 'ready' || filters.watchStatus === 'all'
+        ? mediaItems
+        : mediaItems.filter(({mediaType, tmdbId}) =>
+            watched.hasItem(mediaType, tmdbId) === (filters.watchStatus === 'watched'),
+        );
+    const genres = getCollectionGenres(filteredItems, filters.genres);
+    const results = getCollectionResults(filteredItems, filters);
     const waitingForDetails = mediaItems.some(({content, failed}) => !content && !failed);
     const hasFailedDetails = mediaItems.some(({failed}) => failed);
     const isFilteringDetails = Boolean(filters.query.trim() || filters.genres.length);
@@ -69,6 +77,7 @@ export default function CollectionMediaPage({
                     onViewChange={setView}
                     sortGroups={sortGroups}
                     showWatchStatus={showWatchStatus}
+                    watchedStatus={watched.status}
                 />
             )}
             {status === 'ready' && items.length > 0 && listNotice}

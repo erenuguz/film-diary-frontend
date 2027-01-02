@@ -1,8 +1,7 @@
 import GenreOptions from '@/components/ui/catalog-filters/genre-options/GenreOptions';
-import {useDiscoverGenres} from '@/pages/discover/hooks/useDiscoverGenres';
 
-export default function GenreFilter({category, selectedGenreIds, onGenreToggle}) {
-    const {genres, loading, error} = useDiscoverGenres(category);
+export default function GenreFilter({options, selectedGenreIds, onGenreToggle}) {
+    const {genres, loading, error} = options;
 
     return (
         <GenreOptions

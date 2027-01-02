@@ -9,17 +9,19 @@ export function getActiveFilters(
     {query, selectedGenres, yearLabel, ratingLabel, duration, originalLanguage, providerIds, hideWatched},
     {changeQuery, removeGenre, clearYears, clearRatings, changeDuration, changeLanguage, toggleProvider, changeHideWatched},
 ) {
+    const watchFilter = hideWatched ? [{
+        id: 'hide-watched',
+        label: 'İzlediklerimi gizle',
+        onRemove: () => changeHideWatched(false),
+    }] : [];
+
     const search = query.trim();
     if (search) {
-        return [{id: 'query', label: `Arama: ${search}`, onRemove: () => changeQuery('')}];
+        return [{id: 'query', label: `Arama: ${search}`, onRemove: () => changeQuery('')}, ...watchFilter];
     }
 
     return [
-        ...(hideWatched ? [{
-            id: 'hide-watched',
-            label: 'İzlediklerimi gizle',
-            onRemove: () => changeHideWatched(false),
-        }] : []),
+        ...watchFilter,
         ...selectedGenres.map(({id, name}) => ({
             id: `genre-${id}`,
             label: name,

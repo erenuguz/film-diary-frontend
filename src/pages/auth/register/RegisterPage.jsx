@@ -43,7 +43,7 @@ export default function RegisterPage() {
         } catch (error) {
             setSubmitError(
                 error instanceof TypeError
-                    ? 'Sunucuya ulaşılamadı. Backend’in çalıştığını kontrol et.'
+                    ? 'Sunucuya ulaşılamadı. Biraz sonra tekrar dene.'
                     : error.message
             );
         } finally {
@@ -56,89 +56,95 @@ export default function RegisterPage() {
                 <h1 id="register-title">Hesap oluştur</h1>
                 <p>İzlediklerini kaydet, izlemek istediklerini listele.</p>
 
-                <form className="auth-page__form" onSubmit={handleSubmit}>
-                    <label>
-                        Kullanıcı adı
-                        <Input
-                            name="username"
-                            autoComplete="username"
-                            pattern={usernamePattern}
-                            title={usernameHint}
-                            required
-                        />
-                    </label>
+                {registered ? (
+                    <>
+                        <p role="status">Hesabın oluşturuldu. Koleksiyonunu oluşturmaya başlamak için giriş yap.</p>
+                        <Button popoverTarget="header-login-popover" fullWidth>Giriş yap</Button>
+                    </>
+                ) : <>
+                    <form className="auth-page__form" onSubmit={handleSubmit}>
+                        <label>
+                            Kullanıcı adı
+                            <Input
+                                name="username"
+                                autoComplete="username"
+                                pattern={usernamePattern}
+                                title={usernameHint}
+                                required
+                            />
+                        </label>
 
-                    <label>
-                        Görünen ad
-                        <Input
-                            name="displayName"
-                            autoComplete="nickname"
-                            maxLength={displayNameMax}
-                            required
-                        />
-                    </label>
+                        <label>
+                            Görünen ad
+                            <Input
+                                name="displayName"
+                                autoComplete="nickname"
+                                maxLength={displayNameMax}
+                                required
+                            />
+                        </label>
 
-                    <label>
-                        E-posta
-                        <Input
-                            type="email"
-                            name="email"
-                            autoComplete="email"
-                            required
-                        />
-                    </label>
+                        <label>
+                            E-posta
+                            <Input
+                                type="email"
+                                name="email"
+                                autoComplete="email"
+                                required
+                            />
+                        </label>
 
-                    <label>
-                        Parola
-                        <Input
-                            type="password"
-                            name="password"
-                            autoComplete="new-password"
-                            required
-                            minLength={passwordMin}
-                            maxLength={passwordMax}
-                        />
-                    </label>
+                        <label>
+                            Parola
+                            <Input
+                                type="password"
+                                name="password"
+                                autoComplete="new-password"
+                                required
+                                minLength={passwordMin}
+                                maxLength={passwordMax}
+                            />
+                        </label>
 
-                    <label>
-                        Parola tekrarı
-                        <Input
-                            type="password"
-                            name="confirmPassword"
-                            autoComplete="new-password"
-                            aria-invalid={Boolean(passwordError)}
-                            aria-describedby={
-                                passwordError
-                                    ? 'register-password-error'
-                                    : undefined
-                            }
-                            required
-                        />
-                    </label>
-                    {passwordError && (
-                        <p id="register-password-error" role="alert">
-                            {passwordError}
-                        </p>
-                    )}
+                        <label>
+                            Parola tekrarı
+                            <Input
+                                type="password"
+                                name="confirmPassword"
+                                autoComplete="new-password"
+                                aria-invalid={Boolean(passwordError)}
+                                aria-describedby={
+                                    passwordError
+                                        ? 'register-password-error'
+                                        : undefined
+                                }
+                                required
+                            />
+                        </label>
+                        {passwordError && (
+                            <p id="register-password-error" role="alert">
+                                {passwordError}
+                            </p>
+                        )}
 
-                    {submitError && <p role="alert">{submitError}</p>}
-                    {registered && <p role="status">Hesabın oluşturuldu.</p>}
+                        {submitError && <p role="alert">{submitError}</p>}
 
-                    <Button type="submit" disabled={isSubmitting} fullWidth>
-                        {isSubmitting ? 'Kaydediliyor…' : 'Kayıt ol'}
-                    </Button>
-                </form>
+                        <Button type="submit" disabled={isSubmitting} fullWidth>
+                            {isSubmitting ? 'Kaydediliyor…' : 'Kayıt ol'}
+                        </Button>
+                    </form>
 
-                <p>
-                    Zaten hesabın var mı?{' '}
-                    <Button
-                        type="button"
-                        variant="ghost"
-                        popoverTarget="header-login-popover"
-                    >
-                        Giriş yap
-                    </Button>
-                </p>
+                    <p>
+                        Zaten hesabın var mı?{' '}
+                        <Button
+                            type="button"
+                            variant="ghost"
+                            popoverTarget="header-login-popover"
+                        >
+                            Giriş yap
+                        </Button>
+                    </p>
+                </>}
             </div>
         </section>
     );

@@ -2,6 +2,7 @@ export function toMovie(movie) {
     return {
         id: movie.tmdbId,
         title: movie.title,
+        originalTitle: movie.originalTitle,
         overview: movie.overview,
         posterUrl: movie.posterUrl,
         backdropUrl: movie.backdropUrl ?? null,

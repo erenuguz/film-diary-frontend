@@ -5,6 +5,7 @@ import {getMovieMetadata, getSeriesMetadata} from '../data/contentMetadata';
 
 export function useContentDetails(contentType, id) {
     const [result, setResult] = useState(null);
+    const [attempt, setAttempt] = useState(0);
 
     useEffect(() => {
         if (!id) return;
@@ -20,20 +21,20 @@ export function useContentDetails(contentType, id) {
 
                 if (!controller.signal.aborted) {
                     const content = {...details, metadata: getMetadata(details)};
-                    setResult({contentType, id, content, error: null});
+                    setResult({contentType, id, attempt, content, error: null});
                 }
             } catch (error) {
                 if (!controller.signal.aborted) {
-                    setResult({contentType, id, content: null, error});
+                    setResult({contentType, id, attempt, content: null, error});
                 }
             }
         }
 
         loadDetails();
         return () => controller.abort();
-    }, [contentType, id]);
+    }, [contentType, id, attempt]);
 
-    const current = result?.contentType === contentType && result.id === id ? result : null;
+    const current = result?.contentType === contentType && result.id === id && result.attempt === attempt ? result : null;
 
-    return {content: current?.content, error: current?.error};
+    return {content: current?.content, error: current?.error, retry: () => setAttempt((value) => value + 1)};
 }

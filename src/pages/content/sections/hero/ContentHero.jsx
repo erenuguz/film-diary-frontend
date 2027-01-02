@@ -1,9 +1,10 @@
+import Button from '@/components/ui/button/Button';
 import ContentBackdrop from './backdrop/ContentBackdrop';
 import ContentHeroInfo from './info/ContentHeroInfo';
 import ContentPoster from './poster/ContentPoster';
 import './ContentHero.css';
 
-export default function ContentHero({content, contentType, message, failed, summaryRef, leadNames}) {
+export default function ContentHero({content, contentType, message, failed, summaryRef, leadNames, retry, notFound}) {
     return (
         <section
             className="content-banner"
@@ -20,6 +21,8 @@ export default function ContentHero({content, contentType, message, failed, summ
                     <p className="content-summary__message" role={failed ? 'alert' : 'status'}>
                         {message}
                     </p>
+                    {retry && <Button variant="secondary" size="small" onClick={retry}>Tekrar dene</Button>}
+                    {notFound && <Button href="/discover" variant="secondary" size="small">Keşfet’e dön</Button>}
                 </div>
             )}
         </section>

@@ -12,6 +12,8 @@ export default function FeaturedMovies() {
         error: null,
     });
 
+    const [attempt, setAttempt] = useState(0);
+
     useEffect(() => {
         const controller = new AbortController();
 
@@ -32,7 +34,7 @@ export default function FeaturedMovies() {
             });
 
         return () => controller.abort();
-    }, []);
+    }, [attempt]);
 
     const {movies, loading, error} = state;
 
@@ -44,6 +46,10 @@ export default function FeaturedMovies() {
             items={movies.slice(0, VISIBLE_MOVIE_COUNT)}
             loading={loading}
             error={error}
+            onRetry={() => {
+                setState((current) => ({...current, error: null, loading: true}));
+                setAttempt((value) => value + 1);
+            }}
             loadingMessage="Filmler yükleniyor..."
             emptyMessage="Gösterilecek film bulunamadı."
             renderCard={(movie) => (

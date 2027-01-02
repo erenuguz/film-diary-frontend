@@ -12,6 +12,13 @@
         line-height: 1.25;
     }
 
+    .card-side-panel__platforms[data-show-title='false'] {
+        grid-template-rows: auto auto;
+        min-block-size: 0;
+        padding-block-start: 0;
+        border: 0;
+    }
+
     .card-side-panel__platform-title {
         color: var(--color-text-primary);
         font-weight: var(--font-weight-semibold);

@@ -7,9 +7,9 @@ const unavailable = {
     error: 'İzleme geçmişi yüklenemedi.',
 };
 
-export default function HideWatchedFilter({checked, onChange, searching, watchedStatus}) {
+export default function HideWatchedFilter({checked, onChange, watchedStatus}) {
     const noteId = useId();
-    const note = searching ? 'Arama sırasında filtreler duraklatıldı.' : unavailable[watchedStatus];
+    const note = unavailable[watchedStatus];
 
     return (
         <div className="discover-hide-watched">

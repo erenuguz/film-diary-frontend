@@ -2,14 +2,8 @@ import Input from '@/components/ui/input/Input';
 import {passwordMax, passwordMin} from '@/features/auth/data/accountRules';
 import {updatePassword} from '@/features/settings/api/settingsApi';
 import SettingsForm from '../components/settings-form/SettingsForm';
-import SettingsOptions from '../components/settings-options/SettingsOptions';
 import SettingsSection from '../components/settings-section/SettingsSection';
 import {useSettingsAction} from '../hooks/useSettingsAction';
-
-const securityOptions = [
-    {label: 'İki adımlı doğrulama', description: 'Giriş sırasında şifrene ek bir doğrulama adımı kullan.'},
-    {label: 'Yeni cihaz uyarısı', description: 'Hesabına yeni bir cihazdan giriş yapıldığında e-posta al.'},
-];
 
 export default function SecuritySettings() {
     const action = useSettingsAction();
@@ -47,8 +41,6 @@ export default function SecuritySettings() {
                 </label>
                 <p className="settings-section__note">En az {passwordMin} karakter kullan.</p>
             </SettingsForm>
-            <p className="settings-section__note">Ek giriş güvenliği seçenekleri henüz kullanıma açık değil.</p>
-            <SettingsOptions title="Giriş güvenliği" options={securityOptions} />
         </SettingsSection>
     );
 }

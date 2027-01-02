@@ -1,0 +1,31 @@
+@layer components {
+    .about-page {
+        display: grid;
+        gap: var(--space-5);
+        max-inline-size: 46rem;
+        margin-inline: auto;
+        padding: var(--space-6) var(--space-4);
+    }
+
+    .about-page section {
+        display: grid;
+        gap: var(--space-2);
+    }
+
+    .about-page h1,
+    .about-page h2 {
+        font-family: var(--font-family-serif);
+    }
+
+    .about-page section a {
+        text-decoration: underline;
+    }
+
+    .about-page > a {
+        justify-self: start;
+    }
+
+    .about-page__source-logo {
+        justify-self: start;
+    }
+}

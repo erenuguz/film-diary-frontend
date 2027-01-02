@@ -20,7 +20,7 @@ export default function DiscoverControls({filters, searching, watchedStatus, vie
                 </div>
             </div>
             {searching && (
-                <p className="discover__search-note">Arama sırasında filtreler duraklatıldı.</p>
+                <p className="discover__search-note">Arama sırasında katalog filtreleri duraklatılır. Aramayı temizleyince önceki seçimlerin tekrar uygulanır.</p>
             )}
             {filters.canClear && (
                 <ActiveFilters filters={filters.activeFilters} onClear={filters.clearFilters} />

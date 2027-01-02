@@ -77,6 +77,11 @@ export default function LoginPopover() {
             </form>
 
             <p>
+                <Link to="/parola-sifirla" onClick={(event) => event.currentTarget.closest('[popover]').hidePopover()}>
+                    Parolamı unuttum
+                </Link>
+            </p>
+            <p>
                 Hesabın yok mu?{' '}
                 <Link
                     to="/register"

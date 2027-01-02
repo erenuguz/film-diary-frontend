@@ -22,7 +22,7 @@ export default function DiscoverFilterGroups({filters, openFilter, onToggle, onC
             'Tür',
             <GenreFilter
                 key={params.category}
-                category={params.category}
+                options={filters.genreOptions}
                 selectedGenreIds={params.genreIds}
                 onGenreToggle={filters.toggleGenre}
             />,
@@ -74,7 +74,8 @@ export default function DiscoverFilterGroups({filters, openFilter, onToggle, onC
                     key={label}
                     label={label}
                     size={filterSizes[label] ?? 'compact'}
-                    open={openFilter === label}
+                    disabled={searching}
+                    open={!searching && openFilter === label}
                     onToggle={() => onToggle(label)}
                     onClose={onClose}
                 >
@@ -84,7 +85,6 @@ export default function DiscoverFilterGroups({filters, openFilter, onToggle, onC
             <HideWatchedFilter
                 checked={filters.hideWatched}
                 onChange={filters.changeHideWatched}
-                searching={searching}
                 watchedStatus={watchedStatus}
             />
         </>

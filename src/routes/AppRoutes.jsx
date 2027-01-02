@@ -1,8 +1,10 @@
 import {Navigate, Routes, Route} from 'react-router';
 import HomePage from '@/pages/home/HomePage';
 import DiscoverPage from '@/pages/discover/DiscoverPage';
+import AboutPage from '@/pages/about/AboutPage';
 import StatusPage from '@/pages/status/StatusPage';
 import ContentPage from '@/pages/content/ContentPage';
+import PasswordResetPage from '@/pages/auth/password-reset/PasswordResetPage';
 import RegisterPage from '@/pages/auth/register/RegisterPage';
 import SettingsLayout from '@/pages/settings/SettingsLayout';
 import AccountSettings from '@/pages/settings/account/AccountSettings';
@@ -10,8 +12,6 @@ import AppearanceSettings from '@/pages/settings/appearance/AppearanceSettings';
 import SessionSettings from '@/pages/settings/session/SessionSettings';
 import SecuritySettings from '@/pages/settings/security/SecuritySettings';
 import DataSettings from '@/pages/settings/data-export/DataSettings';
-import PreviewSettings from '@/pages/settings/PreviewSettings';
-import settingsSections from '@/pages/settings/data/settingsSections';
 import collectionTabs from '@/features/collection/data/collectionTabs';
 import CollectionLayout from '@/pages/collection/CollectionLayout';
 import MyCommentsPage from '@/pages/collection/comments/MyCommentsPage';
@@ -29,6 +29,7 @@ export default function AppRoutes() {
         <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/discover" element={<DiscoverPage />} />
+            <Route path="/parola-sifirla" element={<PasswordResetPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/settings" element={<SettingsLayout />}>
                 <Route index element={<Navigate to="account" replace />} />
@@ -37,9 +38,8 @@ export default function AppRoutes() {
                 <Route path="security" element={<SecuritySettings />} />
                 <Route path="session" element={<SessionSettings />} />
                 <Route path="data" element={<DataSettings />} />
-                {settingsSections.filter(({groups}) => groups).map(({path, label, groups}) => (
-                    <Route key={path} path={path} element={<PreviewSettings title={label} groups={groups} />} />
-                ))}
+                <Route path="privacy" element={<Navigate to="../account" replace />} />
+                <Route path="notifications" element={<Navigate to="../account" replace />} />
             </Route>
             <Route path="/my" element={<CollectionLayout />}>
                 <Route index element={<Navigate to="favorites" replace />} />
@@ -56,15 +56,7 @@ export default function AppRoutes() {
                 })}
                 <Route path="lists/:listId" element={<ListDetailPage />} />
             </Route>
-            <Route
-                path="/about"
-                element={
-                    <StatusPage
-                        title="Hakkında sayfası hazırlanıyor"
-                        description="Film Diary hakkında bilgiler yakında burada olacak."
-                    />
-                }
-            />
+            <Route path="/about" element={<AboutPage />} />
             <Route
                 path="/movies/:movieId"
                 element={<ContentPage contentType="movie" />}

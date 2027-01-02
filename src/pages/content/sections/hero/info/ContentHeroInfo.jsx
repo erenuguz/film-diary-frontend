@@ -12,7 +12,7 @@ export default function ContentHeroInfo({content, contentType, leadNames}) {
             <ContentMetadata items={content.metadata} genres={content.genres} />
             <ContentLeadCredits leadNames={leadNames} contentType={contentType} />
             <ContentOverview overview={content.overview} />
-            <ContentActions mediaType={contentType} tmdbId={content.id} posterUrl={content.posterUrl} />
+            <ContentActions key={`${contentType}:${content.id}`} title={content.title} mediaType={contentType} tmdbId={content.id} posterUrl={content.posterUrl} />
         </div>
     );
 }

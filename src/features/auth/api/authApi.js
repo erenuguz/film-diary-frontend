@@ -68,3 +68,24 @@ export async function logoutUser() {
         throw new Error('Çıkış yapılamadı. Lütfen tekrar dene.');
     }
 }
+
+async function sendPasswordReset(path, fields, expectedStatus) {
+    const response = await fetch(`/api/auth/password-reset${path}`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', ...(await getCsrfHeaders())},
+        body: JSON.stringify(fields),
+    });
+
+    if (response.status === expectedStatus) return;
+    if (response.status === 503) throw new Error('Parola sıfırlama şu anda kullanılamıyor. Biraz sonra tekrar dene.');
+    if (response.status === 400 && !path) throw new Error('Bağlantı geçersiz veya süresi dolmuş. Yeni bağlantı iste.');
+    throw new Error('Parola sıfırlama işlemi tamamlanamadı. Tekrar dene.');
+}
+
+export function requestPasswordReset(email) {
+    return sendPasswordReset('/request', {email}, 202);
+}
+
+export function resetPassword(token, password) {
+    return sendPasswordReset('', {token, password}, 204);
+}

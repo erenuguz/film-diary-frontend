@@ -56,6 +56,11 @@
         font-size: var(--font-size-sm);
     }
 
+    .list-card__confirmation {
+        padding: 0 var(--space-3) var(--space-3);
+        overflow-wrap: anywhere;
+    }
+
     .list-card__actions {
         position: absolute;
         inset: auto var(--space-2) var(--space-2) auto;

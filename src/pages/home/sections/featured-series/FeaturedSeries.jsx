@@ -12,6 +12,8 @@ export default function FeaturedSeries() {
         error: null,
     });
 
+    const [attempt, setAttempt] = useState(0);
+
     useEffect(() => {
         const controller = new AbortController();
 
@@ -31,7 +33,7 @@ export default function FeaturedSeries() {
 
         loadSeries();
         return () => controller.abort();
-    }, []);
+    }, [attempt]);
 
     const {items, loading, error} = state;
 
@@ -43,6 +45,10 @@ export default function FeaturedSeries() {
             items={items.slice(0, VISIBLE_SERIES_COUNT)}
             loading={loading}
             error={error}
+            onRetry={() => {
+                setState((current) => ({...current, error: null, loading: true}));
+                setAttempt((value) => value + 1);
+            }}
             loadingMessage="Diziler yükleniyor..."
             emptyMessage="Gösterilecek dizi bulunamadı."
             renderCard={(series) => (

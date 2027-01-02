@@ -1,13 +1,7 @@
 import {useContext, useState} from 'react';
 import Button from '@/components/ui/button/Button';
 import {AuthContext} from '@/features/auth/AuthContext';
-import SettingsOptions from '../components/settings-options/SettingsOptions';
 import SettingsSection from '../components/settings-section/SettingsSection';
-
-const sessionOptions = [
-    {label: 'Açık oturumlar', description: 'Hesabının açık olduğu diğer cihazları ve tarayıcıları gör.', action: 'Oturumları gör'},
-    {label: 'Tüm cihazlardan çıkış', description: 'Bu hesapla açık olan tüm oturumları sonlandır.', action: 'Tümünden çık'},
-];
 
 export default function SessionSettings() {
     const {signOut} = useContext(AuthContext);
@@ -35,8 +29,6 @@ export default function SessionSettings() {
                 </Button>
                 {error && <p role="alert">{error}</p>}
             </div>
-            <p className="settings-section__note">Diğer cihazları yönetme seçenekleri henüz kullanıma açık değil.</p>
-            <SettingsOptions title="Diğer cihazlar" options={sessionOptions} />
         </SettingsSection>
     );
 }
