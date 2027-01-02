@@ -1,0 +1,34 @@
+@layer components {
+    .profile-page {
+        width: 100%;
+        max-width: var(--container-max-width);
+        min-height: 52vh;
+        margin-inline: auto;
+        padding: var(--app-header-space) var(--container-padding-inline) var(--space-10);
+    }
+
+    .profile-page__content,
+    .profile-page__guest {
+        padding-block-start: var(--space-8);
+    }
+
+    .profile-page__guest {
+        display: grid;
+        justify-items: start;
+        gap: var(--space-4);
+    }
+
+    .profile-page__guest > p {
+        color: var(--color-text-secondary);
+    }
+
+    @media (max-width: 600px) {
+        .profile-page {
+            padding-inline: var(--container-padding-inline-mobile);
+        }
+
+        .profile-page__content {
+            padding-block-start: var(--space-6);
+        }
+    }
+}

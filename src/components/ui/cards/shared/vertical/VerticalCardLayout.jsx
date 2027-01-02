@@ -6,8 +6,6 @@ export default function VerticalCardLayout({
     children,
     href,
     cardRef,
-    listed = false,
-    onListToggle,
     contentType,
 }) {
     return (
@@ -18,8 +16,6 @@ export default function VerticalCardLayout({
                 rating={content.rating}
                 voteCount={content.voteCount}
                 href={href}
-                listed={listed}
-                onListToggle={onListToggle}
                 mediaType={contentType}
                 tmdbId={content.id}
             />

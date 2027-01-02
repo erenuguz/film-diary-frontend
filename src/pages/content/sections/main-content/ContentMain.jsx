@@ -1,4 +1,5 @@
 import CastSection from './cast/CastSection';
+import ContentComments from './comments/ContentComments';
 import MovieCollectionSection from './collection/MovieCollectionSection';
 import SeasonsSection from './seasons/SeasonsSection';
 import SimilarContentPreview from './similar/SimilarContentPreview';
@@ -14,7 +15,12 @@ export default function ContentMain({cast, castLoading, castFailed, collectionId
             {collectionId > 0 && (
                 <MovieCollectionSection collectionId={collectionId} movieId={contentId} />
             )}
-            {contentId > 0 && <SimilarContentPreview contentType={contentType} contentId={contentId} />}
+            {contentId > 0 && (
+                <>
+                    <SimilarContentPreview contentType={contentType} contentId={contentId} />
+                    <ContentComments key={`${contentType}:${contentId}`} contentType={contentType} contentId={contentId} />
+                </>
+            )}
         </div>
     );
 }

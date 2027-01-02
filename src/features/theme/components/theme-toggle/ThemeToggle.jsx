@@ -14,7 +14,7 @@ function getSystemTheme() {
 }
 
 export default function ThemeToggle() {
-    const {preference, changePreference} = useTheme();
+    const {preference, changePreference, disabled, error} = useTheme();
     const systemIsDark = useSyncExternalStore(
         subscribeSystemTheme,
         getSystemTheme,
@@ -30,7 +30,8 @@ export default function ThemeToggle() {
             type="button"
             className="theme-toggle"
             aria-label={label}
-            title={label}
+            title={error || label}
+            disabled={disabled}
             onClick={() => changePreference(isDark ? 'light' : 'dark')}
         >
             <svg

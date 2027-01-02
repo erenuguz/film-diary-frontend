@@ -1,0 +1,13 @@
+@layer components {
+    .profile-avatar {
+        display: grid;
+        place-items: center;
+        flex: none;
+        inline-size: var(--profile-avatar-size, 1.75rem);
+        block-size: var(--profile-avatar-size, 1.75rem);
+        font-size: var(--profile-avatar-font-size, inherit);
+        border-radius: 50%;
+        background: var(--color-accent);
+        color: var(--color-text-on-accent);
+    }
+}

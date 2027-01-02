@@ -1,0 +1,50 @@
+@layer components {
+    .card-actions {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: var(--space-1);
+    }
+
+    .card-actions .button.card-actions__button {
+        --button-background: var(--color-surface-raised);
+        --button-hover-background: var(--color-accent);
+        --button-active-background: var(--color-accent);
+        --button-border-color: var(--color-border);
+        --button-text-color: var(--color-text-primary);
+        --button-hover-text-color: var(--color-text-on-accent);
+        flex: none;
+        width: var(--content-card-favorite-size);
+        min-height: var(--content-card-favorite-size);
+        padding: 0;
+        border-radius: var(--radius-pill);
+    }
+
+    .card-actions__button svg {
+        width: var(--content-card-favorite-icon-size);
+        height: var(--content-card-favorite-icon-size);
+        stroke-width: var(--content-card-icon-stroke);
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .card-actions.vertical-poster__controls {
+        position: absolute;
+        inset-block-start: var(--content-card-control-inset);
+        inset-inline-end: var(--content-card-control-inset);
+        z-index: var(--content-card-control-z-index);
+    }
+
+    .vertical-poster__controls .button.card-actions__button {
+        --button-background: var(--color-image-control);
+        --button-border-color: var(--color-image-control-border);
+        --button-text-color: var(--color-on-image);
+    }
+
+    .card-actions .card-favorite-feedback {
+        inset: calc(100% + var(--space-1)) 0 auto auto;
+        width: max-content;
+        max-width: 9rem;
+        pointer-events: none;
+    }
+}

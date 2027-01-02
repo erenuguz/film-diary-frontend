@@ -1,7 +1,7 @@
 @layer components {
     .discover-content-grid {
         display: grid;
-        grid-template-columns: repeat(var(--discover-content-columns), minmax(0, 1fr));
+        grid-template-columns: repeat(max(1, calc(var(--discover-content-columns) + var(--poster-grid-column-offset, 0))), minmax(0, 1fr));
         column-gap: var(--discover-content-column-gap);
         row-gap: var(--discover-content-row-gap);
     }

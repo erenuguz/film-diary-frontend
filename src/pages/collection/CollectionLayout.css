@@ -1,0 +1,11 @@
+@layer components {
+    .collection-page {
+        display: grid;
+        justify-items: start;
+        gap: var(--space-4);
+    }
+
+    .collection-page > p {
+        color: var(--color-text-secondary);
+    }
+}

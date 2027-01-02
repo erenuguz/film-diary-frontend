@@ -1,0 +1,15 @@
+@layer components {
+    .settings-layout__body {
+        display: grid;
+        grid-template-columns: 13rem minmax(0, 1fr);
+        align-items: start;
+        gap: var(--space-5);
+    }
+
+    @media (max-width: 680px) {
+        .settings-layout__body {
+            grid-template-columns: minmax(0, 1fr);
+            gap: var(--space-3);
+        }
+    }
+}

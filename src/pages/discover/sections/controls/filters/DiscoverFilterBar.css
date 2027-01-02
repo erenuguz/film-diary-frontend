@@ -8,107 +8,8 @@
         min-width: 0;
     }
 
-    .discover-filter-trigger {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-2);
-        min-height: var(--discover-sort-height);
-        padding: var(--discover-sort-padding);
-        border: var(--border-width) solid var(--discover-sort-border);
-        border-radius: var(--radius-pill);
-        background: var(--discover-sort-background);
-        color: var(--color-text-primary);
-        font-size: var(--discover-filter-title-font-size);
-        white-space: nowrap;
-        cursor: pointer;
-    }
-
-    .discover-filter-trigger:hover,
-    .discover-filter-trigger[aria-expanded='true'] {
-        border-color: var(--color-accent);
-    }
-
-    .discover-filter-trigger__arrow {
-        width: 6px;
-        height: 6px;
-        border: solid currentColor;
-        border-width: 0 1px 1px 0;
-        transform: translateY(-2px) rotate(45deg);
-        transition: transform var(--duration-fast);
-    }
-
-    .discover-filter-trigger[aria-expanded='true']
-        .discover-filter-trigger__arrow {
-        transform: translateY(1px) rotate(225deg);
-    }
-
     .discover-filter-bar__toggle {
         display: none;
-    }
-
-    .discover-filter-popover {
-        position: relative;
-    }
-
-    .discover-filter-popover__panel {
-        position: absolute;
-        z-index: var(--z-dropdown);
-        inset-block-start: calc(100% + var(--space-2));
-        inset-inline-start: 0;
-        width: var(
-            --discover-filter-panel-width,
-            var(--discover-filter-panel-compact-width)
-        );
-        padding: var(--discover-filter-panel-padding);
-        border: var(--border-width) solid var(--color-border);
-        border-radius: var(--discover-filter-panel-radius);
-        background: var(--color-surface);
-        box-shadow: var(--shadow-md);
-    }
-
-    .discover-filter-popover__panel[hidden] {
-        display: none;
-    }
-
-    .discover-filter-popover__panel[data-size='range'] {
-        --discover-filter-panel-width: var(--discover-filter-panel-range-width);
-    }
-
-    .discover-filter-popover__panel[data-size='wide'] {
-        --discover-filter-panel-width: var(--discover-filter-panel-wide-width);
-    }
-
-    .discover-filter-popover__panel:has(.discover-genre-options) {
-        --discover-filter-panel-width: 220px;
-    }
-
-    .discover-filter-popover__panel:has(.discover-choice-options--two-columns) {
-        --discover-filter-panel-width: 204px;
-    }
-
-    .discover-filter-popover__panel:has(
-        .discover-choice-options:not(.discover-choice-options--two-columns)
-    ) {
-        --discover-filter-panel-width: 144px;
-    }
-
-    .discover-filter-popover__panel:has(
-        .discover-genre-options,
-        .discover-choice-options
-    ) {
-        padding: 8px;
-    }
-
-    .discover-filter-popover__panel .discover-genre-options,
-    .discover-filter-popover__panel .discover-choice-options {
-        gap: 2px 6px;
-    }
-
-    .discover-filter-popover__panel .discover-genre-option,
-    .discover-filter-popover__panel .discover-choice-options button {
-        min-height: 26px;
-        padding: 2px 5px;
-        line-height: 1.25;
     }
 
     .discover-filter-popover__panel .discover-platforms button {
@@ -138,20 +39,20 @@
             display: grid;
         }
 
-        .discover-filter-popover > .discover-filter-trigger {
+        .discover-filter-bar__groups .discover-filter-popover > .discover-filter-trigger {
             justify-content: space-between;
             width: 100%;
         }
 
-        .discover-filter-popover__panel {
+        .discover-filter-bar__groups .discover-filter-popover__panel {
             position: static;
             width: auto;
             margin-block-start: var(--space-2);
             box-shadow: none;
         }
 
-        .discover-filter-popover__panel .discover-genre-option,
-        .discover-filter-popover__panel .discover-choice-options button {
+        .discover-filter-bar__groups .discover-filter-popover__panel .discover-genre-option,
+        .discover-filter-bar__groups .discover-filter-popover__panel .discover-choice-options button {
             min-height: 32px;
         }
     }

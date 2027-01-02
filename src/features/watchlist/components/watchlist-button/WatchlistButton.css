@@ -1,0 +1,6 @@
+@layer components {
+    .watchlist-button__error {
+        color: var(--color-error);
+        font-size: var(--font-size-xs);
+    }
+}

@@ -128,8 +128,6 @@
             --content-card-rating-font-size: 10px;
             --content-card-rating-line-height: 16px;
             --content-card-rating-padding: 3px 5px;
-            --content-card-horizontal-action-height: 30px;
-            --content-card-horizontal-action-inset: 6px;
         }
         .footer {
             --footer-grid-columns: minmax(0, 1fr);

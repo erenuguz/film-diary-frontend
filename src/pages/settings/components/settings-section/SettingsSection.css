@@ -1,0 +1,96 @@
+@layer components {
+    .settings-section {
+        display: grid;
+        gap: var(--space-4);
+        min-inline-size: 0;
+        padding: var(--space-5);
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--radius-lg);
+        background: var(--color-surface);
+    }
+
+    .settings-section h1 {
+        color: var(--color-text-primary);
+        font-size: var(--font-size-xl);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .settings-section h2 {
+        color: var(--color-text-primary);
+        font-size: var(--font-size-md, 1rem);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .settings-section__note {
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-sm);
+    }
+
+    .settings-section__preferences {
+        display: grid;
+        gap: var(--space-4);
+        min-inline-size: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .settings-section__preferences:disabled {
+        opacity: 0.7;
+    }
+
+    .settings-section__choice {
+        min-inline-size: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .settings-section__choice legend {
+        padding: 0;
+        margin-block-end: var(--space-2);
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-sm);
+    }
+
+    .settings-section__theme-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+        gap: var(--space-2);
+    }
+
+    .settings-section__choice label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-2);
+        min-block-size: 2.75rem;
+        padding: var(--space-2) var(--space-3);
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--radius-md);
+        cursor: pointer;
+    }
+
+    .settings-section__choice label:has(:checked) {
+        border-color: var(--color-accent);
+        background: var(--color-surface-raised);
+    }
+
+    .settings-section__choice input {
+        margin: 0;
+        accent-color: var(--color-accent);
+    }
+
+    .settings-section__session {
+        display: grid;
+        justify-items: start;
+        gap: var(--space-3);
+        color: var(--color-text-secondary);
+    }
+
+    @media (max-width: 680px) {
+        .settings-section {
+            padding: var(--space-4);
+        }
+    }
+}

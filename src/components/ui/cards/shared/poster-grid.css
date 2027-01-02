@@ -1,0 +1,23 @@
+@layer components {
+    [data-poster-size] {
+        --poster-grid-column-offset: 0;
+        --poster-grid-min-width: 10rem;
+    }
+
+    [data-poster-size='small'] {
+        --poster-grid-column-offset: 1;
+        --poster-grid-min-width: 8rem;
+    }
+
+    [data-poster-size='large'] {
+        --poster-grid-column-offset: -1;
+        --poster-grid-min-width: 13rem;
+    }
+
+    @media (max-width: 520px) {
+        [data-poster-size='small'] {
+            --poster-grid-column-offset: 0;
+            padding-inline: min(2vw, var(--space-2));
+        }
+    }
+}

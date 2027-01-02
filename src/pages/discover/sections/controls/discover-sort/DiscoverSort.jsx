@@ -1,73 +1,20 @@
-import {useCallback, useRef, useState} from 'react';
-import FilterGroup from '../shared/filter-group/FilterGroup';
-import FilterPopover from '../shared/filter-popover/FilterPopover';
-import '../shared/choice-filter/ChoiceFilter.css';
+import CatalogSort from '@/components/ui/catalog-filters/catalog-sort/CatalogSort';
+import catalogSortGroups from '@/features/catalog/data/catalogSortGroups';
 import './DiscoverSort.css';
 
-const sortGroups = [
-    {title: 'Yıl', options: [
-        {value: 'newest', label: 'Önce en yeni'},
-        {value: 'oldest', label: 'Önce en eski'},
-    ]},
-    {title: 'Puan', options: [
-        {value: 'rating', label: 'Önce en yüksek'},
-        {value: 'rating-asc', label: 'Önce en düşük'},
-    ]},
-    {title: 'Popülerlik', options: [
-        {value: 'popular', label: 'Tüm zamanlar'},
-        {value: 'popular-week', label: 'Haftanın'},
-    ]},
-];
-
 export default function DiscoverSort({value, onChange, disabled, weeklyAvailable}) {
-    const [open, setOpen] = useState(false);
-    const triggerRef = useRef(null);
-    const close = useCallback(() => setOpen(false), []);
-    const selectedGroup = sortGroups.find((group) =>
-        group.options.some((option) => option.value === value),
+    const groups = catalogSortGroups.map((group) =>
+        group.title === 'Popülerlik' && !weeklyAvailable
+            ? {
+                ...group,
+                note: 'Haftalık trendler filtreler kapalıyken gösterilir.',
+                options: group.options.map((option) => ({
+                    ...option,
+                    disabled: option.value === 'popular-week',
+                })),
+            }
+            : group,
     );
-    const label = disabled || !selectedGroup ? 'Sırala' : `Sırala · ${selectedGroup.title}`;
 
-    function selectOption(nextValue) {
-        onChange(nextValue);
-        close();
-        triggerRef.current?.focus();
-    }
-
-    return (
-        <div className="discover-sort">
-            <FilterPopover
-                label={<span className="discover-sort__label">{label}</span>}
-                size="wide"
-                open={open && !disabled}
-                disabled={disabled}
-                triggerRef={triggerRef}
-                onToggle={() => setOpen((current) => !current)}
-                onClose={close}
-            >
-                <div className="discover-sort__groups">
-                    {sortGroups.map(({title, options: groupOptions}) => (
-                        <FilterGroup key={title} title={title}>
-                            <div className="discover-choice-options discover-choice-options--two-columns">
-                                {groupOptions.map((option) => (
-                                    <button
-                                        key={option.value}
-                                        type="button"
-                                        disabled={option.value === 'popular-week' && !weeklyAvailable}
-                                        aria-pressed={value === option.value}
-                                        onClick={() => selectOption(option.value)}
-                                    >
-                                        {option.label}
-                                    </button>
-                                ))}
-                            </div>
-                            {title === 'Popülerlik' && !weeklyAvailable && (
-                                <p className="discover-sort__note">Haftalık trendler filtreler kapalıyken gösterilir.</p>
-                            )}
-                        </FilterGroup>
-                    ))}
-                </div>
-            </FilterPopover>
-        </div>
-    );
+    return <CatalogSort value={value} onChange={onChange} disabled={disabled} groups={groups} />;
 }

@@ -9,9 +9,8 @@ export default function HorizontalCardLayout({
     contentType,
     cardRef,
     credits,
+    creditsFailed,
     children,
-    listed,
-    onListToggle,
 }) {
     const backdropStyle = content.backdropUrl
         ? {
@@ -30,16 +29,13 @@ export default function HorizontalCardLayout({
                 title={content.title}
                 posterUrl={content.posterUrl}
                 href={href}
-                mediaType={contentType}
-                tmdbId={content.id}
             />
             {children}
             <CardSidePanel
                 content={content}
-                href={href}
-                listed={listed}
-                onListToggle={onListToggle}
-                providers={credits?.providers ?? []}
+                mediaType={contentType}
+                credits={credits}
+                creditsFailed={creditsFailed}
             />
         </article>
     );

@@ -20,8 +20,8 @@ export async function registerUser(user) {
         throw new Error('Hesap oluşturulamadı. Lütfen tekrar dene.');
     }
 }
-export async function getCsrfHeaders() {
-    const response = await fetch('/api/auth/csrf');
+export async function getCsrfHeaders({signal} = {}) {
+    const response = await fetch('/api/auth/csrf', {signal});
 
     if (!response.ok) {
         throw new Error('İstek doğrulanamadı. Lütfen tekrar dene.');

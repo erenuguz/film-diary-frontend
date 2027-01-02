@@ -1,0 +1,27 @@
+@layer components {
+    .collection-media-page__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--poster-grid-min-width, 10rem)), 1fr));
+        align-items: start;
+        gap: var(--space-4);
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .collection-media-page__list {
+        display: grid;
+        gap: var(--space-4);
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    @media (max-width: 600px) {
+        .collection-media-page__grid {
+            grid-template-columns: repeat(max(1, calc(2 + var(--poster-grid-column-offset, 0))), minmax(0, 1fr));
+        }
+    }
+}

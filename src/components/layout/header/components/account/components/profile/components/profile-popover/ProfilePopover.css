@@ -1,0 +1,47 @@
+@layer components {
+    .profile-popover {
+        --button-ghost-hover-background: transparent;
+        --button-ghost-active-background: transparent;
+        --button-ghost-text-color: var(--header-nav-link-color);
+        --button-ghost-hover-text-color: var(--header-nav-link-hover-color);
+
+        position: fixed;
+        position-anchor: --header-profile-trigger;
+        inset: 5rem 1rem auto auto;
+        top: calc(anchor(bottom, 5rem) + 0.5rem);
+        right: anchor(right, 1rem);
+        width: min(16rem, calc(100vw - 2rem));
+        margin: 0;
+        padding: 1rem;
+        border: 1px solid var(--color-header-floating-border);
+        border-radius: 1rem;
+        background: var(--color-background);
+        color: var(--color-text-primary);
+        box-shadow: 0 12px 32px rgb(0 0 0 / 20%);
+        overflow-wrap: anywhere;
+        max-height: calc(100dvh - 6rem);
+        overflow-y: auto;
+    }
+
+    .profile-popover h2 {
+        font-size: 1rem;
+    }
+
+    .profile-popover p {
+        margin-top: 0.25rem;
+        font-size: 0.875rem;
+    }
+
+    .profile-popover__logout {
+        margin-top: 0.75rem;
+    }
+
+    @media (max-width: 1024px) {
+        .profile-popover {
+            inset-inline: 1rem;
+            width: auto;
+            max-width: 16rem;
+            margin-inline: auto;
+        }
+    }
+}
