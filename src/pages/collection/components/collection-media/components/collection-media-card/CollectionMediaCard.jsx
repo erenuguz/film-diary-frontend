@@ -13,7 +13,7 @@ const cards = {
     series: {grid: SeriesVerticalCard, list: SeriesHorizontalCard, route: '/series/'},
 };
 
-export default function CollectionMediaCard({item, view, onRetry, renderUnavailableAction}) {
+export default function CollectionMediaCard({item, view, onRetry, renderUnavailableAction, renderItemDetails}) {
     const {mediaType, tmdbId, content, failed} = item;
     const hasCredits = view === 'list' && Boolean(content);
     const loadCredits = useCallback(
@@ -42,6 +42,7 @@ export default function CollectionMediaCard({item, view, onRetry, renderUnavaila
                     {failed && renderUnavailableAction?.(item)}
                 </div>
             )}
+            {renderItemDetails?.(item)}
         </li>
     );
 }

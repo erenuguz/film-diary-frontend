@@ -5,7 +5,10 @@ import {collectionMediaTypes, collectionSortGroups} from '../../data/collectionM
 import CollectionGenreFilter from './components/collection-genre-filter/CollectionGenreFilter';
 import './CollectionMediaToolbar.css';
 
-export default function CollectionMediaToolbar({counts, genres, genresLoading, filters, searchLabel, onChange, onGenreToggle, view, onViewChange}) {
+export default function CollectionMediaToolbar({
+    counts, genres, genresLoading, filters, searchLabel, onChange, onGenreToggle, view, onViewChange,
+    sortGroups = collectionSortGroups, showWatchStatus = true,
+}) {
     return (
         <div className="collection-media-toolbar">
             <div className="collection-media-toolbar__types" role="group" aria-label="İçerik türü">
@@ -42,22 +45,24 @@ export default function CollectionMediaToolbar({counts, genres, genresLoading, f
                 onToggle={onGenreToggle}
             />
 
-            <span className="collection-media-toolbar__select-wrap">
-                <select
-                    className="collection-media-toolbar__select"
-                    aria-label="İzleme durumu"
-                    title="İzleme durumu henüz kullanılmıyor"
-                    disabled
-                >
-                    <option>İzleme durumu</option>
-                </select>
-            </span>
+            {showWatchStatus && (
+                <span className="collection-media-toolbar__select-wrap">
+                    <select
+                        className="collection-media-toolbar__select"
+                        aria-label="İzleme durumu"
+                        title="İzleme durumu henüz kullanılmıyor"
+                        disabled
+                    >
+                        <option>İzleme durumu</option>
+                    </select>
+                </span>
+            )}
 
             <div className="collection-media-toolbar__sort">
                 <CatalogSort
                     value={filters.sort}
                     onChange={(value) => onChange('sort', value)}
-                    groups={collectionSortGroups}
+                    groups={sortGroups}
                 />
             </div>
 

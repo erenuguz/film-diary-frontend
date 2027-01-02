@@ -42,6 +42,14 @@ export function getCollectionResults(items, {query, genres, sort}) {
             return results.sort((first, second) => compareReleaseDates(first, second, 1));
         case 'newest':
             return results.sort((first, second) => compareReleaseDates(first, second, -1));
+        case 'personal-rating-asc':
+            return results.sort((first, second) =>
+                (first.personalScore ?? 11) - (second.personalScore ?? 11),
+            );
+        case 'personal-rating':
+            return results.sort((first, second) =>
+                (second.personalScore ?? 0) - (first.personalScore ?? 0),
+            );
         case 'rating-asc':
             return results.sort((first, second) =>
                 (first.content?.rating ?? Infinity) - (second.content?.rating ?? Infinity),

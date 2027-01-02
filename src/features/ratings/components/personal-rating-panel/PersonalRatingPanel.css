@@ -1,0 +1,32 @@
+@layer components {
+    .personal-rating__form {
+        display: grid;
+        gap: var(--space-3);
+    }
+
+    .personal-rating__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: var(--space-2);
+    }
+
+    .personal-rating__actions label {
+        display: grid;
+        gap: var(--space-1);
+    }
+
+    .personal-rating__actions select {
+        min-block-size: var(--button-small-height);
+        min-inline-size: 4.5rem;
+        padding-inline: var(--space-2);
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--radius-sm);
+        background: var(--color-surface-raised);
+        color: var(--color-text-primary);
+    }
+
+    .personal-rating__remove {
+        justify-self: start;
+    }
+}

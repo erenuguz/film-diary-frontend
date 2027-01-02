@@ -57,7 +57,8 @@ export default function ContentPage({contentType}) {
                         castLoading={creditsLoading}
                         castFailed={creditsFailed}
                     />
-                    <ContentSidebar rating={content.rating} voteCount={content.voteCount} />
+                    <ContentSidebar mediaType={contentType} tmdbId={content.id}
+                        rating={content.rating} voteCount={content.voteCount} />
                 </div>
             )}
         </div>

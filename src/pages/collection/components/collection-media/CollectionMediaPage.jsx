@@ -10,7 +10,10 @@ import './CollectionMediaPage.css';
 
 const initialFilters = {mediaType: 'all', query: '', genres: [], sort: 'added-newest'};
 
-export default function CollectionMediaPage({entries, status, title, description, headingAction, searchLabel, emptyMessage, renderUnavailableAction}) {
+export default function CollectionMediaPage({
+    entries, status, title, description, headingAction, searchLabel, emptyMessage,
+    renderUnavailableAction, renderItemDetails, sortGroups, showWatchStatus, listNotice,
+}) {
     const {settings} = useAppearance();
     const [filters, setFilters] = useState(initialFilters);
     const [view, setView] = useState('grid');
@@ -64,8 +67,11 @@ export default function CollectionMediaPage({entries, status, title, description
                     onGenreToggle={toggleGenre}
                     view={view}
                     onViewChange={setView}
+                    sortGroups={sortGroups}
+                    showWatchStatus={showWatchStatus}
                 />
             )}
+            {status === 'ready' && items.length > 0 && listNotice}
             {status === 'ready' && items.length === 0 && (
                 <>
                     <p>{emptyMessage}</p>
@@ -89,6 +95,7 @@ export default function CollectionMediaPage({entries, status, title, description
                             view={view}
                             onRetry={retry}
                             renderUnavailableAction={renderUnavailableAction}
+                            renderItemDetails={renderItemDetails}
                         />
                     ))}
                 </ul>
