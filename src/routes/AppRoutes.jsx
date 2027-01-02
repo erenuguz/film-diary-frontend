@@ -16,12 +16,13 @@ import collectionTabs from '@/features/collection/data/collectionTabs';
 import CollectionLayout from '@/pages/collection/CollectionLayout';
 import MyCommentsPage from '@/pages/collection/comments/MyCommentsPage';
 import FavoritesPage from '@/pages/collection/favorites/FavoritesPage';
+import WatchedPage from '@/pages/collection/watched/WatchedPage';
 import WatchlistPage from '@/pages/collection/watchlist/WatchlistPage';
 
 import ListsPage from '@/pages/collection/lists/ListsPage';
 import ListDetailPage from '@/pages/collection/lists/detail/ListDetailPage';
 
-const collectionPages = {favorites: FavoritesPage, watchlist: WatchlistPage, lists: ListsPage, comments: MyCommentsPage};
+const collectionPages = {favorites: FavoritesPage, watchlist: WatchlistPage, watched: WatchedPage, lists: ListsPage, comments: MyCommentsPage};
 
 export default function AppRoutes() {
     return (

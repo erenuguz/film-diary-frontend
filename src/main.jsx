@@ -8,6 +8,7 @@ import ThemeProvider from './features/theme/ThemeProvider';
 import AuthProvider from './features/auth/AuthProvider';
 import FavoritesProvider from './features/favorites/FavoritesProvider';
 import WatchedProvider from './features/watched/WatchedProvider';
+import RatingsProvider from './features/ratings/RatingsProvider';
 import WatchlistProvider from './features/watchlist/WatchlistProvider';
 import ListsProvider from './features/lists/ListsProvider';
 
@@ -20,9 +21,11 @@ createRoot(document.getElementById('root')).render(
                         <FavoritesProvider>
                             <WatchedProvider>
                                 <WatchlistProvider>
-                                    <ListsProvider>
-                                        <App />
-                                    </ListsProvider>
+                                    <RatingsProvider>
+                                        <ListsProvider>
+                                            <App />
+                                        </ListsProvider>
+                                    </RatingsProvider>
                                 </WatchlistProvider>
                             </WatchedProvider>
                         </FavoritesProvider>

@@ -1,0 +1,16 @@
+@layer components {
+    .watched-rating {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: var(--space-1);
+        margin-block-start: var(--space-2);
+        font-size: var(--font-size-xs);
+        color: var(--color-text-secondary);
+    }
+
+    .watched-rating strong {
+        color: var(--color-text-primary);
+        font-variant-numeric: tabular-nums;
+    }
+}
