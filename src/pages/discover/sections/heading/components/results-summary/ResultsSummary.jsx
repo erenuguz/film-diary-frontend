@@ -1,6 +1,6 @@
 import './ResultsSummary.css';
 
-export default function ResultsSummary({count, contentLabel, loading, error}) {
+export default function ResultsSummary({count, contentLabel, loading, error, onPage}) {
     return (
         <p className="discover-summary" aria-live="polite">
             {loading ? (
@@ -9,8 +9,9 @@ export default function ResultsSummary({count, contentLabel, loading, error}) {
                 'İçerikler yüklenemedi.'
             ) : (
                 <>
+                    {onPage && 'Bu sayfada '}
                     <strong>{count.toLocaleString('tr-TR')}</strong>{' '}
-                    {contentLabel} bulundu
+                    {contentLabel} {onPage ? 'gösteriliyor' : 'bulundu'}
                 </>
             )}
         </p>

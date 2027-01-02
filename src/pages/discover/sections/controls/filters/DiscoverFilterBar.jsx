@@ -2,7 +2,7 @@ import {useCallback, useId, useState} from 'react';
 import DiscoverFilterGroups from './DiscoverFilterGroups';
 import './DiscoverFilterBar.css';
 
-export default function DiscoverFilterBar({filters}) {
+export default function DiscoverFilterBar({filters, searching, watchedStatus}) {
     const [expanded, setExpanded] = useState(false);
     const [openFilter, setOpenFilter] = useState(null);
     const controlsId = useId();
@@ -43,6 +43,8 @@ export default function DiscoverFilterBar({filters}) {
             >
                 <DiscoverFilterGroups
                     filters={filters}
+                    searching={searching}
+                    watchedStatus={watchedStatus}
                     openFilter={openFilter}
                     onToggle={toggleFilter}
                     onClose={closeFilter}

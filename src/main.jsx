@@ -7,6 +7,7 @@ import AppearanceProvider from './features/settings/appearance/AppearanceProvide
 import ThemeProvider from './features/theme/ThemeProvider';
 import AuthProvider from './features/auth/AuthProvider';
 import FavoritesProvider from './features/favorites/FavoritesProvider';
+import WatchedProvider from './features/watched/WatchedProvider';
 import WatchlistProvider from './features/watchlist/WatchlistProvider';
 import ListsProvider from './features/lists/ListsProvider';
 
@@ -17,11 +18,13 @@ createRoot(document.getElementById('root')).render(
                 <AppearanceProvider>
                     <ThemeProvider>
                         <FavoritesProvider>
-                            <WatchlistProvider>
-                                <ListsProvider>
-                                    <App />
-                                </ListsProvider>
-                            </WatchlistProvider>
+                            <WatchedProvider>
+                                <WatchlistProvider>
+                                    <ListsProvider>
+                                        <App />
+                                    </ListsProvider>
+                                </WatchlistProvider>
+                            </WatchedProvider>
                         </FavoritesProvider>
                     </ThemeProvider>
                 </AppearanceProvider>
