@@ -6,7 +6,7 @@ import {WatchedContext} from '../../WatchedContext';
 import './WatchedButton.css';
 
 export default function WatchedButton({mediaType, tmdbId}) {
-    const {user, status} = useContext(AuthContext);
+    const {user, status, queueAction} = useContext(AuthContext);
     const watched = useContext(WatchedContext);
     const watchlist = useContext(WatchlistContext);
     const [error, setError] = useState('');
@@ -40,7 +40,7 @@ export default function WatchedButton({mediaType, tmdbId}) {
                 aria-describedby={feedback ? errorId : undefined}
                 aria-busy={pending || undefined}
                 popoverTarget={user ? undefined : 'header-login-popover'}
-                onClick={user ? toggle : undefined}
+                onClick={user ? toggle : ()=>queueAction('watched',mediaType,tmdbId)}
                 disabled={user ? !canToggle : status === 'loading'}
             >
                 {marked ? '✓ İzlendi' : 'İzlendi olarak işaretle'}

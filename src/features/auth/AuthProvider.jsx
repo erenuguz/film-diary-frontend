@@ -1,8 +1,16 @@
-import {useEffect, useState} from 'react';
+import {useCallback, useEffect, useState} from 'react';
 import {AuthContext} from './AuthContext';
 import {getCurrentUser, loginUser, logoutUser} from './api/authApi';
 
 export default function AuthProvider({children}) {
+    const [pendingAction,setPendingAction]=useState(null);
+    const clearPendingAction=useCallback((expected)=>setPendingAction(current=>!expected||current===expected?null:current),[]);
+    function queueAction(kind,mediaType,tmdbId) {
+        if (!user && ['favorite','watchlist','watched'].includes(kind) && ['movie','series'].includes(mediaType) && Number.isInteger(Number(tmdbId)) && Number(tmdbId)>0) {
+            if(kind==='watched'&&mediaType!=='movie')return;
+            setPendingAction({kind,mediaType,tmdbId:Number(tmdbId)});
+        }
+    }
     const [session, setSession] = useState(null);
     const user = session?.user ?? null;
     const [status, setStatus] = useState('loading');
@@ -48,6 +56,7 @@ export default function AuthProvider({children}) {
     }
 
     function clearSession() {
+        clearPendingAction();
         setSession(null);
         setStatus('ready');
     }
@@ -59,7 +68,7 @@ export default function AuthProvider({children}) {
     }
 
     return (
-        <AuthContext.Provider value={{user, sessionKey: session?.key, status, signIn, signOut, clearSession, syncProfile}}>
+        <AuthContext.Provider value={{user, sessionKey: session?.key, status, signIn, signOut, clearSession, syncProfile, pendingAction, queueAction, clearPendingAction}}>
             {children}
         </AuthContext.Provider>
     );

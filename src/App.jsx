@@ -1,4 +1,5 @@
 import MobileBottomNav from './components/layout/header/components/mobile/MobileBottomNav';
+import PendingMediaActions from '@/features/auth/components/pending-media-actions/PendingMediaActions';
 import Footer from './components/layout/footer/Footer';
 import Header from './components/layout/header/Header';
 import AppRoutes from './routes/AppRoutes';
@@ -15,6 +16,7 @@ export default function App() {
             </main>
             <Footer />
             <MobileBottomNav />
+            <PendingMediaActions/>
         </div>
     );
 }

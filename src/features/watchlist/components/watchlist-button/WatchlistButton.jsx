@@ -1,4 +1,5 @@
 import {useContext, useId, useState} from 'react';
+import {AuthContext} from '@/features/auth/AuthContext';
 import Button from '@/components/ui/button/Button';
 import {WatchlistContext} from '../../WatchlistContext';
 import './WatchlistButton.css';
@@ -12,6 +13,7 @@ export default function WatchlistButton({
     className,
 }) {
     const watchlist = useContext(WatchlistContext);
+    const {queueAction,status}=useContext(AuthContext);
     const [error, setError] = useState('');
     const errorId = useId();
     const listed = watchlist.hasItem(mediaType, tmdbId);
@@ -39,9 +41,9 @@ export default function WatchlistButton({
                 aria-label={listed ? 'İzleme listesinden çıkar' : 'İzleme listesine ekle'}
                 aria-describedby={error ? errorId : undefined}
                 aria-busy={pending || undefined}
-                onClick={toggle}
+                onClick={watchlist.status==='guest'?()=>queueAction('watchlist',mediaType,tmdbId):toggle}
                 popoverTarget={watchlist.status === 'guest' ? 'header-login-popover' : undefined}
-                disabled={!canToggle && watchlist.status !== 'guest'}
+                disabled={status==='loading'||(!canToggle && watchlist.status !== 'guest')}
             >
                 {listed ? removeLabel : addLabel}
             </Button>

@@ -3,13 +3,21 @@ import Input from '@/components/ui/input/Input';
 import PasswordInput from '@/components/ui/input/PasswordInput';
 import './LoginPopover.css';
 import Button from '@/components/ui/button/Button';
-import {useState, useContext} from 'react';
+import {useState, useContext, useEffect, useRef} from 'react';
 import {AuthContext} from '@/features/auth/AuthContext';
 
 export default function LoginPopover() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState('');
-    const {signIn} = useContext(AuthContext);
+    const {signIn,clearPendingAction} = useContext(AuthContext);
+    const panel=useRef(null);
+    const completed=useRef(false);
+    useEffect(()=>{
+        const element=panel.current;
+        function toggle(event){if(event.newState==='open')completed.current=false;else if(!completed.current)clearPendingAction();}
+        element?.addEventListener('toggle',toggle);
+        return()=>element?.removeEventListener('toggle',toggle);
+    },[clearPendingAction]);
 
     async function handleSubmit(event) {
         event.preventDefault();
@@ -23,6 +31,7 @@ export default function LoginPopover() {
 
         try {
             await signIn(data.get('email'), data.get('password'));
+            completed.current=true;
             form.reset();
             form.closest('[popover]')?.hidePopover();
         } catch (error) {
@@ -37,6 +46,7 @@ export default function LoginPopover() {
     }
     return (
         <section
+            ref={panel}
             id="header-login-popover"
             className="login-popover"
             popover="auto"
