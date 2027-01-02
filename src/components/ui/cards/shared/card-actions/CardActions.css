@@ -60,3 +60,12 @@
         .card-actions .button.card-favorite-button::before { content: none; }
     }
 }
+
+@layer components {
+    .card-actions.vertical-poster__controls {inset:0;pointer-events:none;}
+    .vertical-poster__controls .button.card-actions__button {position:absolute;pointer-events:auto;inset-inline-end:var(--content-card-control-inset);}
+    .vertical-poster__controls .card-actions__favorite {inset-block-start:var(--content-card-control-inset);}
+    .vertical-poster__controls .card-actions__menu {inset-block-end:var(--content-card-control-inset);}
+    .vertical-poster__controls .list-picker,.vertical-poster__controls dialog {pointer-events:auto;}
+    .vertical-poster__controls .card-favorite-feedback {inset:calc(var(--content-card-favorite-size) + var(--space-3)) var(--space-2) auto auto;}
+}

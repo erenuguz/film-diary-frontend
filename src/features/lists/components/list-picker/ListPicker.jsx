@@ -1,4 +1,6 @@
 import {useContext, useId, useRef, useState} from 'react';
+import WatchedButton from '@/features/watched/components/watched-button/WatchedButton';
+import QuickRating from '@/features/ratings/components/quick-rating/QuickRating';
 import Button from '@/components/ui/button/Button';
 import {AuthContext} from '@/features/auth/AuthContext';
 import {WatchlistContext} from '@/features/watchlist/WatchlistContext';
@@ -131,6 +133,10 @@ export default function ListPicker({mediaType, tmdbId, posterUrl, variant, class
             >
                 {menuTrigger && <button type="button" className="list-picker__menu-row" disabled={!canToggleWatchlist}
                     onClick={()=>toggleWatchlist(!inWatchlist)}>{inWatchlist ? 'İzleme listesinden çıkar' : 'İzleme listesine ekle'}</button>}
+                {menuTrigger && <>
+                    {mediaType==='movie'?<WatchedButton mediaType={mediaType} tmdbId={tmdbId}/>:<Button variant="ghost" size="small" href={'/series/'+tmdbId+'#detail-seasons'} onClick={()=>pickerRef.current?.hidePopover()}>Sezonlar ve takip</Button>}
+                    <QuickRating mediaType={mediaType} tmdbId={tmdbId}/>
+                </>}
                 {watchlist.status === 'error' && <p role="status">İzleme listesi yüklenemedi.</p>}
                 {menuTrigger ? (
                     <details className="list-picker__details">
