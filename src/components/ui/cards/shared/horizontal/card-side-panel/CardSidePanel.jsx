@@ -1,6 +1,6 @@
 import CardActions from '../../card-actions/CardActions';
 import CardRatingSummary from './rating-summary/CardRatingSummary';
-import CardPlatforms from './card-platforms/CardPlatforms';
+import PlatformAvailability from '@/features/catalog/components/platform-availability/PlatformAvailability';
 import './CardSidePanel.css';
 
 export default function CardSidePanel({content, mediaType, credits, creditsFailed}) {
@@ -16,7 +16,7 @@ export default function CardSidePanel({content, mediaType, credits, creditsFaile
                     className="card-side-panel__actions"
                 />
             </div>
-            <CardPlatforms credits={credits} failed={creditsFailed} />
+            <PlatformAvailability credits={credits} failed={creditsFailed} />
         </div>
     );
 }

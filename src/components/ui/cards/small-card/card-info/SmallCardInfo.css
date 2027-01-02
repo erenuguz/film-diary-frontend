@@ -5,7 +5,7 @@
         min-width: 0;
     }
 
-    .small-card__year {
+    .small-card__subtitle {
         color: var(--color-text-secondary);
     }
 }

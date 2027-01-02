@@ -6,11 +6,12 @@ function itemKey(mediaType, tmdbId) {
 }
 
 export function useMediaCollection(loadItems, updateItem) {
-    const {user} = useContext(AuthContext);
+    const {sessionKey} = useContext(AuthContext);
     const [snapshot, setSnapshot] = useState(null);
-    const requestsByUser = useRef(new WeakMap());
-    const current = user && snapshot?.user === user ? snapshot : null;
-    const status = user ? (current?.status ?? 'loading') : 'guest';
+    const [attempt, setAttempt] = useState(0);
+    const requestsByLoad = useRef(new WeakMap());
+    const current = sessionKey && snapshot?.sessionKey === sessionKey && snapshot.attempt === attempt ? snapshot : null;
+    const status = sessionKey ? (current?.status ?? 'loading') : 'guest';
     const keys = current?.keys;
     const items = useMemo(() => keys ? Array.from(keys, (key) => {
         const [mediaType, tmdbId] = key.split(':');
@@ -18,7 +19,7 @@ export function useMediaCollection(loadItems, updateItem) {
     }) : [], [keys]);
 
     useEffect(() => {
-        if (!user) return;
+        if (!sessionKey) return;
 
         const controller = new AbortController();
         const {signal} = controller;
@@ -31,17 +32,17 @@ export function useMediaCollection(loadItems, updateItem) {
                 const keys = new Set(entries.map(({mediaType, tmdbId}) =>
                     itemKey(mediaType, tmdbId),
                 ));
-                setSnapshot({user, status: 'ready', keys, pending: new Set()});
+                setSnapshot({sessionKey, attempt, signal, status: 'ready', keys, pending: new Set()});
             } catch {
                 if (!signal.aborted) {
-                    setSnapshot({user, status: 'error', keys: new Set(), pending: new Set()});
+                    setSnapshot({sessionKey, attempt, signal, status: 'error', keys: new Set(), pending: new Set()});
                 }
             }
         }
 
         load();
         return () => controller.abort();
-    }, [user, loadItems]);
+    }, [sessionKey, loadItems, attempt]);
 
     function hasItem(mediaType, tmdbId) {
         return keys?.has(itemKey(mediaType, tmdbId)) ?? false;
@@ -53,7 +54,7 @@ export function useMediaCollection(loadItems, updateItem) {
 
     function updateCache(key, saved) {
         setSnapshot((previous) => {
-            if (previous?.user !== user || saved === previous.keys.has(key)) return previous;
+            if (previous?.signal !== current?.signal || !current || current.signal.aborted || saved === previous.keys.has(key)) return previous;
 
             const next = saved ? new Set([key, ...previous.keys]) : new Set(previous.keys);
             if (!saved) next.delete(key);
@@ -70,29 +71,30 @@ export function useMediaCollection(loadItems, updateItem) {
         if (status !== 'ready') return false;
 
         const key = itemKey(mediaType, tmdbId);
-        let requests = requestsByUser.current.get(user);
+        let requests = requestsByLoad.current.get(current.signal);
         if (!requests) {
             requests = new Set();
-            requestsByUser.current.set(user, requests);
+            requestsByLoad.current.set(current.signal, requests);
         }
         if (requests.has(key)) return false;
         requests.add(key);
 
         setSnapshot((previous) =>
-            previous?.user === user
+            previous?.signal === current.signal && !current.signal.aborted
                 ? {...previous, pending: new Set([...previous.pending, key])}
                 : previous,
         );
 
         try {
-            await updateItem(mediaType, tmdbId, saved);
+            await updateItem(mediaType, tmdbId, saved, current.signal);
+            if (current.signal.aborted) return false;
 
             updateCache(key, saved);
             return true;
         } finally {
             requests.delete(key);
             setSnapshot((previous) => {
-                if (previous?.user !== user) return previous;
+                if (previous?.signal !== current?.signal || !current || current.signal.aborted) return previous;
 
                 const pending = new Set(previous.pending);
                 pending.delete(key);
@@ -101,5 +103,5 @@ export function useMediaCollection(loadItems, updateItem) {
         }
     }
 
-    return {items, status, hasItem, isPending, setItem, removeFromCache};
+    return {items, status, retry: () => setAttempt((value) => value + 1), hasItem, isPending, setItem, removeFromCache};
 }

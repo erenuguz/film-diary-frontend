@@ -6,7 +6,7 @@ import CollectionGenreFilter from './components/collection-genre-filter/Collecti
 import './CollectionMediaToolbar.css';
 
 export default function CollectionMediaToolbar({
-    counts, genres, genresLoading, filters, searchLabel, onChange, onGenreToggle, view, onViewChange,
+    counts, genres, genresLoading, filters, searchLabel, onChange, onGenreToggle, onGenresOpenChange, view, onViewChange,
     sortGroups = collectionSortGroups, showWatchStatus = true, watchedStatus,
 }) {
     return (
@@ -43,6 +43,7 @@ export default function CollectionMediaToolbar({
                 loading={genresLoading}
                 selectedGenres={filters.genres}
                 onToggle={onGenreToggle}
+                onOpenChange={onGenresOpenChange}
             />
 
             {showWatchStatus && (

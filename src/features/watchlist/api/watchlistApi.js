@@ -1,17 +1,15 @@
-import {getCsrfHeaders} from '@/features/auth/api/authApi';
-import {getJson} from '@/api/httpClient';
+import {getJson, requestJson} from '@/api/httpClient';
+
+const root = '/api/watchlist';
 
 export function getWatchlist({signal} = {}) {
-    return getJson('/api/watchlist', {signal});
+    return getJson(root, {signal});
 }
 
-export async function updateWatchlist(mediaType, tmdbId, saved) {
-    const response = await fetch('/api/watchlist/' + mediaType + '/' + tmdbId, {
-        method: saved ? 'PUT' : 'DELETE',
-        headers: await getCsrfHeaders(),
+export function updateWatchlist(mediaType, tmdbId, saved, signal) {
+    return requestJson(`${root}/${mediaType}/${tmdbId}`, {
+        method: saved ? 'PUT' : 'DELETE', signal, csrf: true,
+        messages: {401: 'Devam etmek için tekrar giriş yap.'},
+        fallback: 'İzleme listesi güncellenemedi. Tekrar dene.',
     });
-
-    if (response.status !== 204) {
-        throw new Error('İzleme listesi güncellenemedi.');
-    }
 }

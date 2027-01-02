@@ -39,7 +39,8 @@ export default function ListDetailPage() {
             status="ready"
             title={list.name}
             description={list.description}
-            headingAction={<>{backButton}<ShareListControls key={listId} listId={listId} /></>}
+            headingAction={backButton}
+            headingDetails={<ShareListControls key={listId} listId={listId} />}
             searchLabel="Listede ara"
             emptyMessage="Bu listede henüz içerik yok."
             renderUnavailableAction={renderUnavailableAction}

@@ -50,7 +50,7 @@ export default function MovieCollectionSection({collectionId, movieId}) {
                                         href={`/movies/${id}`}
                                         title={title}
                                         image={posterUrl}
-                                        year={releaseDate?.slice(0, 4)}
+                                        subtitle={releaseDate?.slice(0, 4)}
                                     />
                                 </li>
                             ))}

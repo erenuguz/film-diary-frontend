@@ -18,7 +18,7 @@ export default function ContinueWatching() {
                 error={status === 'error' || data?.incomplete ? 'Sıradaki bölümler şu anda tam olarak yüklenemedi.' : null}
                 onRetry={reload}
                 renderCard={({seriesId, title, posterUrl, next}) => (
-                    <SmallCard title={title} image={posterUrl} year={`Sezon ${next.season} · Bölüm ${next.episode}`}
+                    <SmallCard title={title} image={posterUrl} subtitle={`Sezon ${next.season} · Bölüm ${next.episode}`}
                         href={episodeHref(seriesId, next)} />
                 )}
                 itemKey={({seriesId}) => seriesId}

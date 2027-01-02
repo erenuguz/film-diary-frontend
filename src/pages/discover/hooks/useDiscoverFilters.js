@@ -174,8 +174,8 @@ export function useDiscoverFilters(canHideWatched = false) {
         setState((current) => ({...current, hideWatched: value, page: 1}));
     }
 
-    function changePage(value) {
-        setState((current) => ({...current, page: value}), false);
+    function changePage(value, replace = false) {
+        setState((current) => ({...current, page: value}), replace);
     }
 
     function changeView(view) {

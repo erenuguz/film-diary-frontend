@@ -20,8 +20,23 @@
         overflow-wrap: anywhere;
     }
 
-    .moderation-page__report > p:first-of-type {
+    .moderation-page__text p {
         white-space: pre-wrap;
+    }
+
+    .moderation-page__note {
+        display: grid;
+        gap: var(--space-2);
+    }
+
+    .moderation-page__note textarea {
+        padding: var(--space-2);
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--radius-sm);
+        background: var(--color-surface-raised);
+        color: var(--color-text-primary);
+        font: inherit;
+        resize: vertical;
     }
 
     .moderation-page__actions {

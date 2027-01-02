@@ -1,26 +1,12 @@
-import {getJson} from '@/api/httpClient';
-import {getCsrfHeaders} from '@/features/auth/api/authApi';
+import {getJson, requestJson} from '@/api/httpClient';
 
 const root = '/api/settings';
 
-async function update(path, method, fields, messages, signal) {
-    const timeout = AbortSignal.timeout(25_000);
-    const requestSignal = signal ? AbortSignal.any([signal, timeout]) : timeout;
-    const response = await fetch(root + path, {
-        method,
-        headers: {
-            'Content-Type': 'application/json',
-            ...(await getCsrfHeaders({signal: requestSignal})),
-        },
-        signal: requestSignal,
-        body: JSON.stringify(fields),
+function update(path, method, json, messages, signal) {
+    return requestJson(root + path, {
+        method, json, messages, signal, csrf: true,
+        fallback: 'Ayar kaydedilemedi. Lütfen tekrar dene.',
     });
-
-    if (!response.ok) {
-        throw new Error(messages[response.status] ?? 'Ayar kaydedilemedi. Lütfen tekrar dene.');
-    }
-
-    return response.status === 204 ? undefined : response.json();
 }
 
 export function getAppearance(signal) {

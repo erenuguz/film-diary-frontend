@@ -1,10 +1,10 @@
 import './SmallCardInfo.css';
 
-export default function SmallCardInfo({title, year}) {
+export default function SmallCardInfo({title, subtitle}) {
     return (
         <div className="small-card__info">
             <strong>{title}</strong>
-            {year && <span className="small-card__year">{year}</span>}
+            {subtitle && <span className="small-card__subtitle">{subtitle}</span>}
         </div>
     );
 }

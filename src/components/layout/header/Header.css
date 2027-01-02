@@ -42,8 +42,7 @@
     }
 
     .header__inner,
-    .header-mobile-panel,
-    .header-mobile-search {
+    .header-mobile-panel {
         --input-radius: var(--header-control-radius);
         --input-min-height: var(--header-control-height);
         --input-font-size: var(--header-control-font-size);

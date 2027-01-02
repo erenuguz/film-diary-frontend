@@ -8,35 +8,36 @@ import {migrateLocalLists} from './data/listStorage';
 const emptyLists = [];
 
 export default function ListsProvider({children}) {
-    const {user} = useContext(AuthContext);
+    const {user, sessionKey} = useContext(AuthContext);
+    const userId = user?.id;
     const [snapshot, setSnapshot] = useState(null);
     const [attempt, setAttempt] = useState(0);
     const itemRequests = useRef(new WeakMap());
-    const current = user && snapshot?.user === user && snapshot.attempt === attempt ? snapshot : null;
+    const current = sessionKey && snapshot?.sessionKey === sessionKey && snapshot.attempt === attempt ? snapshot : null;
     const lists = current?.lists ?? emptyLists;
-    const status = user ? current?.status ?? 'loading' : 'guest';
+    const status = sessionKey ? current?.status ?? 'loading' : 'guest';
 
     useEffect(() => {
-        if (!user) return;
+        if (!sessionKey) return;
 
         const controller = new AbortController();
         const {signal} = controller;
 
         async function load() {
             try {
-                await migrateLocalLists(user.id, signal);
+                await migrateLocalLists(userId, signal);
                 const lists = await listsApi.getLists(signal);
                 if (!signal.aborted) {
-                    setSnapshot({user, attempt, signal, lists, status: 'ready', pending: new Set()});
+                    setSnapshot({sessionKey, attempt, signal, lists, status: 'ready', pending: new Set()});
                 }
             } catch {
-                if (!signal.aborted) setSnapshot({user, attempt, status: 'error'});
+                if (!signal.aborted) setSnapshot({sessionKey, attempt, status: 'error'});
             }
         }
 
         load();
         return () => controller.abort();
-    }, [user, attempt]);
+    }, [userId, sessionKey, attempt]);
 
     function retry() {
         setAttempt((value) => value + 1);

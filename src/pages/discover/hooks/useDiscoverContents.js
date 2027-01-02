@@ -1,19 +1,20 @@
 import {useEffect, useState} from 'react';
 import {getDiscoverResults} from '@/features/catalog/api/discoverApi';
 
-export function useDiscoverContents(filters, {enabled = true} = {}) {
+const MAX_SOURCE_PAGES = 8;
+const EMPTY_IDS = new Set();
+
+export function useDiscoverContents(filters, {enabled = true, excludedIds = EMPTY_IDS, direction = 1} = {}) {
     const [attempt, setAttempt] = useState(0);
-    const [state, setState] = useState({
-        requestKey: null,
-        items: [],
-        totalPages: 0,
-        totalResults: 0,
-        error: null,
-    });
+    const [state, setState] = useState(null);
     const requestKey = JSON.stringify({...filters, query: filters.query.trim(), attempt});
 
+    const current = state?.excludedIds === excludedIds
+        && (state.resolvedKey === requestKey || (state.requestKey === requestKey && state.direction === direction))
+        ? state : null;
+
     useEffect(() => {
-        if (!enabled) return;
+        if (!enabled || current) return;
 
         const controller = new AbortController();
         const params = JSON.parse(requestKey);
@@ -23,21 +24,37 @@ export function useDiscoverContents(filters, {enabled = true} = {}) {
 
         const timer = setTimeout(async () => {
             try {
-                const response = await getDiscoverResults({...params, signal: controller.signal});
+                let page = params.page;
+                for (let scanned = 1; scanned <= MAX_SOURCE_PAGES; scanned++) {
+                    const response = await getDiscoverResults({...params, page, signal: controller.signal});
+                    if (controller.signal.aborted) return;
 
-                if (!controller.signal.aborted) {
-                    setState({
-                        requestKey,
-                        items: response.items,
-                        totalPages: Math.min(response.totalPages, 500),
-                        totalResults: response.totalResults,
-                        error: null,
-                    });
+                    const items = response.items.filter(({id}) => !excludedIds.has(id));
+                    const totalPages = Math.min(response.totalPages, 500);
+                    const nextPage = page + direction;
+                    if (items.length || !response.items.length || scanned === MAX_SOURCE_PAGES
+                        || nextPage < 1 || nextPage > totalPages) {
+                        setState({
+                            requestKey,
+                            direction,
+                            resolvedKey: JSON.stringify({...params, page}),
+                            excludedIds,
+                            page,
+                            items,
+                            totalPages,
+                            totalResults: response.totalResults,
+                            error: null,
+                        });
+                        return;
+                    }
+                    page = nextPage;
                 }
             } catch (error) {
                 if (!controller.signal.aborted) {
                     setState({
                         requestKey,
+                        direction,
+                        excludedIds,
                         items: [],
                         totalPages: 0,
                         totalResults: 0,
@@ -51,17 +68,15 @@ export function useDiscoverContents(filters, {enabled = true} = {}) {
             clearTimeout(timer);
             controller.abort();
         };
-    }, [requestKey, enabled]);
-
-    const loading = enabled && state.requestKey !== requestKey;
-    const hasCurrentResult = enabled && !loading;
+    }, [requestKey, enabled, excludedIds, direction, current]);
 
     return {
-        items: hasCurrentResult ? state.items : [],
-        totalPages: hasCurrentResult ? state.totalPages : 0,
-        totalResults: hasCurrentResult ? state.totalResults : 0,
-        error: hasCurrentResult ? state.error : null,
-        loading,
-        retry: () => setAttempt((current) => current + 1),
+        page: enabled ? current?.page : undefined,
+        items: enabled ? current?.items ?? [] : [],
+        totalPages: enabled ? current?.totalPages ?? 0 : 0,
+        totalResults: enabled ? current?.totalResults ?? 0 : 0,
+        error: enabled ? current?.error ?? null : null,
+        loading: enabled && !current,
+        retry: () => setAttempt((value) => value + 1),
     };
 }

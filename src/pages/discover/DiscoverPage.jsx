@@ -1,6 +1,7 @@
 import {useDocumentTitle} from '@/hooks/useDocumentTitle';
 import {useAppearance} from '@/features/settings/appearance/AppearanceContext';
-import {useContext} from 'react';
+import {useContext, useEffect, useMemo, useState} from 'react';
+import {useNavigationType} from 'react-router';
 import {WatchedContext} from '@/features/watched/WatchedContext';
 import DiscoverControls from './sections/controls/DiscoverControls';
 import DiscoverHeading from './sections/heading/DiscoverHeading';
@@ -20,10 +21,24 @@ export default function DiscoverPage() {
     const validationError = searching
         ? null
         : filters.yearError || filters.ratingError;
-    const contents = useDiscoverContents(params, {enabled: !validationError});
-    const visibleItems = filters.hideWatched
-        ? contents.items.filter(({id}) => !watched.hasItem(params.category, id))
-        : contents.items;
+    const navigation = useNavigationType();
+    const [target, setTarget] = useState(null);
+    const excludedIds = useMemo(() => filters.hideWatched
+        ? new Set(watched.items.filter(({mediaType}) => mediaType === params.category).map(({tmdbId}) => tmdbId))
+        : undefined, [filters.hideWatched, watched.items, params.category]);
+    const direction = navigation === 'PUSH' && target?.page === params.page ? target.direction : 1;
+    const contents = useDiscoverContents(params, {enabled: !validationError, excludedIds, direction});
+    const currentPage = contents.page ?? params.page;
+    const {changePage} = filters;
+
+    useEffect(() => {
+        if (currentPage !== params.page) changePage(currentPage, true);
+    }, [currentPage, params.page, changePage]);
+
+    function paginate(page) {
+        setTarget({page, direction: Math.sign(page - currentPage)});
+        changePage(page);
+    }
 
     return (
         <section className="discover" aria-labelledby="discover-title">
@@ -33,7 +48,7 @@ export default function DiscoverPage() {
                     onQueryChange={filters.changeQuery}
                     category={params.category}
                     onCategoryChange={filters.changeCategory}
-                    totalResults={filters.hideWatched ? visibleItems.length : contents.totalResults}
+                    totalResults={filters.hideWatched ? contents.items.length : contents.totalResults}
                     countOnPage={filters.hideWatched}
                     contentLabel={
                         params.category === 'series' ? 'dizi' : 'film'
@@ -49,14 +64,14 @@ export default function DiscoverPage() {
                     onViewChange={filters.changeView}
                 />
                 <DiscoverResults
-                    filters={params}
-                    contents={{...contents, items: visibleItems}}
+                    filters={{...params, page: currentPage}}
+                    contents={contents}
                     hideWatched={filters.hideWatched}
                     view={view}
                     validationError={validationError}
                     canClear={filters.canClear}
                     onClear={filters.clearFilters}
-                    onPageChange={filters.changePage}
+                    onPageChange={paginate}
                 />
             </div>
         </section>

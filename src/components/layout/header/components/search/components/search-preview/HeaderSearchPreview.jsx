@@ -1,4 +1,3 @@
-import Input from '@/components/ui/input/Input';
 import '../../HeaderSearch.css';
 
 export default function HeaderSearchPreview() {
@@ -16,12 +15,7 @@ export default function HeaderSearchPreview() {
                 <path d="m16 16 4.5 4.5" />
             </svg>
 
-            <Input
-                type="search"
-                placeholder="Film veya dizi ara..."
-                aria-label="Film veya dizi ara"
-                readOnly
-            />
+            <span>Arama yakında</span>
         </div>
     );
 }

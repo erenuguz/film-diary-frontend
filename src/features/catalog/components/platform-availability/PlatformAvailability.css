@@ -1,5 +1,5 @@
 @layer components {
-    .card-side-panel__platforms {
+    .platform-availability {
         display: grid;
         grid-template-rows: 1rem minmax(0, 2.5rem) 0.875rem;
         gap: var(--space-1);
@@ -12,23 +12,23 @@
         line-height: 1.25;
     }
 
-    .card-side-panel__platforms[data-show-title='false'] {
+    .platform-availability[data-show-title='false'] {
         grid-template-rows: auto auto;
         min-block-size: 0;
         padding-block-start: 0;
         border: 0;
     }
 
-    .card-side-panel__platform-title {
+    .platform-availability__title {
         color: var(--color-text-primary);
         font-weight: var(--font-weight-semibold);
     }
 
-    .card-side-panel__platform-status {
+    .platform-availability__status {
         align-self: center;
     }
 
-    .card-side-panel__platforms ul {
+    .platform-availability ul {
         display: flex;
         align-items: flex-start;
         gap: var(--space-2);
@@ -40,26 +40,26 @@
         list-style: none;
     }
 
-    .card-side-panel__platforms li {
+    .platform-availability li {
         flex: none;
     }
 
-    .card-side-panel__platforms img,
-    .card-side-panel__platforms li span {
+    .platform-availability img,
+    .platform-availability li span {
         display: block;
-        inline-size: var(--content-card-provider-logo-size);
-        block-size: var(--content-card-provider-logo-size);
-        border-radius: var(--content-card-provider-logo-radius);
+        inline-size: var(--platform-provider-logo-size);
+        block-size: var(--platform-provider-logo-size);
+        border-radius: var(--platform-provider-logo-radius);
         object-fit: contain;
     }
 
-    .card-side-panel__platforms li span {
+    .platform-availability li span {
         inline-size: auto;
         max-inline-size: 8rem;
         padding: var(--space-1) var(--space-2);
         overflow: hidden;
         background: var(--color-surface-raised);
-        line-height: calc(var(--content-card-provider-logo-size) - var(--space-1) * 2);
+        line-height: calc(var(--platform-provider-logo-size) - var(--space-1) * 2);
         text-overflow: ellipsis;
         white-space: nowrap;
     }

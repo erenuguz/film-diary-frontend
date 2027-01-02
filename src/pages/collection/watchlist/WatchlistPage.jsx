@@ -8,12 +8,13 @@ function renderUnavailableAction({mediaType, tmdbId}) {
 }
 
 export default function WatchlistPage() {
-    const {items, status} = useContext(WatchlistContext);
+    const {items, status, retry} = useContext(WatchlistContext);
 
     return (
         <CollectionMediaPage
             entries={items}
             status={status}
+            retryLoad={retry}
             title="İzleme Listem"
             searchLabel="İzleme listende ara"
             emptyMessage="İzleme listen henüz boş."
