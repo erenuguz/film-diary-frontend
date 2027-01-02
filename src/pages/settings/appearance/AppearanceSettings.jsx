@@ -57,6 +57,7 @@ export default function AppearanceSettings() {
                             />
                         ))}
                     </fieldset>
+                    <label className="settings-spoiler-preference"><input type="checkbox" checked={settings.hideEpisodeSpoilers !== false} disabled={saving} onChange={event=>save({hideEpisodeSpoilers:event.target.checked})}/> İzlemediğim bölümlerin adını ve görsellerini gizle</label>
                     {saving && <p role="status">Kaydediliyor…</p>}
                     {error && <p role="alert">{error}</p>}
                 </>

@@ -2,11 +2,15 @@ import Input from '@/components/ui/input/Input';
 import PasswordInput from '@/components/ui/input/PasswordInput';
 import '../AuthPage.css';
 import Button from '@/components/ui/button/Button';
-import {useState} from 'react';
+import {useContext,useState} from 'react';
+import {Link,useNavigate} from 'react-router';
+import {AuthContext} from '@/features/auth/AuthContext';
 import {registerUser} from '@/features/auth/api/authApi';
 import {displayNameMax, passwordMax, passwordMin, usernameHint, usernamePattern} from '@/features/auth/data/accountRules';
 
 export default function RegisterPage() {
+    const {signIn}=useContext(AuthContext);
+    const navigate=useNavigate();
     const [passwordError, setPasswordError] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitError, setSubmitError] = useState('');
@@ -39,8 +43,8 @@ export default function RegisterPage() {
                 password,
             });
 
-            form.reset();
             setRegistered(true);
+            try {await signIn(data.get('email'),password);navigate('/',{replace:true});} catch {form.reset();}
         } catch (error) {
             setSubmitError(
                 error instanceof TypeError
@@ -130,6 +134,7 @@ export default function RegisterPage() {
                             </p>
                         )}
 
+                        <label className="register-terms"><input type="checkbox" name="terms" required/> <span><Link to="/terms" target="_blank" rel="noreferrer">Kullanım koşullarını</Link> kabul ediyorum ve <Link to="/privacy" target="_blank" rel="noreferrer">gizlilik bildirimini</Link> okudum.</span></label>
                         {submitError && <p role="alert">{submitError}</p>}
 
                         <Button type="submit" loading={isSubmitting} loadingLabel="Kaydediliyor…" fullWidth>

@@ -3,15 +3,15 @@ import {AuthContext} from '@/features/auth/AuthContext';
 import {getAppearance, updateAppearance} from '../api/settingsApi';
 import {AppearanceContext} from './AppearanceContext';
 
-const defaults = {theme: 'system', posterSize: 'medium', discoverView: 'grid'};
+const defaults = {theme: 'system', posterSize: 'medium', discoverView: 'grid', hideEpisodeSpoilers:true};
 
 export default function AppearanceProvider({children}) {
-    const {user, status: authStatus} = useContext(AuthContext);
+    const {user, sessionKey, status: authStatus} = useContext(AuthContext);
     const userId = user?.id;
     const [attempt, setAttempt] = useState(0);
     const [snapshot, setSnapshot] = useState(null);
     const writes = useRef(new WeakSet());
-    const current = userId && snapshot?.userId === userId && snapshot.attempt === attempt ? snapshot : null;
+    const current = sessionKey && snapshot?.sessionKey === sessionKey && snapshot?.userId === userId && snapshot.attempt === attempt ? snapshot : null;
     const status = userId ? current?.status ?? 'loading' : authStatus === 'loading' ? 'loading' : 'guest';
 
     useEffect(() => {
@@ -24,16 +24,16 @@ export default function AppearanceProvider({children}) {
             try {
                 const settings = await getAppearance(signal);
                 if (!signal.aborted) {
-                    setSnapshot({userId, attempt, signal, status: 'ready', settings});
+                    setSnapshot({userId, sessionKey, attempt, signal, status: 'ready', settings});
                 }
             } catch {
-                if (!signal.aborted) setSnapshot({userId, attempt, status: 'error'});
+                if (!signal.aborted) setSnapshot({userId, sessionKey, attempt, status: 'error'});
             }
         }
 
         load();
         return () => controller.abort();
-    }, [userId, attempt]);
+    }, [userId, sessionKey, attempt]);
 
     function retry() {
         setAttempt((value) => value + 1);
@@ -68,7 +68,7 @@ export default function AppearanceProvider({children}) {
 
     return (
         <AppearanceContext.Provider value={{
-            settings: current?.settings ?? defaults,
+            settings: {...defaults,...current?.settings},
             status,
             saving: current?.saving ?? false,
             error: current?.error ?? '',

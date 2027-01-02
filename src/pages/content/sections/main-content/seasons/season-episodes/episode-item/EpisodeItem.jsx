@@ -1,3 +1,4 @@
+import {useAppearance} from '@/features/settings/appearance/AppearanceContext';
 import Button from '@/components/ui/button/Button';
 import IconButton from '@/components/ui/icon-button/IconButton';
 import {useState} from 'react';
@@ -20,6 +21,9 @@ function formatAirDate(airDate) {
 export default function EpisodeItem({episode, season, watched, status, pending, onWatched, onThrough}) {
     const {number, title, runtime, airDate, stillUrl} = episode;
     const [confirmed, setConfirmed] = useState(false);
+    const [revealed,setRevealed]=useState(false);
+    const {settings}=useAppearance();
+    const hidden=settings.hideEpisodeSpoilers!==false && !watched && !revealed;
     const metadata = [
         `${number}. Bölüm`,
         runtime > 0 ? `${runtime} dk` : '',
@@ -32,7 +36,7 @@ export default function EpisodeItem({episode, season, watched, status, pending, 
 
     return (
         <li id={episodeAnchor(season, number)} tabIndex={-1}>
-            {stillUrl ? (
+            {stillUrl && !hidden ? (
                 <span className="season-episodes__image" aria-hidden="true">
                     <img
                         src={stillUrl}
@@ -46,8 +50,9 @@ export default function EpisodeItem({episode, season, watched, status, pending, 
                 <span className="season-episodes__placeholder" aria-hidden="true" />
             )}
             <div className="season-episodes__description">
-                <strong>{title?.trim() || `${number}. Bölüm`}</strong>
+                <strong>{hidden ? `${number}. Bölüm` : title?.trim() || `${number}. Bölüm`}</strong>
                 <span>{metadata}</span>
+                {settings.hideEpisodeSpoilers!==false&&!watched&&<Button size="small" variant="ghost" aria-pressed={revealed} onClick={()=>setRevealed(value=>!value)}>{revealed?'Spoileri gizle':'Bölüm adını ve görselini göster'}</Button>}
                 {upcoming ? <span>Henüz yayınlanmadı</span> : (
                     <div className="season-episodes__actions">
                         <IconButton icon="check" label={`${number}. bölüm · ${watchedLabel}`} pressed={watched}
