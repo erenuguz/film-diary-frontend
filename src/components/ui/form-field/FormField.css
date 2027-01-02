@@ -1,0 +1,5 @@
+@layer components {
+    .form-field { display: grid; gap: var(--space-1); min-width: 0; }
+    .form-field small { color: var(--color-text-secondary); font-size: var(--font-size-xs); }
+    .form-field [role="alert"] { color: var(--color-error); font-size: var(--font-size-sm); }
+}

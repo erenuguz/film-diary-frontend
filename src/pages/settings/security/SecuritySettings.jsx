@@ -1,4 +1,4 @@
-import Input from '@/components/ui/input/Input';
+import PasswordInput from '@/components/ui/input/PasswordInput';
 import {passwordMax, passwordMin} from '@/features/auth/data/accountRules';
 import {updatePassword} from '@/features/settings/api/settingsApi';
 import SettingsForm from '../components/settings-form/SettingsForm';
@@ -29,15 +29,15 @@ export default function SecuritySettings() {
             <SettingsForm onSave={save} action={action} submitLabel="Şifreyi güncelle">
                 <label>
                     Mevcut şifre
-                    <Input name="currentPassword" type="password" autoComplete="current-password" maxLength={passwordMax} required />
+                    <PasswordInput name="currentPassword" type="password" autoComplete="current-password" maxLength={passwordMax} required />
                 </label>
                 <label>
                     Yeni şifre
-                    <Input name="newPassword" type="password" autoComplete="new-password" minLength={passwordMin} maxLength={passwordMax} required />
+                    <PasswordInput name="newPassword" type="password" autoComplete="new-password" minLength={passwordMin} maxLength={passwordMax} required />
                 </label>
                 <label>
                     Yeni şifreyi tekrar gir
-                    <Input name="confirmPassword" type="password" autoComplete="new-password" maxLength={passwordMax} required />
+                    <PasswordInput name="confirmPassword" type="password" autoComplete="new-password" maxLength={passwordMax} required />
                 </label>
                 <p className="settings-section__note">En az {passwordMin} karakter kullan.</p>
             </SettingsForm>

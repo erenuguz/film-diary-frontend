@@ -26,7 +26,7 @@ export default function ListCard({list, onEdit, onDelete, confirming, onConfirm,
             </Link>
             {confirming ? (
                 <div className="list-card__confirmation">
-                    <InlineConfirmation confirmLabel="Listeyi sil" onConfirm={onConfirm} onCancel={onCancel} pending={deleting}>
+                    <InlineConfirmation danger confirmLabel="Listeyi sil" onConfirm={onConfirm} onCancel={onCancel} pending={deleting}>
                         “{list.name}” listesi silinsin mi?
                     </InlineConfirmation>
                 </div>

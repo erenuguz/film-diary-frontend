@@ -88,3 +88,10 @@
         width: 100%;
     }
 }
+
+@layer components {
+    .button--danger { --button-background: #a13737; --button-hover-background: #8b2d2d; --button-active-background: #762727; --button-text-color: #fff; --button-hover-text-color: #fff; --button-border-color: transparent; }
+    .button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+    .button__spinner { width: 1em; height: 1em; flex: none; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: button-spin .7s linear infinite; }
+    @keyframes button-spin { to { transform: rotate(360deg); } }
+}

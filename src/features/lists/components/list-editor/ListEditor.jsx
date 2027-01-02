@@ -1,22 +1,13 @@
-import {useEffect, useId, useRef, useState} from 'react';
+import {useState} from 'react';
+import Modal from '@/components/ui/modal/Modal';
+import Textarea from '@/components/ui/input/Textarea';
 import Button from '@/components/ui/button/Button';
 import Input from '@/components/ui/input/Input';
 import './ListEditor.css';
 
 export default function ListEditor({list, submitLabel = 'Oluştur', onSave, onClose}) {
-    const dialogRef = useRef(null);
-    const titleId = useId();
     const [error, setError] = useState('');
     const [saving, setSaving] = useState(false);
-
-    useEffect(() => {
-        dialogRef.current.showModal();
-    }, []);
-
-    function closeEditor() {
-        dialogRef.current.close();
-        onClose();
-    }
 
     async function handleSubmit(event) {
         event.preventDefault();
@@ -34,7 +25,6 @@ export default function ListEditor({list, submitLabel = 'Oluştur', onSave, onCl
         setSaving(true);
         try {
             await onSave({name, description});
-            dialogRef.current?.close();
         } catch (failure) {
             setError(failure.message);
         } finally {
@@ -43,31 +33,22 @@ export default function ListEditor({list, submitLabel = 'Oluştur', onSave, onCl
     }
 
     return (
-        <dialog
-            ref={dialogRef}
-            className="list-editor"
-            aria-labelledby={titleId}
-            onCancel={(event) => {
-                event.preventDefault();
-                if (!saving) closeEditor();
-            }}
-        >
+        <Modal title={list ? 'Listeyi düzenle' : 'Yeni liste oluştur'} onClose={onClose} pending={saving} className="list-editor">
             <form onSubmit={handleSubmit}>
-                <h2 id={titleId}>{list ? 'Listeyi düzenle' : 'Yeni liste oluştur'}</h2>
                 <label>
                     Liste adı
                     <Input name="name" defaultValue={list?.name} required maxLength={60} autoFocus />
                 </label>
                 <label>
                     Açıklama (isteğe bağlı)
-                    <textarea name="description" rows={3} defaultValue={list?.description} maxLength={280} />
+                    <Textarea name="description" rows={3} defaultValue={list?.description} maxLength={280} />
                 </label>
                 {error && <p role="alert">{error}</p>}
                 <div className="list-editor__actions">
-                    <Button variant="secondary" onClick={closeEditor} disabled={saving}>Vazgeç</Button>
-                    <Button type="submit" disabled={saving}>{saving ? 'Kaydediliyor…' : submitLabel}</Button>
+                    <Button variant="secondary" onClick={onClose} disabled={saving}>Vazgeç</Button>
+                    <Button type="submit" loading={saving} loadingLabel="Kaydediliyor…">{submitLabel}</Button>
                 </div>
             </form>
-        </dialog>
+        </Modal>
     );
 }

@@ -1,4 +1,5 @@
 import Input from '@/components/ui/input/Input';
+import PasswordInput from '@/components/ui/input/PasswordInput';
 import '../AuthPage.css';
 import Button from '@/components/ui/button/Button';
 import {useState} from 'react';
@@ -72,6 +73,7 @@ export default function RegisterPage() {
                                 title={usernameHint}
                                 required
                             />
+                            <small>{usernameHint}</small>
                         </label>
 
                         <label>
@@ -96,7 +98,7 @@ export default function RegisterPage() {
 
                         <label>
                             Parola
-                            <Input
+                            <PasswordInput
                                 type="password"
                                 name="password"
                                 autoComplete="new-password"
@@ -104,11 +106,12 @@ export default function RegisterPage() {
                                 minLength={passwordMin}
                                 maxLength={passwordMax}
                             />
+                            <small>En az {passwordMin} karakter.</small>
                         </label>
 
                         <label>
                             Parola tekrarı
-                            <Input
+                            <PasswordInput
                                 type="password"
                                 name="confirmPassword"
                                 autoComplete="new-password"
@@ -129,8 +132,8 @@ export default function RegisterPage() {
 
                         {submitError && <p role="alert">{submitError}</p>}
 
-                        <Button type="submit" disabled={isSubmitting} fullWidth>
-                            {isSubmitting ? 'Kaydediliyor…' : 'Kayıt ol'}
+                        <Button type="submit" loading={isSubmitting} loadingLabel="Kaydediliyor…" fullWidth>
+                            Kayıt ol
                         </Button>
                     </form>
 

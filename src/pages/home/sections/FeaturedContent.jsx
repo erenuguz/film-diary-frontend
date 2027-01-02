@@ -1,4 +1,5 @@
-import Button from '@/components/ui/button/Button';
+import Skeleton from '@/components/ui/skeleton/Skeleton';
+import ErrorState from '@/components/ui/error-state/ErrorState';
 import {Link} from 'react-router';
 import './FeaturedContent.css';
 
@@ -30,16 +31,11 @@ export default function FeaturedContent({
                 </div>
 
                 {loading && (
-                    <p className="featured-content__status" role="status">
-                        {loadingMessage}
-                    </p>
+                    <Skeleton count={6} label={loadingMessage} />
                 )}
 
                 {error && (
-                    <div className="featured-content__status">
-                        <p role="alert">{error}</p>
-                        <Button variant="secondary" size="small" onClick={onRetry}>Tekrar dene</Button>
-                    </div>
+                    <ErrorState title={error} onRetry={onRetry} />
                 )}
 
                 {!loading && !error && items.length === 0 && (

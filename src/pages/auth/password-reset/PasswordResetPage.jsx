@@ -1,6 +1,7 @@
 import {useContext, useState} from 'react';
 import {Link, useLocation} from 'react-router';
 import Input from '@/components/ui/input/Input';
+import PasswordInput from '@/components/ui/input/PasswordInput';
 import Button from '@/components/ui/button/Button';
 import {AuthContext} from '@/features/auth/AuthContext';
 import {passwordMax, passwordMin} from '@/features/auth/data/accountRules';
@@ -59,11 +60,12 @@ function PasswordResetForm({token}) {
                         {token ? (
                             <>
                                 <label>Yeni parola
-                                    <Input name="password" type="password" autoComplete="new-password"
+                                    <PasswordInput name="password" type="password" autoComplete="new-password"
                                         minLength={passwordMin} maxLength={passwordMax} required />
+                                    <small>En az {passwordMin} karakter.</small>
                                 </label>
                                 <label>Yeni parola tekrarı
-                                    <Input name="confirm" type="password" autoComplete="new-password" required />
+                                    <PasswordInput name="confirm" type="password" autoComplete="new-password" required />
                                 </label>
                             </>
                         ) : (
@@ -72,8 +74,8 @@ function PasswordResetForm({token}) {
                             </label>
                         )}
                         {error && <p role="alert">{error}</p>}
-                        <Button type="submit" disabled={pending}>
-                            {pending ? 'Bekle…' : token ? 'Parolayı güncelle' : 'Sıfırlama bağlantısı iste'}
+                        <Button type="submit" loading={pending} loadingLabel="Bekle…">
+                            {token ? 'Parolayı güncelle' : 'Sıfırlama bağlantısı iste'}
                         </Button>
                     </form>
                 )}

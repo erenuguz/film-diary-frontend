@@ -7,6 +7,8 @@ export default function Button({
     size = 'medium',
     type = 'button',
     disabled = false,
+    loading = false,
+    loadingLabel,
     fullWidth = false,
     className = '',
     href,
@@ -22,7 +24,8 @@ export default function Button({
         .filter(Boolean)
         .join(' ');
 
-    if (href && !disabled) {
+    const blocked = disabled || loading;
+    if (href && !blocked) {
         return (
             <Link {...rest} to={href} className={classes}>
                 {children}
@@ -31,8 +34,9 @@ export default function Button({
     }
 
     return (
-        <button {...rest} type={type} disabled={disabled} className={classes}>
-            {children}
+        <button {...rest} type={type} disabled={blocked} aria-busy={loading || undefined} className={classes}>
+            {loading && <span className="button__spinner" aria-hidden="true" />}
+            {loading && loadingLabel ? loadingLabel : children}
         </button>
     );
 }

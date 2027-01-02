@@ -1,5 +1,6 @@
 import {Link} from 'react-router';
 import Input from '@/components/ui/input/Input';
+import PasswordInput from '@/components/ui/input/PasswordInput';
 import './LoginPopover.css';
 import Button from '@/components/ui/button/Button';
 import {useState, useContext} from 'react';
@@ -56,7 +57,7 @@ export default function LoginPopover() {
 
                 <label>
                     Parola
-                    <Input
+                    <PasswordInput
                         name="password"
                         type="password"
                         autoComplete="current-password"
@@ -70,9 +71,10 @@ export default function LoginPopover() {
                     type="submit"
                     variant="primary"
                     fullWidth
-                    disabled={isSubmitting}
+                    loading={isSubmitting}
+                    loadingLabel="Giriş yapılıyor…"
                 >
-                    {isSubmitting ? 'Giriş yapılıyor…' : 'Giriş yap'}
+                    Giriş yap
                 </Button>
             </form>
 

@@ -1,0 +1,9 @@
+@layer components {
+    .ui-modal { position: fixed; inset: 0; margin: auto; width: min(30rem, calc(100% - 2rem));
+        max-height: calc(100dvh - 2rem); overflow: auto; overscroll-behavior: contain; padding: var(--space-5);
+        background: var(--color-surface); color: var(--color-text-primary); border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+    .ui-modal::backdrop { background: var(--color-backdrop); }
+    .ui-modal__header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
+    @media (max-width: 600px) { .ui-modal { inset: auto 0 0; margin: 0; width: 100%; max-width: none; max-height: 90dvh; border-radius: 20px 20px 0 0; padding-bottom: max(var(--space-5), env(safe-area-inset-bottom)); } }
+}

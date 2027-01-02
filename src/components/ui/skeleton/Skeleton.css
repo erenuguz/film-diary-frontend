@@ -1,0 +1,12 @@
+@layer components {
+    .skeleton-group { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 110px),1fr)); gap: var(--space-3); }
+    .skeleton-item { display: grid; gap: var(--space-2); min-width: 0; }
+    .skeleton-item span { display: block; background: var(--color-surface-hover); border-radius: var(--radius-sm); animation: skeleton-pulse 1.5s ease-in-out infinite alternate; }
+    .skeleton-item__shape { aspect-ratio: 2 / 3; }
+    .skeleton-item__line { height: .75rem; }
+    .skeleton-item__line--short { width: 60%; }
+    .skeleton-group--landscape .skeleton-item__shape { aspect-ratio: 16 / 9; }
+    .skeleton-group--text { grid-template-columns: 1fr; }
+    .skeleton-group--text .skeleton-item__shape { display: none; }
+    @keyframes skeleton-pulse { from { opacity: .6; } to { opacity: 1; } }
+}
