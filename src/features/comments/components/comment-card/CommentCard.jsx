@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
 import {Link} from 'react-router';
+import {profileHref} from '@/features/profiles/api/profilesApi';
 import Button from '@/components/ui/button/Button';
 import ProfileAvatar from '@/features/auth/components/profile-avatar/ProfileAvatar';
 import {deleteComment, updateComment, voteOnComment} from '../../api/commentsApi';
@@ -51,7 +52,7 @@ export default function CommentCard({comment, href, highlighted, user, onChange,
             <header className="comment-card__header">
                 <ProfileAvatar displayName={comment.displayName} />
                 <div className="comment-card__identity">
-                    <span>{comment.displayName}</span>
+                    <Link to={profileHref(comment.username)}>{comment.displayName}</Link>
                     <small>@{comment.username}</small>
                 </div>
                 <div className="comment-card__dates">

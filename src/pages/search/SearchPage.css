@@ -1,0 +1,7 @@
+@layer components {
+    .global-search-page {width:min(100%,var(--container-wide-max-width));margin-inline:auto;padding:calc(var(--app-header-space) + var(--space-5)) var(--container-gutter) var(--space-10);display:grid;gap:var(--space-4);}
+    .global-search-page__tabs {display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);}
+    .global-search-page__tabs [aria-pressed="true"] {color:var(--color-accent);border-color:var(--color-accent);}
+    .global-search-page__group {display:grid;gap:var(--space-3);}
+    .global-search-page__results {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--space-2);}
+}

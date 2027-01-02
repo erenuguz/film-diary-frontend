@@ -1,0 +1,8 @@
+@layer components {
+    .global-search-result {display:flex;gap:var(--space-3);align-items:center;min-width:0;padding:var(--space-2);border-radius:var(--radius-md);}
+    .global-search-result:hover,.global-search-result:focus-visible {background:var(--color-surface-hover);}
+    .global-search-result>span:last-child {min-width:0;display:grid;gap:var(--space-1);}
+    .global-search-result strong {overflow-wrap:anywhere;font-size:var(--font-size-sm);}
+    .global-search-result small {color:var(--color-text-secondary);}
+    .global-search-result__poster {width:2.5rem;height:3.75rem;flex:none;object-fit:cover;border-radius:var(--radius-sm);}
+}

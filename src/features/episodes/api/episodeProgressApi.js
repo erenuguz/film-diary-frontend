@@ -26,8 +26,8 @@ export function getTrackedSeries(signal) {
     return getJson(`${root}/tracking`, {signal});
 }
 export function updateTracking(seriesId, preference, signal) {
-    return requestJson(`${root}/${seriesId}/tracking`, {method: 'PUT', body: {preference}, csrf: true, signal});
+    return requestJson(`${root}/${seriesId}/tracking`, {method: 'PUT', json: {preference}, csrf: true, signal});
 }
 export function updateEpisodeBatch(seriesId, fields, signal) {
-    return requestJson(`${root}/${seriesId}/batch`, {method: 'POST', body: fields, csrf: true, signal});
+    return requestJson(`${root}/${seriesId}/batch`, {method: 'POST', json: fields, csrf: true, signal});
 }

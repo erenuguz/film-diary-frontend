@@ -1,4 +1,8 @@
 import {Navigate, Routes, Route} from 'react-router';
+import ProfilePage from '@/pages/profile/ProfilePage';
+import SearchPage from '@/pages/search/SearchPage';
+import ProfileSettings from '@/pages/settings/profile/ProfileSettings';
+import PrivacySettings from '@/pages/settings/privacy/PrivacySettings';
 import HomePage from '@/pages/home/HomePage';
 import DiscoverPage from '@/pages/discover/DiscoverPage';
 import AboutPage from '@/pages/about/AboutPage';
@@ -31,6 +35,8 @@ export default function AppRoutes() {
     return (
         <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/search" element={<SearchPage />} />
+            <Route path="/users/:username" element={<ProfilePage />} />
             <Route path="/discover" element={<DiscoverPage />} />
             <Route path="/parola-sifirla" element={<PasswordResetPage />} />
             <Route path="/register" element={<RegisterPage />} />
@@ -41,7 +47,8 @@ export default function AppRoutes() {
                 <Route path="security" element={<SecuritySettings />} />
                 <Route path="session" element={<SessionSettings />} />
                 <Route path="data" element={<DataSettings />} />
-                <Route path="privacy" element={<Navigate to="../account" replace />} />
+                <Route path="privacy" element={<PrivacySettings />} />
+                <Route path="profile" element={<ProfileSettings />} />
                 <Route path="notifications" element={<Navigate to="../account" replace />} />
             </Route>
             <Route path="/my" element={<CollectionLayout />}>
